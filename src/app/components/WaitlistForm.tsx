@@ -94,7 +94,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
               type="submit"
               className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-4 text-[14px] font-medium text-[#141412] transition-colors hover:bg-[#e9e8e4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Start free trial
+              Get started
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -104,7 +104,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
           role="alert"
           className={`min-h-5 text-[13px] leading-5 ${error ? 'text-[#ff9b8f]' : 'text-white/50'}`}
         >
-          {error ?? '3-day free trial · no card needed · cancel anytime'}
+          {error ?? '$9 for 3 days · one payment, no renewal'}
         </p>
       </form>
     );
@@ -141,7 +141,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
             type="submit"
             className="inline-flex h-12 shrink-0 items-center justify-center rounded-[16px] bg-[#094413] px-5 sm:px-6 font-['Satoshi',sans-serif] text-[15px] sm:text-[16px] font-bold text-[#f9f3ed] transition-colors hover:bg-[#0d5a1a] focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            Start free trial
+            Get started
           </button>
         </div>
         <p
@@ -149,7 +149,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
           role="alert"
           className={`min-h-5 font-['General_Sans',sans-serif] text-[13px] font-medium leading-5 ${error ? 'text-[#b42318]' : 'text-[rgba(44,44,44,0.5)]'}`}
         >
-          {error ?? '3-day free trial · no card needed · cancel anytime'}
+          {error ?? '$9 for 3 days · one payment, no renewal'}
         </p>
       </form>
     );

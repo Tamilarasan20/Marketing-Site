@@ -86,6 +86,6 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does Loraloop cost?',
-    a: 'Plans start at $39 a month for Starter, $99 for Pro and $199 for Scale, with 25% off annual billing. Every plan starts with a 3-day free trial and no credit card.',
+    a: 'Plans start at $39 a month for Starter, $99 for Pro and $199 for Scale, with 25% off annual billing. A separate one-time $9 trial gives 3 days of every feature with 30 AI credits and no renewal.',
   },
 ];

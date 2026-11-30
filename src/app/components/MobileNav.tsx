@@ -6,7 +6,7 @@ import { agentList } from "../data/agents";
 import { segments } from "../data/segments";
 
 const RESOURCES = [
-  { to: "/free-meta-ads-audit", label: "Free Meta ads audit" },
+  { to: "/free-meta-ads-audit", label: "Meta ads audit" },
   { to: "/blog", label: "Blog" },
   { to: "/tools", label: "Free tools" },
   { to: "/compare", label: "Comparisons" },
@@ -43,7 +43,7 @@ export default function MobileNav() {
             data-ml-goal-location="mobile_header"
             className="rounded-[8px] bg-[#1f5eff] px-3 py-1.5 text-[14px] font-medium text-white"
           >
-            Start free
+            Get started
           </a>
           <button
             type="button"

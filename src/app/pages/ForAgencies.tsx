@@ -54,7 +54,7 @@ export default function ForAgencies() {
             className="inline-flex items-center justify-center px-8 py-4 rounded-full text-white font-bold text-base transition-all hover:opacity-90"
             style={{ background: 'linear-gradient(135deg, #1d4ed8, #7c3aed)', fontFamily: 'Satoshi, sans-serif' }}
           >
-            Start free, no credit card
+            Get started
           </a>
           <Link
             data-ml-goal="pricing_view"
@@ -145,7 +145,7 @@ export default function ForAgencies() {
             className="mt-8 inline-flex items-center justify-center px-8 py-4 bg-white rounded-full text-blue-700 font-bold text-base hover:bg-gray-50 transition-all"
             style={{ fontFamily: 'Satoshi, sans-serif' }}
           >
-            Start free →
+            Get started →
           </a>
         </div>
       </section>

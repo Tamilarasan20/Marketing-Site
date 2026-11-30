@@ -155,7 +155,7 @@ export const guideBlogPosts: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects to your Meta Ads account, tracks CPM, CTR, conversion rate and cost per result against the targets you set, spots fatigued ads early and drafts new variations from your brand knowledge. It proposes fixes and budget moves; every change waits for your approval before it goes live. Start with the free Meta ads audit to see what your current account is wasting." },
+      { type: 'paragraph', text: "Loraloop connects to your Meta Ads account, tracks CPM, CTR, conversion rate and cost per result against the targets you set, spots fatigued ads early and drafts new variations from your brand knowledge. It proposes fixes and budget moves; every change waits for your approval before it goes live. Start with the Meta ads audit to see what your current account is wasting." },
 
       { type: 'faq', items: [
         { q: 'How much do Facebook ads cost per month?', a: 'As much as you choose to spend. A practical starting point is a weekly budget of about 50 times your target cost per result for each ad set, which is what Meta says an ad set needs to learn.' },
@@ -167,7 +167,7 @@ export const guideBlogPosts: BlogPost[] = [
         { q: 'Are Instagram ads cheaper than Facebook ads?', a: 'They run in the same auction. Compare cost per result by placement in one campaign rather than assuming either is cheaper.' },
         { q: 'Do Facebook ads cost more in December?', a: 'Competition from holiday advertisers commonly raises costs through the end of the year; many advertisers see costs ease in January.' },
       ]},
-      { type: 'cta', text: 'Run the free Meta ads audit to see where your budget is going, with fixes you approve one by one.' },
+      { type: 'cta', text: 'Run the Meta ads audit to see where your budget is going, with fixes you approve one by one.' },
     ],
     relatedSlugs: ['meta-ads-cpm-rising-how-to-lower-cost-per-result', 'instagram-ads-cost', 'facebook-ads-for-small-business', 'creative-fatigue-meta-ads-detect-and-fix'],
   },
@@ -726,7 +726,7 @@ export const guideBlogPosts: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop handles the marketing around client acquisition: it drafts LinkedIn posts, case studies and newsletters in your voice, tracks competitors, runs the free Meta ads audit you can use as a first offer, and reports which channels bring inquiries each week. The conversations stay yours, and every post and email waits for your approval." },
+      { type: 'paragraph', text: "Loraloop handles the marketing around client acquisition: it drafts LinkedIn posts, case studies and newsletters in your voice, tracks competitors, runs the Meta ads audit you can use as a first offer, and reports which channels bring inquiries each week. The conversations stay yours, and every post and email waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'What is client acquisition?', a: 'The repeatable process of attracting, qualifying and converting prospects into paying clients, and keeping them long enough to refer others.' },

@@ -41,9 +41,9 @@ const MESSAGES: BannerMessage[] = [
     id: "cyber-monday-audit-2026",
     from: "2026-11-30T00:00:00Z",
     until: "2026-12-01T08:00:00Z", // end of Nov 30, US Pacific
-    text: "Cyber Monday: see what your Black Friday ad spend wasted, with a free Meta ads audit.",
-    short: "Cyber Monday: free Meta ads audit.",
-    cta: "Get a free audit",
+    text: "Cyber Monday: see what your Black Friday ad spend wasted, with a Meta ads audit.",
+    short: "Cyber Monday: Meta ads audit.",
+    cta: "Get an audit",
     to: "/free-meta-ads-audit",
   },
 ];

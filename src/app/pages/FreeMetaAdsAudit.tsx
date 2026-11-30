@@ -26,7 +26,7 @@ const SAMPLE_FINDINGS = [
   { what: "9 ad sets under $10 a day", fix: "Consolidate into 2", usd: "$390" },
 ];
 
-function AuditCta({ location, label = "Get my free audit" }: { location: string; label?: string }) {
+function AuditCta({ location, label = "Get my audit" }: { location: string; label?: string }) {
   return (
     <Button href={META_AUDIT_URL} arrow data-ml-goal="meta_audit_start" data-ml-goal-location={location}>
       {label}
@@ -79,14 +79,14 @@ export default function FreeMetaAdsAudit() {
         <Container>
           <div className="grid gap-12 pb-20 pt-20 md:pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
-              <Kicker>Free tool for Meta advertisers</Kicker>
+              <Kicker>For Meta advertisers</Kicker>
               <h1 id="audit-hero" className="lx-display mt-6">{META_AUDIT_H1}</h1>
               <p className="lx-lead mt-6 max-w-[580px]">{META_AUDIT_LEAD}</p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <AuditCta location="audit_hero" />
                 <Button href="#checks" variant="secondary">See the 11 checks</Button>
               </div>
-              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">3-day free trial · no credit card · nothing changes without your approval</p>
+              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">$9 for 3 days · one payment, no renewal · nothing changes without your approval</p>
             </div>
             <div aria-hidden="true">
               <SampleReport />
@@ -154,7 +154,7 @@ export default function FreeMetaAdsAudit() {
             <Kicker>How it works</Kicker>
             <Heading id="audit-steps" className="mt-4" lead="Three steps," rest="then the audit runs on its own." />
             <div className="mt-8">
-              <AuditCta location="audit_steps" label="Start my free audit" />
+              <AuditCta location="audit_steps" label="Start my audit" />
             </div>
           </div>
           <ol className="border-t border-[var(--lx-line)]">
@@ -198,11 +198,11 @@ export default function FreeMetaAdsAudit() {
 
       <section aria-labelledby="audit-final" className="pb-28 pt-24 md:pb-36 md:pt-32">
         <div className="mx-auto flex max-w-[860px] flex-col items-center px-5 text-center">
-          <Heading id="audit-final" display lead="How much of your Meta budget is working?" rest="Find out free." />
+          <Heading id="audit-final" display lead="How much of your Meta budget is working?" rest="Find out for $9." />
           <div className="mt-9">
             <AuditCta location="audit_final_cta" />
           </div>
-          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">3-day free trial · no credit card</p>
+          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">$9 for 3 days · one payment, no renewal</p>
         </div>
       </section>
     </div>

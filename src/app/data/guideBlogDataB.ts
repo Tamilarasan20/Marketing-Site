@@ -432,7 +432,7 @@ export const guideBlogPostsB: BlogPost[] = [
       { type: 'paragraph', text: "Consider a freelancer, agency or platform when you have product-market fit but no time to test creative weekly, when spend grows beyond what you can monitor, or when tracking problems keep coming back. Keep the ad account and business portfolio in your name, agree a target cost per result, and ask for reports that include decisions, not just numbers." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop reads your Meta ads every day, flags fatigued ads and tracking problems, drafts new ad variations, and proposes budget moves. Every change waits for your approval before it goes live. The free Meta ads audit shows where your current account is wasting budget." },
+      { type: 'paragraph', text: "Loraloop reads your Meta ads every day, flags fatigued ads and tracking problems, drafts new ad variations, and proposes budget moves. Every change waits for your approval before it goes live. The Meta ads audit shows where your current account is wasting budget." },
 
       { type: 'faq', items: [
         { q: 'Are Facebook ads worth it for a small business?', a: 'Yes, when your profit per customer can cover your cost per customer and you can track results. Without tracking, it is hard to know whether ads pay.' },
@@ -443,7 +443,7 @@ export const guideBlogPostsB: BlogPost[] = [
         { q: 'Should I use lead forms or my website?', a: 'Lead forms bring more leads at a lower cost; your website often brings better-qualified ones. Test both and compare cost per customer.' },
         { q: 'How long until Facebook ads work?', a: 'Give a new campaign at least one to two weeks, and avoid big changes during the learning phase.' },
       ]},
-      { type: 'cta', text: 'Start with the free Meta ads audit, then let Loraloop propose fixes you approve one by one.' },
+      { type: 'cta', text: 'Start with the Meta ads audit, then let Loraloop propose fixes you approve one by one.' },
     ],
     relatedSlugs: ['how-much-do-facebook-ads-cost', 'meta-ads-multiple-products-markets-account-structure', 'meta-ads-daily-monitoring-checklist', 'facebook-ad-examples'],
   },

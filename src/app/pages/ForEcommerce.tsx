@@ -55,7 +55,7 @@ export default function ForEcommerce() {
             className="inline-flex items-center justify-center px-8 py-4 rounded-full text-white font-bold text-base transition-all hover:opacity-90"
             style={{ background: 'linear-gradient(135deg, #ea580c, #7c3aed)', fontFamily: 'Satoshi, sans-serif' }}
           >
-            Start free, no credit card
+            Get started
           </a>
           <Link
             data-ml-goal="pricing_view"
@@ -117,7 +117,7 @@ export default function ForEcommerce() {
             className="inline-flex items-center justify-center px-8 py-4 bg-white rounded-full text-orange-700 font-bold text-base hover:bg-gray-50 transition-all"
             style={{ fontFamily: 'Satoshi, sans-serif' }}
           >
-            Start free →
+            Get started →
           </a>
         </div>
       </section>
