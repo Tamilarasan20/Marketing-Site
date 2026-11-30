@@ -73,7 +73,7 @@ const MENUS: MenuDef[] = [
     heading: "By team",
     items: segments.map((seg) => ({ to: seg.slug, label: seg.menuLabel, note: seg.menuNote, icon: SEGMENT_ICONS[seg.slug] })),
     featured: [
-      { title: "Free Meta ads audit", note: "Find wasted spend, tracking and creative problems in your account", to: "/free-meta-ads-audit" },
+      { title: "Meta ads audit", note: "Find wasted spend, tracking and creative problems in your account", to: "/free-meta-ads-audit" },
       { title: "After Black Friday", note: "A 30-day plan to turn discount buyers into repeat customers", to: "/blog/after-black-friday-retention-plan-shopify" },
     ],
     featuredLink: { to: "/blog", label: "Read the playbooks" },
@@ -83,7 +83,7 @@ const MENUS: MenuDef[] = [
     label: "Resources",
     heading: "Resources",
     items: [
-      { to: "/free-meta-ads-audit", label: "Free Meta ads audit", note: "A score and ranked fixes for your ad account", icon: SearchCheck },
+      { to: "/free-meta-ads-audit", label: "Meta ads audit", note: "A score and ranked fixes for your ad account", icon: SearchCheck },
       { to: "/blog", label: "Blog", note: "Playbooks for ads, email, SEO and GEO", icon: BookOpen },
       { to: "/tools", label: "Free tools", note: "Generators and marketing calculators", icon: Calculator },
       { to: "/compare", label: "Comparisons", note: "Loraloop next to the tools you are weighing", icon: Scale },
@@ -252,7 +252,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   href={`https://app.loraloop.com/signup?lang=${typeof window !== "undefined" ? (localStorage.getItem("loraloop_language") ?? "en") : "en"}`}
                   className="rounded-[8px] bg-[#1f5eff] px-4 py-2 text-[15px] font-medium text-white transition-colors hover:bg-[#1346d6]"
                 >
-                  Start free
+                  Get started
                 </a>
               </>
             )}

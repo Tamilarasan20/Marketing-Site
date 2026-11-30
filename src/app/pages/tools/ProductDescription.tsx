@@ -64,7 +64,7 @@ export default function ProductDescription() {
             <div className="mt-6 p-6 bg-violet-50 border border-violet-100 rounded-xl">
               <p className="font-semibold text-violet-900 mb-1">Product copy done. Now drive traffic with Loraloop.</p>
               <p className="text-sm text-violet-700 mb-4">Loraloop turns your output into an automated marketing system on autopilot.</p>
-              <a href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Start Free with Loraloop →</a>
+              <a href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
             </div>
           )}
         </div>

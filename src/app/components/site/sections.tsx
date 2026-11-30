@@ -45,11 +45,11 @@ export function StartForm({ location, dark = false }: { location: string; dark?:
           data-ml-goal-location={location}
           className="h-10 shrink-0 rounded-full bg-[var(--lx-blue)] px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-[var(--lx-blue-ink)]"
         >
-          Start free trial
+          Get started
         </button>
       </div>
       <p id={`site-${location}-msg`} role="alert" className={cn("text-[13px]", error ? "text-[#d92d20]" : dark ? "text-white/50" : "text-[var(--lx-mute)]")}>
-        {error ?? "3-day free trial · no credit card · cancel anytime"}
+        {error ?? "$9 for 3 days · one payment, no renewal"}
       </p>
     </form>
   );
@@ -150,7 +150,7 @@ export function CtaBand({ lead, rest, location }: { lead: string; rest: string; 
         <Heading id={`cta-${location}`} display lead={lead} rest={rest} />
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Button href={SIGNUP_URL} arrow data-ml-goal="signup_click" data-ml-goal-location={location}>
-            Start free trial
+            Get started
           </Button>
           <Button to="/pricing" variant="secondary">
             See pricing

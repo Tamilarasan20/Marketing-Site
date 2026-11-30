@@ -134,7 +134,7 @@ const lora: Agent = {
     tagline: "autonomous AI Marketing Lead",
     subhead:
       "Lora learns your brand, builds a personalized marketing strategy, and takes action autonomously — SEO, social, ads, and email — then reports back to your inbox every morning. You review. She grows.",
-    trust: "Start free · No credit card · Nothing publishes without your approval",
+    trust: "Try it for $9 · Nothing publishes without your approval",
   },
   compareHeading: "The old way vs. the Lora way",
   oldWayHeadline: "You're stuck doing the busywork.",
@@ -252,7 +252,7 @@ const sophie: Agent = {
     tagline: "AI SEO & GEO Strategist",
     subhead:
       "Sophie ranks your site on Google and AI search engines like ChatGPT and Perplexity. Keyword research, content, and technical SEO — on autopilot. You review. She grows.",
-    trust: "Start free · Ranks on Google + AI search · You approve every article",
+    trust: "Try it for $9 · Ranks on Google + AI search · You approve every article",
   },
   compareHeading: "The old way vs. the Sophie way",
   oldWayHeadline: "Manual SEO, no GEO strategy, invisible to AI search.",
@@ -388,7 +388,7 @@ const clara: Agent = {
     tagline: "AI Email Marketer",
     subhead:
       "Clara is the email marketer you manage from your inbox. Send a one-line brief, and she analyzes, designs, and schedules the campaign inside your Klaviyo or Mailchimp. You approve. She sends.",
-    trust: "Start free · Works with your ESP · Approve before every send",
+    trust: "Try it for $9 · Works with your ESP · Approve before every send",
   },
   compareHeading: "The old way vs. the Clara way",
   oldWayHeadline: "Manual campaigns, missed opportunities, hours wasted on repetitive work.",
@@ -538,7 +538,7 @@ const angie: Agent = {
     tagline: "AI Ads Manager",
     subhead:
       "Angie plans, builds, and optimizes your paid campaigns across Meta and Google. She writes the copy, generates the creative, watches spend daily, and shifts budget to what's working. You approve. She launches.",
-    trust: "Start free · Meta + Google · You approve every campaign",
+    trust: "Try it for $9 · Meta + Google · You approve every campaign",
   },
   compareHeading: "The old way vs. the Angie way",
   oldWayHeadline: "Boosting posts and hoping something sticks.",

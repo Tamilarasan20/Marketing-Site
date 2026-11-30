@@ -144,7 +144,7 @@ export const guideBlogPostsC: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Outreach works better when prospects look you up and find useful work. Loraloop drafts the LinkedIn posts, articles and newsletters that do that, in your brand voice, and runs the free Meta ads audit you can use as a give-first offer. It does not send cold email for you; every post and email it drafts waits for your approval." },
+      { type: 'paragraph', text: "Outreach works better when prospects look you up and find useful work. Loraloop drafts the LinkedIn posts, articles and newsletters that do that, in your brand voice, and runs the Meta ads audit you can use as a give-first offer. It does not send cold email for you; every post and email it drafts waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'What does "cold email" mean?', a: 'An email to someone you have no prior relationship with, sent for a specific, relevant reason. Targeting and relevance are what separate it from spam.' },
