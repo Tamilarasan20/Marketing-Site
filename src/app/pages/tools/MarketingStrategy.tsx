@@ -65,7 +65,7 @@ export default function MarketingStrategy() {
             <div className="mt-6 p-6 bg-violet-50 border border-violet-100 rounded-xl">
               <p className="font-semibold text-violet-900 mb-1">Strategy done. Let Loraloop execute it for you.</p>
               <p className="text-sm text-violet-700 mb-4">Loraloop turns your output into an automated marketing system — running your marketing while you focus on the business.</p>
-              <a href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
+              <a data-ml-goal="signup_click" data-ml-goal-location="tool_result" href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
             </div>
           )}
         </div>

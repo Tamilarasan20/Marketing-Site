@@ -84,7 +84,7 @@ export default function BrandVoice() {
             <div className="mt-6 p-6 bg-violet-50 border border-violet-100 rounded-xl">
               <p className="font-semibold text-violet-900 mb-1">Turn this brand voice into a full 30-day content system.</p>
               <p className="text-sm text-violet-700 mb-4">Loraloop uses your brand voice to auto-generate captions, creatives, and scheduled posts — every month, automatically.</p>
-              <a href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
+              <a data-ml-goal="signup_click" data-ml-goal-location="tool_result" href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
             </div>
           )}
         </div>

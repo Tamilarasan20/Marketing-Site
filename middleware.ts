@@ -1,28 +1,35 @@
 import { next, waitUntil } from '@vercel/functions';
 
-// Vercel Routing Middleware: reports AI / search crawler hits to Minilytics
+// Vercel Routing Middleware: reports AI / search / link-preview bot hits to Minilytics
 // (crawlers don't run the JS tracker). The visitor's response is never delayed:
 // the report is sent in the background with waitUntil, and failures are ignored.
-// Needs MINILYTICS_API_KEY (Minilytics → Settings → API key) in the Vercel env.
+// Needs MINILYTICS_API_KEY (Minilytics → Settings & install → Bot analytics) in the Vercel env.
 
 const MINILYTICS_HOST = 'https://minilytics.loraloop.workers.dev';
 
-// Likely crawlers only (same as CRAWLER_PREFILTER in Minilytics' src/shared/crawlers.ts);
-// Minilytics classifies the user agent and ignores ones it doesn't know.
+// Likely bots only, so human visitors cost no extra request. Minilytics classifies
+// the user agent and ignores ones it doesn't know.
 const CRAWLER =
-  /bot\b|bot\/|spider|crawl|-User\b|-ai\b|GoogleOther|Google-Extended|GoogleAgent|Gemini|NotebookLM|ExternalFetcher|ExternalAgent|cohere/i;
+  /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|perplexity|-User\b|-ai\b|GoogleOther|Google-Extended|GoogleAgent|Gemini|NotebookLM|ExternalFetcher|ExternalAgent|cohere/i;
 
 export default function middleware(request: Request) {
   const ua = request.headers.get('user-agent') ?? '';
   const key = process.env.MINILYTICS_API_KEY;
   if (key && CRAWLER.test(ua)) {
     const url = new URL(request.url);
-    waitUntil(
-      fetch(`${MINILYTICS_HOST}/api/v1/crawlers`, {
+    const report = (path: string, body: object) =>
+      fetch(`${MINILYTICS_HOST}${path}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ua, path: url.pathname + url.search }),
-      }).catch(() => {}),
+        body: JSON.stringify(body),
+      }).catch(() => {});
+    // Two separate stores: /bots feeds Bot analytics, /crawlers keeps the AI crawlers history going.
+    waitUntil(
+      Promise.all([
+        // Bot analytics stores no query string, so don't send one. Over 1024 chars of user agent is refused.
+        report('/api/v1/bots', { url: url.origin + url.pathname, user_agent: ua.slice(0, 1024) }),
+        report('/api/v1/crawlers', { ua, path: url.pathname + url.search }),
+      ]),
     );
   }
   return next();
