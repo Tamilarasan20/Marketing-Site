@@ -37,7 +37,9 @@ function wireSupabaseAuth(): void {
   if (!supabase) return;
 
   supabase.auth.getUser().then(({ data }) => {
-    if (data.user) identifyUser(data.user.id, {
+    if (!data.user) return;
+    identifyMinilytics(data.user);
+    identifyUser(data.user.id, {
       email: data.user.email,
       name: data.user.user_metadata?.full_name,
     });
@@ -45,6 +47,7 @@ function wireSupabaseAuth(): void {
 
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_IN' && session?.user) {
+      identifyMinilytics(session.user);
       identifyUser(session.user.id, {
         email: session.user.email,
         name: session.user.user_metadata?.full_name,
@@ -53,6 +56,16 @@ function wireSupabaseAuth(): void {
       resetUser();
     }
   });
+}
+
+// Link the Minilytics visitor to the person. No user_id on purpose: visitors the
+// app identified earlier carry its database id, and the Supabase id known here
+// would overwrite it.
+let minilyticsEmail: string | null = null;
+function identifyMinilytics(user: { email?: string; user_metadata?: { full_name?: string } }): void {
+  if (!user.email || user.email === minilyticsEmail || !window.minilytics) return;
+  minilyticsEmail = user.email;
+  window.minilytics?.('identify', { email: user.email, name: user.user_metadata?.full_name });
 }
 
 export function trackEvent(name: string, props?: Dict): void {

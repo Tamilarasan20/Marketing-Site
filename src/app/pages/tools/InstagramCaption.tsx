@@ -99,7 +99,7 @@ export default function InstagramCaption() {
             <div className="mt-6 p-6 bg-violet-50 border border-violet-100 rounded-xl">
               <p className="font-semibold text-violet-900 mb-1">Want a full month of Instagram captions like these — automatically?</p>
               <p className="text-sm text-violet-700 mb-4">Loraloop generates and schedules a full month of Instagram content in your brand voice — captions, carousels, reels — every month, on autopilot.</p>
-              <a href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Start with Loraloop →</a>
+              <a data-ml-goal="signup_click" data-ml-goal-location="tool_result" href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Start with Loraloop →</a>
             </div>
           )}
         </div>
