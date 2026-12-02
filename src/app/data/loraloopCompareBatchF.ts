@@ -243,7 +243,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         ['About $49 to $99 a month', 'Pro (from $99): adds ads, email, 2 seats and 5 brands; 700 credits', 'Pro ($49): 30 channels; Ultimate ($99): 100 channels'],
         ['About $199 a month', 'Scale (from $199): unlimited brands, 5 seats, client workspaces and reports; 2,000 credits', 'No plan above $99; Ultimate covers 100 channels'],
         ['Yearly discount', '25% off', 'About 20% off'],
-        ['Trial', 'None; paid plans only', '7 days on every plan'],
+        ['Connected apps', '4,000+ apps on every plan, including Shopify, Klaviyo, Meta Ads, Google Ads, Google Analytics and Search Console', 'Social and publishing channels only'],
       ]},
       { type: 'paragraph', text: "At the same price, Loraloop gets the marketing done, while Postiz gives you a place to publish marketing you still have to plan and write." },
 
