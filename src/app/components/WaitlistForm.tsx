@@ -104,7 +104,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
           role="alert"
           className={`min-h-5 text-[13px] leading-5 ${error ? 'text-[#ff9b8f]' : 'text-white/50'}`}
         >
-          {error ?? 'Plans from $39 a month · cancel anytime'}
+          {error ?? '4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more'}
         </p>
       </form>
     );
@@ -149,7 +149,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
           role="alert"
           className={`min-h-5 font-['General_Sans',sans-serif] text-[13px] font-medium leading-5 ${error ? 'text-[#b42318]' : 'text-[rgba(44,44,44,0.5)]'}`}
         >
-          {error ?? 'Plans from $39 a month · cancel anytime'}
+          {error ?? '4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more'}
         </p>
       </form>
     );

@@ -417,7 +417,7 @@ export default function BlogDetail() {
                         className="inline-flex h-11 items-center rounded-full bg-[#1877f2] px-5 font-['Satoshi',sans-serif] font-bold text-white text-[15px] hover:bg-[#1466d8] transition-colors">
                         Get a Meta ads audit →
                       </Link>
-                      <span className="font-['General_Sans',sans-serif] font-medium text-[#94a3b8] text-sm">Plans from $39 a month · cancel anytime</span>
+                      <span className="font-['General_Sans',sans-serif] font-medium text-[#94a3b8] text-sm">4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more</span>
                     </div>
                   </aside>
                 )}

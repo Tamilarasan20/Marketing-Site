@@ -202,7 +202,7 @@ export default function FreeMetaAdsAudit() {
           <div className="mt-9">
             <AuditCta location="audit_final_cta" />
           </div>
-          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">Plans from $39 a month · cancel anytime</p>
+          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more</p>
         </div>
       </section>
     </div>
