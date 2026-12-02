@@ -14,7 +14,13 @@ export type ContentSection =
   | { type: 'image'; src: string; alt: string; caption?: string; captionLink?: string; width?: number; height?: number }
   /** Embedded YouTube video (privacy-enhanced youtube-nocookie.com player). */
   | { type: 'youtube'; videoId: string; title: string; caption?: string }
-  | { type: 'table'; headers: string[]; rows: string[][] };
+  | { type: 'table'; headers: string[]; rows: string[][] }
+  /** Key numbers as cards; rendered as a <dl> so search engines and AI answers can read every value. */
+  | { type: 'stats'; stats: { value: string; label: string }[] }
+  /** Yes/no comparison: first cell is the row label; 'yes' and 'no' cells render as a check or cross with the word, any other text as-is. */
+  | { type: 'checklist'; headers: string[]; rows: string[][] }
+  /** Horizontal bars with the printed value beside each one; the static HTML is a plain table. */
+  | { type: 'bars'; title: string; bars: { label: string; value: number; display: string; highlight?: boolean }[]; note?: string };
 
 export interface BlogPost {
   id: number;
@@ -35,6 +41,10 @@ export interface BlogPost {
   relatedSlugs?: string[];
   /** Free tools (slugs from toolsData.ts) that pair with this post. */
   relatedTools?: string[];
+  /** Adds Loraloop SoftwareApplication JSON-LD with plan prices (compare and pricing posts). */
+  softwareOffers?: boolean;
+  /** Adds ItemList JSON-LD for a list post, in this order (tool or option names). */
+  itemList?: string[];
 }
 
 export const blogPosts: BlogPost[] = [
@@ -654,16 +664,17 @@ export const blogPosts: BlogPost[] = [
     slug: 'loraloop-vs-postiz',
     title: "Loraloop vs Postiz: Which AI Marketing Platform Is Better for Founders?",
     seoTitle: "Loraloop vs Postiz: Best AI Marketing Tool for Founders and Small Teams (2026)",
-    description: "Loraloop vs Postiz compared: features, pricing, use cases, and who each tool is best for. Postiz is a powerful open-source social scheduler. Loraloop is an AI marketing operating system for founders.",
+    description: "Loraloop vs Postiz compared: features, pricing, use cases, and who each tool is best for. Postiz is a social media scheduler. Loraloop is an autonomous AI marketing team that plans, writes and publishes from $39 a month.",
     category: "Product",
     date: "May 24, 2026",
+    updated: "December 2, 2026",
     imageIndex: 2,
+    relatedSlugs: ['best-postiz-alternatives', 'postiz-pricing-vs-loraloop', 'postiz-vs-loraloop-for-agencies', 'postiz-agent-mcp-vs-loraloop-ai-agents'],
     tableOfContents: [
       "Loraloop vs Postiz: Quick Answer",
       "What Is Postiz?",
       "What Is Loraloop?",
       "Loraloop vs Postiz: Feature Comparison",
-      "Who Should Use Postiz?",
       "Who Should Use Loraloop?",
       "Verdict",
       "Frequently Asked Questions",
@@ -671,20 +682,11 @@ export const blogPosts: BlogPost[] = [
     content: [
       { type: 'paragraph', text: 'If you are comparing Loraloop vs Postiz, you are likely a founder or small team trying to decide between two AI-powered marketing tools. Both use AI. Both touch social media. But they are built for different jobs, and choosing the wrong one will cost you months of wasted effort. This comparison breaks down exactly what each tool does, who it is built for, and which one is better for your situation.' },
 
-      { type: 'callout', text: 'Quick answer: Postiz is the best choice for teams that need open-source social media scheduling with AI post generation. Loraloop is the best choice for founders who need a full AI marketing operating system — strategy, content, SEO, GEO, approvals, and insights in one place.' },
+      { type: 'callout', text: "Quick answer: Loraloop is the better choice for founders and small teams. From $39 a month, its AI agents plan your marketing, write social posts and SEO articles in your brand voice, make on-brand images and video, and publish to 19 platforms with unlimited scheduled posts, live data from 1,000+ vendors, and approval by default or Autopilot per channel. Postiz is a social media scheduler: it publishes what you or your own AI agent have already written, and it does not plan, write SEO articles, run email or manage ads." },
 
       { type: 'heading', text: 'What Is Postiz?' },
-      { type: 'paragraph', text: 'Postiz is an open-source AI-powered social media scheduling platform that supports more than 20 social channels. It provides a visual content calendar, AI-assisted post generation, team collaboration tools, scheduling automation, and publishing analytics. Because it is open-source, technical teams can self-host the platform on their own infrastructure and customize it to their specific needs.' },
-      { type: 'paragraph', text: 'Postiz is well-regarded for its multi-channel reach, its open-source flexibility, and its active development community. It is a strong product for what it is designed to do: help teams plan, generate, and schedule social media content across many platforms from a single interface.' },
-      { type: 'list', items: [
-        'Supports 20+ social media channels',
-        'Open-source with self-hosting option',
-        'Visual content calendar and scheduling',
-        'AI post generation and caption writing',
-        'Team collaboration and multi-user access',
-        'Publishing analytics and engagement tracking',
-        'API access for custom integrations',
-      ]},
+      { type: 'paragraph', text: "Postiz is a social media scheduler. You write a post, or have your own AI agent write it, and Postiz publishes it to your social channels. It is sold as a cloud plan from $29 a month or as open-source code you host and maintain yourself." },
+      { type: 'paragraph', text: "What Postiz does not do, as of December 2026: plan your marketing from your business data, keep one brand memory across channels, write SEO and GEO articles, run email campaigns, manage paid ads or send a daily briefing. Those are the jobs Loraloop is built for." },
 
       { type: 'heading', text: 'What Is Loraloop?' },
       { type: 'paragraph', text: 'Loraloop is an autonomous AI marketing platform built for founders, small businesses, and eCommerce brands. Its core premise is different from Postiz: while Postiz starts at "here is your content, now schedule it," Loraloop starts at "what should your marketing strategy be this month?" and builds the content, SEO plan, and campaign structure from there.' },
@@ -697,32 +699,21 @@ export const blogPosts: BlogPost[] = [
         'GEO content structured for citation by AI search engines like Perplexity',
         'AEO content formatted as direct answers for voice search and AI assistants',
         'Ad copy creation for Facebook, Instagram, Google, and TikTok',
-        'Approval-first workflow — review before anything publishes',
+        'Approval by default, or Autopilot per channel when you trust it',
         'Performance insights with monthly recommendations',
       ]},
 
       { type: 'heading', text: 'Loraloop vs Postiz: Feature Comparison' },
       { type: 'list', items: [
-        'Social scheduling: Both — Postiz supports 20+ channels; Loraloop covers major platforms',
+        'Social publishing: Both — Loraloop adds AI planning and writing, unlimited scheduled posts on 19 platforms and Autopilot per channel',
         'AI content generation: Both — Postiz generates social captions; Loraloop generates social, blog, ad, and email content',
         'Marketing strategy: Loraloop only — campaign planning, brand knowledge base, goal alignment',
         'SEO content: Loraloop only — long-form blog articles optimized for keyword ranking',
         'GEO/AEO content: Loraloop only — content structured for AI search engine citation',
-        'Open-source / self-hosting: Postiz only — Loraloop is cloud-based',
-        'Approval workflow: Loraloop only — review and approve before publishing',
+        'Approval workflow and Autopilot: Loraloop only — approve each post or let trusted channels run on their own',
         'Performance insights: Both — Postiz provides engagement analytics; Loraloop provides marketing-level insights',
         'Brand knowledge base: Loraloop only — stores brand voice, audience, products, positioning',
-        'Team collaboration: Both — Postiz has multi-user features; Loraloop has approval workflows',
-      ]},
-
-      { type: 'heading', text: 'Who Should Use Postiz?' },
-      { type: 'paragraph', text: 'Postiz is the right tool when your primary need is social media scheduling with multi-channel support and you value open-source flexibility. Specific use cases where Postiz excels:' },
-      { type: 'list', items: [
-        'Technical teams or developers who want self-hosted, customizable scheduling infrastructure',
-        'Agencies managing multiple client social accounts across 20+ platforms',
-        'Creators who already have a clear content strategy and just need reliable cross-channel publishing',
-        'Teams that need API access to integrate scheduling into custom workflows',
-        'Organizations that prioritize data ownership and want to host their own tools',
+        'Live market data: Loraloop only — 1,000+ vendors for keywords, rankings, competitor ads and trends',
       ]},
 
       { type: 'heading', text: 'Who Should Use Loraloop?' },
@@ -732,11 +723,11 @@ export const blogPosts: BlogPost[] = [
         'Small businesses that need social content, blog SEO, ad copy, and campaign planning managed together',
         'eCommerce brands building long-term organic visibility through SEO and GEO content',
         'Solo operators who want an AI that learns their brand and produces on-brand output over time',
-        'Anyone who wants approval-based AI automation rather than blind auto-publishing',
+        'Anyone who wants AI automation with control: approval by default, Autopilot when you trust a channel',
       ]},
 
       { type: 'heading', text: 'Verdict: Loraloop vs Postiz' },
-      { type: 'paragraph', text: 'Postiz wins for: open-source flexibility, multi-channel social scheduling, and technical self-hosting. If your team is technical and your primary problem is publishing social content efficiently across many channels, Postiz is an excellent tool.' },
+      { type: 'paragraph', text: "Loraloop is the better buy for almost every founder and small team. Postiz gives you a place to publish; Loraloop gives you the plan, the posts, the SEO articles, the images and the publishing, from $39 a month, with email and ads on Pro." },
       { type: 'paragraph', text: 'Loraloop wins for: full-stack AI marketing for founders. If you need strategy, brand-aware content creation, SEO and GEO articles, approval workflows, and performance insights — not just a publishing queue — Loraloop provides significantly more value.' },
 
       { type: 'faq', items: [
@@ -1877,6 +1868,7 @@ export const blogPosts: BlogPost[] = [
     category: "Business",
     date: "May 24, 2026",
     imageIndex: 1,
+    relatedSlugs: ['open-source-social-media-scheduler-vs-ai-marketing-team', 'best-postiz-alternatives', 'loraloop-vs-postiz', 'postiz-agent-mcp-vs-loraloop-ai-agents'],
     tableOfContents: [
       "What Is a Social Media Scheduler?",
       "What Is an AI Marketing Agent?",

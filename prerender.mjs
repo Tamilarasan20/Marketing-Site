@@ -70,14 +70,40 @@ function renderContentToHtml(content) {
       case 'list':         return `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
       case 'numbered-list':return `<ol>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
       case 'faq':          return s.items.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('');
-      case 'cta':          return `<div><p>${esc(s.text)}</p><a href="${SITE}">Try Loraloop for $9</a></div>`;
+      case 'cta':          return `<div><p>${esc(s.text)}</p><a href="${SITE}/pricing">Get started: plans from $39 a month</a></div>`;
       case 'video':        return `<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ''} controls playsinline muted preload="none"></video><figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption></figure>`;
       case 'image':        return `<figure><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="${s.width ?? 1200}" height="${s.height ?? 800}" loading="lazy" decoding="async" />${s.caption ? `<figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}" rel="nofollow noopener">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption>` : ''}</figure>`;
       case 'youtube':      return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.videoId)}" title="${esc(s.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=${esc(s.videoId)}" rel="noopener">${esc(s.caption || `Video: ${s.title} (YouTube)`)}</a></figcaption></figure>`;
       case 'table':        return `<table><thead><tr>${s.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      case 'stats':        return `<dl>${s.stats.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>`;
+      case 'checklist':    return `<table><thead><tr>${s.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((c, i) => `<td>${esc(i > 0 && /^(yes|no)$/i.test(c) ? c[0].toUpperCase() + c.slice(1).toLowerCase() : c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      case 'bars':         return `<table><caption>${esc(s.title)}</caption><tbody>${s.bars.map(b => `<tr><th scope="row">${esc(b.label)}</th><td>${esc(b.display)}</td></tr>`).join('')}</tbody></table>${s.note ? `<p>${esc(s.note)}</p>` : ''}`;
       default:             return '';
     }
   }).join('\n');
+}
+
+/** Loraloop SoftwareApplication with plan prices, for posts that set `softwareOffers` (compare and pricing posts). */
+function softwareOffersSchema() {
+  return {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+    description: 'An autonomous AI marketing team: AI agents plan, write and publish social posts and SEO articles from $39 a month, with email and ads on Pro. Approval by default, Autopilot per channel.',
+    offers: [
+      { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD', description: '200 credits a month, 19 social platforms, unlimited scheduled posts, SEO articles, 3 brands' },
+      { '@type': 'Offer', name: 'Pro', price: '99', priceCurrency: 'USD', description: '700 credits a month, adds paid ads and email, 5 brands, 2 seats' },
+      { '@type': 'Offer', name: 'Scale', price: '199', priceCurrency: 'USD', description: '2,000 credits a month, unlimited brands, 5 seats, client reports' },
+    ],
+  };
+}
+
+/** ItemList for list posts that set `itemList`, in the post's order. */
+function itemListSchema(post) {
+  if (!post.itemList?.length) return null;
+  return {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: post.title,
+    itemListElement: post.itemList.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
+  };
 }
 
 function faqSchema(content) {
@@ -246,7 +272,7 @@ for (const post of blogPosts) {
     ogImageHeight: hero ? String(hero.height) : OG_IMAGE_HEIGHT,
     ogImageAlt: hero ? hero.alt : undefined,
     extraHead: `<script type="application/ld+json">${JSON.stringify(articleSchema(post))}</script>
-  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema(post))}</script>${faq ? `\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>` : ''}${videos.map(v => `\n  <script type="application/ld+json">${JSON.stringify(v)}</script>`).join('')}
+  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema(post))}</script>${faq ? `\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>` : ''}${videos.map(v => `\n  <script type="application/ld+json">${JSON.stringify(v)}</script>`).join('')}${post.softwareOffers ? `\n  <script type="application/ld+json">${JSON.stringify(softwareOffersSchema())}</script>` : ''}${itemListSchema(post) ? `\n  <script type="application/ld+json">${JSON.stringify(itemListSchema(post))}</script>` : ''}
   <meta property="article:published_time" content="${isoDate}" />
   <meta property="article:modified_time" content="${modifiedDate}" />
   <meta property="article:author" content="${esc(author.name)}" />
@@ -328,7 +354,7 @@ ${renderContentToHtml(post.content)}
   <h2>Choose Loraloop if</h2><ul>${c.chooseLoraloop.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   <h2>Frequently asked questions</h2>${c.faq.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')}
   <p>Long version: <a href="${SITE}/blog/${c.blogSlug}">${esc(postBySlug(c.blogSlug)?.title || c.title)}</a></p>
-  <p><a href="https://app.loraloop.com/signup">Try Loraloop for $9</a></p>
+  <p><a href="https://app.loraloop.com/signup">Get started: plans from $39 a month</a></p>
 </article>`,
     });
     writePage(`/compare/${c.slug}`, html);
@@ -572,7 +598,7 @@ Sitemap: ${SITE}/sitemap.xml
 > Loraloop is an autonomous AI marketing team for lean marketing teams at scaling companies: mid-market B2B SaaS, scale-up D2C and eCommerce brands, CPG brands and fractional marketing agencies (typically 15 to 200 employees, $2M to $50M revenue). It replaces the agency retainer and the ten-dashboard stack for marketing managers and growth leads, reporting to VPs of Marketing, CMOs and founders. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Angie, Meta and Google ads manager; Clara, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
 
 Site: ${SITE}
-Pricing: ${SITE}/pricing (Starter from $39/mo, Pro from $99/mo, Scale from $199/mo, Enterprise custom; 25% off annual; $9 one-time 3-day trial)
+Pricing: ${SITE}/pricing (Starter from $39/mo, Pro from $99/mo, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
 Blog index: ${SITE}/blog
 RSS: ${SITE}/rss.xml
 Sitemap: ${SITE}/sitemap.xml
