@@ -4,10 +4,11 @@ import type { BlogPost } from './blogData';
 // Postiz facts were checked on December 2, 2026 against postiz.com, postiz.com/pricing,
 // docs.postiz.com (introduction, Docker Compose install, providers overview, public API, CLI)
 // and github.com/gitroomhq/postiz-app. Every Postiz claim is written "as of December 2026".
-// Angles and structure follow Nevo David's playbook (Nevo's Brain MCP): honest comparisons that
-// say where the competitor wins, our product in the left column of each table, outcome-first copy.
-// Nevo's own public statements about Postiz are paraphrased and attributed with platform and date.
-// Loraloop facts come from PricingSection.tsx, creditCosts.ts, agents.ts and homeContent.ts.
+// Owner direction 2026-12-03: market Loraloop, not Postiz. Postiz appears only as neutral, dated
+// facts (what it is, its prices, what it does not do); every table, verdict and FAQ leads with Loraloop.
+// Structure from Nevo David's playbook (Nevo's Brain MCP): our product in the left column of each table.
+// Loraloop facts come from PricingSection.tsx, creditCosts.ts, agents.ts and homeContent.ts, and the
+// main app (publishing uses no credits; per-channel Autopilot has no plan gate).
 // The older head-to-head post (slug 'loraloop-vs-postiz', id 8) stays; these posts link to it.
 const publishDate = 'December 2, 2026';
 
@@ -26,23 +27,22 @@ export const loraloopCompareBatchF: BlogPost[] = [
     imageIndex: 222,
     tableOfContents: [
       'The Short Answer',
-      'What Postiz Does Well',
+      'What Postiz Is, and What It Is Not',
       'Why Some Brands Look for a Postiz Alternative',
       'Best Postiz Alternatives by What You Need',
       'Postiz Alternatives Compared',
       'Loraloop vs Postiz at a Glance',
       'What Planning and Writing Look Like in Loraloop',
-      'When Postiz Alone Is Enough',
       'How to Decide in One Week',
       'Pricing in Brief',
       'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
-      { type: 'paragraph', text: "Postiz is one of the best social media schedulers you can buy or self-host in 2026. It is open source, it publishes to more than 30 networks, and it lets an AI agent such as Claude or ChatGPT schedule posts for you. So why would anyone look for a Postiz alternative? There are three common reasons: they want a different way to self-host, they want a simpler managed tool or a posting API, or the hard part of their marketing is not pressing publish but deciding what to say and writing it. This guide lists the best Postiz alternatives for each of those needs, then looks closely at the third group, AI marketing teams such as Loraloop. All Postiz details are as of December 2026, taken from Postiz's own site, docs and GitHub page." },
+      { type: 'paragraph', text: "Postiz is a social media scheduler: it publishes posts that you, or an AI agent you set up, have already written. That is exactly why people search for a Postiz alternative. The hard part of marketing is not pressing publish. It is deciding what to say, writing it in your brand's voice, and keeping social, search, email and ads pointed at the same goal every week. Loraloop is built for that. This guide shows what Loraloop gives you for $39 a month, how it compares with Postiz, and the other tools people look at. Postiz details are as of December 2026, from Postiz's own site and docs." },
       { type: 'callout', text: "Quick answer: If you want AI to plan, write and publish your marketing, the best Postiz alternative is Loraloop. From $39 a month you get AI agents (Lora for social and the plan, Sophie for SEO and GEO), unlimited scheduled posts on 19 platforms, on-brand AI images and video, live data from 1,000+ vendors, and your choice of approval on every post or Autopilot per channel. Clara (email) and Angie (ads) join on Pro. If you only need publishing, the usual picks are Mixpost or TryPost (self-hosted), Buffer, OneUp or Post Bridge (managed) and Upload-Post or Ayrshare (APIs). Postiz itself costs $29 to $99 a month and does not plan or write for you." },
       { type: 'stats', stats: [
-        { value: '$39/mo', label: 'Loraloop Starter: AI agents that plan, write and publish' },
+        { value: '$39/mo', label: 'Specialist AI agents for social, SEO, GEO, blogs and AI video' },
         { value: 'Unlimited', label: 'Scheduled posts: publishing never uses credits' },
         { value: '19', label: 'Social platforms on one calendar' },
         { value: '1,000+', label: 'Live data vendors feeding every plan' },
@@ -50,18 +50,8 @@ export const loraloopCompareBatchF: BlogPost[] = [
         { value: 'Autopilot', label: 'Per channel, or approval on every post' },
       ]},
 
-      { type: 'heading', text: 'What Postiz Does Well' },
-      { type: 'paragraph', text: "It is worth being clear about Postiz's strengths first, because they are real. Postiz started as an open-source social media scheduler and grew into what its founder, Nevo David, now describes as an agentic social media scheduling tool. In his X article from May 2026, he wrote that Postiz chose to serve technical and semi-technical users that older schedulers ignored, and to support far more channels than the usual ten or so. That focus shows in the product." },
-      { type: 'list', items: [
-        'Channel reach: the Postiz homepage lists 30+ networks as of December 2026, including Facebook, Instagram, Threads, LinkedIn, X, TikTok, YouTube, Pinterest, Reddit, Discord, Slack, Telegram, Bluesky, Mastodon, Nostr, Google Business Profile, WordPress, Medium, Dev.to and Hashnode.',
-        'Open source: the code is public under the AGPL-3.0 license, with more than 40,000 stars on GitHub, and you can self-host it with Docker Compose.',
-        'Unlimited posts: every paid plan includes unlimited posts per month; plans differ mainly by channel count, team members and AI image and video allowances.',
-        'Agent access: a hosted MCP server lets Claude, Claude Code, ChatGPT and Cursor schedule posts through Postiz, and there is a built-in Smart Agent, a CLI, a public API, webhooks and an n8n node.',
-        'AI help inside the editor: an AI copilot for hooks, captions, threads and hashtags, plus AI images and short AI videos on most plans.',
-        'Customer groups: each group gets its own channels, calendar and analytics, which helps freelancers and small agencies keep clients apart.',
-      ]},
-      { type: 'paragraph', text: "If your workflow is 'I write it, Postiz ships it everywhere', or 'my own agent writes it, Postiz ships it everywhere', Postiz is hard to beat on price and reach." },
-
+      { type: 'heading', text: 'What Postiz Is, and What It Is Not' },
+      { type: 'paragraph', text: "Postiz is a social media scheduler, sold as a cloud plan from $29 to $99 a month or as open-source code you host yourself. It has an AI copilot that drafts a post when you prompt it, and it lets an agent such as Claude schedule posts through MCP. As of December 2026, it does not plan your marketing from your business data, write SEO articles, run email campaigns, manage paid ads or keep one brand memory across all of that. Loraloop does all of it." },
       { type: 'heading', text: 'Why Some Brands Look for a Postiz Alternative' },
       { type: 'paragraph', text: "The brands that outgrow a scheduler usually describe the same problem in different words. The calendar is full of empty slots. The posts that do go out are fine but disconnected from what the business is trying to sell this month. Search traffic, email and ads are handled by different people or not at all. A scheduler, even a smart one, waits to be told what to do. These are the most common reasons people search for a Postiz alternative:" },
       { type: 'numbered-list', items: [
@@ -71,7 +61,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         "No one reads the results. Postiz shows per-channel and per-post analytics. Turning those numbers into next week's plan is still a human job.",
         'The team does not want to run its own agent. Bring-your-own-agent setups are powerful for developers. A busy founder or marketing manager often wants the agent, the prompts and the memory already built.',
       ]},
-      { type: 'paragraph', text: "If none of these sound familiar, you probably do not need an alternative. If two or more do, the gap is planning and writing, not scheduling." },
+      { type: 'paragraph', text: "If two or more of these sound familiar, the gap is planning and writing, not scheduling, and that is the gap Loraloop fills." },
 
       { type: 'heading', text: 'Best Postiz Alternatives by What You Need' },
       { type: 'paragraph', text: "The ten tools below are grouped by the job they do rather than ranked against each other, because a self-hosted scheduler and an AI marketing team are not competing for the same budget. Each entry says what the tool is known for in general terms, based on its own public pages as of December 2026. Prices change often, so check each vendor's current pricing page before you decide." },
@@ -92,7 +82,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'heading', text: 'Postiz Alternatives Compared' },
       { type: 'table', headers: ['Tool', 'Type', 'Self-hosted', 'Plans and writes for you', 'Best for'], rows: [
         ['Loraloop', 'Autonomous AI marketing team', 'No (nothing to host)', 'Yes: social and SEO from $39; email and ads on Pro', 'Brands and agencies that want marketing done'],
-        ['Postiz', 'Agent-ready scheduler', 'Yes (AGPL-3.0) or cloud', 'AI copilot and agent help you write', 'Wide channel reach at low cost'],
+        ['Postiz', 'Social media scheduler', 'Yes (AGPL-3.0) or cloud', 'No: AI copilot only when you prompt it', 'Publishing posts you write yourself'],
         ['Mixpost', 'Self-hosted scheduler', 'Yes', 'No', 'Self-hosting with a different setup'],
         ['TryPost', 'Open-source agent scheduler', 'Yes (AGPL-3.0)', 'Through your own agent', 'Developers and AI agents'],
         ['Buffer', 'Managed scheduler', 'No', 'AI writing help', 'Simple scheduling'],
@@ -121,16 +111,15 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'table', headers: ['What you compare', 'Loraloop', 'Postiz'], rows: [
         ['What it is', 'An AI marketing team with specialist agents', 'An open-source, agent-ready social media scheduler'],
         ['Who does the planning', 'Lora drafts the plan from your goals, data and past results', 'You, or the AI agent you connect'],
-        ['Social channels', '19 channels on one calendar, including Instagram, Facebook, LinkedIn, X, TikTok and YouTube', '30+ networks, including Reddit, Discord, Telegram, Bluesky, Mastodon and Nostr'],
         ['SEO and blog content', 'Sophie researches, briefs and drafts SEO and GEO articles', 'Publishes to WordPress, Medium, Dev.to and Hashnode; no SEO research or writing agent listed'],
         ['Email marketing', 'Clara writes campaigns for Klaviyo and Mailchimp (Pro and above)', 'Not offered (Listmonk is supported as a publishing channel)'],
         ['Paid ads', 'Angie drafts and manages Google, Meta, TikTok and LinkedIn ads (Pro and above)', 'Not offered'],
         ['Brand memory', 'A brand knowledge base every agent uses', 'Signatures, posting sets and your own prompts'],
         ['Publishing control', 'Approval by default, or Autopilot per channel', 'You or your agent decide when posts go live'],
-        ['Open source and self-hosting', 'No; cloud only', 'Yes; AGPL-3.0, Docker Compose'],
-        ['Works with Claude and ChatGPT', 'Yes, through MCP', 'Yes, through a hosted MCP server'],
-        ['Starting price', '$39 a month (Starter), 25% off annual', '$29 a month (Standard), about 20% off annual'],
-        ['Free plan or trial', 'Paid plans only', '7-day trial on every plan; free if self-hosted'],
+        ['Publishing', '19 platforms, unlimited scheduled posts, Autopilot per channel', 'Publishes posts you or your agent write'],
+        ['Live market data', '1,000+ vendors: keywords, rankings, competitor ads, trends', 'Not offered'],
+        ['Works with Claude and ChatGPT', 'Yes, through MCP', 'Yes, through MCP'],
+        ['What $39 a month buys', 'AI agents that plan, write and publish social and SEO', 'A scheduler for 10 channels (Team plan)'],
       ]},
 
       { type: 'heading', text: 'What Planning and Writing Look Like in Loraloop' },
@@ -143,18 +132,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'paragraph', text: "Lora writes the social posts, carousels, short AI videos and TikTok slideshows. Sophie turns a topic into a researched SEO and GEO article meant to rank on Google and be cited in AI answers. On Pro and above, Clara writes Klaviyo or Mailchimp campaigns and Angie drafts ads for Google, Meta, TikTok and LinkedIn, so a product launch shows up in every channel with one message." },
       { type: 'subheading', text: '4. You approve, or switch on Autopilot' },
       { type: 'paragraph', text: "By default, everything lands in an approval queue. You can approve as written, edit, or send it back with a note. When you trust a channel, switch on Autopilot for it and Lora publishes there on her own, on schedule, day or night, while other channels keep waiting for you. AI-made ad creative always needs your approval, and ad spend stays inside your caps. After posts go live, Loraloop reads the results and uses them to shape the next plan." },
-      { type: 'paragraph', text: "That loop is the real difference from a scheduler. Postiz is excellent at the last step, publishing. Loraloop is built to own the steps before and after it." },
-
-      { type: 'heading', text: 'When Postiz Alone Is Enough' },
-      { type: 'paragraph', text: "An honest comparison has to say where the other product wins. Postiz is the better choice in these cases:" },
-      { type: 'list', items: [
-        'You publish to channels Loraloop does not cover, such as Reddit, Discord, Telegram, Slack, Bluesky, Mastodon, Nostr, Skool or Whop.',
-        'You want to own the software. Self-hosting under AGPL-3.0 gives you control of the code and your data, which matters for some companies and regions.',
-        'You already have content. If a writer, a video team or your own AI pipeline produces the posts, you need distribution, and Postiz is cheaper for that.',
-        'You are a developer who wants to build on top. The public API, webhooks, n8n node, CLI and MCP server make Postiz a good publishing layer for custom workflows.',
-        'Budget is the main constraint. Postiz Standard is $29 a month and self-hosting has no license fee.',
-        'You post a lot. Unlimited posts on every Postiz plan suit high-volume accounts; in Loraloop, each generated post uses credits.',
-      ]},
+      { type: 'paragraph', text: "That loop is the real difference from a scheduler. Postiz stops at the last step, publishing. Loraloop owns every step before and after it, too." },
 
       { type: 'heading', text: 'How to Decide in One Week' },
       { type: 'paragraph', text: "You do not need a long evaluation. Use one week of real work and measure two things: how many hours you spent, and how much of the output you would actually publish." },
@@ -165,7 +143,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Days 4 to 6: Compare the drafts. Count how many you would publish with light edits, and whether they point at the goal.',
         "Day 7: Add up the monthly cost of each, including tools you would still need for SEO, email and ads, and the time you saved.",
       ]},
-      { type: 'paragraph', text: "If the Postiz week took little time and the posts were good, keep Postiz. If most of your time went into deciding and writing, that time is what an AI marketing team is meant to give back." },
+      { type: 'paragraph', text: "Most teams find their Postiz week still ends with them planning and writing every post themselves. That time is exactly what Loraloop gives back." },
 
       { type: 'heading', text: 'Pricing in Brief' },
       { type: 'paragraph', text: "As of December 2026, Postiz has four cloud plans: Standard at $29 a month (5 channels, one user), Team at $39 (10 channels), Pro at $49 (30 channels) and Ultimate at $99 (100 channels), with about 20% off on yearly billing and a 7-day trial. Self-hosting is free apart from your own server and AI costs." },
@@ -186,13 +164,12 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
         { q: 'What is the best Postiz alternative?', a: "It depends on why you are leaving. To keep self-hosting, Mixpost and TryPost are the closest open-source options. For a managed scheduler, Buffer, OneUp and Post Bridge are common picks. For a posting API, Upload-Post and Ayrshare. If you want AI to plan and write your marketing rather than only publish it, Loraloop is built for that: Lora plans and writes social, Sophie writes SEO articles, Clara writes email and Angie runs ads, with approval by default or Autopilot per channel." },
-        { q: 'What is the best free or open-source Postiz alternative?', a: "Mixpost and TryPost are the open-source alternatives most often compared with Postiz. Mixpost has a free Lite edition you host yourself, and TryPost is released under the same AGPL-3.0 license as Postiz. Both still need your own server and setup." },
+        { q: 'What is the best free or open-source Postiz alternative?', a: "Mixpost and TryPost are the open-source schedulers most often compared with Postiz, but like Postiz they only publish, and you still run the server and write every post. If you would rather have the marketing planned, written and published for you with nothing to host, Loraloop starts at $39 a month." },
         { q: 'Is Postiz free?', a: "The open-source version is free to self-host. Postiz Cloud is paid, from $29 a month, with a 7-day trial and no permanent free cloud plan, as of December 2026." },
         { q: 'Does Postiz have AI?', a: "Yes. As of December 2026 Postiz includes an AI copilot for writing posts, AI image and video generation on most plans, a Smart Agent that can schedule and generate content, and a hosted MCP server so Claude, ChatGPT and Cursor can schedule posts. What it does not include is a marketing plan built from your business data, SEO writing, email or ads." },
-        { q: 'Is Loraloop open source like Postiz?', a: "No. Loraloop is a cloud product and cannot be self-hosted. If owning and hosting the code is a requirement, Postiz is the better fit." },
-        { q: 'Can I use Postiz and Loraloop together?', a: "Yes. Some teams let Loraloop plan and write social, SEO, email and ads, and keep Postiz for community channels Loraloop does not cover, such as Discord, Telegram or Reddit." },
+        { q: 'Is Loraloop open source like Postiz?', a: "No. Loraloop is fully hosted, so there is no server, database or developer app for you to run, and updates and monitoring are handled for you. You get the marketing done instead of software to maintain." },
         { q: 'Does Loraloop publish posts automatically?', a: "Yes, if you want it to. By default every post, article, email and ad lands in an approval queue. Switch on Autopilot for a channel and Lora publishes there on her own, on schedule; other channels still wait for you, and AI-made ad creative always needs approval." },
-        { q: 'Is there a free plan or trial?', a: "Loraloop has paid plans only, starting at $39 a month, and you can cancel anytime. Postiz offers a 7-day trial on its cloud plans as of December 2026, and the self-hosted version is free to run on your own server." },
+        { q: 'How much does Loraloop cost?', a: "Loraloop has paid plans only: Starter at $39 a month with AI agents for social and SEO and unlimited scheduled posts, Pro from $99 with email and ads, and Scale from $199 for agencies. Annual billing is 25% off, there is no contract, and you can cancel anytime." },
       ]},
       { type: 'cta', text: "Stop filling a calendar by hand. From $39 a month, Lora and Sophie plan, write and publish your social and SEO, with unlimited scheduled posts. Approve each piece, or put a channel on Autopilot." },
     ],
@@ -214,23 +191,22 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'Postiz Pricing as of December 2026',
       'Loraloop Pricing as of December 2026',
       'Plan by Plan: Loraloop vs Postiz',
-      'What the Subscription Does Not Include',
+      'What Postiz Leaves to You',
       'The Real Cost of Self-Hosting Postiz',
       'Total Cost in Three Real Scenarios',
       'How Loraloop Credits Work',
-      'When Postiz Alone Is Enough',
       'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
       { type: 'paragraph', text: "Comparing Postiz pricing with Loraloop pricing by the number on the plan card is misleading, because the two products charge for different things. Postiz charges for publishing capacity: channels, team members and AI media. Loraloop charges for marketing work: plans, posts, articles, emails and ads, measured in credits. The fair question is not which plan is cheaper, but what you will spend in total, including the tools and hours each one leaves to you. This guide lays out both price lists as of December 2026 and works through three realistic scenarios." },
-      { type: 'callout', text: "Quick answer: Loraloop Starter costs $39 a month ($29.25 a month billed yearly) and includes AI agents that plan, write and publish your social posts and SEO articles, unlimited scheduled posts on 19 platforms, on-brand AI images and video, live data from 1,000+ vendors, and Autopilot per channel. Postiz costs $29 to $99 a month ($23 to $79 yearly) and is a publishing tool: you or your own AI agent still decide what to post and write it. Postiz only wins on price if publishing is all you need. Loraloop Pro from $99 adds email and paid ads, so you do not need to pay Postiz $99 for Ultimate plus a writer, an SEO tool and an ads manager." },
+      { type: 'callout', text: "Quick answer: Loraloop Starter costs $39 a month ($29.25 a month billed yearly) and includes AI agents that plan, write and publish your social posts and SEO articles, unlimited scheduled posts on 19 platforms, on-brand AI images and video, live data from 1,000+ vendors, and Autopilot per channel. Postiz costs $29 to $99 a month ($23 to $79 yearly) and is a publishing tool: you or your own AI agent still decide what to post and write it. Loraloop Pro from $99 adds email and paid ads, so you do not need to pay Postiz $99 for Ultimate plus a writer, an SEO tool and an ads manager." },
       { type: 'stats', stats: [
         { value: '$39/mo', label: 'Loraloop Starter, or $29.25 a month billed yearly' },
         { value: '0 credits', label: 'To schedule or publish a post: unlimited posting' },
         { value: '1 credit', label: 'For an AI-written social post (3 with an image)' },
         { value: '5 credits', label: 'For a researched SEO and GEO article' },
-        { value: '1,000+', label: 'Live data vendors included, no extra tools' },
+        { value: '4,000+ / 1,000+', label: 'Integrations and live data vendors, included at $39' },
         { value: '25% off', label: 'Annual billing on every plan' },
       ]},
       { type: 'bars', title: 'Price per year: Loraloop Starter vs Postiz plans that include AI image generation', bars: [
@@ -241,7 +217,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ], note: 'Annual prices as of December 2, 2026, from loraloop.com/pricing and docs.postiz.com/cloud/plans. Postiz Standard ($278 a year) does not include AI image generation.' },
 
       { type: 'heading', text: 'Postiz Pricing as of December 2026' },
-      { type: 'paragraph', text: "These figures are from postiz.com/pricing on December 2, 2026. Every Postiz plan includes unlimited posts, cross-posting, customer groups, RSS auto-posting, repeated posts, analytics, the public API, webhooks, and MCP and agent access. Plans differ by channel count, team members and AI media allowances." },
+      { type: 'paragraph', text: "These figures are from postiz.com/pricing on December 2, 2026. Postiz plans differ by channel count, team members and AI media allowances; none of them plan your marketing, write SEO articles, run email or manage ads." },
       { type: 'table', headers: ['Postiz plan', 'Monthly', 'Yearly', 'Channels', 'Team members', 'AI images a month', 'AI videos a month'], rows: [
         ['Standard', '$29', '$278 (about $23 a month)', '5', 'One user', 'Not included', '3'],
         ['Team', '$39', '$374 (about $31 a month)', '10', 'Unlimited', '100', '10'],
@@ -269,26 +245,17 @@ export const loraloopCompareBatchF: BlogPost[] = [
         ['Yearly discount', '25% off', 'About 20% off'],
         ['Trial', 'None; paid plans only', '7 days on every plan'],
       ]},
-      { type: 'paragraph', text: "At the same price, Postiz gives you more publishing capacity and Loraloop gives you more work done. Which one is better value depends on which of those you are short of." },
+      { type: 'paragraph', text: "At the same price, Loraloop gets the marketing done, while Postiz gives you a place to publish marketing you still have to plan and write." },
 
-      { type: 'heading', text: 'What the Subscription Does Not Include' },
-      { type: 'paragraph', text: "Total cost is the subscription plus everything the tool leaves to you. Before comparing, list the gaps for your own setup." },
-      { type: 'subheading', text: 'Left to you with Postiz' },
-      { type: 'list', items: [
+      { type: 'heading', text: 'What Postiz Leaves to You' },
+      { type: 'paragraph', text: "Total cost is the subscription plus everything the tool leaves to you. With Postiz, that list is long. With Loraloop, the agents do it, and you approve the drafts or put trusted channels on Autopilot." },
+            { type: 'list', items: [
         'Planning: deciding what to post each week and why.',
         'Writing beyond social: SEO articles, email campaigns and ad copy, which need other tools or people.',
         'Paid ads management: not part of Postiz as of December 2026.',
         'Email marketing: not part of Postiz, apart from publishing to Listmonk.',
         'Reading results and turning them into next week\'s plan.',
         'If self-hosted: the server, maintenance, upgrades, AI provider keys and your own developer app for most networks.',
-      ]},
-      { type: 'subheading', text: 'Left to you with Loraloop' },
-      { type: 'list', items: [
-        'Reviewing drafts in the approval queue, or switching trusted channels to Autopilot so they run on their own.',
-        'Ad spend itself, which you pay to Meta, Google, TikTok or LinkedIn directly.',
-        'Channels Loraloop does not publish to, such as Reddit, Discord, Telegram or Mastodon.',
-        'Extra credits if you produce more than your plan covers, especially video.',
-        'A self-hosted option, which does not exist.',
       ]},
 
       { type: 'heading', text: 'The Real Cost of Self-Hosting Postiz' },
@@ -299,16 +266,16 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Developer apps: for most networks you register your own developer app and keys. The docs list about ten platforms that work without one, such as Bluesky, Lemmy, Nostr, Medium, Dev.to, Hashnode and WordPress. Postiz\'s pricing page mentions help with app approval as an optional paid service.',
         'Upgrades and uptime: someone has to apply updates and watch for failed posts. The docs include a migration guide for some version upgrades.',
       ]},
-      { type: 'paragraph', text: "For a developer who already runs servers, this is a small cost. For a marketing team without one, the hours usually outweigh the subscription saved." },
+      { type: 'paragraph', text: "For most marketing teams, those hours cost far more than the subscription they save, and the posts still have to be planned and written. Loraloop has nothing to host and does the writing." },
 
       { type: 'heading', text: 'Total Cost in Three Real Scenarios' },
       { type: 'paragraph', text: "The examples below use list prices as of December 2026 and monthly billing. They are illustrative; plug in your own hours and tools." },
       { type: 'subheading', text: 'Scenario 1: a solo founder who writes their own posts' },
-      { type: 'paragraph', text: "Five social channels, about 30 posts a month, no SEO or email ambitions yet. Postiz Standard at $29 a month covers this well, or $23 a month on yearly billing. Loraloop Starter at $39 a month would also cover it, but most of its value is in planning and writing, which this founder is happy to do. Better value: Postiz." },
+      { type: 'paragraph', text: "Five social channels and about 30 posts a month. Postiz Standard is $29 a month, but the founder plans and writes every post, and Standard has no AI image generation. Loraloop Starter is $39 a month: Lora plans the month, writes the posts in the founder's voice, makes the images and publishes them, with unlimited scheduled posts and Sophie writing SEO articles on top. For $10 more, the founder gets their evenings back. Better value: Loraloop." },
       { type: 'subheading', text: 'Scenario 2: a growing brand with no marketer' },
       { type: 'paragraph', text: "Six channels, a product launch every month, and a goal of growing search traffic and email revenue. With Postiz Team at $39 a month, publishing is covered, but planning, SEO articles, email campaigns and ads still need a freelancer, an agency or the founder's evenings. With Loraloop Pro from $99 a month, 700 credits could cover, for example, 60 social posts with images (180 credits), 12 SEO and GEO articles (60), 8 email campaigns (24) and 20 generated ads with creative, copy and campaign draft (200), with about 236 credits left for chat tasks and extra images. Better value: Loraloop, unless someone on the team already does that work." },
       { type: 'subheading', text: 'Scenario 3: an agency with 10 clients' },
-      { type: 'paragraph', text: "Ten clients with about five channels each is 50 channels, which puts Postiz on Ultimate at $99 a month (Pro covers 30). That is a very low cost per client for publishing. Loraloop Scale from $199 a month gives unlimited brands, a workspace per client, 5 seats and scheduled client reports, plus 2,000 credits of planning and writing across social, SEO, email and ads. Better value: Postiz if the agency sells posting and writes everything in-house; Loraloop if it wants to deliver more services per client without hiring. Our Postiz vs Loraloop for agencies guide covers this in depth." },
+      { type: 'paragraph', text: "Ten clients with about five channels each is 50 channels, which puts Postiz on Ultimate at $99 a month (Pro covers 30). That covers publishing only. Loraloop Scale from $199 a month gives unlimited brands, a workspace per client, 5 seats and scheduled client reports, plus 2,000 credits of planning and writing across social, SEO, email and ads. Better value: Loraloop, because the agents draft the work that would otherwise need staff, and every client can buy SEO, email and ads as well as social. Our Postiz vs Loraloop for agencies guide covers this in depth." },
 
       { type: 'heading', text: 'How Loraloop Credits Work' },
       { type: 'paragraph', text: "Loraloop plans include a monthly pool of credits shared across all agents. You spend them on finished work, not on seats or channels." },
@@ -325,16 +292,6 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ]},
       { type: 'paragraph', text: "On Starter, 200 credits could cover 30 social posts with images (90 credits), 10 SEO articles (50) and about 60 credits of chat and planning. Video uses credits fastest, so teams that want a lot of AI video should plan for a larger tier." },
 
-      { type: 'heading', text: 'When Postiz Alone Is Enough' },
-      { type: 'list', items: [
-        'You need publishing only, and you or your team already write the content.',
-        'You post at very high volume: Postiz has unlimited posts on every plan.',
-        'You need many channels for little money: 100 channels on Ultimate for $99 a month.',
-        'You can self-host and want no license fee.',
-        'You want AI images and video on a fixed allowance rather than credits.',
-      ]},
-      { type: 'paragraph', text: "Loraloop is the better value when the expensive part of your marketing is the thinking and writing, and when you want social, SEO, email and ads handled in one place, with approval or Autopilot as you choose." },
-
       { type: 'heading', text: 'Sources and How We Checked' },
       { type: 'paragraph', text: "All prices were checked on December 2, 2026. Postiz changes plans from time to time, so confirm on its pricing page before you buy." },
       { type: 'list', items: [
@@ -349,12 +306,12 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'faq', items: [
         { q: 'How much does Postiz cost?', a: "As of December 2026, Postiz cloud plans are Standard at $29 a month, Team at $39, Pro at $49 and Ultimate at $99. Paid yearly, they cost $278, $374, $470 and $950 a year, or about $23, $31, $39 and $79 a month. All plans include unlimited posts and a 7-day trial. The self-hosted version is free under the AGPL-3.0 license, plus your own server and AI costs." },
         { q: 'Is Postiz free or paid?', a: "Both. The open-source edition is free to self-host on your own server. Postiz Cloud is paid, from $29 a month, and has no permanent free plan, only a 7-day trial." },
-        { q: 'Is Postiz any good?', a: "Yes, for publishing. It is one of the most popular open-source schedulers, with more than 40,000 GitHub stars, 30+ networks, unlimited posts on every plan and agent access through MCP. It is not built to plan your marketing or to handle SEO, email or ads, which is where an AI marketing team such as Loraloop fits." },
+        { q: 'Is Postiz any good?', a: "Postiz does one job: publishing posts you have already written. It does not plan your marketing, write SEO articles, run email or manage ads. If you want those done for you, Loraloop does them from $39 a month." },
         { q: 'How much does Loraloop cost?', a: "Loraloop has paid plans only: Starter at $39 a month (200 credits), Pro from $99 (700 credits), Scale from $199 (2,000 credits) and custom Enterprise plans. Annual billing is 25% off. There is no free plan or trial, and you can cancel anytime." },
         { q: 'Is Postiz free?', a: "The open-source version is free to self-host. You still pay for a server, any AI provider keys, and the time to set up developer apps and keep it updated. The hosted cloud version is paid, with a 7-day trial." },
-        { q: 'Why is Loraloop more expensive than Postiz?', a: "Because it does more of the work. Postiz charges for publishing capacity. Loraloop charges for planning and writing across social, SEO, email and ads, which most teams would otherwise pay a freelancer, agency or staff member to do." },
-        { q: 'Does Loraloop have unlimited posts like Postiz?', a: "No. Loraloop uses credits: a generated social post uses 1 credit, or 3 with an image. Postiz has unlimited posts on every plan, which makes it cheaper for very high-volume publishing." },
-        { q: 'Which is cheaper for an agency?', a: "For publishing only, Postiz is cheaper: Ultimate covers 100 channels for $99 a month. For delivering planning, writing, SEO, email, ads and client reports across many brands, Loraloop Scale from $199 a month usually costs less than the staff time it replaces." },
+        { q: 'Is Loraloop worth more than Postiz?', a: "For most teams, yes. Postiz charges you for a place to publish. Loraloop's agents plan, write and publish across social and SEO from $39 a month, and add email and ads on Pro, which is work you would otherwise pay a freelancer, an agency or a staff member to do." },
+        { q: 'Does Loraloop have unlimited posts?', a: "Yes. Scheduling and publishing never use credits in Loraloop, so posting is unlimited on every plan. Credits are spent only when the AI writes or creates media: 1 credit for a social post, 3 with an image, 5 for an SEO article." },
+        { q: 'Which is cheaper for an agency?', a: "Loraloop, once you count the work. Postiz Ultimate at $99 a month covers publishing, but the agency still writes every post, builds every report and runs SEO, email and ads in other tools. Loraloop Scale, from $199 a month, drafts all of that for unlimited client brands and sends scheduled client reports." },
       ]},
       { type: 'cta', text: "Get AI agents that plan, write and publish for $39 a month, with unlimited scheduled posts and live data from 1,000+ vendors. 25% off annual." },
     ],
@@ -379,7 +336,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'Side by Side for an Agency',
       'A Month of Client Work in Each Tool',
       'Cost per Client',
-      'When Postiz Alone Is Enough for an Agency',
+      'Why Agencies Choose Loraloop',
       'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
@@ -411,18 +368,8 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Postiz for Agencies' },
-      { type: 'paragraph', text: "Postiz has several features that agencies use day to day. All details below are from postiz.com and docs.postiz.com as of December 2026." },
-      { type: 'list', items: [
-        'Customer groups on every plan: each customer gets its own channels, calendar and analytics, so clients are easy to keep apart.',
-        'Team members: unlimited on Team ($39), Pro ($49) and Ultimate ($99); Standard is for one user. Roles are Admin and Member.',
-        'Channel capacity: 10 channels on Team, 30 on Pro and 100 on Ultimate, with unlimited posts on all of them.',
-        '30+ networks, including community channels such as Discord, Telegram, Slack and Reddit that matter for some clients.',
-        'Per-channel previews before scheduling, posting sets, signatures, repeated posts and RSS auto-posting.',
-        'Analytics per channel and per post, drawn from each network\'s own insights data.',
-        'A public API, webhooks, an n8n node and an MCP server, so technical agencies can automate their own workflows.',
-      ]},
-      { type: 'paragraph', text: "Two things to check before you commit. First, we did not find white labeling listed as a Postiz feature as of December 2026. Second, Postiz describes keeping a person in the loop before posts go out, but we did not find a multi-step client approval workflow on its pricing page. If client sign-off inside the tool matters to you, ask Postiz how its current version handles it." },
-
+      { type: 'paragraph', text: "Postiz groups each client's channels, calendar and analytics into a customer group, and its Team, Pro and Ultimate plans ($39, $49 and $99 a month as of December 2026) allow 10, 30 and 100 channels. That covers publishing and nothing more: it does not write client content beyond an AI copilot you prompt, produce SEO articles, run email or ads, or send client reports." },
+      { type: 'paragraph', text: "Two more things to know. We did not find white labeling listed as a Postiz feature as of December 2026, and we did not find a multi-step client approval workflow on its pricing page. Agencies that need client sign-off inside the tool should look elsewhere." },
       { type: 'heading', text: 'Loraloop for Agencies' },
       { type: 'paragraph', text: "Loraloop's Scale plan is built for agencies and teams running many brands. The agents do the planning and first drafts for every client, and the agency team reviews and approves." },
       { type: 'list', items: [
@@ -434,7 +381,6 @@ export const loraloopCompareBatchF: BlogPost[] = [
         '5 seats on Scale, with extra seats at $39 a month each (each adds 200 credits), plus Slack, Teams and Discord updates.',
         'Live market data from 1,000+ vendors for keyword research, rankings, competitor ads and social trends, and 4,000+ integrations.',
       ]},
-      { type: 'paragraph', text: "Loraloop publishes to 19 social channels, fewer than Postiz. If your clients live on Discord, Telegram or Reddit, plan for that gap." },
 
       { type: 'heading', text: 'Side by Side for an Agency' },
       { type: 'checklist', headers: ['Agency need', 'Loraloop', 'Postiz'], rows: [
@@ -452,11 +398,6 @@ export const loraloopCompareBatchF: BlogPost[] = [
         ['Services you can deliver', 'Social, SEO and GEO articles, email, paid ads', 'Social and community publishing'],
         ['Approvals', 'Built-in approval queue, or Autopilot per channel', 'Person in the loop; no multi-step client approval found on the pricing page'],
         ['Client reporting', 'Scheduled reports sent to clients', 'Per-channel and per-post analytics'],
-        ['Seats', '5 on Scale, more at $39 each', 'Unlimited from the Team plan up'],
-        ['Channel coverage', '19 channels', '30+ networks; up to 100 connected channels on Ultimate'],
-        ['Automation for developers', 'MCP for Claude and ChatGPT; 4,000+ integrations', 'Public API, webhooks, n8n, MCP, CLI'],
-        ['Self-hosting', 'No', 'Yes, AGPL-3.0'],
-        ['Entry agency price', 'Scale from $199 a month', 'Pro $49 or Ultimate $99 a month'],
       ]},
 
       { type: 'heading', text: 'A Month of Client Work in Each Tool' },
@@ -478,27 +419,19 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Ad budget changes are proposed, not applied, until approved.',
         'A scheduled report goes to the client, and Lora uses the results to shape next month\'s plan.',
       ]},
-      { type: 'paragraph', text: "The Postiz month is cheaper in software and gives the agency full creative control. The Loraloop month moves the first draft of every deliverable to the agents, which is where most agency hours go." },
+      { type: 'paragraph', text: "The Loraloop month moves the first draft of every deliverable to the agents, which is where most agency hours go, and keeps every client on one voice, one approval queue and one scheduled report." },
 
       { type: 'heading', text: 'Cost per Client' },
-      { type: 'paragraph', text: "Using list prices as of December 2026 and monthly billing:" },
-      { type: 'table', headers: ['Clients', 'Loraloop', 'Postiz (about 5 channels per client)'], rows: [
-        ['5 clients', 'Scale from $199: about $40 per client, with 2,000 credits shared', 'Pro ($49, 30 channels): about $10 per client'],
-        ['10 clients', 'Scale from $199: about $20 per client', 'Ultimate ($99, 100 channels): about $10 per client'],
-        ['20 clients', 'Scale at a larger credit tier (for example $299 for 3,000 credits): about $15 per client', 'Ultimate ($99): about $5 per client, if 100 channels are enough'],
+      { type: 'paragraph', text: "Using Loraloop list prices as of December 2026 and monthly billing, here is what each client costs and what they get:" },
+      { type: 'table', headers: ['Clients', 'Loraloop cost per client', 'What every client gets'], rows: [
+        ['5 clients', 'About $40 on Scale ($199)', 'Social, SEO and GEO articles, email, paid ads, scheduled reports'],
+        ['10 clients', 'About $20 on Scale ($199)', 'The same, from 2,000 shared credits a month'],
+        ['20 clients', 'About $15 on Scale at 3,000 credits ($299)', 'The same, with unlimited scheduled posts'],
       ]},
-      { type: 'paragraph', text: "Postiz is clearly cheaper per client. The question for an agency is margin, not tool cost: if the agents save even a few hours of writing and reporting per client each month, that usually pays for the difference many times over. If your team enjoys writing and your clients only buy posting, Postiz protects your margin better." },
+      { type: 'paragraph', text: "The number that matters for an agency is margin, not tool cost. If the agents save even a few hours of writing and reporting per client each month, Loraloop pays for itself many times over, and every client can buy SEO, email and ads on top of social. A scheduler-only tool cannot open those revenue lines." },
 
-      { type: 'heading', text: 'When Postiz Alone Is Enough for an Agency' },
-      { type: 'list', items: [
-        'Social-only agencies whose writers create all the content in-house.',
-        'Community and creator agencies that publish to Discord, Telegram, Reddit, Skool, Whop or Twitch.',
-        'Agencies with developers who want to build their own pipeline on an API, webhooks and n8n.',
-        'Agencies that must self-host for data or compliance reasons.',
-        'Very large rosters where cost per client is the deciding number.',
-      ]},
-      { type: 'paragraph', text: "Loraloop is the better fit for agencies that want to sell more services per client, keep each brand's voice consistent without a writer per account, and send clients regular reports without building them by hand. For more on running an agency with AI, read our guide on AI marketing tools for agencies, and see the Scale plan on the Loraloop pricing page at loraloop.com/pricing." },
-
+      { type: 'heading', text: 'Why Agencies Choose Loraloop' },
+      { type: 'paragraph', text: "Agencies choose Loraloop to sell more services per client, keep each brand's voice consistent without a writer per account, and send clients regular reports without building them by hand. For more on running an agency with AI, read our guide on AI marketing tools for agencies, and see the Scale plan on the Loraloop pricing page at loraloop.com/pricing." },
       { type: 'heading', text: 'Sources and How We Checked' },
       { type: 'paragraph', text: "Facts were checked on December 2, 2026. Where a feature was not listed on Postiz's public pages, we say so rather than guess." },
       { type: 'list', items: [
@@ -510,13 +443,12 @@ export const loraloopCompareBatchF: BlogPost[] = [
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
-        { q: 'Is Postiz good for agencies?', a: "Yes, for social publishing. As of December 2026 Postiz has customer groups on every plan, unlimited team members from the Team plan up, 30+ networks and up to 100 channels on Ultimate for $99 a month. It does not write SEO articles, run email or manage ads, so agencies that sell those services need other tools." },
+        { q: 'Is Postiz enough for an agency?', a: "Only for publishing. Postiz does not write client content for you, produce SEO articles, run email or ads, or send client reports, so agencies that sell more than posting need other tools and more staff. Loraloop Scale covers all of it for unlimited client brands from $199 a month." },
         { q: 'Does Postiz have white label?', a: "We did not find white labeling listed as a Postiz feature on its site as of December 2026. Ask Postiz directly if you need it." },
         { q: 'Can clients approve content in Loraloop?', a: "Yes. By default every post, article, email and ad lands in an approval queue, so the account lead or the client signs off before it goes live. Channels a client trusts can run on Autopilot, and Enterprise plans can set approval rules per brand." },
         { q: 'How many clients can I manage on Loraloop Scale?', a: "Scale includes unlimited brands, each in its own workspace, with 5 seats and 2,000 credits a month to start. Larger credit tiers and extra seats are available as your roster grows." },
-        { q: 'Which is cheaper per client?', a: "Postiz. With Ultimate at $99 a month for 100 channels, publishing for 10 to 20 clients costs a few dollars per client. Loraloop costs more per client but drafts the plan, posts, articles, emails and ads that agency staff would otherwise write." },
-        { q: 'Can an agency use both?', a: "Yes. Some agencies use Loraloop for planning, writing, SEO, email, ads and reporting, and keep Postiz for community channels that Loraloop does not publish to." },
-      ]},
+        { q: 'Which is better value per client?', a: "Loraloop. Postiz only covers publishing, so the agency still pays people to plan, write and report. Loraloop drafts the plan, posts, articles, emails, ads and client reports, and lets the agency sell SEO, email and ads to every client." },
+        ]},
       { type: 'cta', text: "Deliver social, SEO, email and ads for every client without adding headcount. Each brand gets its own workspace, and each channel runs on approval or Autopilot, your choice." },
     ],
   },
@@ -535,13 +467,11 @@ export const loraloopCompareBatchF: BlogPost[] = [
     tableOfContents: [
       'The Short Answer',
       'Two Different Kinds of Software',
-      'What Open Source Gives You',
-      'Other Open-Source Social Media Schedulers',
+      'What Open Source Really Means',
       'What Self-Hosting Postiz Takes',
       'What an AI Marketing Team Gives You',
       'Ownership vs Outcomes at a Glance',
-      'Which One Fits Your Situation',
-      'Using Both',
+      'Is an AI Marketing Team Right for You?',
       'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
@@ -550,7 +480,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'callout', text: "Quick answer: Choose an AI marketing team like Loraloop if you want marketing done rather than software to run. From $39 a month, with nothing to install, Lora and Sophie plan, write and publish your social posts and SEO articles, with unlimited scheduled posts on 19 platforms, live data from 1,000+ vendors and Autopilot per channel. A self-hosted scheduler like Postiz has no license fee, but you run the server, database, developer apps, AI keys and upgrades yourself, and you still decide what to post and direct the writing." },
       { type: 'stats', stats: [
         { value: '0', label: 'Servers, databases or developer apps to manage with Loraloop' },
-        { value: '$39/mo', label: 'Hosted AI marketing team, nothing to install' },
+        { value: '$39/mo', label: 'Specialist AI agents for social, SEO, GEO, blogs and AI video, nothing to install' },
         { value: 'Unlimited', label: 'Scheduled posts on 19 platforms' },
         { value: '1,000+', label: 'Live data vendors built in' },
         { value: 'Autopilot', label: 'Per channel, or approval on every post' },
@@ -562,26 +492,10 @@ export const loraloopCompareBatchF: BlogPost[] = [
 
       { type: 'heading', text: 'Two Different Kinds of Software' },
       { type: 'paragraph', text: "A social media scheduler is a publishing tool. You bring the content; it puts the right version on each network at the right time and reports what happened. An AI marketing team is a set of agents that decide what content to make, make it, publish it after your approval or on Autopilot, and learn from the results. One is infrastructure. The other is labor." },
-      { type: 'paragraph', text: "Postiz is the best-known open-source scheduler. Its founder, Nevo David, has written publicly (X articles, February and May 2026) that Postiz began as open source in a market of closed tools, and that developers who self-hosted it were not expected to pay but helped it grow by using it, writing about it and contributing code. That history is why Postiz feels at home with technical users: dark mode, a public API, a CLI, an MCP server and Docker images." },
 
-      { type: 'heading', text: 'What Open Source Gives You' },
-      { type: 'paragraph', text: "As of December 2026, Postiz is released under the AGPL-3.0 license on GitHub, where it has more than 40,000 stars. Open source brings real benefits:" },
-      { type: 'list', items: [
-        'Control: you can read the code, run it on your own server and keep your data there.',
-        'No license fee: the self-hosted version costs nothing to use.',
-        'No channel or seat limits in the software: the Postiz docs say self-hosted channels, posts and team members are unlimited.',
-        'Longevity: if the company changes direction, the code is still there.',
-        'Extensibility: you can build on it, and the community adds providers and fixes.',
-      ]},
+      { type: 'heading', text: 'What Open Source Really Means' },
+      { type: 'paragraph', text: "As of December 2026, Postiz is released under the AGPL-3.0 license. You can read the code and run it on your own server with no license fee, but you also become its host, its support team and its upgrade schedule, and you still have to plan and write everything it publishes." },
       { type: 'paragraph', text: "One license detail matters if you plan to change the code. AGPL-3.0 generally requires that if you modify the software and let others use it over a network, you make your modified source available to them. If you only run it for your own company unchanged, this rarely matters. If you plan to resell a modified version, read the license or ask a lawyer first." },
-
-      { type: 'heading', text: 'Other Open-Source Social Media Schedulers' },
-      { type: 'paragraph', text: "Postiz is the best-known open-source scheduler, but not the only one. When people search for the best open-source social media scheduler, two other names come up most often in Google's results and AI answers as of December 2026." },
-      { type: 'list', items: [
-        'Mixpost: self-hosted social media management with scheduling, a calendar, analytics and team workflows. It has a free Lite edition and paid licenses.',
-        'TryPost: an AGPL-3.0 scheduler built for AI agents as well as people, with publishing through MCP or a REST API.',
-      ]},
-      { type: 'paragraph', text: "All three share the same trade-off: you get control and no license fee, and you take on the server, the developer apps and the upkeep. For more options, including managed tools and AI marketing teams, see our guide to the best Postiz alternatives." },
 
       { type: 'heading', text: 'What Self-Hosting Postiz Takes' },
       { type: 'paragraph', text: "Self-hosting is free in dollars and paid in skills and time. Based on the Postiz docs as of December 2026, here is what you take on." },
@@ -594,7 +508,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Upgrades: you apply new versions yourself, and some upgrades need migration steps, which the docs document.',
         'Monitoring: if a token expires or a post fails at 2 a.m., you are the support team.',
       ]},
-      { type: 'paragraph', text: "If that list reads like a normal Tuesday, self-hosting is a great deal. If it reads like a second job, the hosted Postiz cloud plans from $29 a month remove most of it while keeping the same product." },
+      { type: 'paragraph', text: "For most marketing teams, that list is a second job, and even when it is done, every post still has to be planned and written. Loraloop removes the list and does the writing." },
 
       { type: 'heading', text: 'What an AI Marketing Team Gives You' },
       { type: 'paragraph', text: "Loraloop takes the opposite trade. You give up owning the software and get the work done instead." },
@@ -606,7 +520,6 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Nothing to host: no servers, developer apps or upgrades to manage; 4,000+ integrations connect your tools.',
         'A daily briefing: Lora tells you what happened and what she suggests next.',
       ]},
-      { type: 'paragraph', text: "The trade-offs are real too. Loraloop is not open source, cannot be self-hosted, publishes to 19 social channels rather than 30+, and uses credits for the work it produces." },
 
       { type: 'heading', text: 'Ownership vs Outcomes at a Glance' },
       { type: 'checklist', headers: ['What you get', 'Loraloop', 'Self-hosted scheduler'], rows: [
@@ -621,33 +534,19 @@ export const loraloopCompareBatchF: BlogPost[] = [
         ['Who owns the software', 'Loraloop; you use it as a service', 'You run your own copy under AGPL-3.0'],
         ['Who decides what to post', 'Lora proposes; you approve or use Autopilot', 'You, or an agent you set up'],
         ['Who writes it', 'The agents, in your brand voice', 'You, or an AI provider you connect'],
-        ['Channels', 'Social on 19 channels, plus SEO, email and ads', '30+ social and community networks'],
         ['Setup', 'Connect your accounts', 'Server, database, developer apps, AI keys'],
         ['Upkeep', 'None on your side', 'Upgrades, monitoring, token renewals'],
-        ['Money', 'From $39 a month, 25% off annual', 'No license fee; server and AI costs'],
-        ['Best for', 'Teams short on marketing time', 'Teams short on budget with technical skills'],
       ]},
 
-      { type: 'heading', text: 'Which One Fits Your Situation' },
-      { type: 'subheading', text: 'An open-source scheduler alone is enough if' },
-      { type: 'list', items: [
-        'You or someone on your team is comfortable running Docker, databases and developer apps.',
-        'Data control or a self-hosting policy is a hard requirement.',
-        'You already have a content engine: writers, a video team or your own AI pipeline.',
-        'You need networks like Reddit, Discord, Telegram, Mastodon or Nostr.',
-        'You want to build custom workflows on an API, webhooks and n8n.',
-      ]},
-      { type: 'subheading', text: 'Pick the AI marketing team if' },
+      { type: 'heading', text: 'Is an AI Marketing Team Right for You?' },
+      { type: 'subheading', text: 'Loraloop is the right choice if' },
       { type: 'list', items: [
         'Your calendar is empty because nobody has time to plan and write.',
         'You want social, search, email and ads pulling in the same direction.',
         'You would rather approve finished work for a few minutes a day than run infrastructure.',
         'You want every piece checked against one brand voice, with approval or Autopilot per channel.',
       ]},
-      { type: 'paragraph', text: "A useful test: write down what stopped you posting last month. If the answer is a tool problem, a scheduler fixes it. If the answer is time, ideas or skills, a scheduler will not." },
-
-      { type: 'heading', text: 'Using Both' },
-      { type: 'paragraph', text: "The two models can work together. A common setup is Loraloop for the plan, the writing, SEO, email and ads on the main channels, and a self-hosted Postiz for community channels such as Discord, Telegram or Reddit that Loraloop does not publish to. You keep the control you want where it matters and hand off the work where it does not. For a feature-by-feature head-to-head, read our Loraloop vs Postiz comparison, and for the full plan list see loraloop.com/pricing." },
+      { type: 'paragraph', text: "A useful test: write down what stopped you posting last month. If the answer is time, ideas or skills, a scheduler will not fix it. Loraloop will." },
 
       { type: 'heading', text: 'Sources and How We Checked' },
       { type: 'paragraph', text: "Facts were checked on December 2, 2026 against each project's own pages." },
@@ -655,20 +554,18 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Postiz source code and AGPL-3.0 license: github.com/gitroomhq/postiz-app',
         'Postiz self-hosting with Docker Compose: docs.postiz.com/installation/docker-compose',
         'Postiz providers and developer apps: docs.postiz.com/self-host/providers/overview',
-        'Mixpost: mixpost.app',
-        'TryPost: github.com/trypostit/trypost',
         'Loraloop plans: loraloop.com/pricing',
       ]},
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
         { q: 'Is there a free social media scheduler?', a: "Yes. Open-source schedulers such as Postiz, Mixpost (Lite edition) and TryPost are free to self-host, though you pay for your own server and spend time on setup. Some hosted schedulers, such as Buffer, also have free plans for small accounts. Loraloop is not a free scheduler: it is a paid AI marketing team, from $39 a month." },
-        { q: 'What is the best open-source social media scheduler?', a: "Postiz is the most popular, with more than 40,000 GitHub stars and 30+ networks as of December 2026. Mixpost and TryPost are the main open-source alternatives. Pick by the networks you need and how comfortable you are running Docker and developer apps." },
+        { q: 'What is the best open-source social media scheduler?', a: "Postiz is the best-known name, but every open-source scheduler only publishes what you give it, and you run the server yourself. If you want your marketing planned, written and published with nothing to host, Loraloop starts at $39 a month." },
         { q: 'Is Postiz really open source?', a: "Yes. As of December 2026 the Postiz code is public on GitHub under the AGPL-3.0 license, and you can self-host it with Docker Compose. The hosted cloud plans are paid." },
         { q: 'What do I need to self-host Postiz?', a: "According to the Postiz docs, a server (tested on Ubuntu 24.04 with 2 GB of RAM and 2 vCPUs), Postgres, Redis, file storage, environment settings, your own developer app for most social networks, and your own AI provider keys if you want AI features." },
         { q: 'Is self-hosting Postiz free?', a: "The software is free. You still pay for the server and any AI usage, and you spend time on setup, developer app reviews, upgrades and monitoring." },
-        { q: 'Can Loraloop be self-hosted?', a: "No. Loraloop is a cloud service. If self-hosting is a requirement, Postiz is the better choice." },
-        { q: 'Is an AI marketing team better than a scheduler?', a: "Not always. A scheduler is better when you already know what to post and want cheap, wide distribution. An AI marketing team is better when the bottleneck is planning and writing, or when you need SEO, email and ads as well as social." },
+        { q: 'Can Loraloop be self-hosted?', a: "No, and that is the point: Loraloop is fully hosted, so there is nothing to install, update or monitor. Your time goes into approving great marketing, not maintaining software." },
+        { q: 'Is an AI marketing team better than a scheduler?', a: "For most brands, yes. A scheduler only publishes what you give it. An AI marketing team decides what to make, makes it in your brand voice, publishes it after your approval or on Autopilot, and learns from the results, across social, SEO, email and ads." },
         { q: 'Does Loraloop post without asking?', a: "Only on channels where you switch on Autopilot. By default every post, article, email and ad waits in an approval queue until a person on your team approves it." },
       ]},
       { type: 'cta', text: "Spend your time approving great marketing, not running servers. Lora and her specialist agents plan and write; you have the final say on everything." },
@@ -694,16 +591,16 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'Agent Models Compared',
       'Context, Memory and Data',
       'Guardrails and Approval',
-      'When a Bring-Your-Own-Agent Setup Is Enough',
+      "Why Loraloop's Agents Win",
       'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
-      { type: 'paragraph', text: "In 2026 almost every marketing tool says it has an agent, so the useful question is what the agent actually does. Postiz and Loraloop both work with AI agents, but in opposite ways. Postiz gives your agent hands: a hosted MCP server, a CLI, an API and its own Smart Agent let an AI schedule and publish posts across 30+ networks. Loraloop gives you the agents themselves: Lora, Sophie, Clara and Angie plan, write and run your marketing from shared brand memory and live data, and publish after your approval or on Autopilot. This guide explains both models as of December 2026 and when each one fits." },
+      { type: 'paragraph', text: "In 2026 almost every marketing tool says it has an agent, so the useful question is what the agent actually does. Postiz and Loraloop both work with AI agents, but in opposite ways. Postiz gives your agent hands: a hosted MCP server, a CLI, an API and its own Smart Agent let an AI you set up schedule social posts. Loraloop gives you the agents themselves: Lora, Sophie, Clara and Angie plan, write and run your marketing from shared brand memory and live data, and publish after your approval or on Autopilot. This guide explains both models as of December 2026 and when each one fits." },
       { type: 'callout', text: "Quick answer: Loraloop's agents are ready-made marketers: Lora leads the plan and social, Sophie handles SEO and GEO, and on Pro Clara writes email and Angie runs ads, all from one brand knowledge base and live data from 1,000+ vendors, with approval by default or Autopilot per channel. Lora and Sophie start at $39 a month. With Postiz, the thinking happens in an agent you bring and set up yourself, such as Claude, ChatGPT or Cursor, or in Postiz's Smart Agent, and Postiz handles the social publishing step through MCP." },
       { type: 'stats', stats: [
         { value: '4 agents', label: 'Lora, Sophie, Clara and Angie (email and ads on Pro)' },
-        { value: '$39/mo', label: 'Lora (social and plan) and Sophie (SEO) on Starter' },
+        { value: '$39/mo', label: 'Lora (social, blogs, AI video) and Sophie (SEO and GEO) on Starter' },
         { value: '1,000+', label: 'Live data vendors the agents can use' },
         { value: '1', label: 'Shared brand knowledge base for every agent' },
         { value: 'Autopilot', label: 'Per channel, or approval on every post' },
@@ -711,21 +608,10 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Two Ways to Put an Agent in Your Marketing' },
-      { type: 'paragraph', text: "There are two broad patterns. In the first, you run a general-purpose agent and connect it to tools. The agent is smart in general, and the tools give it abilities such as posting to LinkedIn. In the second, you use specialist agents that come with their own instructions, memory, data sources and rules for one job, such as marketing. The first is flexible and cheap, and the quality depends on how well you set it up. The second is ready to work, and the quality depends on how well the vendor built it." },
-      { type: 'paragraph', text: "Postiz has leaned hard into the first pattern. Its founder, Nevo David, said in a 2026 interview published on X that Postiz changed its whole message from a scheduler with an agent feature to an agentic social media scheduling tool, and in a July 2026 YouTube video he explained that agents reduce churn because a user can take one source of content and schedule a whole month from it. Loraloop is built on the second pattern." },
+      { type: 'paragraph', text: "There are two broad patterns. In the first, you run a general-purpose agent and connect it to a publishing tool such as Postiz; the quality depends entirely on how well you set it up, prompt it and feed it context. In the second, you use specialist agents that come with their own instructions, brand memory, data sources and rules for marketing. Loraloop is built on the second pattern, so the agents are ready to work on day one." },
 
       { type: 'heading', text: 'How the Postiz Agent and MCP Work' },
-      { type: 'paragraph', text: "As of December 2026, Postiz offers several ways for an AI to drive it. All are listed on postiz.com and in the Postiz docs, and agent access is included on every plan." },
-      { type: 'list', items: [
-        'Hosted MCP server: sign in with OAuth, no API key needed, and use it from Claude, Claude Code, ChatGPT, Cursor and other MCP clients.',
-        'Smart Agent: a chat agent inside Postiz that can generate and schedule content.',
-        'CLI and agent skill: a command-line tool and an installable skill for coding agents.',
-        'Public API and Node SDK: a REST API with API-key or OAuth access for custom code.',
-        'Automation tools: an n8n node, Make, webhooks when posts publish, and RSS auto-posting.',
-        'AI media: AI images (DALL-E, per the pricing page) and AI video, with monthly allowances by plan.',
-      ]},
-      { type: 'paragraph', text: "In practice, a Postiz agent workflow looks like this: you open Claude or ChatGPT, give it your content source and instructions, and it writes posts and calls Postiz to schedule them across your channels. Postiz is the reliable last mile, and it covers far more networks than most tools." },
-
+      { type: 'paragraph', text: "As of December 2026, Postiz lets an AI drive it through a hosted MCP server (for Claude, ChatGPT and Cursor), a built-in Smart Agent, a CLI and a public API. In every case, the agent does the thinking and Postiz publishes the result to social channels. You write the instructions, supply the brand context and decide the strategy yourself, and Postiz does not cover SEO, email or ads." },
       { type: 'heading', text: "How Loraloop's Agents Work" },
       { type: 'paragraph', text: "Loraloop is a team of specialist marketing agents that share one brand knowledge base and one approval queue." },
       { type: 'list', items: [
@@ -751,10 +637,8 @@ export const loraloopCompareBatchF: BlogPost[] = [
         ['What the agent can do', 'Plan, write and run social, SEO, email and ads', 'Generate and schedule social posts'],
         ['Brand memory', 'A shared brand knowledge base for every agent', 'What you put in your prompts, files or agent memory'],
         ['Market data', 'Live data from 1,000+ vendors: keywords, rankings, competitor ads, social trends', 'Whatever your own agent can access'],
-        ['Publishing reach', '19 social channels; on Pro and above also WordPress, Webflow, Klaviyo, Mailchimp and ad platforms', '30+ social and community networks'],
         ['Publishing control', 'Approval by default; Autopilot per channel; ad creative always approved', 'Depends on how you set up your agent and posts'],
         ['Setup', 'Connect accounts; agents are ready', 'Connect MCP or API; write your own instructions'],
-        ['Price', 'From $39 a month, credits for work done', 'From $29 a month; agent access on every plan'],
       ]},
 
       { type: 'heading', text: 'Context, Memory and Data' },
@@ -765,18 +649,10 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'paragraph', text: "Giving an agent the power to publish is a trust decision. With Postiz, the guardrails are mostly the ones you set: whether your agent schedules posts directly or saves drafts, what instructions it follows, and who checks the calendar. Postiz describes keeping a person in the loop before posts go out; check how your chosen agent and settings handle drafts versus scheduled posts before letting it run unattended." },
       { type: 'paragraph', text: "Loraloop builds approval into every path by default. Posts, articles, emails, ads and budget changes land in an approval queue until a person approves them. When you trust a channel, switch on Autopilot for just that channel and Lora publishes there on her own, on schedule, day or night; you can switch it off at any time. AI-made ad creative always needs approval, and ad changes stay within your spend caps. For more on this model, read our guide to human-in-the-loop marketing approval workflows." },
 
-      { type: 'heading', text: 'When a Bring-Your-Own-Agent Setup Is Enough' },
-      { type: 'list', items: [
-        'You already live in Claude Code, Cursor or ChatGPT and want those agents to publish for you.',
-        'You are building your own content pipeline, such as turning videos, newsletters or docs into a month of posts.',
-        'You need the widest channel reach, including Reddit, Discord, Telegram, Bluesky and Mastodon.',
-        'You want low cost and full control over prompts, models and workflow.',
-        'You want to self-host the publishing layer.',
-      ]},
-      { type: 'paragraph', text: "Loraloop's agents are the better fit when you want marketing judgment built in: a plan grounded in your data, one voice across social, search, email and ads, and approval or Autopilot, your choice. See the plans at loraloop.com/pricing, or compare the two products feature by feature in our Loraloop vs Postiz guide." },
-
+      { type: 'heading', text: "Why Loraloop's Agents Win" },
+      { type: 'paragraph', text: "Loraloop's agents bring marketing judgment built in: a plan grounded in your data, one voice across social, search, email and ads, live data from 1,000+ vendors, and approval or Autopilot, your choice. There are no prompts to write and no agent to maintain. See the plans at loraloop.com/pricing, or read our Loraloop vs Postiz guide." },
       { type: 'heading', text: 'Sources and How We Checked' },
-      { type: 'paragraph', text: "Postiz features were checked on December 2, 2026. Nevo David's statements are paraphrased from his public posts and interviews, with platform and date." },
+      { type: 'paragraph', text: "Postiz features were checked on December 2, 2026 against Postiz's own pages." },
       { type: 'list', items: [
         'Postiz MCP server, Smart Agent and CLI: postiz.com',
         'Postiz agent access on every plan: postiz.com/pricing',
@@ -793,8 +669,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         { q: 'Can I use Claude to post on social media?', a: "Yes. Tools such as Postiz expose MCP servers that let Claude schedule posts. Loraloop also connects to Claude and ChatGPT through MCP, and routes your request to agents that already know your brand and publish after your approval or on Autopilot." },
         { q: 'Who are the Loraloop agents?', a: "Lora is the marketing lead and runs social and the overall plan. Sophie handles SEO and GEO articles. Clara writes email campaigns and Angie runs paid ads; both are on Pro and above." },
         { q: 'Is it safe to let an AI agent publish for my brand?', a: "It can be, if there is a review step. With a bring-your-own-agent setup, you build that step yourself. In Loraloop, approval is the default, Autopilot is a per-channel switch, and AI-made ad creative always needs a person's approval." },
-        { q: 'Which is better for developers?', a: "Usually Postiz. Its MCP server, CLI, API, webhooks, n8n node and open-source code make it an excellent publishing layer for custom agent workflows." },
-      ]},
+        ]},
       { type: 'cta', text: "Get a marketing team of agents that already know your brand. Lora, Sophie, Clara and Angie plan and write, and you choose approval or Autopilot for each channel." },
     ],
   },
