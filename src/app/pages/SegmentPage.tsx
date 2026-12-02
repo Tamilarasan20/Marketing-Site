@@ -238,7 +238,7 @@ export default function SegmentPage() {
         </ul>
       </Section>
 
-      <CtaBand lead={x.ctaQuestion} rest="Try it for 3 days for $9." location={`${location}_final_cta`} />
+      <CtaBand lead={x.ctaQuestion} rest="Plans start at $39 a month." location={`${location}_final_cta`} />
     </div>
   );
 }

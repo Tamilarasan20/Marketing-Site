@@ -49,7 +49,7 @@ export function StartForm({ location, dark = false }: { location: string; dark?:
         </button>
       </div>
       <p id={`site-${location}-msg`} role="alert" className={cn("text-[13px]", error ? "text-[#d92d20]" : dark ? "text-white/50" : "text-[var(--lx-mute)]")}>
-        {error ?? "$9 for 3 days · one payment, no renewal"}
+        {error ?? "4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more"}
       </p>
     </form>
   );

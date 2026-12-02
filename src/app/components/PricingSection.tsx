@@ -144,8 +144,6 @@ const BILLING_OPTS: { id: BillingPeriod; label: string; badge?: string }[] = [
 const formatUsd = (n: number) => `$${n % 1 !== 0 ? n.toFixed(2) : fmtNum(n)}`;
 
 const APP_URL = "https://app.loraloop.com";
-// The one-time trial checkout opens right after sign-up (the app's ?plan=TRIAL intent); $9, 3 days, 30 credits.
-const ENTRY_TRIAL_URL = `${APP_URL}/signin?plan=TRIAL&tier=0&period=monthly`;
 // Plans are picked in the app.
 const TRIAL_URL = `${APP_URL}/signup`;
 
@@ -335,7 +333,7 @@ export default function PricingSection({
             <span className="relative inline-block">growth<Scribble className="-bottom-0.5 h-[12px]" /></span>
           </Heading>
           <p className="max-w-[560px] text-[15px] sm:text-[16px] text-white/50 leading-relaxed">
-            Your AI marketing team for ads, social and SEO. Pick a plan, or try everything for 3 days for $9.
+            Your AI marketing team for ads, social and SEO. Pick the plan that fits your stage.
           </p>
         </div>
 
@@ -354,15 +352,6 @@ export default function PricingSection({
             <Countdown endsAt={BLACK_FRIDAY_ENDS_AT} />
           </div>
         )}
-
-        {/* One-time entry trial - its own section: it is not a monthly plan */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[20px] p-5 md:p-6 border border-white/[0.06]" style={{ background: CARD_BG }}>
-          <div className="min-w-0">
-            <h3 style={medium} className="text-[20px] leading-[28px] text-white">Try Loraloop for 3 days for $9</h3>
-            <p className="text-[14px] text-white/60 leading-[20px] mt-1">Every feature, including ads. 30 AI credits, 1 brand, 1 seat. One payment, no renewal.</p>
-          </div>
-          <a data-ml-goal="start_trial" data-ml-goal-plan="TRIAL" href={ENTRY_TRIAL_URL} style={medium} className="shrink-0 h-[40px] px-5 inline-flex items-center justify-center rounded-[12px] text-[15px] bg-white text-black hover:bg-white/90 transition-colors">Start for $9</a>
-        </div>
 
         {/* Billing period toggle */}
         <div className="mt-8 mb-8 flex justify-center">

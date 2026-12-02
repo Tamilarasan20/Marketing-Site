@@ -62,10 +62,10 @@ export const pageMeta: PageMeta[] = [
   },
   {
     path: '/pricing',
-    title: 'Pricing: Plans, Credits and $9 Trial',
-    description: 'Loraloop plans start at $39 a month (Starter), $99 (Pro) and $199 (Scale), 25% off annual. $9 one-time 3-day trial.',
+    title: 'Pricing: Plans and Credits',
+    description: 'Loraloop plans start at $39 a month (Starter), $99 (Pro) and $199 (Scale), 25% off annual.',
     h1: 'Loraloop pricing',
-    summary: 'Starter from $39 a month, Pro from $99 and Scale from $199, each with a set number of monthly credits and 25% off annual billing. A separate one-time $9 trial gives 3 days of every feature with 30 AI credits and no renewal. Enterprise plans are custom.',
+    summary: 'Starter from $39 a month, Pro from $99 and Scale from $199, each with a set number of monthly credits and 25% off annual billing. No contracts; cancel anytime. Enterprise plans are custom.',
     product: true,
     links: [{ href: '/', label: 'How Loraloop works' }, ...AGENT_LINKS],
   },

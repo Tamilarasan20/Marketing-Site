@@ -167,7 +167,7 @@ function renderSection(section: ContentSection, index: number) {
             rel="noopener noreferrer"
             className="inline-block bg-white text-[#1877f2] font-['Satoshi',sans-serif] font-bold px-8 py-4 rounded-full text-base hover:bg-blue-50 transition-colors shadow-sm"
           >
-            Try Loraloop for $9 →
+            Get started →
           </a>
         </div>
       );
@@ -417,7 +417,7 @@ export default function BlogDetail() {
                         className="inline-flex h-11 items-center rounded-full bg-[#1877f2] px-5 font-['Satoshi',sans-serif] font-bold text-white text-[15px] hover:bg-[#1466d8] transition-colors">
                         Get a Meta ads audit →
                       </Link>
-                      <span className="font-['General_Sans',sans-serif] font-medium text-[#94a3b8] text-sm">$9 for 3 days · one payment, no renewal</span>
+                      <span className="font-['General_Sans',sans-serif] font-medium text-[#94a3b8] text-sm">4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more</span>
                     </div>
                   </aside>
                 )}

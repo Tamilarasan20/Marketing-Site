@@ -86,7 +86,7 @@ export default function FreeMetaAdsAudit() {
                 <AuditCta location="audit_hero" />
                 <Button href="#checks" variant="secondary">See the 11 checks</Button>
               </div>
-              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">$9 for 3 days · one payment, no renewal · nothing changes without your approval</p>
+              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">Included in Pro and Scale · nothing changes without your approval</p>
             </div>
             <div aria-hidden="true">
               <SampleReport />
@@ -198,11 +198,11 @@ export default function FreeMetaAdsAudit() {
 
       <section aria-labelledby="audit-final" className="pb-28 pt-24 md:pb-36 md:pt-32">
         <div className="mx-auto flex max-w-[860px] flex-col items-center px-5 text-center">
-          <Heading id="audit-final" display lead="How much of your Meta budget is working?" rest="Find out for $9." />
+          <Heading id="audit-final" display lead="How much of your Meta budget is working?" rest="Find out today." />
           <div className="mt-9">
             <AuditCta location="audit_final_cta" />
           </div>
-          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">$9 for 3 days · one payment, no renewal</p>
+          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more</p>
         </div>
       </section>
     </div>

@@ -21,7 +21,7 @@ export const META_AUDIT_URL = `https://app.loraloop.com/signup?next=${encodeURIC
 export const META_AUDIT_H1 = 'Meta ads audit: find the spend that is not working';
 
 export const META_AUDIT_LEAD =
-  'Connect your Meta ad account and Loraloop checks it for wasted spend, broken tracking, worn-out creative and budget problems. You get a score, the money at stake each month and a ranked list of fixes. Included in the one-time $9, 3-day trial.';
+  'Connect your Meta ad account and Loraloop checks it for wasted spend, broken tracking, worn-out creative and budget problems. You get a score, the money at stake each month and a ranked list of fixes. Included in the Pro and Scale plans.';
 
 export const META_AUDIT_ANSWER =
   'A Meta ads audit is a check of your ad account for money that is not producing results: spend with no conversions, cost per conversion above your own baseline, broken or missing conversion tracking, low-value placements, hours and devices that do not convert, budgets split too thin, ads that have worn out and campaigns that stopped delivering. Loraloop runs these checks on your real account data and ranks each fix by the monthly spend at stake.';
@@ -47,7 +47,7 @@ export const META_AUDIT_CHECKS: AuditCheck[] = [
 ];
 
 export const META_AUDIT_STEPS = [
-  { title: 'Start your $9 trial', body: 'Sign up with your work email and start the one-time $9 trial. It does not renew.' },
+  { title: 'Choose a plan', body: 'Sign up with your work email and pick Pro or Scale, the plans that run paid ads. Cancel anytime.' },
   { title: 'Connect your Meta ad account', body: 'Sign in with the Meta login you use for Ads Manager and pick the ad account. Running the audit changes nothing in it.' },
   { title: 'Send the audit request', body: 'The audit request is typed in for you in the Lora chat. Press send and the checks run on your account.' },
 ];
@@ -60,7 +60,7 @@ export const META_AUDIT_OUTPUT = [
 ];
 
 export const META_AUDIT_FAQ = [
-  { q: 'What does the Meta ads audit cost?', a: 'It is included in the one-time $9, 3-day trial and in the Pro and Scale plans. The trial does not renew, so nothing more is charged if you decide not to continue.' },
+  { q: 'What does the Meta ads audit cost?', a: 'It is included in the Pro plan, from $99 a month, and in Scale. Plans are billed monthly or yearly and you can cancel anytime.' },
   { q: 'Will the audit change anything in my ad account?', a: 'No. The audit only reads your account data. Fixes are proposed separately, and nothing is changed until you approve it.' },
   { q: 'What do I need to run it?', a: 'A Meta ad account with some spend in the last 30 days and access to connect it. Accounts with very little spend may get fewer scored checks, and the report says which ones.' },
   { q: 'How long does the audit take?', a: 'It starts as soon as your account is connected and you send the request. Larger accounts with many campaigns take longer than small ones.' },

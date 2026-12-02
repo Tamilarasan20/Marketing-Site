@@ -135,7 +135,7 @@ const FACTS = [
   { n: "4,000+", label: "integrations through one connection" },
   { n: "4", label: "AI specialists sharing one brand memory" },
   { n: "8:00", label: "AM briefing, every day" },
-  { n: "$9", label: "one-time trial, 3 days" },
+  { n: "$39", label: "a month to start, cancel anytime" },
 ];
 
 function PlatformBand() {
@@ -171,7 +171,7 @@ function AuditBand() {
         <div>
           <Kicker>Meta ads audit</Kicker>
           <Heading id="audit-band-heading" className="mt-4" lead="See what your Meta budget is wasting." rest="Before you change anything." />
-          <p className="lx-lead mt-5 max-w-[520px]">Connect your ad account and get a score, the spend at stake each month and a ranked list of fixes. Included in the one-time $9, 3-day trial.</p>
+          <p className="lx-lead mt-5 max-w-[520px]">Connect your ad account and get a score, the spend at stake each month and a ranked list of fixes. Included in the Pro and Scale plans.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location="home_band">Get an audit</Button>
           </div>
@@ -270,7 +270,7 @@ function Plans() {
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <Kicker>Pricing</Kicker>
-          <Heading id="plans-heading" className="mt-4" lead="Less than one agency retainer." rest="Try it for 3 days for $9." />
+          <Heading id="plans-heading" className="mt-4" lead="Less than one agency retainer." rest="Plans start at $39 a month." />
           <Button to="/pricing" className="mt-8" arrow data-ml-goal="pricing_view">Compare plans</Button>
         </div>
         <ul className="grid gap-4 sm:grid-cols-3">

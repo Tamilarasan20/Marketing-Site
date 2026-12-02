@@ -13,7 +13,7 @@ export default function CTABanner({ heading, subtext }: CTABannerProps) {
         href="https://app.loraloop.com"
         className="inline-block bg-white text-violet-700 font-bold px-6 py-3 rounded-xl hover:bg-violet-50 transition-colors text-sm"
       >
-        Try Loraloop for $9 →
+        Get started →
       </a>
     </div>
   );

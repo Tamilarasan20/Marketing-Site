@@ -279,7 +279,7 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
         </ul>
       </Section>
 
-      <CtaBand lead={`Ready to work with ${agent.name}?`} rest="Try it for 3 days for $9." location={`agent_${id}_final_cta`} />
+      <CtaBand lead={`Ready to work with ${agent.name}?`} rest="Plans start at $39 a month." location={`agent_${id}_final_cta`} />
     </div>
   );
 }
