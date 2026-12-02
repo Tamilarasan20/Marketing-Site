@@ -335,6 +335,9 @@ export default function PricingSection({
           <p className="max-w-[560px] text-[15px] sm:text-[16px] text-white/50 leading-relaxed">
             Your AI marketing team for ads, social and SEO. Pick the plan that fits your stage.
           </p>
+          <p className="max-w-[640px] text-[13px] text-white/40 leading-relaxed">
+            4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more
+          </p>
         </div>
 
         {/* Black Friday - countdown + how it applies */}
