@@ -70,7 +70,7 @@ function renderContentToHtml(content) {
       case 'list':         return `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
       case 'numbered-list':return `<ol>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
       case 'faq':          return s.items.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('');
-      case 'cta':          return `<div><p>${esc(s.text)}</p><a href="${SITE}">Try Loraloop for $9</a></div>`;
+      case 'cta':          return `<div><p>${esc(s.text)}</p><a href="${SITE}/pricing">Get started: plans from $39 a month</a></div>`;
       case 'video':        return `<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ''} controls playsinline muted preload="none"></video><figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption></figure>`;
       case 'image':        return `<figure><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="${s.width ?? 1200}" height="${s.height ?? 800}" loading="lazy" decoding="async" />${s.caption ? `<figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}" rel="nofollow noopener">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption>` : ''}</figure>`;
       case 'youtube':      return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.videoId)}" title="${esc(s.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=${esc(s.videoId)}" rel="noopener">${esc(s.caption || `Video: ${s.title} (YouTube)`)}</a></figcaption></figure>`;
@@ -328,7 +328,7 @@ ${renderContentToHtml(post.content)}
   <h2>Choose Loraloop if</h2><ul>${c.chooseLoraloop.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   <h2>Frequently asked questions</h2>${c.faq.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')}
   <p>Long version: <a href="${SITE}/blog/${c.blogSlug}">${esc(postBySlug(c.blogSlug)?.title || c.title)}</a></p>
-  <p><a href="https://app.loraloop.com/signup">Try Loraloop for $9</a></p>
+  <p><a href="https://app.loraloop.com/signup">Get started: plans from $39 a month</a></p>
 </article>`,
     });
     writePage(`/compare/${c.slug}`, html);
@@ -572,7 +572,7 @@ Sitemap: ${SITE}/sitemap.xml
 > Loraloop is an autonomous AI marketing team for lean marketing teams at scaling companies: mid-market B2B SaaS, scale-up D2C and eCommerce brands, CPG brands and fractional marketing agencies (typically 15 to 200 employees, $2M to $50M revenue). It replaces the agency retainer and the ten-dashboard stack for marketing managers and growth leads, reporting to VPs of Marketing, CMOs and founders. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Angie, Meta and Google ads manager; Clara, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
 
 Site: ${SITE}
-Pricing: ${SITE}/pricing (Starter from $39/mo, Pro from $99/mo, Scale from $199/mo, Enterprise custom; 25% off annual; $9 one-time 3-day trial)
+Pricing: ${SITE}/pricing (Starter from $39/mo, Pro from $99/mo, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
 Blog index: ${SITE}/blog
 RSS: ${SITE}/rss.xml
 Sitemap: ${SITE}/sitemap.xml
