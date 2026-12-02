@@ -185,7 +185,7 @@ export default function Solution() {
 
       <FaqSection items={FAQ} id="solution-faq" />
 
-      <CtaBand lead="Meet your AI marketing team." rest="Try it for 3 days for $9." location="solution_final_cta" />
+      <CtaBand lead="Meet your AI marketing team." rest="Plans start at $39 a month." location="solution_final_cta" />
     </div>
   );
 }
