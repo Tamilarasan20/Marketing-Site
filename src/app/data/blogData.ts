@@ -14,7 +14,13 @@ export type ContentSection =
   | { type: 'image'; src: string; alt: string; caption?: string; captionLink?: string; width?: number; height?: number }
   /** Embedded YouTube video (privacy-enhanced youtube-nocookie.com player). */
   | { type: 'youtube'; videoId: string; title: string; caption?: string }
-  | { type: 'table'; headers: string[]; rows: string[][] };
+  | { type: 'table'; headers: string[]; rows: string[][] }
+  /** Key numbers as cards; rendered as a <dl> so search engines and AI answers can read every value. */
+  | { type: 'stats'; stats: { value: string; label: string }[] }
+  /** Yes/no comparison: first cell is the row label; 'yes' and 'no' cells render as a check or cross with the word, any other text as-is. */
+  | { type: 'checklist'; headers: string[]; rows: string[][] }
+  /** Horizontal bars with the printed value beside each one; the static HTML is a plain table. */
+  | { type: 'bars'; title: string; bars: { label: string; value: number; display: string; highlight?: boolean }[]; note?: string };
 
 export interface BlogPost {
   id: number;
@@ -35,6 +41,10 @@ export interface BlogPost {
   relatedSlugs?: string[];
   /** Free tools (slugs from toolsData.ts) that pair with this post. */
   relatedTools?: string[];
+  /** Adds Loraloop SoftwareApplication JSON-LD with plan prices (compare and pricing posts). */
+  softwareOffers?: boolean;
+  /** Adds ItemList JSON-LD for a list post, in this order (tool or option names). */
+  itemList?: string[];
 }
 
 export const blogPosts: BlogPost[] = [

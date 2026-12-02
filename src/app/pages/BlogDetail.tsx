@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router";
-import { ChevronRight, Link as LinkIcon, Clock, Check } from "lucide-react";
+import { ChevronRight, Link as LinkIcon, Clock, Check, X } from "lucide-react";
 import imgCallToActionSection from "../../imports/BlogL2-1/226049655f3871f3dac264b316138eae1882ff2f.png";
 import imgFeatureImageSmall from "../../imports/BlogL2-1/18110a4df5acac34f23ec4990a55463713d90bef.png";
 import imgLogos from "../../imports/BlogL2-1/808cf4a87ce2d856a11af393004688f1a9052950.png";
@@ -269,6 +269,73 @@ function renderSection(section: ContentSection, index: number) {
           </table>
         </div>
       );
+    case "stats":
+      return (
+        <dl key={index} className="my-2 grid grid-cols-2 md:grid-cols-3 gap-3">
+          {section.stats.map((s, i) => (
+            <div key={i} className={`flex flex-col-reverse rounded-2xl border p-4 ${i === 0 ? "border-[#1877f2] bg-[#eff6ff]" : "border-[#e2e8f0] bg-[#f8fafc]"}`}>
+              <dt className="mt-1 font-['General_Sans',sans-serif] font-medium text-[#374151] text-sm leading-[1.5]">{s.label}</dt>
+              <dd className="font-['Satoshi',sans-serif] font-bold text-[#1877f2] text-2xl leading-tight">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case "checklist":
+      return (
+        <div key={index} className="my-2 overflow-x-auto rounded-2xl border border-[#e2e8f0]">
+          <table className="w-full min-w-[480px] border-collapse text-left font-['General_Sans',sans-serif]">
+            <thead className="bg-[#f8fafc]">
+              <tr>
+                {section.headers.map((h, i) => (
+                  <th key={i} className={`px-4 py-3 font-['Satoshi',sans-serif] font-bold text-sm border-b border-[#e2e8f0] align-top ${i === 1 ? "text-[#1877f2]" : "text-[#0f172a]"}`}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.rows.map((row, r) => (
+                <tr key={r} className="border-b border-[#f1f5f9] last:border-b-0">
+                  {row.map((cell, c) => {
+                    const v = cell.toLowerCase();
+                    return (
+                      <td key={c} className={`px-4 py-3 text-[15px] leading-[1.6] align-top ${c === 0 ? "font-medium text-[#0f172a]" : "text-[#374151]"} ${c === 1 ? "bg-[#f5f9ff]" : ""}`}>
+                        {c > 0 && v === "yes" ? (
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#059669]"><Check className="w-4 h-4" aria-hidden="true" />Yes</span>
+                        ) : c > 0 && v === "no" ? (
+                          <span className="inline-flex items-center gap-1.5 font-medium text-[#94a3b8]"><X className="w-4 h-4" aria-hidden="true" />No</span>
+                        ) : (
+                          cell
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case "bars": {
+      const max = Math.max(...section.bars.map((b) => b.value), 1);
+      return (
+        <figure key={index} className="my-2 rounded-2xl border border-[#e2e8f0] p-5">
+          <figcaption className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-base mb-4">{section.title}</figcaption>
+          <div className="flex flex-col gap-3">
+            {section.bars.map((b, i) => (
+              <div key={i}>
+                <div className="flex items-baseline justify-between gap-3 mb-1 font-['General_Sans',sans-serif] text-sm">
+                  <span className={b.highlight ? "font-semibold text-[#0f172a]" : "font-medium text-[#374151]"}>{b.label}</span>
+                  <span className={b.highlight ? "font-bold text-[#1877f2]" : "font-medium text-[#64748b]"}>{b.display}</span>
+                </div>
+                <div className="h-2.5 rounded-full bg-[#f1f5f9]">
+                  <div className={`h-2.5 rounded-full ${b.highlight ? "bg-[#1877f2]" : "bg-[#cbd5e1]"}`} style={{ width: `${Math.max(4, (b.value / max) * 100)}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+          {section.note && <p className="mt-4 font-['General_Sans',sans-serif] text-[#64748b] text-xs leading-[1.6]">{section.note}</p>}
+        </figure>
+      );
+    }
     default:
       return null;
   }

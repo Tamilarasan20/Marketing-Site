@@ -75,9 +75,35 @@ function renderContentToHtml(content) {
       case 'image':        return `<figure><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="${s.width ?? 1200}" height="${s.height ?? 800}" loading="lazy" decoding="async" />${s.caption ? `<figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}" rel="nofollow noopener">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption>` : ''}</figure>`;
       case 'youtube':      return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.videoId)}" title="${esc(s.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=${esc(s.videoId)}" rel="noopener">${esc(s.caption || `Video: ${s.title} (YouTube)`)}</a></figcaption></figure>`;
       case 'table':        return `<table><thead><tr>${s.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      case 'stats':        return `<dl>${s.stats.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>`;
+      case 'checklist':    return `<table><thead><tr>${s.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((c, i) => `<td>${esc(i > 0 && /^(yes|no)$/i.test(c) ? c[0].toUpperCase() + c.slice(1).toLowerCase() : c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      case 'bars':         return `<table><caption>${esc(s.title)}</caption><tbody>${s.bars.map(b => `<tr><th scope="row">${esc(b.label)}</th><td>${esc(b.display)}</td></tr>`).join('')}</tbody></table>${s.note ? `<p>${esc(s.note)}</p>` : ''}`;
       default:             return '';
     }
   }).join('\n');
+}
+
+/** Loraloop SoftwareApplication with plan prices, for posts that set `softwareOffers` (compare and pricing posts). */
+function softwareOffersSchema() {
+  return {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+    description: 'An autonomous AI marketing team: AI agents plan, write and publish social posts and SEO articles from $39 a month, with email and ads on Pro. Approval by default, Autopilot per channel.',
+    offers: [
+      { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD', description: '200 credits a month, 19 social platforms, unlimited scheduled posts, SEO articles, 3 brands' },
+      { '@type': 'Offer', name: 'Pro', price: '99', priceCurrency: 'USD', description: '700 credits a month, adds paid ads and email, 5 brands, 2 seats' },
+      { '@type': 'Offer', name: 'Scale', price: '199', priceCurrency: 'USD', description: '2,000 credits a month, unlimited brands, 5 seats, client reports' },
+    ],
+  };
+}
+
+/** ItemList for list posts that set `itemList`, in the post's order. */
+function itemListSchema(post) {
+  if (!post.itemList?.length) return null;
+  return {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: post.title,
+    itemListElement: post.itemList.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
+  };
 }
 
 function faqSchema(content) {
@@ -246,7 +272,7 @@ for (const post of blogPosts) {
     ogImageHeight: hero ? String(hero.height) : OG_IMAGE_HEIGHT,
     ogImageAlt: hero ? hero.alt : undefined,
     extraHead: `<script type="application/ld+json">${JSON.stringify(articleSchema(post))}</script>
-  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema(post))}</script>${faq ? `\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>` : ''}${videos.map(v => `\n  <script type="application/ld+json">${JSON.stringify(v)}</script>`).join('')}
+  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema(post))}</script>${faq ? `\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>` : ''}${videos.map(v => `\n  <script type="application/ld+json">${JSON.stringify(v)}</script>`).join('')}${post.softwareOffers ? `\n  <script type="application/ld+json">${JSON.stringify(softwareOffersSchema())}</script>` : ''}${itemListSchema(post) ? `\n  <script type="application/ld+json">${JSON.stringify(itemListSchema(post))}</script>` : ''}
   <meta property="article:published_time" content="${isoDate}" />
   <meta property="article:modified_time" content="${modifiedDate}" />
   <meta property="article:author" content="${esc(author.name)}" />
