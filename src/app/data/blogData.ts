@@ -657,7 +657,9 @@ export const blogPosts: BlogPost[] = [
     description: "Loraloop vs Postiz compared: features, pricing, use cases, and who each tool is best for. Postiz is a powerful open-source social scheduler. Loraloop is an AI marketing operating system for founders.",
     category: "Product",
     date: "May 24, 2026",
+    updated: "December 2, 2026",
     imageIndex: 2,
+    relatedSlugs: ['best-postiz-alternatives', 'postiz-pricing-vs-loraloop', 'postiz-vs-loraloop-for-agencies', 'postiz-agent-mcp-vs-loraloop-ai-agents'],
     tableOfContents: [
       "Loraloop vs Postiz: Quick Answer",
       "What Is Postiz?",
@@ -674,7 +676,7 @@ export const blogPosts: BlogPost[] = [
       { type: 'callout', text: 'Quick answer: Postiz is the best choice for teams that need open-source social media scheduling with AI post generation. Loraloop is the best choice for founders who need a full AI marketing operating system — strategy, content, SEO, GEO, approvals, and insights in one place.' },
 
       { type: 'heading', text: 'What Is Postiz?' },
-      { type: 'paragraph', text: 'Postiz is an open-source AI-powered social media scheduling platform that supports more than 20 social channels. It provides a visual content calendar, AI-assisted post generation, team collaboration tools, scheduling automation, and publishing analytics. Because it is open-source, technical teams can self-host the platform on their own infrastructure and customize it to their specific needs.' },
+      { type: 'paragraph', text: 'Postiz is an open-source AI-powered social media scheduling platform that supports more than 30 social channels (as of December 2026). It provides a visual content calendar, AI-assisted post generation, team collaboration tools, scheduling automation, and publishing analytics. Because it is open-source, technical teams can self-host the platform on their own infrastructure and customize it to their specific needs.' },
       { type: 'paragraph', text: 'Postiz is well-regarded for its multi-channel reach, its open-source flexibility, and its active development community. It is a strong product for what it is designed to do: help teams plan, generate, and schedule social media content across many platforms from a single interface.' },
       { type: 'list', items: [
         'Supports 20+ social media channels',
@@ -1877,6 +1879,7 @@ export const blogPosts: BlogPost[] = [
     category: "Business",
     date: "May 24, 2026",
     imageIndex: 1,
+    relatedSlugs: ['open-source-social-media-scheduler-vs-ai-marketing-team', 'best-postiz-alternatives', 'loraloop-vs-postiz', 'postiz-agent-mcp-vs-loraloop-ai-agents'],
     tableOfContents: [
       "What Is a Social Media Scheduler?",
       "What Is an AI Marketing Agent?",

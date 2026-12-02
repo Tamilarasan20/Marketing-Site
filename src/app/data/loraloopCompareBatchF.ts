@@ -15,10 +15,10 @@ export const loraloopCompareBatchF: BlogPost[] = [
   // "postiz alternative"
   {
     id: 222,
-    slug: 'postiz-alternative-ai-marketing-team',
-    title: 'Postiz Alternative for Brands That Want AI to Plan and Write, Not Just Schedule',
-    seoTitle: 'Postiz Alternative for AI Planning and Writing (December 2026)',
-    description: "Looking for a Postiz alternative? Postiz publishes to 30+ networks and lets your own AI agent schedule posts. Loraloop is an AI marketing team that plans, writes and runs social, SEO, email and ads, with your approval.",
+    slug: 'best-postiz-alternatives',
+    title: 'Best Postiz Alternatives in 2026: Self-Hosted Schedulers, Managed Tools and AI Marketing Teams',
+    seoTitle: 'Best Postiz Alternatives (December 2026): 10 Options by Use Case',
+    description: "The best Postiz alternatives in December 2026, grouped by what you need: self-hosted (Mixpost, TryPost), managed schedulers (Buffer, OneUp, Post Bridge), posting APIs (Upload-Post, Ayrshare) and AI marketing teams (Loraloop, StoryChief, Simplified).",
     category: 'Product',
     date: publishDate,
     imageIndex: 222,
@@ -26,16 +26,19 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'The Short Answer',
       'What Postiz Does Well',
       'Why Some Brands Look for a Postiz Alternative',
+      'Best Postiz Alternatives by What You Need',
+      'Postiz Alternatives Compared',
       'Loraloop vs Postiz at a Glance',
       'What Planning and Writing Look Like in Loraloop',
       'Where Postiz Is the Better Fit',
       'How to Decide in One Week',
       'Pricing in Brief',
+      'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
-      { type: 'paragraph', text: "Postiz is one of the best social media schedulers you can buy or self-host in 2026. It is open source, it publishes to more than 30 networks, and it lets an AI agent such as Claude or ChatGPT schedule posts for you. So why would anyone look for a Postiz alternative? Usually because the hard part of their marketing is not pressing publish. It is deciding what to say, writing it in the brand's voice, and keeping social, search, email and ads pointed at the same goal every week. This guide explains what Postiz does well, where it stops, and when an AI marketing team like Loraloop is the better fit. All Postiz details are as of December 2026, taken from Postiz's own site, docs and GitHub page." },
-      { type: 'callout', text: "Quick answer: Choose Postiz if you already know what to post and want a fast, affordable, open-source way to publish it across many networks, including Reddit, Discord, Telegram, Bluesky and Mastodon. Choose Loraloop if you want AI to do the planning and writing: Lora leads social and the overall plan, Sophie writes SEO articles, Clara writes emails and Angie runs paid ads, all from one brand knowledge base. Nothing publishes in Loraloop until you approve it. Postiz plans start at $29 a month; Loraloop plans start at $39 a month." },
+      { type: 'paragraph', text: "Postiz is one of the best social media schedulers you can buy or self-host in 2026. It is open source, it publishes to more than 30 networks, and it lets an AI agent such as Claude or ChatGPT schedule posts for you. So why would anyone look for a Postiz alternative? There are three common reasons: they want a different way to self-host, they want a simpler managed tool or a posting API, or the hard part of their marketing is not pressing publish but deciding what to say and writing it. This guide lists the best Postiz alternatives for each of those needs, then looks closely at the third group, AI marketing teams such as Loraloop. All Postiz details are as of December 2026, taken from Postiz's own site, docs and GitHub page." },
+      { type: 'callout', text: "Quick answer: The best Postiz alternative depends on why you are switching. To keep self-hosting, look at Mixpost or TryPost. For a managed scheduler, look at Buffer, OneUp or Post Bridge. For a posting API, look at Upload-Post or Ayrshare. If you want AI to plan and write your marketing rather than only publish it, look at an AI marketing team such as Loraloop, where Lora leads social and the plan, Sophie writes SEO articles, Clara writes emails and Angie runs ads, and nothing publishes until you approve it. Postiz plans start at $29 a month; Loraloop plans start at $39 a month." },
 
       { type: 'heading', text: 'What Postiz Does Well' },
       { type: 'paragraph', text: "It is worth being clear about Postiz's strengths first, because they are real. Postiz started as an open-source social media scheduler and grew into what its founder, Nevo David, now describes as an agentic social media scheduling tool. In his X article from May 2026, he wrote that Postiz chose to serve technical and semi-technical users that older schedulers ignored, and to support far more channels than the usual ten or so. That focus shows in the product." },
@@ -59,6 +62,39 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'The team does not want to run its own agent. Bring-your-own-agent setups are powerful for developers. A busy founder or marketing manager often wants the agent, the prompts and the memory already built.',
       ]},
       { type: 'paragraph', text: "If none of these sound familiar, you probably do not need an alternative. If two or more do, the gap is planning and writing, not scheduling." },
+
+      { type: 'heading', text: 'Best Postiz Alternatives by What You Need' },
+      { type: 'paragraph', text: "The ten tools below are grouped by the job they do rather than ranked against each other, because a self-hosted scheduler and an AI marketing team are not competing for the same budget. Each entry says what the tool is known for in general terms, based on its own public pages as of December 2026. Prices change often, so check each vendor's current pricing page before you decide." },
+      { type: 'subheading', text: 'If you want to keep self-hosting' },
+      { type: 'paragraph', text: "1. Mixpost. A self-hosted, open-source social media management app you run on your own server. It covers scheduling, a calendar, analytics and team workflows, and it offers a free Lite edition alongside paid licenses. Best for: teams that want to self-host with a different setup from Postiz." },
+      { type: 'paragraph', text: "2. TryPost. An open-source scheduler released under AGPL-3.0, like Postiz, and built for AI agents as well as people, with publishing through MCP or a REST API. Best for: developers who want another agent-ready open-source option." },
+      { type: 'subheading', text: 'If you want a managed scheduler' },
+      { type: 'paragraph', text: "3. Buffer. One of the longest-running social media schedulers, known for a simple publishing calendar, AI writing help and analytics, with a free plan for small accounts. Best for: individuals and small teams who want an easy, familiar scheduler. Our Loraloop vs Buffer guide compares it in depth." },
+      { type: 'paragraph', text: "4. OneUp. A hosted scheduler with auto-posting across networks and an MCP integration so ChatGPT and other assistants can schedule posts. Best for: people who want agent-driven posting without running a server." },
+      { type: 'paragraph', text: "5. Post Bridge. A lightweight hosted tool for posting the same content, especially short video, to many platforms at once. Best for: creators who mostly cross-post. See our Loraloop vs Post Bridge comparison." },
+      { type: 'subheading', text: 'If you want a posting API for your own product' },
+      { type: 'paragraph', text: "6. Upload-Post. A hosted posting service with an API and MCP support, so your own code or agent can publish without you maintaining platform connections. Best for: developers who want Postiz-style publishing without self-hosting." },
+      { type: 'paragraph', text: "7. Ayrshare. A social media API that handles posting and analytics across networks for apps and platforms that publish on behalf of their users. Best for: software teams building social features into their own product." },
+      { type: 'subheading', text: 'If you want AI to plan and write, not just publish' },
+      { type: 'paragraph', text: "8. Loraloop. An AI marketing team rather than a scheduler. Lora plans and writes social for 19 channels, Sophie writes SEO and GEO articles, and on Pro and above Clara writes Klaviyo and Mailchimp email and Angie runs Google, Meta, TikTok and LinkedIn ads. Every agent uses one brand knowledge base, and nothing publishes or spends until you approve it. Best for: brands and agencies whose bottleneck is planning and writing across several channels. Paid plans from $39 a month." },
+      { type: 'paragraph', text: "9. StoryChief. A content marketing platform with an AI assistant that helps with content strategy, SEO, an AI-filled content calendar, blog articles and social copy. Best for: teams centered on blogging and content marketing." },
+      { type: 'paragraph', text: "10. Simplified. An all-in-one design and marketing app with an AI marketing agent that turns a brief into campaigns and content, then schedules it. Best for: small teams that want design tools and AI content in one place." },
+
+      { type: 'heading', text: 'Postiz Alternatives Compared' },
+      { type: 'table', headers: ['Tool', 'Type', 'Self-hosted', 'Plans and writes for you', 'Best for'], rows: [
+        ['Loraloop', 'AI marketing team', 'No', 'Yes: social, SEO, email and ads, with approval', 'Brands and agencies short on marketing time'],
+        ['Postiz', 'Agent-ready scheduler', 'Yes (AGPL-3.0) or cloud', 'AI copilot and agent help you write', 'Wide channel reach at low cost'],
+        ['Mixpost', 'Self-hosted scheduler', 'Yes', 'No', 'Self-hosting with a different setup'],
+        ['TryPost', 'Open-source agent scheduler', 'Yes (AGPL-3.0)', 'Through your own agent', 'Developers and AI agents'],
+        ['Buffer', 'Managed scheduler', 'No', 'AI writing help', 'Simple scheduling'],
+        ['OneUp', 'Managed scheduler', 'No', 'Through ChatGPT via MCP', 'Agent posting without a server'],
+        ['Post Bridge', 'Managed cross-poster', 'No', 'No', 'Creators cross-posting video'],
+        ['Upload-Post', 'Posting API', 'No', 'Through your own code or agent', 'Developers'],
+        ['Ayrshare', 'Social media API', 'No', 'No', 'Software products'],
+        ['StoryChief', 'Content marketing platform', 'No', 'AI strategy and drafts', 'Blog-led content teams'],
+        ['Simplified', 'Design and AI marketing app', 'No', 'AI agent turns briefs into content', 'Design plus AI content'],
+      ]},
+      { type: 'paragraph', text: "If your main reason for leaving Postiz is the planning and writing, the rest of this guide compares Postiz with Loraloop in detail." },
 
       { type: 'heading', text: 'Loraloop vs Postiz at a Glance' },
       { type: 'paragraph', text: "The table compares the two products on the jobs that matter for this decision. Postiz details are from its public pages as of December 2026; check postiz.com/pricing before you buy, because plans change." },
@@ -115,9 +151,23 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'paragraph', text: "As of December 2026, Postiz has four cloud plans: Standard at $29 a month (5 channels, one user), Team at $39 (10 channels), Pro at $49 (30 channels) and Ultimate at $99 (100 channels), with about 20% off on yearly billing and a 7-day trial. Self-hosting is free apart from your own server and AI costs." },
       { type: 'paragraph', text: "Loraloop has paid plans only, with no free plan and no trial. Starter is $39 a month with 200 credits, social and SEO, and 3 brand workspaces. Pro starts at $99 with 700 credits and adds paid ads, email, 5 workspaces and 2 seats. Scale starts at $199 for agencies and multi-brand teams, and Enterprise is custom. Annual billing is 25% off. A generated social post uses 1 credit (3 with an image) and an SEO or GEO article uses 5. For a full cost breakdown, read our Postiz pricing vs Loraloop guide, or see the plans on the Loraloop pricing page at loraloop.com/pricing." },
 
+      { type: 'heading', text: 'Sources and How We Checked' },
+      { type: 'paragraph', text: "Postiz facts were checked on December 2, 2026 against Postiz's own pages. Alternatives were chosen from the tools that Google's results and AI assistants most often suggest for this search, and are described from their own public pages in general terms. Loraloop facts come from the Loraloop pricing page." },
+      { type: 'list', items: [
+        'Postiz pricing: postiz.com/pricing',
+        'Postiz plans and limits: docs.postiz.com/cloud/plans',
+        'Postiz self-hosting: docs.postiz.com/installation/docker-compose',
+        'Postiz source code and license: github.com/gitroomhq/postiz-app',
+        'Mixpost: mixpost.app',
+        'TryPost: github.com/trypostit/trypost',
+        'Loraloop plans: loraloop.com/pricing',
+      ]},
+
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
-        { q: 'What is the best Postiz alternative?', a: "It depends on why you are leaving. If you want a different scheduler, Buffer, Hootsuite and Post Bridge are the usual comparisons. If you want AI to plan and write your marketing rather than only publish it, Loraloop is built for that: Lora plans and writes social, Sophie writes SEO articles, Clara writes email and Angie runs ads, all with your approval." },
+        { q: 'What is the best Postiz alternative?', a: "It depends on why you are leaving. To keep self-hosting, Mixpost and TryPost are the closest open-source options. For a managed scheduler, Buffer, OneUp and Post Bridge are common picks. For a posting API, Upload-Post and Ayrshare. If you want AI to plan and write your marketing rather than only publish it, Loraloop is built for that: Lora plans and writes social, Sophie writes SEO articles, Clara writes email and Angie runs ads, all with your approval." },
+        { q: 'What is the best free or open-source Postiz alternative?', a: "Mixpost and TryPost are the open-source alternatives most often compared with Postiz. Mixpost has a free Lite edition you host yourself, and TryPost is released under the same AGPL-3.0 license as Postiz. Both still need your own server and setup." },
+        { q: 'Is Postiz free?', a: "The open-source version is free to self-host. Postiz Cloud is paid, from $29 a month, with a 7-day trial and no permanent free cloud plan, as of December 2026." },
         { q: 'Does Postiz have AI?', a: "Yes. As of December 2026 Postiz includes an AI copilot for writing posts, AI image and video generation on most plans, a Smart Agent that can schedule and generate content, and a hosted MCP server so Claude, ChatGPT and Cursor can schedule posts. What it does not include is a marketing plan built from your business data, SEO writing, email or ads." },
         { q: 'Is Loraloop open source like Postiz?', a: "No. Loraloop is a cloud product and cannot be self-hosted. If owning and hosting the code is a requirement, Postiz is the better fit." },
         { q: 'Can I use Postiz and Loraloop together?', a: "Yes. Some teams let Loraloop plan and write social, SEO, email and ads, and keep Postiz for community channels Loraloop does not cover, such as Discord, Telegram or Reddit." },
@@ -148,6 +198,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'Total Cost in Three Real Scenarios',
       'How Loraloop Credits Work',
       'Where Postiz Is the Better Value',
+      'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
@@ -156,13 +207,13 @@ export const loraloopCompareBatchF: BlogPost[] = [
 
       { type: 'heading', text: 'Postiz Pricing as of December 2026' },
       { type: 'paragraph', text: "These figures are from postiz.com/pricing on December 2, 2026. Every Postiz plan includes unlimited posts, cross-posting, customer groups, RSS auto-posting, repeated posts, analytics, the public API, webhooks, and MCP and agent access. Plans differ by channel count, team members and AI media allowances." },
-      { type: 'table', headers: ['Postiz plan', 'Monthly', 'Yearly (per month)', 'Channels', 'Team members', 'AI images a month', 'AI videos a month'], rows: [
-        ['Standard', '$29', '$23', '5', 'One user', 'Not included', '3'],
-        ['Team', '$39', '$31', '10', 'Unlimited', '100', '10'],
-        ['Pro', '$49', '$39', '30', 'Unlimited', '300', '30'],
-        ['Ultimate', '$99', '$79', '100', 'Unlimited', '500', '60'],
+      { type: 'table', headers: ['Postiz plan', 'Monthly', 'Yearly', 'Channels', 'Team members', 'AI images a month', 'AI videos a month'], rows: [
+        ['Standard', '$29', '$278 (about $23 a month)', '5', 'One user', 'Not included', '3'],
+        ['Team', '$39', '$374 (about $31 a month)', '10', 'Unlimited', '100', '10'],
+        ['Pro', '$49', '$470 (about $39 a month)', '30', 'Unlimited', '300', '30'],
+        ['Ultimate', '$99', '$950 (about $79 a month)', '100', 'Unlimited', '500', '60'],
       ]},
-      { type: 'paragraph', text: "Postiz offers a 7-day trial on every cloud plan. Its pricing page also lists monthly minutes of AI video clipping (turning a long YouTube video into short clips), from 60 minutes on Standard to 600 on Ultimate. The self-hosted version is free under the AGPL-3.0 license; you pay for your own server and AI provider." },
+      { type: 'paragraph', text: "Yearly totals are from the Postiz plans and limits page in its docs. Postiz offers a 7-day trial on every cloud plan, and there is no permanent free cloud plan. Its pricing page also lists monthly minutes of AI video clipping (turning a long YouTube video into short clips), from 60 minutes on Standard to 600 on Ultimate. The self-hosted version is free under the AGPL-3.0 license; you pay for your own server and AI provider." },
 
       { type: 'heading', text: 'Loraloop Pricing as of December 2026' },
       { type: 'paragraph', text: "Loraloop sells paid plans only. There is no free plan and no trial, there are no contracts, and you can cancel anytime. Annual billing is 25% off." },
@@ -249,9 +300,21 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ]},
       { type: 'paragraph', text: "Loraloop is the better value when the expensive part of your marketing is the thinking and writing, and when you want social, SEO, email and ads handled in one place with approval on every step." },
 
+      { type: 'heading', text: 'Sources and How We Checked' },
+      { type: 'paragraph', text: "All prices were checked on December 2, 2026. Postiz changes plans from time to time, so confirm on its pricing page before you buy." },
+      { type: 'list', items: [
+        'Postiz pricing: postiz.com/pricing',
+        'Postiz plans and limits, including yearly totals: docs.postiz.com/cloud/plans',
+        'Postiz self-hosting requirements: docs.postiz.com/installation/docker-compose',
+        'Postiz providers and developer apps: docs.postiz.com/self-host/providers/overview',
+        'Loraloop plans and credit costs: loraloop.com/pricing',
+      ]},
+
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
-        { q: 'How much does Postiz cost?', a: "As of December 2026, Postiz cloud plans are Standard at $29 a month, Team at $39, Pro at $49 and Ultimate at $99, or $23, $31, $39 and $79 a month on yearly billing. All plans include unlimited posts and a 7-day trial. The self-hosted version is free under the AGPL-3.0 license, plus your own server and AI costs." },
+        { q: 'How much does Postiz cost?', a: "As of December 2026, Postiz cloud plans are Standard at $29 a month, Team at $39, Pro at $49 and Ultimate at $99. Paid yearly, they cost $278, $374, $470 and $950 a year, or about $23, $31, $39 and $79 a month. All plans include unlimited posts and a 7-day trial. The self-hosted version is free under the AGPL-3.0 license, plus your own server and AI costs." },
+        { q: 'Is Postiz free or paid?', a: "Both. The open-source edition is free to self-host on your own server. Postiz Cloud is paid, from $29 a month, and has no permanent free plan, only a 7-day trial." },
+        { q: 'Is Postiz any good?', a: "Yes, for publishing. It is one of the most popular open-source schedulers, with more than 40,000 GitHub stars, 30+ networks, unlimited posts on every plan and agent access through MCP. It is not built to plan your marketing or to handle SEO, email or ads, which is where an AI marketing team such as Loraloop fits." },
         { q: 'How much does Loraloop cost?', a: "Loraloop has paid plans only: Starter at $39 a month (200 credits), Pro from $99 (700 credits), Scale from $199 (2,000 credits) and custom Enterprise plans. Annual billing is 25% off. There is no free plan or trial, and you can cancel anytime." },
         { q: 'Is Postiz free?', a: "The open-source version is free to self-host. You still pay for a server, any AI provider keys, and the time to set up developer apps and keep it updated. The hosted cloud version is paid, with a 7-day trial." },
         { q: 'Why is Loraloop more expensive than Postiz?', a: "Because it does more of the work. Postiz charges for publishing capacity. Loraloop charges for planning and writing across social, SEO, email and ads, which most teams would otherwise pay a freelancer, agency or staff member to do." },
@@ -281,6 +344,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'A Month of Client Work in Each Tool',
       'Cost per Client',
       'Where Postiz Is the Better Fit for Agencies',
+      'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
@@ -378,6 +442,15 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ]},
       { type: 'paragraph', text: "Loraloop is the better fit for agencies that want to sell more services per client, keep each brand's voice consistent without a writer per account, and send clients regular reports without building them by hand. For more on running an agency with AI, read our guide on AI marketing tools for agencies, and see the Scale plan on the Loraloop pricing page at loraloop.com/pricing." },
 
+      { type: 'heading', text: 'Sources and How We Checked' },
+      { type: 'paragraph', text: "Facts were checked on December 2, 2026. Where a feature was not listed on Postiz's public pages, we say so rather than guess." },
+      { type: 'list', items: [
+        'Postiz plans, channels and team members: postiz.com/pricing and docs.postiz.com/cloud/plans',
+        'Postiz customer groups, roles and analytics: postiz.com',
+        'Postiz public API: docs.postiz.com/public-api/introduction',
+        'Loraloop Scale plan and seats: loraloop.com/pricing',
+      ]},
+
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
         { q: 'Is Postiz good for agencies?', a: "Yes, for social publishing. As of December 2026 Postiz has customer groups on every plan, unlimited team members from the Team plan up, 30+ networks and up to 100 channels on Ultimate for $99 a month. It does not write SEO articles, run email or manage ads, so agencies that sell those services need other tools." },
@@ -405,11 +478,13 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'The Short Answer',
       'Two Different Kinds of Software',
       'What Open Source Gives You',
+      'Other Open-Source Social Media Schedulers',
       'What Self-Hosting Postiz Takes',
       'What an AI Marketing Team Gives You',
       'Ownership vs Outcomes at a Glance',
       'Which One Fits Your Situation',
       'Using Both',
+      'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
@@ -430,6 +505,14 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Extensibility: you can build on it, and the community adds providers and fixes.',
       ]},
       { type: 'paragraph', text: "One license detail matters if you plan to change the code. AGPL-3.0 generally requires that if you modify the software and let others use it over a network, you make your modified source available to them. If you only run it for your own company unchanged, this rarely matters. If you plan to resell a modified version, read the license or ask a lawyer first." },
+
+      { type: 'heading', text: 'Other Open-Source Social Media Schedulers' },
+      { type: 'paragraph', text: "Postiz is the best-known open-source scheduler, but not the only one. When people search for the best open-source social media scheduler, two other names come up most often in Google's results and AI answers as of December 2026." },
+      { type: 'list', items: [
+        'Mixpost: self-hosted social media management with scheduling, a calendar, analytics and team workflows. It has a free Lite edition and paid licenses.',
+        'TryPost: an AGPL-3.0 scheduler built for AI agents as well as people, with publishing through MCP or a REST API.',
+      ]},
+      { type: 'paragraph', text: "All three share the same trade-off: you get control and no license fee, and you take on the server, the developer apps and the upkeep. For more options, including managed tools and AI marketing teams, see our guide to the best Postiz alternatives." },
 
       { type: 'heading', text: 'What Self-Hosting Postiz Takes' },
       { type: 'paragraph', text: "Self-hosting is free in dollars and paid in skills and time. Based on the Postiz docs as of December 2026, here is what you take on." },
@@ -489,8 +572,21 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'heading', text: 'Using Both' },
       { type: 'paragraph', text: "The two models can work together. A common setup is Loraloop for the plan, the writing, SEO, email and ads on the main channels, and a self-hosted Postiz for community channels such as Discord, Telegram or Reddit that Loraloop does not publish to. You keep the control you want where it matters and hand off the work where it does not. For a feature-by-feature head-to-head, read our Loraloop vs Postiz comparison, and for the full plan list see loraloop.com/pricing." },
 
+      { type: 'heading', text: 'Sources and How We Checked' },
+      { type: 'paragraph', text: "Facts were checked on December 2, 2026 against each project's own pages." },
+      { type: 'list', items: [
+        'Postiz source code and AGPL-3.0 license: github.com/gitroomhq/postiz-app',
+        'Postiz self-hosting with Docker Compose: docs.postiz.com/installation/docker-compose',
+        'Postiz providers and developer apps: docs.postiz.com/self-host/providers/overview',
+        'Mixpost: mixpost.app',
+        'TryPost: github.com/trypostit/trypost',
+        'Loraloop plans: loraloop.com/pricing',
+      ]},
+
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
+        { q: 'Is there a free social media scheduler?', a: "Yes. Open-source schedulers such as Postiz, Mixpost (Lite edition) and TryPost are free to self-host, though you pay for your own server and spend time on setup. Some hosted schedulers, such as Buffer, also have free plans for small accounts. Loraloop is not a free scheduler: it is a paid AI marketing team, from $39 a month." },
+        { q: 'What is the best open-source social media scheduler?', a: "Postiz is the most popular, with more than 40,000 GitHub stars and 30+ networks as of December 2026. Mixpost and TryPost are the main open-source alternatives. Pick by the networks you need and how comfortable you are running Docker and developer apps." },
         { q: 'Is Postiz really open source?', a: "Yes. As of December 2026 the Postiz code is public on GitHub under the AGPL-3.0 license, and you can self-host it with Docker Compose. The hosted cloud plans are paid." },
         { q: 'What do I need to self-host Postiz?', a: "According to the Postiz docs, a server (tested on Ubuntu 24.04 with 2 GB of RAM and 2 vCPUs), Postgres, Redis, file storage, environment settings, your own developer app for most social networks, and your own AI provider keys if you want AI features." },
         { q: 'Is self-hosting Postiz free?', a: "The software is free. You still pay for the server and any AI usage, and you spend time on setup, developer app reviews, upgrades and monitoring." },
@@ -521,6 +617,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       'Context, Memory and Data',
       'Guardrails and Approval',
       'Where the Postiz Agent Approach Is the Better Fit',
+      'Sources and How We Checked',
       'Frequently Asked Questions',
     ],
     content: [
@@ -583,8 +680,19 @@ export const loraloopCompareBatchF: BlogPost[] = [
       ]},
       { type: 'paragraph', text: "Loraloop's agents are the better fit when you want marketing judgment built in: a plan grounded in your data, one voice across social, search, email and ads, and approval on every step. See the plans at loraloop.com/pricing, or compare the two products feature by feature in our Loraloop vs Postiz guide." },
 
+      { type: 'heading', text: 'Sources and How We Checked' },
+      { type: 'paragraph', text: "Postiz features were checked on December 2, 2026. Nevo David's statements are paraphrased from his public posts and interviews, with platform and date." },
+      { type: 'list', items: [
+        'Postiz MCP server, Smart Agent and CLI: postiz.com',
+        'Postiz agent access on every plan: postiz.com/pricing',
+        'Postiz public API and Node SDK: docs.postiz.com/public-api/introduction',
+        'Postiz CLI: docs.postiz.com/cli/introduction',
+        'Loraloop agents and plans: loraloop.com/pricing',
+      ]},
+
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
+        { q: 'Does Postiz have an API?', a: "Yes. As of December 2026 Postiz has a public REST API with API-key or OAuth access, a Node SDK, webhooks and an n8n node, included on every plan. The self-hosted version has the API too." },
         { q: 'Does Postiz have an MCP server?', a: "Yes. As of December 2026 Postiz has a hosted MCP server with OAuth sign-in that works with Claude, Claude Code, ChatGPT, Cursor and other MCP clients, and it is included on every plan." },
         { q: 'What is the Postiz Smart Agent?', a: "It is a chat agent inside Postiz that can generate content and schedule posts. It is listed on every Postiz plan as of December 2026." },
         { q: 'Can I use Claude to post on social media?', a: "Yes. Tools such as Postiz expose MCP servers that let Claude schedule posts. Loraloop also connects to Claude and ChatGPT through MCP, and routes your request to agents that already know your brand and wait for your approval before publishing." },

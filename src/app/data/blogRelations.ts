@@ -80,9 +80,9 @@ export const blogRelations: Record<string, PostRelations> = {
   'how-to-use-ai-to-manage-meta-ads-step-by-step': { related: ['ai-media-buyer-vs-human-media-buyer', 'best-ai-tools-for-meta-ads-2026', 'meta-ads-creative-testing-framework-2026', 'human-in-the-loop-marketing-approval-workflow'], tools: [TESTS, ROAS] },
 
   // ── Postiz comparison cluster (batch F, ids 222-226) ───────────────────────
-  'postiz-alternative-ai-marketing-team': { related: ['loraloop-vs-postiz', 'postiz-pricing-vs-loraloop', 'postiz-agent-mcp-vs-loraloop-ai-agents', 'ai-marketing-agent-vs-social-media-scheduler'], tools: ['social-calendar', 'brand-voice'] },
-  'postiz-pricing-vs-loraloop': { related: ['postiz-alternative-ai-marketing-team', 'postiz-vs-loraloop-for-agencies', 'loraloop-vs-postiz', 'ai-marketing-employee-vs-hiring-marketer-cost'], tools: ['social-calendar'] },
+  'best-postiz-alternatives': { related: ['loraloop-vs-postiz', 'postiz-pricing-vs-loraloop', 'postiz-agent-mcp-vs-loraloop-ai-agents', 'ai-marketing-agent-vs-social-media-scheduler'], tools: ['social-calendar', 'brand-voice'] },
+  'postiz-pricing-vs-loraloop': { related: ['best-postiz-alternatives', 'postiz-vs-loraloop-for-agencies', 'loraloop-vs-postiz', 'ai-marketing-employee-vs-hiring-marketer-cost'], tools: ['social-calendar'] },
   'postiz-vs-loraloop-for-agencies': { related: ['postiz-pricing-vs-loraloop', 'ai-marketing-tools-for-agencies-scale-delivery', 'meta-ads-client-reporting-agency-template', 'loraloop-vs-postiz'], tools: ['social-calendar', 'brand-voice'] },
-  'open-source-social-media-scheduler-vs-ai-marketing-team': { related: ['loraloop-vs-postiz', 'postiz-alternative-ai-marketing-team', 'ai-marketing-agent-vs-social-media-scheduler', 'loraloop-vs-buffer'], tools: ['social-calendar', 'instagram-caption'] },
-  'postiz-agent-mcp-vs-loraloop-ai-agents': { related: ['postiz-alternative-ai-marketing-team', 'human-in-the-loop-marketing-approval-workflow', 'open-source-social-media-scheduler-vs-ai-marketing-team', 'loraloop-vs-postiz'], tools: ['brand-voice', 'social-calendar'] },
+  'open-source-social-media-scheduler-vs-ai-marketing-team': { related: ['loraloop-vs-postiz', 'best-postiz-alternatives', 'ai-marketing-agent-vs-social-media-scheduler', 'loraloop-vs-buffer'], tools: ['social-calendar', 'instagram-caption'] },
+  'postiz-agent-mcp-vs-loraloop-ai-agents': { related: ['best-postiz-alternatives', 'human-in-the-loop-marketing-approval-workflow', 'open-source-social-media-scheduler-vs-ai-marketing-team', 'loraloop-vs-postiz'], tools: ['brand-voice', 'social-calendar'] },
 };
