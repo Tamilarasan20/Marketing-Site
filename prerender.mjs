@@ -405,6 +405,7 @@ for (const a of authors) {
 // These pages are plain JSX with no data file, so render the real components to static
 // markup. Without this they served the empty SPA shell, and checkers that don't run
 // JavaScript (the OpenAI plugin portal, some crawlers) found no privacy policy or terms.
+const fullBodies = {};
 {
   const entry = join(__dirname, '_legal_entry_tmp.tsx');
   const out = join(__dirname, '_legal_tmp.mjs');
@@ -430,15 +431,13 @@ export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(D
       loader: { '.png': 'empty', '.jpg': 'empty', '.jpeg': 'empty', '.webp': 'empty', '.svg': 'empty', '.css': 'empty' },
     });
     const { pages } = await import(out + '?t=' + Date.now());
-    const legal = [
-      { path: '/privacy-policy', title: 'Privacy Policy', description: 'How Loraloop collects, uses, shares and protects personal data, how long it is kept, and the choices and rights you have.', html: pages.privacy },
-      { path: '/terms', title: 'Terms of Service', description: 'The terms that govern your use of Loraloop, its AI marketing agents and connected integrations.', html: pages.terms },
-      { path: '/data-deletion', title: 'Data Deletion', description: 'How to delete your Loraloop account and the data connected to it.', html: pages.deletion },
-      { path: '/contact', title: 'Contact Us and Support', description: 'Contact the Loraloop team for support, sales or partnership questions.', html: pages.contact },
-    ];
-    for (const p of legal) {
-      writePage(p.path, buildPage({ path: p.path, title: p.title, description: p.description, bodyHtml: `<main>${p.html}</main>` }));
-    }
+    // Title, description and schema still come from pageMeta (section 4b); only the body changes.
+    Object.assign(fullBodies, {
+      '/privacy-policy': pages.privacy,
+      '/terms': pages.terms,
+      '/data-deletion': pages.deletion,
+      '/contact': pages.contact,
+    });
   } finally {
     for (const f of [entry, out]) { try { unlinkSync(f); } catch (_) {} }
   }
@@ -477,9 +476,12 @@ for (const m of pageMeta) {
     title: m.title,
     fullTitle: m.fullTitle,
     description: m.description,
-    hideUntilMount: true,
+    // Legal pages show their full text at once (readable without JavaScript); designed pages stay hidden until React mounts.
+    hideUntilMount: !fullBodies[m.path],
     extraHead: schemas.map(ldTag).join('\n  '),
-    bodyHtml: `<main><h1>${esc(m.h1)}</h1><p>${esc(m.summary)}</p>${linkList(m.links)}${faqHtml(m.faq)}</main>`,
+    bodyHtml: fullBodies[m.path]
+      ? `<main>${fullBodies[m.path]}</main>`
+      : `<main><h1>${esc(m.h1)}</h1><p>${esc(m.summary)}</p>${linkList(m.links)}${faqHtml(m.faq)}</main>`,
   }));
 }
 
