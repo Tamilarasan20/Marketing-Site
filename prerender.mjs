@@ -401,6 +401,49 @@ for (const a of authors) {
   writePage(`/authors/${a.slug}`, html);
 }
 
+// ── 4e. Legal and contact pages (/privacy-policy, /terms, /data-deletion, /contact) ──
+// These pages are plain JSX with no data file, so render the real components to static
+// markup. Without this they served the empty SPA shell, and checkers that don't run
+// JavaScript (the OpenAI plugin portal, some crawlers) found no privacy policy or terms.
+{
+  const entry = join(__dirname, '_legal_entry_tmp.tsx');
+  const out = join(__dirname, '_legal_tmp.mjs');
+  writeFileSync(entry, `import { renderToStaticMarkup } from 'react-dom/server';
+import { createElement } from 'react';
+import PrivacyPolicy from './src/app/pages/PrivacyPolicy';
+import Terms from './src/app/pages/Terms';
+import DataDeletion from './src/app/pages/DataDeletion';
+import Contact from './src/app/pages/Contact';
+const r = (C) => renderToStaticMarkup(createElement(C));
+export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact) };
+`, 'utf8');
+  try {
+    await build({
+      entryPoints: [entry],
+      bundle: true,
+      format: 'esm',
+      platform: 'node',
+      jsx: 'automatic',
+      packages: 'external', // react / react-dom load from node_modules (react-dom/server can't be bundled to ESM)
+      outfile: out,
+      logLevel: 'silent',
+      loader: { '.png': 'empty', '.jpg': 'empty', '.jpeg': 'empty', '.webp': 'empty', '.svg': 'empty', '.css': 'empty' },
+    });
+    const { pages } = await import(out + '?t=' + Date.now());
+    const legal = [
+      { path: '/privacy-policy', title: 'Privacy Policy', description: 'How Loraloop collects, uses, shares and protects personal data, how long it is kept, and the choices and rights you have.', html: pages.privacy },
+      { path: '/terms', title: 'Terms of Service', description: 'The terms that govern your use of Loraloop, its AI marketing agents and connected integrations.', html: pages.terms },
+      { path: '/data-deletion', title: 'Data Deletion', description: 'How to delete your Loraloop account and the data connected to it.', html: pages.deletion },
+      { path: '/contact', title: 'Contact Us and Support', description: 'Contact the Loraloop team for support, sales or partnership questions.', html: pages.contact },
+    ];
+    for (const p of legal) {
+      writePage(p.path, buildPage({ path: p.path, title: p.title, description: p.description, bodyHtml: `<main>${p.html}</main>` }));
+    }
+  } finally {
+    for (const f of [entry, out]) { try { unlinkSync(f); } catch (_) {} }
+  }
+}
+
 // ── 4b. Main pages: home, pricing, buyer and agent pages ─────────────────────
 // Before this, every route below served the home page's generic <title>, description and
 // no canonical, H1 or schema. Each page now gets its own, from src/app/data/pageMeta.ts.
