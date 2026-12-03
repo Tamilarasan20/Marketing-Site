@@ -105,6 +105,17 @@ export default function ClaudeConnector() {
           </div>
 
           <div className="flex flex-col gap-4">
+            <p className={h2}>Always up-to-date data</p>
+            <div className={body}>
+              <ul className="list-disc pl-6 flex flex-col gap-1">
+                <li>Numbers come live from your connected ad, analytics and social accounts, not from stale exports.</li>
+                <li>Connect 3,000+ other apps (CRM, store, email, sheets and more) inside Loraloop, and Lora can pull their latest data into the same Claude chat.</li>
+                <li>Ask “refresh my ads report” or “what changed since yesterday?” any time to get the newest figures.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4">
             <p className={h2}>Pick a workspace</p>
             <div className={body}>
               <p>Each Loraloop workspace is one brand with its own connections, brand knowledge, posts and ads. If you have more than one, Claude asks which brand you mean and switches to it before doing any work.</p>
