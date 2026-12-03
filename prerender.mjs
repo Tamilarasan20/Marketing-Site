@@ -401,6 +401,48 @@ for (const a of authors) {
   writePage(`/authors/${a.slug}`, html);
 }
 
+// ── 4e. Legal and contact pages (/privacy-policy, /terms, /data-deletion, /contact) ──
+// These pages are plain JSX with no data file, so render the real components to static
+// markup. Without this they served the empty SPA shell, and checkers that don't run
+// JavaScript (the OpenAI plugin portal, some crawlers) found no privacy policy or terms.
+const fullBodies = {};
+{
+  const entry = join(__dirname, '_legal_entry_tmp.tsx');
+  const out = join(__dirname, '_legal_tmp.mjs');
+  writeFileSync(entry, `import { renderToStaticMarkup } from 'react-dom/server';
+import { createElement } from 'react';
+import PrivacyPolicy from './src/app/pages/PrivacyPolicy';
+import Terms from './src/app/pages/Terms';
+import DataDeletion from './src/app/pages/DataDeletion';
+import Contact from './src/app/pages/Contact';
+const r = (C) => renderToStaticMarkup(createElement(C));
+export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact) };
+`, 'utf8');
+  try {
+    await build({
+      entryPoints: [entry],
+      bundle: true,
+      format: 'esm',
+      platform: 'node',
+      jsx: 'automatic',
+      packages: 'external', // react / react-dom load from node_modules (react-dom/server can't be bundled to ESM)
+      outfile: out,
+      logLevel: 'silent',
+      loader: { '.png': 'empty', '.jpg': 'empty', '.jpeg': 'empty', '.webp': 'empty', '.svg': 'empty', '.css': 'empty' },
+    });
+    const { pages } = await import(out + '?t=' + Date.now());
+    // Title, description and schema still come from pageMeta (section 4b); only the body changes.
+    Object.assign(fullBodies, {
+      '/privacy-policy': pages.privacy,
+      '/terms': pages.terms,
+      '/data-deletion': pages.deletion,
+      '/contact': pages.contact,
+    });
+  } finally {
+    for (const f of [entry, out]) { try { unlinkSync(f); } catch (_) {} }
+  }
+}
+
 // ── 4b. Main pages: home, pricing, buyer and agent pages ─────────────────────
 // Before this, every route below served the home page's generic <title>, description and
 // no canonical, H1 or schema. Each page now gets its own, from src/app/data/pageMeta.ts.
@@ -434,9 +476,12 @@ for (const m of pageMeta) {
     title: m.title,
     fullTitle: m.fullTitle,
     description: m.description,
-    hideUntilMount: true,
+    // Legal pages show their full text at once (readable without JavaScript); designed pages stay hidden until React mounts.
+    hideUntilMount: !fullBodies[m.path],
     extraHead: schemas.map(ldTag).join('\n  '),
-    bodyHtml: `<main><h1>${esc(m.h1)}</h1><p>${esc(m.summary)}</p>${linkList(m.links)}${faqHtml(m.faq)}</main>`,
+    bodyHtml: fullBodies[m.path]
+      ? `<main>${fullBodies[m.path]}</main>`
+      : `<main><h1>${esc(m.h1)}</h1><p>${esc(m.summary)}</p>${linkList(m.links)}${faqHtml(m.faq)}</main>`,
   }));
 }
 
