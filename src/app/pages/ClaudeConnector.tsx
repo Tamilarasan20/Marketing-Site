@@ -70,7 +70,7 @@ export default function ClaudeConnector() {
               <ul className="list-disc pl-6 flex flex-col gap-1">
                 <li><span className={strong}>6 live platforms:</span> Google Ads, Meta, TikTok, LinkedIn, Google Analytics and Search Console, read live, not from stale exports.</li>
                 <li><span className={strong}>3,000+ app connections:</span> connect your CRM, store, email, sheets, support desk and more inside Loraloop, and Lora reads their latest data and acts in them from the same Claude chat.</li>
-                <li><span className={strong}>On-demand market data:</span> when a question needs outside data (competitor ads, keyword and search demand, pricing, trends, web research), Lora routes it to the best live data source for that question and brings the answer back with its source.</li>
+                <li><span className={strong}>Market data from 100+ platforms, built in:</span> keywords, search volume, rankings, backlinks, AI visibility, live search results, competitor ads, public social posts (LinkedIn, X, YouTube, Instagram, TikTok, Reddit), reviews and company signals. No Semrush, Ahrefs or scraper subscriptions needed. Figures about other domains are public estimates and are labeled that way.</li>
                 <li><span className={strong}>Every 15 minutes:</span> Lora checks your ad accounts, so the daily report and approvals reflect what is happening now.</li>
                 <li><span className={strong}>1 question to refresh:</span> ask “what changed since yesterday?” any time to get the newest figures.</li>
               </ul>
