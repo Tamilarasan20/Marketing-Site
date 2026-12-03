@@ -152,4 +152,11 @@ export const pageMeta: PageMeta[] = [
     h1: 'User Data Deletion',
     summary: 'How to request deletion of your Loraloop account and data, including data from connected Meta and Facebook accounts.',
   },
+  {
+    path: '/claude',
+    title: 'Connect Loraloop to Claude',
+    description: 'Set up the Loraloop connector in Claude: check ads, review approvals, and draft, schedule or publish posts from a Claude conversation.',
+    h1: 'Connect Loraloop to Claude',
+    summary: 'How to connect Loraloop to Claude and Claude Code, what each tool does, and how to disconnect.',
+  },
 ];
