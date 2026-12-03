@@ -65,6 +65,18 @@ export default function ClaudeConnector() {
           </div>
 
           <div className="flex flex-col gap-4">
+            <p className={h2}>Always up-to-date data</p>
+            <div className={body}>
+              <ul className="list-disc pl-6 flex flex-col gap-1">
+                <li><span className={strong}>6 live platforms:</span> Google Ads, Meta, TikTok, LinkedIn, Google Analytics and Search Console, read live, not from stale exports.</li>
+                <li><span className={strong}>3,000+ apps:</span> connect your CRM, store, email, sheets and more inside Loraloop, and Lora pulls their latest data into the same Claude chat.</li>
+                <li><span className={strong}>Every 15 minutes:</span> Lora checks your ad accounts, so the daily report and approvals reflect what is happening now.</li>
+                <li><span className={strong}>1 question to refresh:</span> ask “what changed since yesterday?” any time to get the newest figures.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4">
             <p className={h2}>Before you connect</p>
             <div className={body}>
               <ul className="list-disc pl-6 flex flex-col gap-1">
@@ -101,17 +113,6 @@ export default function ClaudeConnector() {
               <pre className="font-mono text-[14px] bg-[#101828] text-[#e5e7eb] p-4 rounded-lg overflow-x-auto">
                 claude mcp add --transport http loraloop {MCP_URL}
               </pre>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <p className={h2}>Always up-to-date data</p>
-            <div className={body}>
-              <ul className="list-disc pl-6 flex flex-col gap-1">
-                <li>Numbers come live from your connected ad, analytics and social accounts, not from stale exports.</li>
-                <li>Connect 3,000+ other apps (CRM, store, email, sheets and more) inside Loraloop, and Lora can pull their latest data into the same Claude chat.</li>
-                <li>Ask “refresh my ads report” or “what changed since yesterday?” any time to get the newest figures.</li>
-              </ul>
             </div>
           </div>
 
