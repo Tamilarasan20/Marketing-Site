@@ -122,6 +122,7 @@ export const EVENTS = {
   AI_GENERATION_COMPLETED: 'ai_generation_completed',
   CREDITS_CONSUMED: 'credits_consumed',
   SUBSCRIPTION_STARTED: 'subscription_started',
+  ASK_AI_CLICKED: 'ask_ai_clicked',
 } as const;
 
 export type AnalyticsEvent = (typeof EVENTS)[keyof typeof EVENTS];

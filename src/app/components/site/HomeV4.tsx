@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { EVENTS, trackEvent } from "../../../lib/mixpanel";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
@@ -15,14 +16,68 @@ import imgGrok from "../../../assets/platform-grok.svg";
 import imgMuse from "../../../assets/platform-muse.png";
 import imgGemini from "../../../assets/platform-gemini.svg";
 
-/** AI assistants Loraloop works inside (via the Loraloop MCP); each links to the assistant. */
-const ASSISTANTS = [
-  { name: "Claude", href: "https://claude.ai", img: imgClaude },
-  { name: "ChatGPT", href: "https://chatgpt.com", img: imgChatGPT },
-  { name: "Gemini", href: "https://gemini.google.com", img: imgGemini },
-  { name: "Grok", href: "https://grok.com", img: imgGrok },
-  { name: "Muse", href: "https://muse.ai", img: imgMuse },
+/**
+ * The question each assistant gets when a visitor clicks its logo, so the assistant reads the
+ * site (llms.txt first) and explains Loraloop in full.
+ */
+const ASK_AI_PROMPT =
+  "Tell me everything about Loraloop (https://loraloop.com). Read https://loraloop.com/llms.txt first, then explain: what Loraloop is, its AI agents and what each one does, how it runs ads, social, GEO, AEO, SEO and email, how approvals work, which tools it connects to, pricing, and who it is for.";
+
+/**
+ * AI assistants Loraloop works inside (via the Loraloop MCP). Clicking one opens it with the
+ * question above. ChatGPT, Claude and Grok accept the question in the URL; Gemini and Muse have
+ * no documented way to do that, so they open normally and the question is copied to paste.
+ */
+const ASSISTANTS: { name: string; img: string; href: string; prefilled: boolean }[] = [
+  { name: "Claude", img: imgClaude, href: `https://claude.ai/new?q=${encodeURIComponent(ASK_AI_PROMPT)}`, prefilled: true },
+  { name: "ChatGPT", img: imgChatGPT, href: `https://chatgpt.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}`, prefilled: true },
+  { name: "Gemini", img: imgGemini, href: "https://gemini.google.com/app", prefilled: false },
+  { name: "Grok", img: imgGrok, href: `https://grok.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}`, prefilled: true },
+  { name: "Muse", img: imgMuse, href: "https://muse.ai", prefilled: false },
 ];
+
+function AskAi() {
+  const [copiedFor, setCopiedFor] = useState<string | null>(null);
+
+  const onClick = (a: (typeof ASSISTANTS)[number]) => {
+    trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, prefilled: a.prefilled, location: "home_hero" });
+    // Always copy, so the visitor can paste if an assistant ignores the prefilled question.
+    navigator.clipboard?.writeText(ASK_AI_PROMPT).then(
+      () => {
+        if (a.prefilled) return;
+        setCopiedFor(a.name);
+        window.setTimeout(() => setCopiedFor((n) => (n === a.name ? null : n)), 5000);
+      },
+      () => {},
+    );
+  };
+
+  return (
+    <div className="mt-4">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
+        Also works inside
+        {ASSISTANTS.map((a) => (
+          <a
+            key={a.name}
+            href={a.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onClick(a)}
+            title={`Ask ${a.name} about Loraloop`}
+            aria-label={`Ask ${a.name} about Loraloop (opens in a new tab)`}
+            className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
+          >
+            <img src={a.img} alt="" className="size-4 rounded-[4px]" />
+            {a.name}
+          </a>
+        ))}
+      </p>
+      <p role="status" aria-live="polite" className="mt-1.5 min-h-[18px] text-[12.5px] text-[var(--lx-slate)]">
+        {copiedFor ? `Question copied. Paste it into ${copiedFor} to hear all about Loraloop.` : ""}
+      </p>
+    </div>
+  );
+}
 
 // Ads and social are the primary channels: dark ink up to "social,", the rest in soft grey.
 const [H1_LEAD, H1_REST] = (() => {
@@ -47,21 +102,7 @@ function Hero() {
           <div className="mt-9">
             <StartForm location="home_hero" />
           </div>
-          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
-            Also works inside
-            {ASSISTANTS.map((a) => (
-              <a
-                key={a.name}
-                href={a.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
-              >
-                <img src={a.img} alt="" className="size-4 rounded-[4px]" />
-                {a.name}
-              </a>
-            ))}
-          </p>
+          <AskAi />
         </div>
 
         {/* Product loop: the daily brief, the team's drafts, then the owner's approval */}
