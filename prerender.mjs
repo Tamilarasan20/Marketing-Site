@@ -549,9 +549,8 @@ const homeVideoSchema = {
     title: homeTitle,
     fullTitle: homeTitle,
     description: homeDescription,
-    // Social preview: Lora, Loraloop's AI marketing lead (1200x630, public/lora-og.jpg).
-    ogImage: `${SITE}/lora-og.jpg`,
-    ogImageAlt: "Lora, Loraloop's AI marketing lead",
+    // Social preview: the site-wide default, public/og-image.png (1200x630, product shot).
+    ogImageAlt: 'Loraloop: your AI marketing team for paid ads, GEO, AEO, SEO, email, social and analytics',
     hideUntilMount: true,
     extraHead: [
       `<meta property="og:video" content="${HOME_VIDEO.contentUrl}" />`,
