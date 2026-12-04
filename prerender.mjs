@@ -519,6 +519,9 @@ writeFileSync(join(distDir, '_spa.html'), template, 'utf8');
     title: homeTitle,
     fullTitle: homeTitle,
     description: homeDescription,
+    // Social preview: Lora, Loraloop's AI marketing lead (1200x630, public/lora-og.jpg).
+    ogImage: `${SITE}/lora-og.jpg`,
+    ogImageAlt: "Lora, Loraloop's AI marketing lead",
     hideUntilMount: true,
     extraHead: [orgSchema, websiteSchema, softwareSchema, faqPage(HOME_FAQ)].map(ldTag).join('\n  '),
     bodyHtml,
