@@ -13,6 +13,16 @@ import imgClaude from "../../../assets/platform-claude.png";
 import imgChatGPT from "../../../assets/platform-chatgpt.png";
 import imgGrok from "../../../assets/platform-grok.svg";
 import imgMuse from "../../../assets/platform-muse.png";
+import imgGemini from "../../../assets/platform-gemini.svg";
+
+/** AI assistants Loraloop works inside (via the Loraloop MCP); each links to the assistant. */
+const ASSISTANTS = [
+  { name: "Claude", href: "https://claude.ai", img: imgClaude },
+  { name: "ChatGPT", href: "https://chatgpt.com", img: imgChatGPT },
+  { name: "Gemini", href: "https://gemini.google.com", img: imgGemini },
+  { name: "Grok", href: "https://grok.com", img: imgGrok },
+  { name: "Muse", href: "https://muse.ai", img: imgMuse },
+];
 
 // Ads and social are the primary channels: dark ink up to "social,", the rest in soft grey.
 const [H1_LEAD, H1_REST] = (() => {
@@ -39,10 +49,18 @@ function Hero() {
           </div>
           <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
             Also works inside
-            <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgClaude} alt="" className="size-4 rounded-[4px]" />Claude</span>
-            <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgChatGPT} alt="" className="size-4 rounded-[4px]" />ChatGPT</span>
-            <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgGrok} alt="" className="size-4 rounded-[4px]" />Grok</span>
-            <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgMuse} alt="" className="size-4 rounded-[4px]" />Muse</span>
+            {ASSISTANTS.map((a) => (
+              <a
+                key={a.name}
+                href={a.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
+              >
+                <img src={a.img} alt="" className="size-4 rounded-[4px]" />
+                {a.name}
+              </a>
+            ))}
           </p>
         </div>
 
