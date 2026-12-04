@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EVENTS, trackEvent } from "../../../lib/mixpanel";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
@@ -15,14 +16,49 @@ import imgGrok from "../../../assets/platform-grok.svg";
 import imgMuse from "../../../assets/platform-muse.png";
 import imgGemini from "../../../assets/platform-gemini.svg";
 
-/** AI assistants Loraloop works inside (via the Loraloop MCP); each links to the assistant. */
-const ASSISTANTS = [
-  { name: "Claude", href: "https://claude.ai", img: imgClaude },
-  { name: "ChatGPT", href: "https://chatgpt.com", img: imgChatGPT },
-  { name: "Gemini", href: "https://gemini.google.com", img: imgGemini },
-  { name: "Grok", href: "https://grok.com", img: imgGrok },
-  { name: "Muse", href: "https://muse.ai", img: imgMuse },
+/**
+ * The question each assistant gets when a visitor clicks its logo, so the assistant reads the
+ * site (llms.txt first) and explains Loraloop in full.
+ */
+const ASK_AI_PROMPT =
+  "Tell me everything about Loraloop (https://loraloop.com). Read https://loraloop.com/llms.txt first, then explain: what Loraloop is, its AI agents and what each one does, how it runs ads, social, GEO, AEO, SEO and email, how approvals work, which tools it connects to, pricing, and who it is for.";
+
+/**
+ * AI assistants Loraloop works inside (via the Loraloop MCP). Like the blog's "Summarise with AI"
+ * links, each logo opens that assistant in a new tab with the question above already in the URL.
+ */
+const ASSISTANTS: { name: string; img: string; href: string }[] = [
+  { name: "Claude", img: imgClaude, href: `https://claude.ai/new?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "ChatGPT", img: imgChatGPT, href: `https://chatgpt.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "Gemini", img: imgGemini, href: `https://gemini.google.com/app?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "Grok", img: imgGrok, href: `https://x.com/i/grok?text=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "Muse", img: imgMuse, href: `https://muse.ai/?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
 ];
+
+function AskAi() {
+  return (
+    <div className="mt-4">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
+        Also works inside
+        {ASSISTANTS.map((a) => (
+          <a
+            key={a.name}
+            href={a.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, location: "home_hero" })}
+            title={`Ask ${a.name} about Loraloop`}
+            aria-label={`Ask ${a.name} about Loraloop (opens in a new tab)`}
+            className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
+          >
+            <img src={a.img} alt="" className="size-4 rounded-[4px]" />
+            {a.name}
+          </a>
+        ))}
+      </p>
+    </div>
+  );
+}
 
 // Ads and social are the primary channels: dark ink up to "social,", the rest in soft grey.
 const [H1_LEAD, H1_REST] = (() => {
@@ -47,21 +83,7 @@ function Hero() {
           <div className="mt-9">
             <StartForm location="home_hero" />
           </div>
-          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
-            Also works inside
-            {ASSISTANTS.map((a) => (
-              <a
-                key={a.name}
-                href={a.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
-              >
-                <img src={a.img} alt="" className="size-4 rounded-[4px]" />
-                {a.name}
-              </a>
-            ))}
-          </p>
+          <AskAi />
         </div>
 
         {/* Product loop: the daily brief, the team's drafts, then the owner's approval */}
