@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { EVENTS, trackEvent } from "../../../lib/mixpanel";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -24,34 +24,18 @@ const ASK_AI_PROMPT =
   "Tell me everything about Loraloop (https://loraloop.com). Read https://loraloop.com/llms.txt first, then explain: what Loraloop is, its AI agents and what each one does, how it runs ads, social, GEO, AEO, SEO and email, how approvals work, which tools it connects to, pricing, and who it is for.";
 
 /**
- * AI assistants Loraloop works inside (via the Loraloop MCP). Clicking one opens it with the
- * question above. ChatGPT, Claude and Grok accept the question in the URL; Gemini and Muse have
- * no documented way to do that, so they open normally and the question is copied to paste.
+ * AI assistants Loraloop works inside (via the Loraloop MCP). Like the blog's "Summarise with AI"
+ * links, each logo opens that assistant in a new tab with the question above already in the URL.
  */
-const ASSISTANTS: { name: string; img: string; href: string; prefilled: boolean }[] = [
-  { name: "Claude", img: imgClaude, href: `https://claude.ai/new?q=${encodeURIComponent(ASK_AI_PROMPT)}`, prefilled: true },
-  { name: "ChatGPT", img: imgChatGPT, href: `https://chatgpt.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}`, prefilled: true },
-  { name: "Gemini", img: imgGemini, href: "https://gemini.google.com/app", prefilled: false },
-  { name: "Grok", img: imgGrok, href: `https://grok.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}`, prefilled: true },
-  { name: "Muse", img: imgMuse, href: "https://muse.ai", prefilled: false },
+const ASSISTANTS: { name: string; img: string; href: string }[] = [
+  { name: "Claude", img: imgClaude, href: `https://claude.ai/new?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "ChatGPT", img: imgChatGPT, href: `https://chatgpt.com/?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "Gemini", img: imgGemini, href: `https://gemini.google.com/app?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "Grok", img: imgGrok, href: `https://x.com/i/grok?text=${encodeURIComponent(ASK_AI_PROMPT)}` },
+  { name: "Muse", img: imgMuse, href: `https://muse.ai/?q=${encodeURIComponent(ASK_AI_PROMPT)}` },
 ];
 
 function AskAi() {
-  const [copiedFor, setCopiedFor] = useState<string | null>(null);
-
-  const onClick = (a: (typeof ASSISTANTS)[number]) => {
-    trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, prefilled: a.prefilled, location: "home_hero" });
-    // Always copy, so the visitor can paste if an assistant ignores the prefilled question.
-    navigator.clipboard?.writeText(ASK_AI_PROMPT).then(
-      () => {
-        if (a.prefilled) return;
-        setCopiedFor(a.name);
-        window.setTimeout(() => setCopiedFor((n) => (n === a.name ? null : n)), 5000);
-      },
-      () => {},
-    );
-  };
-
   return (
     <div className="mt-4">
       <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
@@ -62,7 +46,7 @@ function AskAi() {
             href={a.href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => onClick(a)}
+            onClick={() => trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, location: "home_hero" })}
             title={`Ask ${a.name} about Loraloop`}
             aria-label={`Ask ${a.name} about Loraloop (opens in a new tab)`}
             className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
@@ -71,9 +55,6 @@ function AskAi() {
             {a.name}
           </a>
         ))}
-      </p>
-      <p role="status" aria-live="polite" className="mt-1.5 min-h-[18px] text-[12.5px] text-[var(--lx-slate)]">
-        {copiedFor ? `Question copied. Paste it into ${copiedFor} to hear all about Loraloop.` : ""}
       </p>
     </div>
   );
