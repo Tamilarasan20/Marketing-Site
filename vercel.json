@@ -45,6 +45,24 @@
     { "source": "/blog/10", "destination": "/blog/top-10-ai-marketing-tools-founders-2026", "permanent": true },
     { "source": "/blog/11", "destination": "/blog/ai-marketing-automation-guide-2026", "permanent": true }
   ],
+  "headers": [
+    {
+      "source": "/(logo-512\\.png|lora-512\\.png)",
+      "headers": [
+        { "key": "Content-Type", "value": "image/png" },
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(logo\\.svg|lora\\.svg)",
+      "headers": [
+        { "key": "Content-Type", "value": "image/svg+xml" },
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/favicon.ico",
