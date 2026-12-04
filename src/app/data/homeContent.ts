@@ -3,7 +3,7 @@
  * AI answer engines see matches what visitors see (FAQ, definition, guardrails, stack).
  */
 
-export const HOME_H1 = 'Your AI marketing team runs ads, email, SEO and social every day. You approve every move.';
+export const HOME_H1 = 'Your AI marketing team runs ads, social, GEO, AEO, SEO and email every day. You approve every move.';
 
 export const HOME_LEAD =
   'Connect Shopify, Klaviyo, Meta and Google Ads. Lora plans the week, drafts the work and proposes budget changes, then waits for your OK.';

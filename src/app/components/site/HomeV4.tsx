@@ -5,14 +5,20 @@ import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
 import { AdsView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "./views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "./sections";
 import { LoopVideo } from "./LoopVideo";
+import { HOME_VIDEO } from "../../data/homeVideo";
 import { HOME_DEFINITION, HOME_FAQ, HOME_H1, HOME_LEAD, HOME_STACK } from "../../data/homeContent";
 import { segments } from "../../data/segments";
 import { cn } from "../ui/utils";
 import imgClaude from "../../../assets/platform-claude.png";
 import imgChatGPT from "../../../assets/platform-chatgpt.png";
+import imgGrok from "../../../assets/platform-grok.svg";
+import imgMuse from "../../../assets/platform-muse.png";
 
+// Ads and social are the primary channels: dark ink up to "social,", the rest in soft grey.
 const [H1_LEAD, H1_REST] = (() => {
-  const cut = HOME_H1.indexOf(". ") + 1;
+  const mark = "social,";
+  const at = HOME_H1.indexOf(mark);
+  const cut = at >= 0 ? at + mark.length : HOME_H1.indexOf(". ") + 1;
   return [HOME_H1.slice(0, cut), HOME_H1.slice(cut + 1)];
 })();
 
@@ -35,15 +41,28 @@ function Hero() {
             Also works inside
             <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgClaude} alt="" className="size-4 rounded-[4px]" />Claude</span>
             <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgChatGPT} alt="" className="size-4 rounded-[4px]" />ChatGPT</span>
+            <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgGrok} alt="" className="size-4 rounded-[4px]" />Grok</span>
+            <span className="inline-flex items-center gap-1.5 text-[var(--lx-slate)]"><img src={imgMuse} alt="" className="size-4 rounded-[4px]" />Muse</span>
           </p>
         </div>
 
         {/* Product loop: the daily brief, the team's drafts, then the owner's approval */}
-        <div className="relative pb-20 md:pb-28">
+        <div id="demo-video" className="relative scroll-mt-24 pb-20 md:pb-28">
           <div className="rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-2 shadow-[0_40px_80px_-40px_rgba(17,17,16,0.25)] md:p-4">
-            <LoopVideo name="home" label="Short demo: a weekly check-in, three changes proposed by Angie, Sophie and Clara, then approved by the owner. Example data." />
+            <LoopVideo
+              name="home"
+              audio
+              deepLink
+              details={{
+                title: HOME_VIDEO.title,
+                tags: HOME_VIDEO.tags,
+                description: HOME_VIDEO.summary,
+                chapters: HOME_VIDEO.chapters,
+                cta: { label: "Start free trial", href: "https://app.loraloop.com/signup" },
+              }}
+              label="Product demo: Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email." />
           </div>
-          <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Video and product views show example data for a sample brand.</p>
+          <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch Lora and her team handle ads, social, GEO, AEO, SEO and email in 1:26. Double-click the video to watch with sound.</p>
         </div>
       </Container>
     </section>
