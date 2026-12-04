@@ -200,6 +200,8 @@ function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = 
     .replace(/\s*<meta property="og:title"[^>]*\/>/, '')
     .replace(/\s*<meta property="og:description"[^>]*\/>/, '')
     .replace(/\s*<meta property="og:type"[^>]*\/>/, '')
+    .replace(/\s*<meta name="twitter:(card|title|description)"[^>]*\/>/g, '')
+    .replace(/\s*<!-- Twitter \/ X [^>]*-->/, '')
     .replace(/\s*<meta name="theme-color"[^>]*\/>/, '')
     .replace('</head>',
       `  <meta name="description" content="${d}" />
@@ -493,8 +495,8 @@ for (const m of pageMeta) {
 // don't inherit the home page's canonical link and title.
 writeFileSync(join(distDir, '_spa.html'), template, 'utf8');
 {
-  const homeTitle = 'Loraloop: AI Marketing Team for Ads, Email, SEO and Social';
-  const homeDescription = 'An AI marketing team that runs Meta and Google ads, Klaviyo email, SEO and social for scaling brands and agencies. You approve every move.';
+  const homeTitle = 'Loraloop: AI Marketing Team for Ads, Social, GEO, AEO, SEO, Email & Blogs';
+  const homeDescription = "Loraloop's AI agents run your Meta & Google ads, Klaviyo email, social, GEO, AEO, SEO and blogs on autopilot. Get cited by ChatGPT, Claude, Grok, Muse and more.";
   const bodyHtml = `<main>
   <h1>${esc(HOME_H1)}</h1>
   <p>${esc(HOME_LEAD)}</p>
@@ -517,6 +519,9 @@ writeFileSync(join(distDir, '_spa.html'), template, 'utf8');
     title: homeTitle,
     fullTitle: homeTitle,
     description: homeDescription,
+    // Social preview: Lora, Loraloop's AI marketing lead (1200x630, public/lora-og.jpg).
+    ogImage: `${SITE}/lora-og.jpg`,
+    ogImageAlt: "Lora, Loraloop's AI marketing lead",
     hideUntilMount: true,
     extraHead: [orgSchema, websiteSchema, softwareSchema, faqPage(HOME_FAQ)].map(ldTag).join('\n  '),
     bodyHtml,
