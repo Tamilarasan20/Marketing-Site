@@ -152,4 +152,11 @@ export const pageMeta: PageMeta[] = [
     h1: 'User Data Deletion',
     summary: 'How to request deletion of your Loraloop account and data, including data from connected Meta and Facebook accounts.',
   },
+  {
+    path: '/mcp',
+    title: 'MCP Server Documentation',
+    description: 'Connect Claude, ChatGPT, Muse and other AI assistants to Loraloop over MCP: endpoints, authentication, tools and examples.',
+    h1: 'Loraloop MCP Server',
+    summary: 'Documentation for the Loraloop MCP server: endpoints, OAuth and API key authentication, workspaces, tools and approvals.',
+  },
 ];

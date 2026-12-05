@@ -419,9 +419,10 @@ import { createElement } from 'react';
 import PrivacyPolicy from './src/app/pages/PrivacyPolicy';
 import Terms from './src/app/pages/Terms';
 import DataDeletion from './src/app/pages/DataDeletion';
+import McpDocs from './src/app/pages/McpDocs';
 import Contact from './src/app/pages/Contact';
 const r = (C) => renderToStaticMarkup(createElement(C));
-export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact) };
+export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact), mcp: r(McpDocs) };
 `, 'utf8');
   try {
     await build({
@@ -442,6 +443,7 @@ export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(D
       '/terms': pages.terms,
       '/data-deletion': pages.deletion,
       '/contact': pages.contact,
+      '/mcp': pages.mcp,
     });
   } finally {
     for (const f of [entry, out]) { try { unlinkSync(f); } catch (_) {} }
@@ -579,6 +581,7 @@ const STATIC_ROUTES = [
   { path: '/ai-email-marketer', priority: '0.8', changefreq: 'monthly' },
   { path: '/ai-ads-manager', priority: '0.8', changefreq: 'monthly' },
   { path: '/free-meta-ads-audit', priority: '0.9', changefreq: 'monthly' },
+  { path: '/mcp', priority: '0.6', changefreq: 'monthly' },
   ...['/terms', '/privacy-policy', '/data-deletion'].map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
 ];
 
@@ -693,6 +696,7 @@ Blog index: ${SITE}/blog
 RSS: ${SITE}/rss.xml
 Sitemap: ${SITE}/sitemap.xml
 MCP server: ${MCP_URL}
+MCP documentation: ${SITE}/mcp
 
 ## Set up Loraloop for your human
 
