@@ -17,6 +17,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const DataDeletion = lazy(() => import("./pages/DataDeletion"));
+const McpDocs = lazy(() => import("./pages/McpDocs"));
 const ToolEmbed = lazy(() => import("./pages/ToolEmbed"));
 const AllToolsPage = lazy(() => import("./pages/AllToolsPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -47,6 +48,7 @@ export const router = createBrowserRouter([
       { path: "privacy-policy", Component: PrivacyPolicy },
       { path: "terms", Component: Terms },
       { path: "data-deletion", Component: DataDeletion },
+      { path: "mcp", Component: McpDocs },
       { path: "for-ecommerce", Component: SegmentPage },
       { path: "for-saas", Component: SegmentPage },
       { path: "for-agencies", Component: SegmentPage },
