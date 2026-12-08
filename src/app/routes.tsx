@@ -20,6 +20,7 @@ const DataDeletion = lazy(() => import("./pages/DataDeletion"));
 const ToolEmbed = lazy(() => import("./pages/ToolEmbed"));
 const AllToolsPage = lazy(() => import("./pages/AllToolsPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const McpDocs = lazy(() => import("./pages/McpDocs"));
 const SegmentPage = lazy(() => import("./pages/SegmentPage"));
 const AiMarketingLead = lazy(() => import("./pages/AiMarketingLead"));
 const AiSeoGeoStrategist = lazy(() => import("./pages/AiSeoGeoStrategist"));
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
       { path: "tools/:slug", Component: ToolEmbed },
       { path: "about", Component: About },
       { path: "contact", Component: Contact },
+      { path: "docs", Component: McpDocs },
       { path: "privacy-policy", Component: PrivacyPolicy },
       { path: "terms", Component: Terms },
       { path: "data-deletion", Component: DataDeletion },

@@ -125,6 +125,13 @@ export const pageMeta: PageMeta[] = [
     summary: 'Loraloop builds AI agents that plan and run marketing for lean teams at scaling B2B SaaS, D2C, eCommerce and CPG brands and the agencies that serve them.',
   },
   {
+    path: '/docs',
+    title: 'MCP connector documentation',
+    description: 'Endpoint, OAuth 2.1 authentication, scopes, tools, limits, data handling, setup and brand assets for the Loraloop MCP connector.',
+    h1: 'Loraloop MCP connector',
+    summary: 'Implementation and authentication documentation for the Loraloop remote MCP server, plus user setup and brand assets.',
+  },
+  {
     path: '/contact',
     title: 'Contact Loraloop',
     description: 'Questions about Loraloop, plans or a demo for your team or agency? Get in touch with the Loraloop team.',
