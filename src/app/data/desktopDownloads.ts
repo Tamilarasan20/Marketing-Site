@@ -13,7 +13,7 @@
 
 export const DESKTOP_RELEASES = {
   /** GitHub owner/name of the repo whose releases hold the installers. Must be public. */
-  repo: "Tamilarasan20/Loraloop-Main-App",
+  repo: "Tamilarasan20/loraloop-releases",
   /** Flip to true once the first desktop release with the assets below is published. */
   available: false,
   /** Shown while `available` is false. */
