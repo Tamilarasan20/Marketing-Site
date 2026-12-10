@@ -8,6 +8,7 @@ import {
   DESKTOP_RELEASES,
   detectDesktopOs,
   downloadUrl,
+  isAssetReady,
   RELEASES_PAGE_URL,
   type DesktopOs,
   type DesktopPlatform,
@@ -85,7 +86,7 @@ function PlatformCard({ platform, current }: { platform: DesktopPlatform; curren
       <ul className="mt-5 flex flex-1 flex-col justify-end gap-2">
         {platform.assets.map((a) => (
           <li key={a.asset}>
-            {DESKTOP_RELEASES.available ? (
+            {isAssetReady(a) ? (
               <a
                 href={downloadUrl(a.asset)}
                 data-ml-goal="desktop_download"
@@ -123,7 +124,13 @@ export default function Download() {
   }, []);
 
   const current = DESKTOP_PLATFORMS.find((p) => p.os === os) ?? null;
-  const primary = current?.assets[0] ?? null;
+  const primary = current?.assets.find(isAssetReady) ?? null;
+  // Download buttons when the visitor's OS has a ready file, or a picker when the OS is unknown.
+  const showDownloads = DESKTOP_RELEASES.available && (current === null || primary !== null);
+  const comingSoonNote =
+    DESKTOP_RELEASES.available && current
+      ? `The ${current.name} app is on its way. Leave your email and we will tell you when it is ready.`
+      : DESKTOP_RELEASES.comingSoonNote;
 
   return (
     <div className="lx">
@@ -134,12 +141,13 @@ export default function Download() {
             <Kicker>Desktop app</Kicker>
             <h1 id="download-hero" className="lx-display mt-6 max-w-[820px]">{DOWNLOAD_H1}</h1>
             <p className="lx-lead mt-6 max-w-[620px]">{DOWNLOAD_LEAD}</p>
-            {DESKTOP_RELEASES.available ? (
+            {showDownloads ? (
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 {current && primary ? (
                   <Button href={downloadUrl(primary.asset)} data-ml-goal="desktop_download" data-ml-goal-os={current.os} data-ml-goal-location="download_hero">
                     <DownloadIcon className="size-4" aria-hidden="true" />
                     Download for {current.name}
+                    {current.assets.length > 1 ? ` (${primary.label})` : ""}
                   </Button>
                 ) : (
                   <Button href="#platforms">Choose your computer</Button>
@@ -153,7 +161,7 @@ export default function Download() {
                 <p className="inline-flex items-center gap-2 rounded-full bg-[var(--lx-blue-wash)] px-3 py-1 text-[13px] font-medium text-[var(--lx-blue-ink)]">
                   Coming soon{current ? ` for ${current.name}` : ""}
                 </p>
-                <p className="max-w-[520px] text-[15px] text-[var(--lx-slate)]">{DESKTOP_RELEASES.comingSoonNote}</p>
+                <p className="max-w-[520px] text-[15px] text-[var(--lx-slate)]">{comingSoonNote}</p>
                 <NotifyForm location="download_hero" os={os} />
                 <Button href={SIGNUP_URL} variant="ghost" arrow data-ml-goal="signup_click" data-ml-goal-location="download_hero">
                   Use Loraloop in your browser today
