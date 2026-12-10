@@ -30,6 +30,8 @@ const Compare = lazy(() => import("./pages/Compare"));
 const CompareIndex = lazy(() => import("./pages/Compare").then((m) => ({ default: m.CompareIndex })));
 const AuthorPage = lazy(() => import("./pages/AuthorPage"));
 const FreeMetaAdsAudit = lazy(() => import("./pages/FreeMetaAdsAudit"));
+const Download = lazy(() => import("./pages/Download"));
+const Hosting = lazy(() => import("./pages/Hosting"));
 
 export const router = createBrowserRouter([
   {
@@ -63,7 +65,8 @@ export const router = createBrowserRouter([
       { path: "compare/:slug", Component: Compare },
       { path: "authors/:slug", Component: AuthorPage },
       { path: "free-meta-ads-audit", Component: FreeMetaAdsAudit },
-      { path: "*", Component: NotFound },
+      { path: "download", Component: Download },
+      { path: "hosting", Component: Hosting },      { path: "*", Component: NotFound },
     ],
   },
 ]);

@@ -8,6 +8,15 @@
  */
 import { segments, SHARED_FAQ } from './segments';
 import { META_AUDIT_ANSWER, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
+import {
+  DOWNLOAD_ANSWER, DOWNLOAD_DESCRIPTION, DOWNLOAD_FAQ, DOWNLOAD_H1, DOWNLOAD_PATH, DOWNLOAD_TITLE,
+  HOSTING_ANSWER, HOSTING_DESCRIPTION, HOSTING_FAQ, HOSTING_H1, HOSTING_PATH, HOSTING_TITLE,
+} from './hosting';
+
+const APP_LINKS = [
+  { href: DOWNLOAD_PATH, label: 'Download the desktop app' },
+  { href: HOSTING_PATH, label: 'Hosted Loraloop' },
+];
 
 export interface PageMeta {
   path: string;
@@ -46,6 +55,24 @@ const SEGMENT_META: PageMeta[] = segments.map((seg) => ({
 
 export const pageMeta: PageMeta[] = [
   ...SEGMENT_META,
+  {
+    path: DOWNLOAD_PATH,
+    title: DOWNLOAD_TITLE,
+    description: DOWNLOAD_DESCRIPTION,
+    h1: DOWNLOAD_H1,
+    summary: DOWNLOAD_ANSWER,
+    faq: DOWNLOAD_FAQ,
+    links: [...APP_LINKS.filter((l) => l.href !== DOWNLOAD_PATH), { href: '/pricing', label: 'Pricing' }],
+  },
+  {
+    path: HOSTING_PATH,
+    title: HOSTING_TITLE,
+    description: HOSTING_DESCRIPTION,
+    h1: HOSTING_H1,
+    summary: HOSTING_ANSWER,
+    faq: HOSTING_FAQ,
+    links: [...APP_LINKS.filter((l) => l.href !== HOSTING_PATH), { href: '/pricing', label: 'Pricing' }],
+  },
   {
     path: META_AUDIT_PATH,
     title: META_AUDIT_TITLE,

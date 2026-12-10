@@ -13,6 +13,9 @@ import {
   Building2,
   LayoutGrid,
   MapPin,
+  Download,
+  Server,
+  CreditCard,
   type LucideIcon,
 } from "lucide-react";
 import appLogo from "../../assets/loraloop-icon.svg";
@@ -27,7 +30,7 @@ function truncateName(name: string, max = 24): string {
 
 export type HeaderVariant = "default" | "light";
 
-type MenuKey = "product" | "solutions" | "resources";
+type MenuKey = "product" | "solutions" | "resources" | "app";
 
 const SEGMENT_ICONS: Record<string, LucideIcon> = {
   "/for-ecommerce": ShoppingBag,
@@ -111,6 +114,21 @@ const MENUS: MenuDef[] = [
       { title: "Black Friday signups churn fast", note: "How SaaS teams keep them", to: "/blog/saas-black-friday-trials-churn" },
     ],
     featuredLink: { to: "/blog", label: "Read the latest guides" },
+  },
+  {
+    key: "app",
+    label: "Desktop & hosting",
+    heading: "Run Loraloop your way",
+    items: [
+      { to: "/download", label: "Desktop app", note: "For macOS, Windows and Linux", icon: Download },
+      { to: "/hosting", label: "Hosted Loraloop", note: "Your own server, run by us", icon: Server },
+      { to: "/pricing", label: "Plans and pricing", note: "Pick a plan and get started", icon: CreditCard },
+    ],
+    featured: [
+      { title: "Works while you sleep", note: "A hosted server keeps schedules, ad checks and reports running", to: "/hosting" },
+      { title: "Hosted or on your computer?", note: "Compare the two ways to run Loraloop", to: "/hosting#compare" },
+    ],
+    featuredLink: { to: "/pricing", label: "See pricing" },
   },
 ];
 

@@ -28,6 +28,8 @@ const blogLinks = [
 ];
 
 const companyLinks = [
+  { name: "Desktop app", to: "/download" },
+  { name: "Hosted Loraloop", to: "/hosting" },
   { name: "About us", to: "/about" },
   { name: "Contact Us/Support", to: "/contact" },
 ];
