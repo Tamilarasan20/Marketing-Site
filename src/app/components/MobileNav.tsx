@@ -13,6 +13,11 @@ const RESOURCES = [
   { to: "/pricing", label: "Pricing" },
 ];
 
+const APP_LINKS = [
+  { to: "/download", label: "Desktop app" },
+  { to: "/hosting", label: "Hosted Loraloop" },
+];
+
 /** Phone header: white bar plus a full-height sheet with every menu as a plain list. */
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -79,6 +84,14 @@ export default function MobileNav() {
           {segments.map((s) => (
             <li key={s.slug}>
               <Link to={s.slug} className={link}>{s.menuLabel}</Link>
+            </li>
+          ))}
+        </ul>
+        <p className={group}>Desktop & hosting</p>
+        <ul className="mb-6 mt-1">
+          {APP_LINKS.map((r) => (
+            <li key={r.to}>
+              <Link to={r.to} className={link}>{r.label}</Link>
             </li>
           ))}
         </ul>
