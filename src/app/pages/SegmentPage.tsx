@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import { Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
 import { AdsView, ApprovalView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "../components/site/views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "../components/site/sections";
+import { ShopExamples } from "../components/site/ShopExamples";
 import { SHARED_FAQ, segmentBySlug, segments } from "../data/segments";
 import { segmentExtras, type Tone } from "../data/segmentExtras";
 import { cn } from "../components/ui/utils";
@@ -81,6 +82,8 @@ export default function SegmentPage() {
           <blockquote className="rounded-[20px] bg-[var(--lx-mist)] p-6 text-[19px] leading-[1.65] md:p-8">{s.answer}</blockquote>
         </div>
       </Section>
+
+      {s.slug === "/for-ecommerce" && <ShopExamples />}
 
       {/* Why it is hard today */}
       <Section aria-labelledby="seg-why">

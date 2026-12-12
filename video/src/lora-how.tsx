@@ -1,6 +1,6 @@
 import React from "react";
 import { mono } from "./kit";
-import { Ask, Button, Cursor, Face, field, Flip, G, is, label, lerp, Logo, on, Pill, show, Stage, Tick, Window } from "./lora-kit";
+import { Ask, Button, Cursor, field, Flip, G, is, label, lerp, Logo, LogoTile, on, Pill, show, Stage, Tick, Window } from "./lora-kit";
 
 /* The four "How it works" steps on the Lora page. Same rules as lora-scenes.tsx. */
 
@@ -37,7 +37,7 @@ export const HowPlan: React.FC = () => (
               <span style={{ width: 12, height: 12, borderRadius: 99, background: "#dd6a4c" }} />6 in 10 carts are left behind
             </div>
           </Window>
-          <Ask t={t} at={3.5} click={click} who="lora" ask="Add a cart reminder email to the plan?" detail="It fixes your biggest leak first." after="Added. Clara starts today." button="Add it" done="Added" style={{ left: 62, width: 700, bottom: 46 }} />
+          <Ask t={t} at={3.5} click={click} who="lora" ask="Add a cart reminder email to the plan?" detail="It fixes your biggest leak first." after="Added. I start today." button="Add it" done="Added" style={{ left: 62, width: 700, bottom: 46 }} />
           <Cursor t={t} x={694} y={626} click={click} />
         </>
       );
@@ -48,9 +48,9 @@ export const HowPlan: React.FC = () => (
 /* ─── 2. Create: every draft is checked before you see it ──────────────────── */
 
 const DRAFTS = [
-  { who: "sophie", kind: "Article", text: "Cold brew for beginners", logo: "wordpress", live: "Published" },
-  { who: "angie", kind: "Ad", text: "Better mornings, 15 seconds", logo: "meta-ads", live: "Running" },
-  { who: "clara", kind: "Email", text: "Your coffee is still here", logo: "klaviyo", live: "Sent" },
+  { kind: "Article", text: "Cold brew for beginners", logo: "wordpress", live: "Published" },
+  { kind: "Ad", text: "Better mornings, 15 seconds", logo: "meta-ads", live: "Running" },
+  { kind: "Email", text: "Your coffee is still here", logo: "klaviyo", live: "Sent" },
 ] as const;
 const CHECKS = ["Sounds like you", "Facts checked"];
 
@@ -66,9 +66,9 @@ export const HowCreate: React.FC = () => (
                 const a = 0.4 + i * 0.4;
                 return (
                   <div key={d.text} style={{ ...field, borderRadius: 18, padding: "20px 22px", height: 160, display: "grid", gridTemplateColumns: "58px 1fr 170px", columnGap: 18, alignItems: "center", ...show(t, a) }}>
-                    <Face who={d.who} size={58} />
+                    <LogoTile name={d.logo} size={58} />
                     <span>
-                      <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 19, color: G.ink3 }}><Logo name={d.logo} size={24} />{d.kind}</span>
+                      <span style={{ display: "block", fontSize: 19, color: G.ink3 }}>{d.kind}</span>
                       <span style={{ display: "block", marginTop: 6, fontSize: 25, fontWeight: 500 }}>{d.text}</span>
                       <span style={{ display: "flex", gap: 10, marginTop: 12 }}>
                         {CHECKS.map((c, j) => <span key={c} style={show(t, a + 0.8 + j * 0.4, 6)}><Pill tone="ok" tick>{c}</Pill></span>)}
@@ -125,10 +125,10 @@ export const HowImprove: React.FC = () => (
 /* ─── 4. Schedule: a day of checks; one finds a problem and asks ───────────── */
 
 const DAY = [
-  { at: "6:00 AM", text: "Check the ads", who: "angie", out: "All good" },
-  { at: "8:00 AM", text: "Send your morning brief", who: "lora", out: "Sent" },
-  { at: "12:00 PM", text: "Check Google rankings", who: "sophie", out: "Up 2 places" },
-  { at: "2:00 PM", text: "Check the ads again", who: "angie", out: "Cost up 24%" },
+  { at: "6:00 AM", text: "Check the ads", out: "All good" },
+  { at: "8:00 AM", text: "Send your morning brief", out: "Sent" },
+  { at: "12:00 PM", text: "Check Google rankings", out: "Up 2 places" },
+  { at: "2:00 PM", text: "Check the ads again", out: "Cost up 24%" },
 ] as const;
 
 export const HowSchedule: React.FC = () => (
@@ -150,7 +150,7 @@ export const HowSchedule: React.FC = () => (
                     <span style={{ position: "relative", width: 30, height: 30, marginLeft: 12, borderRadius: 99, background: is(t, a) ? (bad ? "#dd6a4c" : G.brand) : "#fff", border: `3px solid ${is(t, a) ? (bad ? "#dd6a4c" : G.brand) : G.line}`, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {is(t, a) && (bad ? <b style={{ fontSize: 18 }}>!</b> : <Tick size={16} />)}
                     </span>
-                    <span style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 25 }}><Face who={d.who} size={46} />{d.text}</span>
+                    <span style={{ paddingLeft: 12, fontSize: 25 }}>{d.text}</span>
                     {bad ? (
                       <Flip t={t} at={click + 0.2} start={a + 0.2} from={<Pill tone="red" style={{ fontSize: 19 }}>{d.out}</Pill>} to={<Pill tone="ok" tick style={{ fontSize: 19 }}>Fixed</Pill>} />
                     ) : (
@@ -161,7 +161,7 @@ export const HowSchedule: React.FC = () => (
               })}
             </div>
           </Window>
-          <Ask t={t} at={3.7} click={click} who="angie" ask="One ad got expensive. Move its money?" detail="$120 a day, to your two best ads." after="Done. Cost is back on target." style={{ left: 62, width: 700, bottom: 46 }} />
+          <Ask t={t} at={3.7} click={click} who="lora" ask="One ad got expensive. Move its money?" detail="$120 a day, to your two best ads." after="Done. Cost is back on target." style={{ left: 62, width: 700, bottom: 46 }} />
           <Cursor t={t} x={680} y={626} click={click} />
         </>
       );
