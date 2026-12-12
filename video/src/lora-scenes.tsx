@@ -1,5 +1,6 @@
 import React from "react";
 import { count, mono, prog } from "./kit";
+import { HowCreate, HowImprove, HowPlan, HowSchedule, STEP } from "./lora-how";
 import { Ask, Button, Check, Cursor, Face, field, Flip, G, is, label, lerp, Logo, LogoTile, on, Pill, show, Spinner, SQUARE, Stage, Tick, typed, WIDE, Window } from "./lora-kit";
 
 /* ─── 1. Social: a week of posts, approved in one go ───────────────────────── */
@@ -466,4 +467,8 @@ export const LORA_VIDEOS = {
   "lora-email": { component: Email, ...SQUARE },
   "lora-plan": { component: Plan, ...SQUARE },
   "lora-own-ai": { component: OwnAi, ...WIDE },
+  "lora-how-plan": { component: HowPlan, ...STEP },
+  "lora-how-create": { component: HowCreate, ...STEP },
+  "lora-how-improve": { component: HowImprove, ...STEP },
+  "lora-how-schedule": { component: HowSchedule, ...STEP },
 };

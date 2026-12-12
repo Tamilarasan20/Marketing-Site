@@ -21,6 +21,7 @@ gtag('config', 'G-TKEBRE69SP');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/src/styles/site-footer.css">
 <style>
 @font-face{font-family:Pixel;src:url(/home-2/GeistPixel-400.woff2) format("woff2");font-display:swap}
 :root{
@@ -81,7 +82,10 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .brand img{width:26px;height:26px}
 .links{display:flex;gap:28px}.links a,.login{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink2)}
-.links a:hover,.login:hover{color:var(--ink)}
+.links>a:hover,.login:hover{color:var(--ink)}
+.prod{position:relative}.prod button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.prod button:hover,.prod.on button{color:var(--ink)}.prod svg{transition:transform .2s}.prod.on svg{transform:rotate(180deg)}
+#prods{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(13,30,19,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods{visibility:visible;opacity:1;transform:none}
+#prods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}
 .nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
 
 /* hero picture: assistant, Loraloop, networks */
@@ -287,19 +291,13 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:400 26px/1 var(--pixel);color:var(--acc);flex:none}details[open] summary::after{content:"-"}
 details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.lead a{text-decoration:underline;text-underline-offset:3px}
 
-/* close and footer */
+/* close */
 .scene{position:relative;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(90deg,#c7dafd,#bed7fe 30%,#b3d1fb)}
 .sky{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;padding:clamp(64px,7vw,104px) 24px 0;text-align:center}
 .sky h2{font-size:clamp(42px,6.2vw,86px);line-height:1.02;letter-spacing:-.05em}.sky .px{color:#0a5c29}
 .land{position:relative;margin-top:-7.5vw}
 .land picture img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .mark{position:absolute;left:49%;bottom:19.6%;width:11.5%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 .7vw .5vw rgba(60,45,20,.38))}
-footer{background:#0a120d;color:rgba(241,246,242,.7);border-top:1px solid rgba(255,255,255,.13)}
-footer .wrap{--line:rgba(255,255,255,.13);padding-block:64px 28px}
-.foot{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px 24px}.foot h2{font:500 14px/1.4 var(--sans);letter-spacing:0;color:#f1f6f2;margin-bottom:6px}
-.legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}.legal span{margin-right:auto}
-footer .brand{color:#f1f6f2;align-self:start}
-footer a:not(.brand){display:inline-flex;align-items:center;min-height:34px;font-size:15px}footer a:not(.brand):hover{color:#fff}
 
 @media(max-width:1260px){.got b{font-size:clamp(36px,3.7vw,46px)}.got .tile{width:28px;height:28px}.got .tile:nth-child(4){display:none}}
 @media(min-width:1021px) and (max-width:1180px){.week{padding:16px 14px}.week .cal{gap:5px}.week .post span{flex-wrap:wrap;gap:2px 4px;font-size:12px;letter-spacing:-.03em}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -354,7 +352,6 @@ footer a:not(.brand){display:inline-flex;align-items:center;min-height:34px;font
   .post{margin:0;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;align-items:center}.post svg{grid-row:1/3}.post span{margin:0;align-self:end}.post p{align-self:start}
   .plan{grid-template-columns:44px minmax(0,1fr);gap:6px 12px}.plan .tag{grid-column:2;justify-self:start}
   .land{margin-top:8px}.mark{left:29.4%;width:24%}
-  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .brand{grid-column:1/-1}footer a:not(.brand){min-height:40px}.legal span{flex-basis:100%;margin-bottom:4px}
 }
 @media(max-width:560px){.ways{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:auto;gap:0}.ways button,.ways button[aria-pressed=true]{min-width:0;padding:0}.ways span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media(max-width:620px){.got,.asks{grid-template-columns:minmax(0,1fr)}.got li{padding:20px 20px 24px}.got div{margin-bottom:12px}.got b{font-size:44px}.asks li{min-height:0;gap:14px 12px;padding:20px 12px 10px 20px}}
@@ -378,7 +375,7 @@ footer a:not(.brand){display:inline-flex;align-items:center;min-height:34px;font
 
 <nav class="nav" id="nav" aria-label="Main"><div class="nav-in">
   <a class="brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
-  <div class="links"><a href="#get">What you get</a><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a></div>
+  <div class="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a></div>
   <div class="nav-r">
     <a class="login" href="https://app.loraloop.com/signin">Log in</a>
     <a class="btn sm pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_header">Get started</a>
@@ -600,15 +597,7 @@ footer a:not(.brand){display:inline-flex;align-items:center;min-height:34px;font
 </section>
 </main>
 
-<footer><div class="wrap">
-  <div class="foot"><a class="brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
-    <div><h2>Solutions</h2><ul><li><a href="/for-ecommerce">eCommerce and DTC</a></li><li><a href="/for-saas">B2B SaaS</a></li><li><a href="/for-agencies">Agencies</a></li><li><a href="/for-media-buyers">Media buyers and growth leads</a></li><li><a href="/for-marketing-teams">Lean marketing teams</a></li><li><a href="/for-local-businesses">Local and multi-location</a></li></ul></div>
-    <div><h2>Agents</h2><ul><li><a href="/ai-marketing-lead">Lora, marketing lead</a></li><li><a href="/ai-ads-manager">Angie, ads</a></li><li><a href="/ai-seo-geo-strategist">Sophie, SEO and GEO</a></li><li><a href="/ai-email-marketer">Clara, email</a></li></ul></div>
-    <div><h2>Resources</h2><ul><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/compare">Comparisons</a></li><li><a href="/free-meta-ads-audit">Meta ads audit</a></li><li><a href="/docs">Docs</a></li></ul></div>
-    <div><h2>Company</h2><ul><li><a href="https://app.loraloop.com/signin">Log in</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/download">Desktop app</a></li><li><a href="/hosting">Hosted Loraloop</a></li><li><a href="https://www.linkedin.com/company/loraloop/">LinkedIn</a></li><li><a href="https://x.com/TKtamilarasan2">X</a></li></ul></div>
-  </div>
-  <p class="legal"><span>© 2026 Orimoretail Pvt. Ltd.</span><a href="/terms">Terms</a><a href="/privacy-policy">Privacy</a><a href="/data-deletion">Data deletion</a></p>
-</div></footer>
+<!--site-footer-->
 
 <script>
 (function(){
@@ -641,6 +630,17 @@ footer a:not(.brand){display:inline-flex;align-items:center;min-height:34px;font
   hot(0);
   if(!still)setInterval(function(){if(!document.hidden&&!held)hot(at=(at+1)%rows.length)},4200);
   rows.forEach(function(r,i){r.addEventListener('mouseenter',function(){held=true;hot(at=i)});r.addEventListener('mouseleave',function(){held=false})});
+
+  // Links like /#how from the other pages arrive by a reload, which keeps the old scroll position.
+  if(location.hash&&scrollY<9){history.scrollRestoration='manual';addEventListener('load',function(){var h=$(location.hash.slice(1));if(h)h.scrollIntoView({behavior:'instant'})})}
+
+  var prod=$('prod').parentElement;
+  function menu(on){prod.classList.toggle('on',on);$('prod').setAttribute('aria-expanded',String(on))}
+  prod.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')menu(true)});prod.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')menu(false)});
+  $('prod').addEventListener('click',function(e){menu(e.detail&&matchMedia('(hover:hover)').matches?true:!prod.classList.contains('on'))});
+  $('prods').addEventListener('click',function(){menu(false)});
+  prod.addEventListener('focusout',function(e){if(!prod.contains(e.relatedTarget))menu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
 
   addEventListener('scroll',function(){$('nav').classList.toggle('on',scrollY>8)},{passive:true});
   var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});

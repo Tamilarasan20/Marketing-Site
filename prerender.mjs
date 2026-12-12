@@ -25,7 +25,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_DEFINITION, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -184,7 +184,7 @@ const distDir = join(__dirname, 'dist');
 const template = readFileSync(join(distDir, 'index.html'), 'utf8');
 // Home 2 is a standalone page (home-2/index.html). home.config.json says which home "/" shows.
 const home2Template = readFileSync(join(distDir, 'home-2', 'index.html'), 'utf8');
-const HOME = JSON.parse(readFileSync(join(__dirname, 'home.config.json'), 'utf8')).home;
+const { home: HOME, desktopAndHosting: DESKTOP_AND_HOSTING } = JSON.parse(readFileSync(join(__dirname, 'home.config.json'), 'utf8'));
 if (HOME !== 1 && HOME !== 2) throw new Error(`home.config.json: "home" must be 1 or 2, got ${HOME}`);
 
 function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = '', ogType = 'website', ogImage = OG_IMAGE, ogImageWidth = OG_IMAGE_WIDTH, ogImageHeight = OG_IMAGE_HEIGHT, ogImageAlt, hideUntilMount = false, template: source = template, index = true }) {
@@ -528,7 +528,7 @@ const homeVideoSchema = {
 {
   const homeTitle = 'Loraloop: AI Marketing Team for Ads, Social, GEO, AEO, SEO, Email & Blogs';
   const homeDescription = "Loraloop's AI agents run your Meta & Google ads, Klaviyo email, social, GEO, AEO, SEO and blogs on autopilot. Get cited by ChatGPT, Claude, Grok, Muse and more.";
-  // The home page and the Lora page share their sections, so they share this outline too.
+  // The home page and the Lora page share this outline; only the home page has the sections from `definition` on.
   const body = ({ h1, lead, definition, faq }) => `<main>
   <h1>${esc(h1)}</h1>
   <p>${esc(lead)}</p>
@@ -538,7 +538,7 @@ const homeVideoSchema = {
   <p>${esc(HOME_VIDEO.description)}</p>
   <h3>What the demo shows</h3>
   <ol>${videoChapters.map(c => `<li><a href="${SITE}/?t=${c.start}#demo-video">${formatTime(c.start)} ${esc(c.title)}</a>: ${esc(c.text)}</li>`).join('')}</ol>
-  <h2>${esc(definition.question)}</h2>
+  ${definition ? `<h2>${esc(definition.question)}</h2>
   <p>${esc(definition.answer)}</p>
   <ul>${definition.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
   <p>${esc(definition.data)}</p>
@@ -548,7 +548,7 @@ const homeVideoSchema = {
   <h2>Meta ads audit</h2>
   <p>Connect your Meta ad account and get a score, the spend at stake each month and a ranked list of fixes. <a href="${SITE}/free-meta-ads-audit">Get a Meta ads audit</a>.</p>
   <h2>Who it's for</h2>
-  ${linkList([...pageMeta.filter(m => m.path.startsWith('/for-')).map(m => ({ href: m.path, label: m.title })), { href: '/pricing', label: 'Pricing' }, { href: '/blog', label: 'Guides and playbooks' }])}
+  ${linkList([...pageMeta.filter(m => m.path.startsWith('/for-')).map(m => ({ href: m.path, label: m.title })), { href: '/pricing', label: 'Pricing' }, { href: '/blog', label: 'Guides and playbooks' }])}` : ''}
   ${faqHtml(faq)}
 </main>`;
   const bodyHtml = body({ h1: HOME_H1, lead: HOME_LEAD, definition: HOME_DEFINITION, faq: HOME_FAQ });
@@ -583,11 +583,13 @@ const homeVideoSchema = {
     description: LORA_DESCRIPTION,
     hideUntilMount: true,
     extraHead: [softwareSchema, faqPage(LORA_FAQ), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Lora', item: `${SITE}${LORA_PATH}` }] }].map(ldTag).join('\n  '),
-    bodyHtml: body({ h1: LORA_H1.join(' '), lead: LORA_LEAD, definition: LORA_DEFINITION, faq: LORA_FAQ }),
+    bodyHtml: body({ h1: LORA_H1.join(' '), lead: LORA_LEAD, faq: LORA_FAQ }),
   }));
   writePage('/home-1', homePage(1, '/home-1'));
   writePage('/home-2', homePage(2, '/home-2'));
   writePage('/', homePage(HOME, '/'));
+  // Switched-off pages send visitors and crawlers home.
+  if (!DESKTOP_AND_HOSTING) for (const path of ['/download', '/hosting']) writePage(path, `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Loraloop</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${SITE}/" /><meta http-equiv="refresh" content="0; url=/" /></head><body><a href="/">Loraloop</a></body></html>`);
 }
 
 // ── 5. Discovery files: sitemap.xml, rss.xml, robots.txt, llms.txt ───────────
@@ -606,8 +608,7 @@ const STATIC_ROUTES = [
   { path: '/ai-email-marketer', priority: '0.8', changefreq: 'monthly' },
   { path: '/ai-ads-manager', priority: '0.8', changefreq: 'monthly' },
   { path: '/free-meta-ads-audit', priority: '0.9', changefreq: 'monthly' },
-  { path: '/download', priority: '0.8', changefreq: 'monthly' },
-  { path: '/hosting', priority: '0.8', changefreq: 'monthly' },
+  ...(DESKTOP_AND_HOSTING ? ['/download', '/hosting'] : []).map((path) => ({ path, priority: '0.8', changefreq: 'monthly' })),
   ...['/terms', '/privacy-policy', '/data-deletion'].map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
   { path: '/docs', priority: '0.5', changefreq: 'monthly' },
 ];

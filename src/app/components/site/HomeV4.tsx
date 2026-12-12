@@ -6,7 +6,7 @@ import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
 import { AdsView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "./views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "./sections";
 import { LoopVideo } from "./LoopVideo";
-import { LoraShowcase } from "./LoraShowcase";
+import { CARD_VIDEO, LoraShowcase } from "./LoraShowcase";
 import { HOME_VIDEO } from "../../data/homeVideo";
 import { HOME_DEFINITION, HOME_FAQ, HOME_H1, HOME_LEAD, HOME_STACK } from "../../data/homeContent";
 import { segments } from "../../data/segments";
@@ -21,14 +21,14 @@ import imgGemini from "../../../assets/platform-gemini.svg";
 export interface SitePageContent {
   /** Prefix for analytics locations, e.g. "home" gives "home_hero". */
   id: string;
-  /** The Lora page: green look, and large video cards in place of the product tiles. */
+  /** The Lora page: green look, videos in place of drawings, and only the sections about Lora. */
   lora?: boolean;
   avatar?: string;
   kicker: string;
   h1: [string, string];
   lead: string;
   tiles: { kicker: string; lead: string; rest: string };
-  definition: typeof HOME_DEFINITION;
+  definition?: typeof HOME_DEFINITION;
   faq: typeof HOME_FAQ;
   cta: { lead: string; rest: string };
 }
@@ -166,31 +166,36 @@ const TILES: TileDef[] = [
 /* ─── How it works: four steps, each with the view it produces ─────────── */
 
 const HOW = [
-  { n: "01", title: "Understand and plan", rest: "with a strategy grounded in your numbers, not a generic playbook.", view: <FunnelView /> },
-  { n: "02", title: "Create and ship", rest: "articles, ads, emails and posts, each checked for brand voice before you see it.", view: <QueueView /> },
-  { n: "03", title: "Review and improve", rest: "with every campaign graded against the targets you set.", view: <GradesView /> },
-  { n: "04", title: "Run on schedule", rest: "with recurring checks that propose fixes for your approval. You can let small changes run inside limits you set.", view: <TaskFeedView /> },
+  { n: "01", title: "Understand and plan", rest: "with a strategy grounded in your numbers, not a generic playbook.", view: <FunnelView />, video: "lora-how-plan", label: "Lora finds where a shop loses buyers and adds a cart reminder email to the plan." },
+  { n: "02", title: "Create and ship", rest: "articles, ads, emails and posts, each checked for brand voice before you see it.", view: <QueueView />, video: "lora-how-create", label: "An article, an ad and an email are checked, then go live as you approve each one." },
+  { n: "03", title: "Review and improve", rest: "with every campaign graded against the targets you set.", view: <GradesView />, video: "lora-how-improve", label: "Last week's campaigns each get a grade against the goal, and a next step." },
+  { n: "04", title: "Run on schedule", rest: "with recurring checks that propose fixes for your approval. You can let small changes run inside limits you set.", view: <TaskFeedView />, video: "lora-how-schedule", label: "A day of scheduled checks. One ad gets expensive, and Angie asks before moving its money." },
 ];
 
 function HowItWorks() {
+  const { lora } = useContext(Content);
   return (
     <Section aria-labelledby="how-heading">
       <Kicker>How it works</Kicker>
       <Heading id="how-heading" className="mt-4 max-w-[820px]" lead="From goal to published campaign," rest="Loraloop does the real marketing work." />
       <ol className="mt-12 grid gap-4 md:grid-cols-2">
         {HOW.map((s) => (
-          <li key={s.n} className="flex min-w-0 flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)]">
+          <li key={s.n} className={cn("flex min-w-0 flex-col overflow-hidden bg-[var(--lx-mist)]", lora ? "rounded-[22px] border border-[var(--lx-line)]" : "rounded-[20px]")}>
             <div className="p-6 md:p-7">
               <p className="lx-mono text-[12px] text-[var(--lx-mute)]">{s.n}</p>
               <h3 className="mt-3 text-[20px] font-normal leading-[1.35] tracking-[-0.015em]">
                 <span className="font-medium">{s.title}</span> <span className="text-[var(--lx-slate)]">{s.rest}</span>
               </h3>
             </div>
-            <div className="mt-auto px-6 pt-1 md:px-7 [&>*]:rounded-b-none [&>*]:border-b-0" aria-hidden="true">{s.view}</div>
+            {lora ? (
+              <LoopVideo name={s.video} label={`${s.label} Example data.`} simple width={1000} height={720} className={cn(CARD_VIDEO, "!aspect-[25/18]")} />
+            ) : (
+              <div className="mt-auto px-6 pt-1 md:px-7 [&>*]:rounded-b-none [&>*]:border-b-0" aria-hidden="true">{s.view}</div>
+            )}
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Product views show example data for a sample brand.</p>
+      <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">{lora ? "Videos" : "Product views"} show example data for a sample brand.</p>
     </Section>
   );
 }
@@ -318,7 +323,9 @@ function Segments() {
 /* ─── Answer block (what AI search quotes) ───────────────────────────────── */
 
 function Definition() {
-  const { question, answer, roles, data, contrast } = useContext(Content).definition;
+  const { definition } = useContext(Content);
+  if (!definition) return null;
+  const { question, answer, roles, data, contrast } = definition;
   return (
     <Section tone="mist" aria-labelledby="definition-heading">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -393,12 +400,16 @@ export default function HomeV4({ content = HOME_CONTENT }: { content?: SitePageC
         </div>
         {content.lora ? <LoraShowcase {...content.tiles} /> : <ProductTiles />}
         <HowItWorks />
-        <AuditBand />
-        <PlatformBand />
-        <Segments />
-        <ControlsSection />
-        <Definition />
-        <Plans />
+        {!content.lora && (
+          <>
+            <AuditBand />
+            <PlatformBand />
+            <Segments />
+            <ControlsSection />
+            <Definition />
+            <Plans />
+          </>
+        )}
         <FaqSection items={content.faq} />
         <CtaBand lead={content.cta.lead} rest={content.cta.rest} location={`${content.id}_final_cta`} />
       </div>

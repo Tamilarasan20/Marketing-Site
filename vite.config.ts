@@ -3,10 +3,16 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import homeConfig from './home.config.json'
+import { footerHtml, productsHtml } from './src/app/data/siteLinks'
 
-// In development, serve the standalone Home 2 page at the addresses it has in production.
+// Home 2 is a standalone page. It gets the site's footer and products here, so every page shows the
+// same ones, and in development it is served at the addresses it has in production.
 const home2: Plugin = {
   name: 'home-2',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replace('<!--site-footer-->', footerHtml).replace('<!--site-products-->', productsHtml),
+  },
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       const [path, query] = (req.url ?? '').split('?')

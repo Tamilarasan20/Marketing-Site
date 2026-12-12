@@ -56,6 +56,9 @@ function By({ name, role, face, to }: Agent) {
   );
 }
 
+/** A video that fills the bottom of a card. The mask hides the seam: a browser may show the video's green a shade off the card's. */
+export const CARD_VIDEO = "mt-auto !rounded-none !bg-transparent [mask-image:linear-gradient(transparent,#000_9px)]";
+
 /** Large cards that each play one short video of the product at work. */
 export function LoraShowcase({ kicker, lead, rest }: { kicker: string; lead: string; rest: string }) {
   return (
@@ -83,8 +86,8 @@ export function LoraShowcase({ kicker, lead, rest }: { kicker: string; lead: str
               width={c.wide ? 1300 : 800}
               height={800}
               className={cn(
-                // The mask hides the seam: a browser may show the video's green a shade off the card's.
-                "mt-auto !rounded-none !bg-transparent !aspect-square [mask-image:linear-gradient(transparent,#000_9px)] [&>img]:object-left [&>video]:object-left",
+                CARD_VIDEO,
+                "!aspect-square [&>img]:object-left [&>video]:object-left",
                 c.wide && "lg:!aspect-[13/8]",
               )}
             />
