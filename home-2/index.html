@@ -38,16 +38,16 @@ h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 h1,h2{font-weight:400}
-h2{font-size:clamp(36px,4.7vw,62px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
 h2 em{font-style:normal;color:var(--acc)}
 h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .px{font-family:var(--pixel);letter-spacing:-.035em;color:var(--acc)}
 .mono{font:13px/1.4 var(--mono);color:var(--ink3)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 14px;z-index:99}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:16px;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s}
 .btn:hover{border-color:var(--ink3)}
 .btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}.btn.pri:hover{background:#27322b}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:10px}
+.btn.sm{min-height:40px;padding:0 15px;font-size:14.5px;border-radius:10px}
 .tile{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#fff;border-radius:11px;box-shadow:0 0 0 1px var(--line2),0 6px 14px -9px rgba(13,30,19,.4)}
 .tile img{width:60%;height:60%;object-fit:contain}
 .tag{font-size:13.5px;font-weight:500;border-radius:99px;padding:4px 11px;background:var(--ok-bg);color:#0a5f2a;white-space:nowrap}
@@ -92,10 +92,10 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .hero{position:relative;padding-top:64px}
 .hero .wrap{padding:0}
 .stage{position:relative;container-type:inline-size}
-.say{position:absolute;z-index:3;left:3.75cqw;top:4.4cqw}
-h1{font-size:7cqw;line-height:.99;letter-spacing:-.045em}
+.say{position:absolute;z-index:3;left:3.75cqw;top:5.2cqw}
+h1{font-size:5.9cqw;line-height:1.02;letter-spacing:-.045em}
 h1 span{display:block}h1 em{font-style:normal}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:2.3cqw}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:2cqw}
 .pic{position:relative;aspect-ratio:1280/690}
 .draw{position:absolute;left:0;top:0;width:1280px;height:690px;transform-origin:0 0}
 #wires{position:absolute;inset:0;overflow:visible}
@@ -125,7 +125,7 @@ h1 span{display:block}h1 em{font-style:normal}
 .gateway-webgl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-40px}
 .draw:has(.gate.model-ready) .hub{visibility:hidden}
 .net{position:absolute;left:776px;width:464px;height:98px;margin-top:-49px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;border-radius:18px;transition:background .5s,box-shadow .5s}
-.net b{display:block;font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
+.net h2{font-weight:500;font-size:19.5px;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
 .net .when{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--ink2);white-space:nowrap;transition:color .5s}
 .net .logos{display:flex;flex:none;gap:7px}.net .logos:has(:nth-child(5)){flex-wrap:wrap;width:122px}
 .net .tile{width:36px;height:36px;border-radius:10px}
@@ -134,8 +134,7 @@ h1 span{display:block}h1 em{font-style:normal}
 .tile i{font:500 17px/1 var(--sans);font-style:normal;color:var(--ink)}
 .more{position:absolute;left:776px;top:618px;width:464px;padding:0 22px;transform:translateY(-50%);font:calc(12px/var(--k,1))/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink3);text-align:center}
 .small{display:none}
-.lead{display:grid;justify-items:center;gap:20px;padding:30px var(--pad) 36px;border-top:1px solid var(--line)}
-.lead>p{font-size:clamp(17px,1.5vw,19px);line-height:1.45;letter-spacing:-.01em;max-width:38em;text-align:center;text-wrap:balance}
+.lead{display:grid;justify-items:center;padding:4px var(--pad) 44px}
 .give{width:min(100%,500px);padding:6px;border-radius:17px;background:#0b120d;color:#f1f6f2;box-shadow:0 16px 26px -22px rgba(13,30,19,.7)}
 .give>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 11px;padding:6px 8px 10px}
 .give h2{font-size:14px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
@@ -287,6 +286,7 @@ ol.bento{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;padding:12px 0;cursor:pointer;list-style:none;font-size:19px;letter-spacing:-.02em}
+summary h3{font:inherit;letter-spacing:inherit}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:400 26px/1 var(--pixel);color:var(--acc);flex:none}details[open] summary::after{content:"-"}
 details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.lead a{text-decoration:underline;text-underline-offset:3px}
@@ -294,7 +294,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 /* close */
 .scene{position:relative;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(90deg,#c7dafd,#bed7fe 30%,#b3d1fb)}
 .sky{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;padding:clamp(64px,7vw,104px) 24px 0;text-align:center}
-.sky h2{font-size:clamp(42px,6.2vw,86px);line-height:1.02;letter-spacing:-.05em}.sky .px{color:#0a5c29}
+.sky h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.05em}.sky .px{color:#0a5c29}
 .land{position:relative;margin-top:-7.5vw}
 .land picture img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .mark{position:absolute;left:49%;bottom:19.6%;width:11.5%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 .7vw .5vw rgba(60,45,20,.38))}
@@ -303,7 +303,6 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 @media(min-width:1021px) and (max-width:1180px){.week{padding:16px 14px}.week .cal{gap:5px}.week .post span{flex-wrap:wrap;gap:2px 4px;font-size:12px;letter-spacing:-.03em}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1020px){
   .links{display:none}.nav-in{grid-template-columns:1fr auto}
-  .hero .cta .btn{min-height:44px;padding:0 16px;font-size:15px}
   .panel,.demo{grid-template-columns:minmax(0,1fr)}
   .flow{grid-template-columns:minmax(0,1fr)}
   .flow li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px;padding:20px}.flow .num{grid-row:1/4;margin:0}.do{padding-top:16px}.do .btn:not(.sm){justify-self:start}
@@ -321,7 +320,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   .sec::before,.sec::after{display:none}
   .pic{display:none}
   .say{position:static;padding:30px var(--pad) 0}
-  h1{font-size:clamp(50px,16cqw,104px)}.hero .cta{margin-top:24px}.hero .cta .btn{min-height:50px;padding:0 20px;font-size:16px}
+  h1{font-size:clamp(30px,12.2cqw,76px)}.hero .cta{margin-top:20px}.btn.sm{min-height:44px}
   .small{display:flex;flex-direction:column;align-items:center;padding:40px var(--pad) 34px}
   .small .duo{display:flex;gap:9px}
   .small .tile{width:50px;height:50px;border-radius:14px}
@@ -389,16 +388,16 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
       <h1><span>Give your AI</span> <span>a <em class="px">marketing</em> job</span></h1>
       <div class="cta"><a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_hero">Get started</a><a class="btn" href="#demo-video">See how it works</a></div>
     </div>
-    <div class="pic" aria-hidden="true"><div class="draw" id="draw">
-      <svg id="wires" viewBox="0 0 1280 690" width="1280" height="690"></svg>
-      <div class="ai"><div class="card"><span class="face"><img src="/home-2/logos/claude.svg" alt=""><img src="/home-2/logos/chatgpt.webp" alt=""><img src="/home-2/logos/grokbot.png" alt=""><img src="/home-2/logos/muse.webp" alt=""><img src="/home-2/logos/hermes.png" alt=""></span><div><b id="a-name">Claude</b><span class="mono" id="a-job">weekly posts</span></div></div><ul class="steps" id="a-steps"></ul></div>
-      <div class="hub"><img src="/home-2/favicon.svg" alt=""></div>
-      <div class="gate" id="gate"></div>
-      <div class="net" style="top:98px"><div><b>Post on social</b><span class="when">Agentic social media scheduler</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt=""></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt=""></span><span class="tile"><img src="/home-2/logos/x.svg" alt=""></span><span class="tile"><img src="/home-2/logos/facebook.svg" alt=""></span><span class="tile"><img src="/home-2/logos/youtube.svg" alt=""></span></span></div>
-      <div class="net" style="top:204px"><div><b>Watch competitors</b><span class="when">Market data &amp; tools</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/reddit.svg" alt=""></span></span></div>
-      <div class="net" style="top:310px"><div><b>Run your ads</b><span class="when">Manage ads in one place</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt=""></span></span></div>
-      <div class="net" style="top:416px"><div><b>Get found in search</b><span class="when">AEO and SEO</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt=""></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt=""></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt=""></span><span class="tile"><img src="/home-2/logos/wordpress.svg" alt=""></span></span></div>
-      <div class="net" style="top:522px"><div><b>Send emails</b><span class="when">Campaigns and welcome flows</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt=""></span><span class="tile"><img src="/home-2/logos/mailchimp.svg" alt=""></span></span></div>
+    <div class="pic"><div class="draw" id="draw">
+      <svg id="wires" aria-hidden="true" viewBox="0 0 1280 690" width="1280" height="690"></svg>
+      <div class="ai" aria-hidden="true"><div class="card"><span class="face"><img src="/home-2/logos/claude.svg" alt=""><img src="/home-2/logos/chatgpt.webp" alt=""><img src="/home-2/logos/grokbot.png" alt=""><img src="/home-2/logos/muse.webp" alt=""><img src="/home-2/logos/hermes.png" alt=""></span><div><b id="a-name">Claude</b><span class="mono" id="a-job">weekly posts</span></div></div><ul class="steps" id="a-steps"></ul></div>
+      <div class="hub" aria-hidden="true"><img src="/home-2/favicon.svg" alt=""></div>
+      <div class="gate" id="gate" aria-hidden="true"></div>
+      <div class="net" style="top:98px"><div><h2>Post on social</h2><span class="when">Agentic social media scheduler</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt=""></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt=""></span><span class="tile"><img src="/home-2/logos/x.svg" alt=""></span><span class="tile"><img src="/home-2/logos/facebook.svg" alt=""></span><span class="tile"><img src="/home-2/logos/youtube.svg" alt=""></span></span></div>
+      <div class="net" style="top:204px"><div><h2>Watch competitors</h2><span class="when">Market data &amp; tools</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/reddit.svg" alt=""></span></span></div>
+      <div class="net" style="top:310px"><div><h2>Run your ads</h2><span class="when">Manage ads in one place</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt=""></span></span></div>
+      <div class="net" style="top:416px"><div><h2>Get found in search</h2><span class="when">AEO and SEO</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt=""></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt=""></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt=""></span><span class="tile"><img src="/home-2/logos/wordpress.svg" alt=""></span></span></div>
+      <div class="net" style="top:522px"><div><h2>Send emails</h2><span class="when">Campaigns and welcome flows</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt=""></span><span class="tile"><img src="/home-2/logos/mailchimp.svg" alt=""></span></span></div>
       <div class="more">+4,000 more apps inside</div>
     </div></div>
     <div class="small" aria-hidden="true">
@@ -409,7 +408,6 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
     </div>
   </div>
   <div class="lead">
-    <p>Your AI can talk about marketing. Loraloop lets it do the work: research your market, post to your accounts, run your ads. You approve first.</p>
   <div class="give" id="give">
     <div><h2>Give this to your AI</h2><ul aria-label="Works with"><li class="tile" title="Claude"><img src="/home-2/logos/claude.svg" alt="Claude"></li><li class="tile" title="ChatGPT"><img class="inv" src="/home-2/logos/chatgpt.webp" alt="ChatGPT"></li><li class="tile" title="Grok bot"><img src="/home-2/logos/grokbot.png" alt="Grok bot"></li><li class="tile" title="Muse"><img src="/home-2/logos/muse.webp" alt="Muse"></li><li class="tile" title="Manus"><i role="img" aria-label="Manus">M</i></li><li class="tile" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="Mausbot"></li><li class="tile" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="OpenClaw"></li><li class="tile" title="Hermes"><img class="neg" src="/home-2/logos/hermes.png" alt="Hermes"></li><li class="tile" title="Codex"><img src="/home-2/logos/codex-color.png" alt="Codex"></li><li class="tile" title="Any MCP app"><img class="neg" src="/home-2/logos/other.svg" alt="Any MCP app"></li></ul></div>
     <p><code id="setup">set up Loraloop - https://loraloop.com/llms.txt</code><button class="btn" type="button" data-copy="setup">Copy</button></p>
@@ -578,12 +576,12 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 <section class="sec tint" id="faq"><div class="wrap faq">
   <h2>Questions</h2>
   <div>
-    <details open><summary>What does Loraloop do?</summary><p>It connects to the AI tool you already use and lets it do marketing work: research your market, write and publish posts, manage ads and emails. You approve before anything goes live.</p></details>
-    <details><summary>Which AI tools does it work with?</summary><p>Claude, ChatGPT, Grok bot, Muse, Manus, Mausbot, OpenClaw, Hermes, Codex and any other tool that accepts a custom MCP connector. Some tools need a paid plan to add one.</p></details>
-    <details><summary>What if I don't use any of those?</summary><p>You can do the same things by chatting inside the Loraloop app.</p></details>
-    <details><summary>Will it post without asking me?</summary><p>Not unless you choose that. By default every post waits for your approval.</p></details>
-    <details><summary>Do I have to use all of it?</summary><p>No. Start with social posts and search. Move up to the plan with ads and email when you want them.</p></details>
-    <details><summary>How much does it cost?</summary><p>Plans start at $39 a month for social and search, or $99 with ads and email. See the <a href="/pricing">pricing page</a> for what each plan includes.</p></details>
+    <details open><summary><h3>What does Loraloop do?</h3></summary><p>It connects to the AI tool you already use and lets it do marketing work: research your market, write and publish posts, manage ads and emails. You approve before anything goes live.</p></details>
+    <details><summary><h3>Which AI tools does it work with?</h3></summary><p>Claude, ChatGPT, Grok bot, Muse, Manus, Mausbot, OpenClaw, Hermes, Codex and any other tool that accepts a custom MCP connector. Some tools need a paid plan to add one.</p></details>
+    <details><summary><h3>What if I don't use any of those?</h3></summary><p>You can do the same things by chatting inside the Loraloop app.</p></details>
+    <details><summary><h3>Will it post without asking me?</h3></summary><p>Not unless you choose that. By default every post waits for your approval.</p></details>
+    <details><summary><h3>Do I have to use all of it?</h3></summary><p>No. Start with social posts and search. Move up to the plan with ads and email when you want them.</p></details>
+    <details><summary><h3>How much does it cost?</h3></summary><p>Plans start at $39 a month for social and search, or $99 with ads and email. See the <a href="/pricing">pricing page</a> for what each plan includes.</p></details>
   </div>
 </div></section>
 
