@@ -120,23 +120,25 @@ function Hero() {
         </div>
 
         {/* Product loop: the daily brief, the team's drafts, then the owner's approval */}
-        <div id="demo-video" className="relative scroll-mt-24 pb-20 md:pb-28">
-          <div className="rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-2 shadow-[0_40px_80px_-40px_rgba(17,17,16,0.25)] md:p-4">
-            <LoopVideo
-              name="home"
-              audio
-              deepLink
-              details={{
-                title: HOME_VIDEO.title,
-                tags: HOME_VIDEO.tags,
-                description: HOME_VIDEO.summary,
-                chapters: HOME_VIDEO.chapters,
-                cta: { label: "Get started", href: "https://app.loraloop.com/signup" },
-              }}
-              label={`Product demo: ${lora ? "Lora finds a winning ad and asks before moving budget, schedules social posts, wins back AI answers and Google rankings, and drafts" : "Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft"} a cart-recovery email.`} />
+        {!lora && (
+          <div id="demo-video" className="relative scroll-mt-24 pb-20 md:pb-28">
+            <div className="rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-2 shadow-[0_40px_80px_-40px_rgba(17,17,16,0.25)] md:p-4">
+              <LoopVideo
+                name="home"
+                audio
+                deepLink
+                details={{
+                  title: HOME_VIDEO.title,
+                  tags: HOME_VIDEO.tags,
+                  description: HOME_VIDEO.summary,
+                  chapters: HOME_VIDEO.chapters,
+                  cta: { label: "Get started", href: "https://app.loraloop.com/signup" },
+                }}
+                label="Product demo: Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email." />
+            </div>
+            <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch Lora and her team handle ads, social, GEO, AEO, SEO and email in 1:26. Double-click the video to watch with sound.</p>
           </div>
-          <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch Lora {lora ? "" : "and her team "}handle ads, social, GEO, AEO, SEO and email in 1:26. Double-click the video to watch with sound.</p>
-        </div>
+        )}
       </Container>
     </section>
   );
