@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
+import Home, { Home1, Home2 } from "./pages/Home";
 
 // Home is the primary landing route, so it stays in the initial bundle to
 // avoid a load waterfall. Every other route is code-split into its own chunk
@@ -39,6 +39,8 @@ export const router = createBrowserRouter([
     Component: Layout,
     children: [
       { index: true, Component: Home },
+      { path: "home-1", Component: Home1 },
+      { path: "home-2", Component: Home2 },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
       { path: "blog", Component: Blog },

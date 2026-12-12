@@ -1,7 +1,20 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import homeConfig from './home.config.json'
+
+// In development, serve the standalone Home 2 page at the addresses it has in production.
+const home2: Plugin = {
+  name: 'home-2',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [path, query] = (req.url ?? '').split('?')
+      if (path === '/home-2' || (path === '/' && homeConfig.home === 2)) req.url = '/home-2/index.html' + (query ? `?${query}` : '')
+      next()
+    })
+  },
+}
 
 export default defineConfig({
   plugins: [
@@ -9,6 +22,7 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    home2,
   ],
   resolve: {
     alias: {
@@ -22,6 +36,7 @@ export default defineConfig({
 
   build: {
     rollupOptions: {
+      input: ['index.html', 'home-2/index.html'],
       output: {
         // Split large, rarely-changing vendor libraries into their own chunks
         // so they cache independently of app code and don't bloat the entry.

@@ -182,13 +182,17 @@ function parseIsoDate(dateStr) {
 
 const distDir = join(__dirname, 'dist');
 const template = readFileSync(join(distDir, 'index.html'), 'utf8');
+// Home 2 is a standalone page (home-2/index.html). home.config.json says which home "/" shows.
+const home2Template = readFileSync(join(distDir, 'home-2', 'index.html'), 'utf8');
+const HOME = JSON.parse(readFileSync(join(__dirname, 'home.config.json'), 'utf8')).home;
+if (HOME !== 1 && HOME !== 2) throw new Error(`home.config.json: "home" must be 1 or 2, got ${HOME}`);
 
-function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = '', ogType = 'website', ogImage = OG_IMAGE, ogImageWidth = OG_IMAGE_WIDTH, ogImageHeight = OG_IMAGE_HEIGHT, ogImageAlt, hideUntilMount = false }) {
+function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = '', ogType = 'website', ogImage = OG_IMAGE, ogImageWidth = OG_IMAGE_WIDTH, ogImageHeight = OG_IMAGE_HEIGHT, ogImageAlt, hideUntilMount = false, template: source = template, index = true }) {
   const url = `${SITE}${path}`;
   const t = esc(fullTitle || `${title} | Loraloop`);
   const d = esc(description);
   const img = esc(ogImage);
-  let html = template
+  let html = source
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
     // The SPA hides #root until React mounts (App.tsx removes this tag). Blog-style pages
     // already carry readable content, so show it immediately. Designed app pages (home,
@@ -205,7 +209,7 @@ function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = 
     .replace(/\s*<meta name="theme-color"[^>]*\/>/, '')
     .replace('</head>',
       `  <meta name="description" content="${d}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="${index ? 'index' : 'noindex'}, follow" />
   <meta name="author" content="Loraloop" />
   <link rel="canonical" href="${url}" />
   <link rel="alternate" hreflang="en" href="${url}" />
@@ -546,8 +550,15 @@ const homeVideoSchema = {
   ${linkList([...pageMeta.filter(m => m.path.startsWith('/for-')).map(m => ({ href: m.path, label: m.title })), { href: '/pricing', label: 'Pricing' }, { href: '/blog', label: 'Guides and playbooks' }])}
   ${faqHtml(HOME_FAQ)}
 </main>`;
-  writePage('/', buildPage({
-    path: '/',
+  // FAQ answers for search engines come from the page they are on.
+  const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+  const home2Faq = [...home2Template.matchAll(/<summary>(.*?)<\/summary><p>(.*?)<\/p>/g)].map(([, q, a]) => ({ q: strip(q), a: strip(a) }));
+  if (!home2Faq.length) throw new Error('home-2: no FAQ found');
+  const homePage = (version, path) => buildPage({
+    path,
+    // Only "/" is for search engines. /home-1 and /home-2 are the same pages at a fixed address.
+    index: path === '/',
+    ...(version === 2 ? { template: home2Template } : {}),
     title: homeTitle,
     fullTitle: homeTitle,
     description: homeDescription,
@@ -560,10 +571,13 @@ const homeVideoSchema = {
       '<meta property="og:video:type" content="video/mp4" />',
       '<meta property="og:video:width" content="1280" />',
       '<meta property="og:video:height" content="720" />',
-      ...[orgSchema, websiteSchema, softwareSchema, homeVideoSchema, faqPage(HOME_FAQ)].map(ldTag),
+      ...[orgSchema, websiteSchema, softwareSchema, homeVideoSchema, faqPage(version === 2 ? home2Faq : HOME_FAQ)].map(ldTag),
     ].join('\n  '),
     bodyHtml,
-  }));
+  });
+  writePage('/home-1', homePage(1, '/home-1'));
+  writePage('/home-2', homePage(2, '/home-2'));
+  writePage('/', homePage(HOME, '/'));
 }
 
 // ── 5. Discovery files: sitemap.xml, rss.xml, robots.txt, llms.txt ───────────
