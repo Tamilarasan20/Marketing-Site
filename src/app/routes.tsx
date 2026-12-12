@@ -10,6 +10,7 @@ import { DESKTOP_AND_HOSTING } from "./data/features";
 // download small (blog data, tool widgets and their heavy deps no longer ship
 // on first paint).
 const Lora = lazy(() => import("./pages/Lora"));
+const MarketIntelligence = lazy(() => import("./pages/MarketIntelligence"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
       { path: "home-1", Component: Home1 },
       { path: "home-2", Component: Home2 },
       { path: "lora", Component: Lora },
+      { path: "market-intelligence", Component: MarketIntelligence },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
       { path: "blog", Component: Blog },

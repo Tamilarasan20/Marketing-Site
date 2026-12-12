@@ -17,8 +17,7 @@ export interface Product extends SiteLink {
 
 export const PRODUCTS: Product[] = [
   { label: 'Lora', note: 'Your AI marketer for social, ads, search and email', to: '/lora', img: '/agents/lora.webp' },
-  // Points at the home page section until /market-intelligence exists.
-  { label: 'Market Intelligence', note: 'Competitor ads, keywords, reviews and trends for your AI', to: '/#how', img: '/home-2/research.webp' },
+  { label: 'Market Intelligence', note: 'AI answers, competitor ads, reviews and trends for your AI', to: '/market-intelligence', img: '/home-2/research.webp' },
 ];
 
 export const SPECIALISTS: Product[] = [
