@@ -16,6 +16,9 @@
   --lx-blue: #2563eb;         /* buttons and the label square */
   --lx-blue-ink: #1d4fd8;
   --lx-blue-wash: #e8efff;
+  --lx-btn: var(--lx-blue);   /* primary button */
+  --lx-btn-ink: var(--lx-blue-ink);
+  --lx-mist-ink: #e9e8e2;     /* card fill on hover */
   --lx-green: #15803d;        /* success states only */
   --lx-amber: #a15c00;        /* needs-approval states only */
 
@@ -26,6 +29,26 @@
   background-image: radial-gradient(rgba(17, 17, 16, 0.075) 1px, transparent 1px);
   background-size: 20px 20px;
   overflow-x: clip;
+}
+
+/* The Home 2 look: white ground, green accents, ink buttons. The --lx-blue names stay because
+ * every section uses them for "accent". */
+.lx.lx-green {
+  --lx-ink: #0d1510;
+  --lx-slate: #4d5a51;
+  --lx-mute: #68756c;
+  --lx-line: #e1e9e3;
+  --lx-mist: #f1f6f2;
+  --lx-mist-ink: #e8f0ea;
+  --lx-ground: #fbfdfb;
+  --lx-blue: #0d8138;
+  --lx-blue-ink: #0a672c;
+  --lx-blue-wash: #dff5e6;
+  --lx-green: #0d8138;
+  --lx-amber: #8a4b00;
+  --lx-btn: #0d1510;
+  --lx-btn-ink: #24332a;
+  background-image: none;
 }
 
 /* Type */

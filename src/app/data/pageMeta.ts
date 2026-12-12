@@ -7,6 +7,7 @@
  * under 60 characters. `h1` must match the H1 the React page renders.
  */
 import { segments, SHARED_FAQ } from './segments';
+import { DESKTOP_AND_HOSTING } from './features';
 import { META_AUDIT_ANSWER, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
 import {
   DOWNLOAD_ANSWER, DOWNLOAD_DESCRIPTION, DOWNLOAD_FAQ, DOWNLOAD_H1, DOWNLOAD_PATH, DOWNLOAD_TITLE,
@@ -53,8 +54,7 @@ const SEGMENT_META: PageMeta[] = segments.map((seg) => ({
   ],
 }));
 
-export const pageMeta: PageMeta[] = [
-  ...SEGMENT_META,
+const APP_META: PageMeta[] = [
   {
     path: DOWNLOAD_PATH,
     title: DOWNLOAD_TITLE,
@@ -73,6 +73,11 @@ export const pageMeta: PageMeta[] = [
     faq: HOSTING_FAQ,
     links: [...APP_LINKS.filter((l) => l.href !== HOSTING_PATH), { href: '/pricing', label: 'Pricing' }],
   },
+];
+
+export const pageMeta: PageMeta[] = [
+  ...SEGMENT_META,
+  ...(DESKTOP_AND_HOSTING ? APP_META : []),
   {
     path: META_AUDIT_PATH,
     title: META_AUDIT_TITLE,

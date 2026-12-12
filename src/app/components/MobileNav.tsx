@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import appLogo from "../../assets/loraloop-icon.svg";
-import { agentList } from "../data/agents";
+import { DESKTOP_AND_HOSTING } from "../data/features";
 import { segments } from "../data/segments";
+import { PRODUCTS, SPECIALISTS } from "../data/siteLinks";
 
 const RESOURCES = [
   { to: "/free-meta-ads-audit", label: "Meta ads audit" },
@@ -46,7 +47,7 @@ export default function MobileNav() {
             href="https://app.loraloop.com/signup"
             data-ml-goal="signup_click"
             data-ml-goal-location="mobile_header"
-            className="rounded-[8px] bg-[#1f5eff] px-3 py-1.5 text-[14px] font-medium text-white"
+            className={`rounded-[8px] px-3 py-1.5 text-[14px] font-medium text-white ${location.pathname.startsWith("/lora") ? "bg-[#0d1510]" : "bg-[#1f5eff]"}`}
           >
             Get started
           </a>
@@ -71,10 +72,24 @@ export default function MobileNav() {
       >
         <p className={group}>Product</p>
         <ul className="mb-6 mt-1">
-          {agentList.map((a) => (
-            <li key={a.key}>
-              <Link to={a.slug} className={link}>
-                {a.name} <span className="text-[14px] text-[#55657d]">· {a.role}</span>
+          {PRODUCTS.map((p) => (
+            <li key={p.label}>
+              <Link to={p.to} onClick={() => setOpen(false)} className="flex items-center gap-3 py-2.5">
+                <img src={p.img} alt="" width={44} height={44} className="size-11 shrink-0 rounded-[12px] object-contain" />
+                <span>
+                  <span className="block text-[17px] font-medium text-[#0b1b33]">{p.label}</span>
+                  <span className="block text-[14px] leading-[1.4] text-[#55657d]">{p.note}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className={group}>On Lora's team</p>
+        <ul className="mb-6 mt-1">
+          {SPECIALISTS.map((p) => (
+            <li key={p.label}>
+              <Link to={p.to} className={link}>
+                {p.label} <span className="text-[14px] text-[#55657d]">· {p.note}</span>
               </Link>
             </li>
           ))}
@@ -87,6 +102,8 @@ export default function MobileNav() {
             </li>
           ))}
         </ul>
+        {DESKTOP_AND_HOSTING && (
+          <>
         <p className={group}>Desktop & hosting</p>
         <ul className="mb-6 mt-1">
           {APP_LINKS.map((r) => (
@@ -95,6 +112,8 @@ export default function MobileNav() {
             </li>
           ))}
         </ul>
+          </>
+        )}
         <p className={group}>Resources</p>
         <ul className="mb-8 mt-1">
           {RESOURCES.map((r) => (

@@ -74,7 +74,7 @@ export function Heading({
 type ButtonVariant = "primary" | "secondary" | "ghost" | "light";
 
 const BUTTON: Record<ButtonVariant, string> = {
-  primary: "bg-[var(--lx-blue)] text-white hover:bg-[var(--lx-blue-ink)]",
+  primary: "bg-[var(--lx-btn)] text-white hover:bg-[var(--lx-btn-ink)]",
   secondary: "bg-white text-[var(--lx-ink)] border border-[var(--lx-line)] hover:border-[#cfcec8]",
   ghost: "text-[var(--lx-blue)] hover:text-[var(--lx-blue-ink)] px-0",
   light: "bg-white text-[var(--lx-ink)] hover:bg-[#f1f1ee]",

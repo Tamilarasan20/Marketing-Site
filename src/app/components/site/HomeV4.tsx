@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { EVENTS, trackEvent } from "../../../lib/mixpanel";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -6,6 +6,7 @@ import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
 import { AdsView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "./views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "./sections";
 import { LoopVideo } from "./LoopVideo";
+import { CARD_VIDEO, LoraShowcase } from "./LoraShowcase";
 import { HOME_VIDEO } from "../../data/homeVideo";
 import { HOME_DEFINITION, HOME_FAQ, HOME_H1, HOME_LEAD, HOME_STACK } from "../../data/homeContent";
 import { segments } from "../../data/segments";
@@ -15,6 +16,22 @@ import imgChatGPT from "../../../assets/platform-chatgpt.png";
 import imgGrok from "../../../assets/platform-grok.svg";
 import imgMuse from "../../../assets/platform-muse.png";
 import imgGemini from "../../../assets/platform-gemini.svg";
+
+/** What differs between the pages built from these sections: the home page and the Lora page. */
+export interface SitePageContent {
+  /** Prefix for analytics locations, e.g. "home" gives "home_hero". */
+  id: string;
+  /** The Lora page: green look, videos in place of drawings, and only the sections about Lora. */
+  lora?: boolean;
+  avatar?: string;
+  kicker: string;
+  h1: [string, string];
+  lead: string;
+  tiles: { kicker: string; lead: string; rest: string };
+  definition?: typeof HOME_DEFINITION;
+  faq: typeof HOME_FAQ;
+  cta: { lead: string; rest: string };
+}
 
 /**
  * The question each assistant gets when a visitor clicks its logo, so the assistant reads the
@@ -36,6 +53,7 @@ const ASSISTANTS: { name: string; img: string; href: string }[] = [
 ];
 
 function AskAi() {
+  const { id } = useContext(Content);
   return (
     <div className="mt-4">
       <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
@@ -46,7 +64,7 @@ function AskAi() {
             href={a.href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, location: "home_hero" })}
+            onClick={() => trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, location: `${id}_hero` })}
             title={`Ask ${a.name} about Loraloop`}
             aria-label={`Ask ${a.name} about Loraloop (opens in a new tab)`}
             className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
@@ -68,20 +86,35 @@ const [H1_LEAD, H1_REST] = (() => {
   return [HOME_H1.slice(0, cut), HOME_H1.slice(cut + 1)];
 })();
 
+const HOME_CONTENT: SitePageContent = {
+  id: "home",
+  kicker: "The AI marketing team for scaling brands and agencies",
+  h1: [H1_LEAD, H1_REST],
+  lead: HOME_LEAD,
+  tiles: { kicker: "What Loraloop does", lead: "One AI team for every channel.", rest: "Each specialist works from the same brand knowledge, so the output reads like one team." },
+  definition: HOME_DEFINITION,
+  faq: HOME_FAQ,
+  cta: { lead: "More marketing shipped every day.", rest: "Nothing goes live until you approve it." },
+};
+
+const Content = createContext(HOME_CONTENT);
+
 /* ─── Hero ────────────────────────────────────────────────────────────────── */
 
 function Hero() {
+  const { id, avatar, kicker, h1, lead } = useContext(Content);
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden pt-16">
       <Container className="relative">
         <div className="pb-16 pt-20 md:pb-24 md:pt-28">
-          <Kicker>The AI marketing team for scaling brands and agencies</Kicker>
+          {avatar && <img src={avatar} alt="" width={72} height={72} className="mb-6 size-[72px] rounded-full" />}
+          <Kicker>{kicker}</Kicker>
           <h1 id="hero-heading" className="lx-display mt-6 max-w-[880px]">
-            <span>{H1_LEAD}</span> <span className="lx-soft">{H1_REST}</span>
+            <span>{h1[0]}</span> <span className="lx-soft">{h1[1]}</span>
           </h1>
-          <p className="lx-lead mt-6 max-w-[620px]">{HOME_LEAD}</p>
+          <p className="lx-lead mt-6 max-w-[620px]">{lead}</p>
           <div className="mt-9">
-            <StartForm location="home_hero" />
+            <StartForm location={`${id}_hero`} />
           </div>
           <AskAi />
         </div>
@@ -98,7 +131,7 @@ function Hero() {
                 tags: HOME_VIDEO.tags,
                 description: HOME_VIDEO.summary,
                 chapters: HOME_VIDEO.chapters,
-                cta: { label: "Start free trial", href: "https://app.loraloop.com/signup" },
+                cta: { label: "Get started", href: "https://app.loraloop.com/signup" },
               }}
               label="Product demo: Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email." />
           </div>
@@ -133,44 +166,50 @@ const TILES: TileDef[] = [
 /* ─── How it works: four steps, each with the view it produces ─────────── */
 
 const HOW = [
-  { n: "01", title: "Understand and plan", rest: "with a strategy grounded in your numbers, not a generic playbook.", view: <FunnelView /> },
-  { n: "02", title: "Create and ship", rest: "articles, ads, emails and posts, each checked for brand voice before you see it.", view: <QueueView /> },
-  { n: "03", title: "Review and improve", rest: "with every campaign graded against the targets you set.", view: <GradesView /> },
-  { n: "04", title: "Run on schedule", rest: "with recurring checks that propose fixes for your approval. You can let small changes run inside limits you set.", view: <TaskFeedView /> },
+  { n: "01", title: "Understand and plan", rest: "with a strategy grounded in your numbers, not a generic playbook.", view: <FunnelView />, video: "lora-how-plan", label: "Lora finds where a shop loses buyers and adds a cart reminder email to the plan." },
+  { n: "02", title: "Create and ship", rest: "articles, ads, emails and posts, each checked for brand voice before you see it.", view: <QueueView />, video: "lora-how-create", label: "An article, an ad and an email are checked, then go live as you approve each one." },
+  { n: "03", title: "Review and improve", rest: "with every campaign graded against the targets you set.", view: <GradesView />, video: "lora-how-improve", label: "Last week's campaigns each get a grade against the goal, and a next step." },
+  { n: "04", title: "Run on schedule", rest: "with recurring checks that propose fixes for your approval. You can let small changes run inside limits you set.", view: <TaskFeedView />, video: "lora-how-schedule", label: "A day of scheduled checks. One ad gets expensive, and Angie asks before moving its money." },
 ];
 
 function HowItWorks() {
+  const { lora } = useContext(Content);
   return (
     <Section aria-labelledby="how-heading">
       <Kicker>How it works</Kicker>
       <Heading id="how-heading" className="mt-4 max-w-[820px]" lead="From goal to published campaign," rest="Loraloop does the real marketing work." />
       <ol className="mt-12 grid gap-4 md:grid-cols-2">
         {HOW.map((s) => (
-          <li key={s.n} className="flex min-w-0 flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)]">
+          <li key={s.n} className={cn("flex min-w-0 flex-col overflow-hidden bg-[var(--lx-mist)]", lora ? "rounded-[22px] border border-[var(--lx-line)]" : "rounded-[20px]")}>
             <div className="p-6 md:p-7">
               <p className="lx-mono text-[12px] text-[var(--lx-mute)]">{s.n}</p>
-              <h3 className="mt-3 text-[20px] leading-[1.35] tracking-[-0.015em]">
+              <h3 className="mt-3 text-[20px] font-normal leading-[1.35] tracking-[-0.015em]">
                 <span className="font-medium">{s.title}</span> <span className="text-[var(--lx-slate)]">{s.rest}</span>
               </h3>
             </div>
-            <div className="mt-auto px-6 pt-1 md:px-7 [&>*]:rounded-b-none [&>*]:border-b-0" aria-hidden="true">{s.view}</div>
+            {lora ? (
+              <LoopVideo name={s.video} label={`${s.label} Example data.`} simple width={1000} height={720} className={cn(CARD_VIDEO, "!aspect-[25/18]")} />
+            ) : (
+              <div className="mt-auto px-6 pt-1 md:px-7 [&>*]:rounded-b-none [&>*]:border-b-0" aria-hidden="true">{s.view}</div>
+            )}
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Product views show example data for a sample brand.</p>
+      <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">{lora ? "Videos" : "Product views"} show example data for a sample brand.</p>
     </Section>
   );
 }
 
 function ProductTiles() {
+  const { tiles } = useContext(Content);
   return (
     <Section aria-labelledby="product-heading">
-      <Kicker>What Loraloop does</Kicker>
-      <Heading id="product-heading" className="mt-4 max-w-[820px]" lead="One AI team for every channel." rest="Each specialist works from the same brand knowledge, so the output reads like one team." />
+      <Kicker>{tiles.kicker}</Kicker>
+      <Heading id="product-heading" className="mt-4 max-w-[820px]" lead={tiles.lead} rest={tiles.rest} />
       <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
         {TILES.map((t) => (
           <li key={t.title} className={cn("min-w-0", t.span)}>
-            <Link to={t.to} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)] transition-colors hover:bg-[#e9e8e2]">
+            <Link to={t.to} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)] transition-colors hover:bg-[var(--lx-mist-ink)]">
               <div className="flex items-start justify-between gap-4 p-6 md:p-7">
                 <p className="text-[19px] leading-[1.35] tracking-[-0.02em]">
                   <span className="font-medium">{t.title}</span> <span className="text-[var(--lx-slate)]">{t.rest}</span>
@@ -224,6 +263,7 @@ function PlatformBand() {
 const AUDIT_POINTS = ["Spend with zero conversions", "Broken or missing tracking", "Low-value placements and hours", "Budgets split too thin", "Creative fatigue"];
 
 function AuditBand() {
+  const { id } = useContext(Content);
   return (
     <Section aria-labelledby="audit-band-heading">
       <div className="grid gap-10 rounded-[24px] bg-[var(--lx-mist)] p-6 md:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
@@ -232,7 +272,7 @@ function AuditBand() {
           <Heading id="audit-band-heading" className="mt-4" lead="See what your Meta budget is wasting." rest="Before you change anything." />
           <p className="lx-lead mt-5 max-w-[520px]">Connect your ad account and get a score, the spend at stake each month and a ranked list of fixes. Included in the Pro and Scale plans.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location="home_band">Get an audit</Button>
+            <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location={`${id}_band`}>Get an audit</Button>
           </div>
         </div>
         <ul className="border-t border-[var(--lx-line)]">
@@ -263,7 +303,7 @@ function Segments() {
       <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {segments.map((s) => (
           <li key={s.slug}>
-            <Link to={s.slug} className="group flex h-full flex-col justify-between gap-8 rounded-[20px] bg-[var(--lx-mist)] p-6 transition-colors hover:bg-[#e9e8e2]">
+            <Link to={s.slug} className="group flex h-full flex-col justify-between gap-8 rounded-[20px] bg-[var(--lx-mist)] p-6 transition-colors hover:bg-[var(--lx-mist-ink)]">
               <div>
                 <p className="text-[17px] font-medium tracking-[-0.012em]">{s.menuLabel}</p>
                 <p className="mt-1 text-[14.5px] text-[var(--lx-slate)]">{s.menuNote}</p>
@@ -283,7 +323,9 @@ function Segments() {
 /* ─── Answer block (what AI search quotes) ───────────────────────────────── */
 
 function Definition() {
-  const { question, answer, roles, data, contrast } = HOME_DEFINITION;
+  const { definition } = useContext(Content);
+  if (!definition) return null;
+  const { question, answer, roles, data, contrast } = definition;
   return (
     <Section tone="mist" aria-labelledby="definition-heading">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -348,23 +390,29 @@ function Plans() {
   );
 }
 
-export default function HomeV4() {
+export default function HomeV4({ content = HOME_CONTENT }: { content?: SitePageContent }) {
   return (
-    <div className="lx">
-      <Hero />
-      <div className="border-t border-[var(--lx-line)] py-12">
-        <StackMarquee items={HOME_STACK} />
+    <Content.Provider value={content}>
+      <div className={cn("lx", content.lora && "lx-green")}>
+        <Hero />
+        <div className="border-t border-[var(--lx-line)] py-12">
+          <StackMarquee items={HOME_STACK} />
+        </div>
+        {content.lora ? <LoraShowcase {...content.tiles} /> : <ProductTiles />}
+        <HowItWorks />
+        {!content.lora && (
+          <>
+            <AuditBand />
+            <PlatformBand />
+            <Segments />
+            <ControlsSection />
+            <Definition />
+            <Plans />
+          </>
+        )}
+        <FaqSection items={content.faq} />
+        <CtaBand lead={content.cta.lead} rest={content.cta.rest} location={`${content.id}_final_cta`} />
       </div>
-      <ProductTiles />
-      <HowItWorks />
-      <AuditBand />
-      <PlatformBand />
-      <Segments />
-      <ControlsSection />
-      <Definition />
-      <Plans />
-      <FaqSection items={HOME_FAQ} />
-      <CtaBand lead="More marketing shipped every day." rest="Nothing goes live until you approve it." location="home_final_cta" />
-    </div>
+    </Content.Provider>
   );
 }

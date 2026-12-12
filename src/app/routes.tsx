@@ -1,13 +1,15 @@
 import { lazy } from "react";
-import { createBrowserRouter } from "react-router";
+import { Navigate, createBrowserRouter } from "react-router";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
+import Home, { Home1, Home2 } from "./pages/Home";
+import { DESKTOP_AND_HOSTING } from "./data/features";
 
 // Home is the primary landing route, so it stays in the initial bundle to
 // avoid a load waterfall. Every other route is code-split into its own chunk
 // and only fetched when the user navigates to it — this keeps the initial
 // download small (blog data, tool widgets and their heavy deps no longer ship
 // on first paint).
+const Lora = lazy(() => import("./pages/Lora"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -32,6 +34,7 @@ const AuthorPage = lazy(() => import("./pages/AuthorPage"));
 const FreeMetaAdsAudit = lazy(() => import("./pages/FreeMetaAdsAudit"));
 const Download = lazy(() => import("./pages/Download"));
 const Hosting = lazy(() => import("./pages/Hosting"));
+const ToHome = () => <Navigate to="/" replace />;
 
 export const router = createBrowserRouter([
   {
@@ -39,6 +42,9 @@ export const router = createBrowserRouter([
     Component: Layout,
     children: [
       { index: true, Component: Home },
+      { path: "home-1", Component: Home1 },
+      { path: "home-2", Component: Home2 },
+      { path: "lora", Component: Lora },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
       { path: "blog", Component: Blog },
@@ -65,8 +71,9 @@ export const router = createBrowserRouter([
       { path: "compare/:slug", Component: Compare },
       { path: "authors/:slug", Component: AuthorPage },
       { path: "free-meta-ads-audit", Component: FreeMetaAdsAudit },
-      { path: "download", Component: Download },
-      { path: "hosting", Component: Hosting },      { path: "*", Component: NotFound },
+      { path: "download", Component: DESKTOP_AND_HOSTING ? Download : ToHome },
+      { path: "hosting", Component: DESKTOP_AND_HOSTING ? Hosting : ToHome },
+      { path: "*", Component: NotFound },
     ],
   },
 ]);

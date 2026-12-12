@@ -1,0 +1,22 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="grok_bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2A2A2A"/>
+<stop offset="1" stop-color="#0E0E0E"/>
+</linearGradient>
+<radialGradient id="grok_ball" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(25 17) rotate(130) scale(30)">
+<stop stop-color="#FFFFFF"/>
+<stop offset="0.55" stop-color="#E4E4E4"/>
+<stop offset="1" stop-color="#9A9A9A"/>
+</radialGradient>
+<clipPath id="grok_clip">
+<rect width="40" height="40" rx="9"/>
+</clipPath>
+</defs>
+<g clip-path="url(#grok_clip)">
+<rect width="40" height="40" fill="url(#grok_bg)"/>
+<circle cx="31" cy="31" r="27" fill="url(#grok_ball)"/>
+<rect x="17.6" y="12" width="3.6" height="9.4" rx="1.8" transform="rotate(-28 19.4 16.7)" fill="#0A0A0A"/>
+<rect x="26.4" y="9.6" width="3.6" height="9.4" rx="1.8" transform="rotate(-28 28.2 14.3)" fill="#0A0A0A"/>
+</g>
+</svg>

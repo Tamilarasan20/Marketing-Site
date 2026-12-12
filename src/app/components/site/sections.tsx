@@ -43,7 +43,7 @@ export function StartForm({ location, dark = false }: { location: string; dark?:
           type="submit"
           data-ml-goal="signup_click"
           data-ml-goal-location={location}
-          className="h-10 shrink-0 rounded-full bg-[var(--lx-blue)] px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-[var(--lx-blue-ink)]"
+          className="h-10 shrink-0 rounded-full bg-[var(--lx-btn)] px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-[var(--lx-btn-ink)]"
         >
           Get started
         </button>

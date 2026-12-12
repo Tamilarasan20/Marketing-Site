@@ -11,7 +11,7 @@ export default function Layout() {
   const location = useLocation();
   // The redesigned home page uses the warm light skin for header and footer;
   // every other route keeps the original look until it is redesigned.
-  // v4: one header and one navy footer on every route.
+  // v4: one header and one footer on every route.
   const chrome = "default" as const;
   useAnalyticsPageviews();
 
@@ -69,7 +69,7 @@ export default function Layout() {
           </Suspense>
         </div>
       </main>
-      <Footer variant={chrome} />
+      <Footer />
     </div>
   );
 }

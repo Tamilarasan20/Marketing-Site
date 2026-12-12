@@ -21,7 +21,8 @@ import {
 import appLogo from "../../assets/loraloop-icon.svg";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import { cn } from "./ui/utils";
-import { agentList, type Agent } from "../data/agents";
+import { DESKTOP_AND_HOSTING } from "../data/features";
+import { PRODUCTS, SPECIALISTS } from "../data/siteLinks";
 import { segments } from "../data/segments";
 
 function truncateName(name: string, max = 24): string {
@@ -62,11 +63,11 @@ const MENUS: MenuDef[] = [
   {
     key: "product",
     label: "Product",
-    heading: "Your AI marketing team",
-    items: [], // filled from agentList at render time
+    heading: "Products",
+    items: [], // drawn by ProductMenu
     featured: [
+      { title: "Use it in your own AI", note: "Claude, ChatGPT, Grok, Manus or any tool that takes a connector", to: "/#connect" },
       { title: "4,000+ integrations", note: "Shopify, Klaviyo, Meta, Google Ads and thousands more", to: "/#integrations" },
-      { title: "Guardrails you control", note: "Autonomy per area, approvals in Slack, undo on every change", to: "/#guardrails" },
     ],
     featuredLink: { to: "/solution", label: "See how the team works" },
   },
@@ -115,8 +116,8 @@ const MENUS: MenuDef[] = [
     ],
     featuredLink: { to: "/blog", label: "Read the latest guides" },
   },
-  {
-    key: "app",
+  ...(DESKTOP_AND_HOSTING ? [{
+    key: "app" as const,
     label: "Desktop & hosting",
     heading: "Run Loraloop your way",
     items: [
@@ -129,7 +130,7 @@ const MENUS: MenuDef[] = [
       { title: "Hosted or on your computer?", note: "Compare the two ways to run Loraloop", to: "/hosting#compare" },
     ],
     featuredLink: { to: "/pricing", label: "See pricing" },
-  },
+  }] : []),
 ];
 
 /** Hash links ("/#integrations") need a scroll after the home route renders. */
@@ -197,7 +198,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
           scrolled || menu ? "border-b border-[#e3e8ef] shadow-[0_6px_24px_-12px_rgba(20,20,18,0.12)]" : "border-b border-transparent",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-8 px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-4 whitespace-nowrap px-6 lg:gap-8 lg:px-8">
           <Link to="/" className="flex shrink-0 items-center gap-2" onClick={closeAll}>
             <img src={appLogo} alt="" className="size-[30px] object-contain" />
             <span className="font-['Geist',sans-serif] text-[19px] font-semibold tracking-[-0.03em] text-[#0b1b33]">Loraloop</span>
@@ -221,7 +222,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   setMenu(m.key);
                 }}
                 className={cn(
-                  "flex items-center gap-1 rounded-full px-3 py-2 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1b33]",
+                  "flex items-center gap-1 rounded-full px-2.5 py-2 text-[15px] lg:px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1b33]",
                   menu === m.key ? "text-[#0b1b33]" : "text-[#425166] hover:text-[#0b1b33]",
                 )}
               >
@@ -235,7 +236,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
               data-ml-goal="pricing_view"
               to="/pricing"
               onMouseEnter={closeAll}
-              className="rounded-full px-3 py-2 text-[15px] text-[#425166] transition-colors hover:text-[#0b1b33]"
+              className="rounded-full px-2.5 py-2 text-[15px] text-[#425166] transition-colors hover:text-[#0b1b33] lg:px-3"
             >
               Pricing
             </Link>
@@ -268,7 +269,11 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   data-ml-goal="signup_click"
                   data-ml-goal-location="header"
                   href={`https://app.loraloop.com/signup?lang=${typeof window !== "undefined" ? (localStorage.getItem("loraloop_language") ?? "en") : "en"}`}
-                  className="rounded-[8px] bg-[#1f5eff] px-4 py-2 text-[15px] font-medium text-white transition-colors hover:bg-[#1346d6]"
+                  className={cn(
+                    "rounded-[8px] px-4 py-2 text-[15px] font-medium text-white transition-colors",
+                    // The Lora page uses the green look with ink buttons (.lx-green in site.css).
+                    location.pathname.startsWith("/lora") ? "bg-[#0d1510] hover:bg-[#24332a]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
+                  )}
                 >
                   Get started
                 </a>
@@ -290,21 +295,9 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   <p className="shrink-0 text-[15px] text-[#8592a6]">{active.heading}</p>
                   <span className="h-px flex-1 bg-[#e3e8ef]" aria-hidden="true" />
                 </div>
-                <div className={cn("mt-5 grid gap-x-8 gap-y-2", active.links ? "md:grid-cols-[1fr_1fr]" : "md:grid-cols-2")}>
+                {active.key === "product" ? <ProductMenu onClick={closeAll} /> : <div className={cn("mt-5 grid gap-x-8 gap-y-2", active.links ? "md:grid-cols-[1fr_1fr]" : "md:grid-cols-2")}>
                   <ul className={cn("grid gap-2", !active.links && "md:col-span-2 md:grid-cols-2")}>
-                    {active.key === "product"
-                      ? agentList.map((agent) => (
-                          <li key={agent.key}>
-                            <Link to={agent.slug} onClick={closeAll} className="flex items-center gap-4 rounded-[14px] p-2 transition-colors hover:bg-[#f6f8fb]">
-                              <AgentAvatar agent={agent} />
-                              <span className="min-w-0">
-                                <span className="block text-[16px] font-medium text-[#0b1b33]">{agent.name}</span>
-                                <span className="block text-[14px] text-[#55657d]">{agent.role}</span>
-                              </span>
-                            </Link>
-                          </li>
-                        ))
-                      : active.items.map((item) => {
+                    {active.items.map((item) => {
                           const Icon = item.icon ?? Workflow;
                           return (
                             <li key={item.to}>
@@ -339,7 +332,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                       ))}
                     </div>
                   )}
-                </div>
+                </div>}
               </div>
 
               <aside aria-label="Featured" className="flex flex-col gap-3 rounded-[20px] bg-[#f6f8fb] p-5 lg:border-l-0">
@@ -363,12 +356,37 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
   );
 }
 
-function AgentAvatar({ agent }: { agent: Agent }) {
+/** The two products as large cards, with Lora's specialists in a row below. */
+function ProductMenu({ onClick }: { onClick: () => void }) {
   return (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px]" style={{ background: agent.gradient }} aria-hidden="true">
-      <span className="text-[20px] leading-none" style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.15))" }}>
-        {agent.emoji}
-      </span>
-    </span>
+    <>
+      <ul className="mt-5 grid gap-3 md:grid-cols-2">
+        {PRODUCTS.map((p) => (
+          <li key={p.label}>
+            <Link to={p.to} onClick={onClick} className="flex h-full items-center gap-4 rounded-[18px] border border-[#e3e8ef] p-4 transition-colors hover:border-[#c9d2de] hover:bg-[#f6f8fb]">
+              <img src={p.img} alt="" width={64} height={64} className="size-16 shrink-0 rounded-[16px] object-contain" />
+              <span className="min-w-0">
+                <span className="block text-[18px] font-medium tracking-[-0.01em] text-[#0b1b33]">{p.label}</span>
+                <span className="mt-0.5 block text-[14px] leading-[1.45] text-[#55657d]">{p.note}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-[15px] text-[#8592a6]">On Lora's team</p>
+      <ul className="mt-2 grid gap-2 md:grid-cols-3">
+        {SPECIALISTS.map((p) => (
+          <li key={p.label}>
+            <Link to={p.to} onClick={onClick} className="flex items-center gap-3 rounded-[14px] p-2 transition-colors hover:bg-[#f6f8fb]">
+              <img src={p.img} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full" />
+              <span className="min-w-0">
+                <span className="block text-[15px] font-medium text-[#0b1b33]">{p.label}</span>
+                <span className="block text-[13.5px] text-[#55657d]">{p.note}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
