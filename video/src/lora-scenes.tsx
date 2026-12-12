@@ -66,7 +66,7 @@ export const Social: React.FC = () => (
   </Stage>
 );
 
-/* ─── 2. Ads: Angie moves budget to the winners ────────────────────────────── */
+/* ─── 2. Ads: Lora moves budget to the winners ────────────────────────────── */
 
 const ADS = [
   { n: "Morning ritual video", p: "Meta Ads", logo: "meta-ads", from: 80, to: 150, s: "Winning", tone: "ok" },
@@ -81,7 +81,7 @@ export const Ads: React.FC = () => (
       const click = 5.1;
       return (
         <>
-          <Window who="angie" title="Your ads, checked today" right="6:00 AM" pad={0}>
+          <Window who="lora" title="Your ads, checked today" right="6:00 AM" pad={0}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 210px 132px", padding: "20px 26px 12px", ...label }}>
               <span>Ad</span><span>Daily budget</span><span>Result</span>
             </div>
@@ -107,7 +107,7 @@ export const Ads: React.FC = () => (
               );
             })}
           </Window>
-          <Ask t={t} at={3.7} click={click} who="angie" ask="Move $120 a day to your winners?" detail="Total spend stays the same." after="Done. Next check at 6:00 AM." style={{ left: 62, right: 62, bottom: 44 }} />
+          <Ask t={t} at={3.7} click={click} who="lora" ask="Move $120 a day to your winners?" detail="Total spend stays the same." after="Done. Next check at 6:00 AM." style={{ left: 62, right: 62, bottom: 44 }} />
           <Cursor t={t} x={650} y={706} click={click} />
         </>
       );
@@ -115,7 +115,7 @@ export const Ads: React.FC = () => (
   </Stage>
 );
 
-/* ─── 3. Search: Sophie writes the article, then AI answers name the brand ─── */
+/* ─── 3. Search: Lora writes the article, then AI answers name the brand ─── */
 
 const ANSWERS = [["google", "svg", "Google"], ["chatgpt", "webp", "ChatGPT"], ["perplexity", "svg", "Perplexity"]] as const;
 
@@ -126,7 +126,7 @@ export const Search: React.FC = () => (
       const p = prog(t, 1.4, 1.5) * (1 - prog(t, 7.35, 0.4));
       return (
         <>
-          <Window who="sophie" title="New article" right="SEO and AI answers">
+          <Window who="lora" title="New article" right="SEO and AI answers">
             <div style={{ fontSize: 34, letterSpacing: "-0.03em", height: 46, whiteSpace: "nowrap" }}>
               <span style={{ opacity: is(t, 0.4) ? on(t, 0.4, 0.1) : 1, color: is(t, 0.4) ? G.ink : "#b9c4bc" }}>{is(t, 0.4) ? typed(t, 0.4, "How to make cold brew at home", 44) : "Untitled"}</span>
             </div>
@@ -172,18 +172,18 @@ export const Search: React.FC = () => (
   </Stage>
 );
 
-/* ─── 4. Morning brief: yesterday, what to approve, what the team did ──────── */
+/* ─── 4. Morning brief: yesterday, what to approve, what ran overnight ──────── */
 
 const TODO = [
   { logo: "meta-ads", text: "Add $40 a day to the winning video" },
   { logo: "klaviyo", text: "Resend Friday's email to non-openers" },
   { logo: "instagram", text: "Reply to three product questions" },
 ];
-const TEAM = [
-  { who: "angie", name: "Angie", did: "Spotted one tired ad" },
-  { who: "sophie", name: "Sophie", did: "Two pages reached page one" },
-  { who: "clara", name: "Clara", did: "Won back 14 customers" },
-] as const;
+const NIGHT = [
+  { logo: "meta-ads", name: "Ads", did: "Spotted one tired ad" },
+  { logo: "google", name: "Search", did: "Two pages reached page one" },
+  { logo: "klaviyo", name: "Email", did: "Won back 14 customers" },
+];
 const BARS = [52, 61, 48, 70, 66, 78, 96];
 
 export const Brief: React.FC = () => (
@@ -220,9 +220,9 @@ export const Brief: React.FC = () => (
                   {BARS.map((h, i) => <span key={i} style={{ flex: 1, height: `${h * on(t, 1 + i * 0.1, 0.6)}%`, minHeight: 6, borderRadius: 8, background: i === 6 ? G.brand : "#cfe6d6" }} />)}
                 </div>
                 <div style={{ ...label, marginTop: 40 }}>While you slept</div>
-                {TEAM.map((m, i) => (
-                  <div key={m.who} style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 28, ...show(t, 2.2 + i * 0.35) }}>
-                    <Face who={m.who} size={54} />
+                {NIGHT.map((m, i) => (
+                  <div key={m.name} style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 28, ...show(t, 2.2 + i * 0.35) }}>
+                    <LogoTile name={m.logo} size={54} />
                     <span><span style={{ display: "block", fontSize: 21, fontWeight: 500 }}>{m.name}</span><span style={{ fontSize: 18, color: G.ink2 }}>{m.did}</span></span>
                   </div>
                 ))}
@@ -287,7 +287,7 @@ export const Rivals: React.FC = () => (
   </Stage>
 );
 
-/* ─── 6. Email: Clara builds a cart reminder and you switch it on ──────────── */
+/* ─── 6. Email: Lora builds a cart reminder and you switch it on ──────────── */
 
 export const Email: React.FC = () => (
   <Stage>
@@ -298,7 +298,7 @@ export const Email: React.FC = () => (
       const node: React.CSSProperties = { ...field, boxShadow: "0 14px 26px -20px rgba(13,30,19,.5)" };
       return (
         <>
-          <Window who="clara" title="Cart reminder" pad={0} right={
+          <Window who="lora" title="Cart reminder" pad={0} right={
             <span style={{ display: "flex", alignItems: "center", gap: 14, color: live ? G.acc : G.ink2, fontWeight: 500 }}>
               <Logo name="klaviyo" size={30} />{live ? "Live" : "Draft"}
               <span style={{ width: 52, height: 30, borderRadius: 99, background: live ? G.brand : "#cfd9d2", position: "relative" }}><span style={{ position: "absolute", top: 4, left: live ? 26 : 4, width: 22, height: 22, borderRadius: 99, background: "#fff" }} /></span>
@@ -331,7 +331,7 @@ export const Email: React.FC = () => (
               </div>
             </div>
           </Window>
-          <Ask t={t} at={3.9} click={click} who="clara" ask="Ready to switch this on?" detail="312 carts were left this week." after="Live. I will report back on Friday." button="Turn it on" done="On" style={{ left: 62, right: 62, bottom: 40 }} />
+          <Ask t={t} at={3.9} click={click} who="lora" ask="Ready to switch this on?" detail="312 carts were left this week." after="Live. I will report back on Friday." button="Turn it on" done="On" style={{ left: 62, right: 62, bottom: 40 }} />
           <Cursor t={t} x={646} y={710} click={click} />
         </>
       );
@@ -373,9 +373,9 @@ export const Plan: React.FC = () => (
               {MIX.map(([n, w, c]) => <span key={n} style={{ display: "flex", alignItems: "center", gap: 9 }}><span style={{ width: 11, height: 11, borderRadius: 4, background: c }} />{n} {w}%</span>)}
             </div>
             <div style={{ ...label, marginTop: 34 }}>First three jobs</div>
-            {[["angie", "Refresh six tired ads", "meta-ads"], ["clara", "Win back past buyers", "klaviyo"], ["sophie", "Publish a gift guide", "google"]].map(([who, text, logo], i) => (
-              <div key={who} style={{ display: "flex", alignItems: "center", gap: 16, height: 82, borderBottom: `1.5px solid ${G.line}`, ...show(t, 3.8 + i * 0.35) }}>
-                <Face who={who as "angie"} size={48} /><span style={{ flex: 1, fontSize: 23 }}>{text}</span><Logo name={logo} size={30} />
+            {[["Refresh six tired ads", "meta-ads"], ["Win back past buyers", "klaviyo"], ["Publish a gift guide", "google"]].map(([text, logo], i) => (
+              <div key={logo} style={{ display: "flex", alignItems: "center", gap: 16, height: 82, borderBottom: `1.5px solid ${G.line}`, ...show(t, 3.8 + i * 0.35) }}>
+                <LogoTile name={logo} size={52} /><span style={{ fontSize: 23 }}>{text}</span>
               </div>
             ))}
           </Window>

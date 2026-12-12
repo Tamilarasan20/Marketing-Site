@@ -19,7 +19,7 @@ export const LORA_LEAD =
 export const LORA_FAQ: typeof HOME_FAQ = [
   {
     q: 'What is Lora?',
-    a: 'Lora is the AI marketer from Loraloop. She plans your marketing, hands each job to a specialist agent on her team, and brings the finished work back for your approval. You can talk to her in the Loraloop app, or connect Loraloop to your own AI and ask from there.',
+    a: 'Lora is the AI marketer from Loraloop. She plans your marketing, does the work and brings it back for your approval. You can talk to her in the Loraloop app, or connect Loraloop to your own AI and ask from there.',
   },
   {
     q: 'Can I use Lora inside my own AI?',

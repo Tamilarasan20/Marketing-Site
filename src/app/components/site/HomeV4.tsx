@@ -102,7 +102,7 @@ const Content = createContext(HOME_CONTENT);
 /* ─── Hero ────────────────────────────────────────────────────────────────── */
 
 function Hero() {
-  const { id, avatar, kicker, h1, lead } = useContext(Content);
+  const { id, lora, avatar, kicker, h1, lead } = useContext(Content);
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden pt-16">
       <Container className="relative">
@@ -133,9 +133,9 @@ function Hero() {
                 chapters: HOME_VIDEO.chapters,
                 cta: { label: "Get started", href: "https://app.loraloop.com/signup" },
               }}
-              label="Product demo: Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email." />
+              label={`Product demo: ${lora ? "Lora finds a winning ad and asks before moving budget, schedules social posts, wins back AI answers and Google rankings, and drafts" : "Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft"} a cart-recovery email.`} />
           </div>
-          <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch Lora and her team handle ads, social, GEO, AEO, SEO and email in 1:26. Double-click the video to watch with sound.</p>
+          <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch Lora {lora ? "" : "and her team "}handle ads, social, GEO, AEO, SEO and email in 1:26. Double-click the video to watch with sound.</p>
         </div>
       </Container>
     </section>
@@ -169,7 +169,7 @@ const HOW = [
   { n: "01", title: "Understand and plan", rest: "with a strategy grounded in your numbers, not a generic playbook.", view: <FunnelView />, video: "lora-how-plan", label: "Lora finds where a shop loses buyers and adds a cart reminder email to the plan." },
   { n: "02", title: "Create and ship", rest: "articles, ads, emails and posts, each checked for brand voice before you see it.", view: <QueueView />, video: "lora-how-create", label: "An article, an ad and an email are checked, then go live as you approve each one." },
   { n: "03", title: "Review and improve", rest: "with every campaign graded against the targets you set.", view: <GradesView />, video: "lora-how-improve", label: "Last week's campaigns each get a grade against the goal, and a next step." },
-  { n: "04", title: "Run on schedule", rest: "with recurring checks that propose fixes for your approval. You can let small changes run inside limits you set.", view: <TaskFeedView />, video: "lora-how-schedule", label: "A day of scheduled checks. One ad gets expensive, and Angie asks before moving its money." },
+  { n: "04", title: "Run on schedule", rest: "with recurring checks that propose fixes for your approval. You can let small changes run inside limits you set.", view: <TaskFeedView />, video: "lora-how-schedule", label: "A day of scheduled checks. One ad gets expensive, and Lora asks before moving its money." },
 ];
 
 function HowItWorks() {

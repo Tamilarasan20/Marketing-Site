@@ -9,9 +9,9 @@ const CONTENT: SitePageContent = {
   kicker: "Lora, by Loraloop",
   h1: LORA_H1,
   lead: LORA_LEAD,
-  tiles: { kicker: "What Lora does", lead: "One AI marketer for every channel.", rest: "Her specialists work from the same brand knowledge, so everything reads like one team." },
+  tiles: { kicker: "What Lora does", lead: "One AI marketer for every channel.", rest: "She knows your brand, so everything she makes sounds like you." },
   faq: LORA_FAQ,
-  cta: { lead: "Give Lora her first job.", rest: "Nothing goes live until you approve it." },
+  cta: { lead: "Give Lora her first job.", rest: "She works with AI agents to get it all done." },
 };
 
 export default function Lora() {

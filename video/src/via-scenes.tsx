@@ -9,7 +9,7 @@ import { ART } from "./lora-scenes";
  * done by 6.4 seconds, and the loop has no seam.
  */
 
-const SIZE = { w: 1000, h: 700 };
+export const SIZE = { w: 1000, h: 700 };
 const LEFT = 64;
 const TOP = 60;
 
@@ -26,10 +26,10 @@ const ICONS: Record<string, React.ReactNode> = {
 const Icon: React.FC<{ name: string; size?: number }> = ({ name, size = 25 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={G.ink2} strokeWidth="1.700" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>{ICONS[name]}</svg>
 );
-const Bar: React.FC<{ w: number | string; h?: number; tone?: string }> = ({ w, h = 14, tone = G.line }) => <span style={{ display: "block", width: w, height: h, borderRadius: 99, background: tone }} />;
+export const Bar: React.FC<{ w: number | string; h?: number; tone?: string }> = ({ w, h = 14, tone = G.line }) => <span style={{ display: "block", width: w, height: h, borderRadius: 99, background: tone }} />;
 
 /** The app around the chat. `rail` is the app's own sidebar. */
-const App: React.FC<{ t: number; rail: React.ReactNode; railWidth?: number; bar?: boolean; ask: string; say: string; children: React.ReactNode }> = ({ t, rail, railWidth = 208, bar, ask, say, children }) => (
+export const App: React.FC<{ t: number; rail: React.ReactNode; railWidth?: number; bar?: boolean; ask: string; say: string; children: React.ReactNode }> = ({ t, rail, railWidth = 208, bar, ask, say, children }) => (
   <AbsoluteFill style={{ background: "linear-gradient(150deg,#c4ebd1 0%,#dff5e6 45%,#eef8f1 100%)" }}>
     <div style={{ position: "absolute", left: LEFT, top: TOP, right: -40, bottom: -40, background: "#fff", borderRadius: 28, overflow: "hidden", boxShadow: `0 0 0 1.500px ${G.line}, 0 34px 70px -34px rgba(13,60,30,.45)` }}>
       {bar && (
@@ -58,7 +58,15 @@ const Nav: React.FC<{ items: [string, string][] }> = ({ items }) => (
     {items.map(([icon, text]) => <span key={text} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 19, color: G.ink2, whiteSpace: "nowrap" }}><Icon name={icon} />{text}</span>)}
   </div>
 );
-const card: React.CSSProperties = { ...field, borderRadius: 22, boxShadow: "0 18px 30px -26px rgba(13,30,19,.5)" };
+export const card: React.CSSProperties = { ...field, borderRadius: 22, boxShadow: "0 18px 30px -26px rgba(13,30,19,.5)" };
+
+/** Each AI app's own sidebar. */
+export const RAIL = {
+  chatgpt: <div style={{ padding: "30px 24px", display: "grid", gap: 32 }}><Logo name="chatgpt" ext="webp" size={42} /><Nav items={[["plus", "New chat"], ["search", "Search chats"], ["image", "Images"]]} /><div style={{ display: "grid", gap: 16, marginTop: 8 }}>{[150, 120, 140].map((w) => <Bar key={w} w={w} />)}</div></div>,
+  claude: <div style={{ padding: "28px 24px", display: "grid", gap: 30 }}><span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 28, fontFamily: "Georgia, serif" }}><Logo name="claude" size={34} />Claude</span><Nav items={[["plus", "New chat"], ["folder", "Projects"], ["shapes", "Artifacts"]]} /><div style={{ display: "grid", gap: 16 }}><span style={{ fontSize: 17, color: G.ink3 }}>Recents</span>{[154, 126, 142, 110].map((w) => <Bar key={w} w={w} />)}</div></div>,
+  grok: <div style={{ padding: "18px 14px" }}> <span style={{ display: "flex", alignItems: "center", gap: 12, height: 60, padding: "0 12px", borderRadius: 16, background: "#fff", boxShadow: `0 0 0 1.500px ${G.line}`, fontSize: 22, whiteSpace: "nowrap" }}><Logo name="grokbot" ext="png" size={34} />Grok bot</span> <div style={{ display: "grid", gap: 26, padding: "28px 10px" }}>{[110, 84, 104, 76, 96].map((w) => <span key={w} style={{ display: "flex", alignItems: "center", gap: 12 }}><Bar w={38} h={38} /><span style={{ display: "grid", gap: 8 }}><Bar w={w} h={13} /><Bar w={w * 0.6} h={10} tone="#eaf0ec" /></span></span>)}</div> </div>,
+  muse: <div style={{ display: "grid", justifyItems: "center", gap: 36, paddingTop: 30 }}><Logo name="muse" ext="webp" size={46} style={{ mixBlendMode: "multiply" }} />{["chat", "bulb", "tick", "shapes", "image"].map((i) => <Icon key={i} name={i} size={30} />)}</div>,
+};
 
 /* ─── ChatGPT: why AI names a rival ────────────────────────────────────────── */
 
@@ -75,7 +83,7 @@ const ViaChatGPT: React.FC = () => (
         t={t}
         ask="Why does AI pick our rival, not us?"
         say="It finds them in more of the pages it trusts."
-        rail={<div style={{ padding: "30px 24px", display: "grid", gap: 32 }}><Logo name="chatgpt" ext="webp" size={42} /><Nav items={[["plus", "New chat"], ["search", "Search chats"], ["image", "Images"]]} /><div style={{ display: "grid", gap: 16, marginTop: 8 }}>{[150, 120, 140].map((w) => <Bar key={w} w={w} />)}</div></div>}
+        rail={RAIL.chatgpt}
       >
         <div style={{ ...card, padding: "20px 24px 24px", ...show(t, 2.9) }}>
           <div style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 19, color: G.ink2 }}>
@@ -116,7 +124,7 @@ const ViaClaude: React.FC = () => (
         t={t}
         ask="Which rival ads are working best?"
         say="These three have run for over a month."
-        rail={<div style={{ padding: "28px 24px", display: "grid", gap: 30 }}><span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 28, fontFamily: "Georgia, serif" }}><Logo name="claude" size={34} />Claude</span><Nav items={[["plus", "New chat"], ["folder", "Projects"], ["shapes", "Artifacts"]]} /><div style={{ display: "grid", gap: 16 }}><span style={{ fontSize: 17, color: G.ink3 }}>Recents</span>{[154, 126, 142, 110].map((w) => <Bar key={w} w={w} />)}</div></div>}
+        rail={RAIL.claude}
       >
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
           {ADS.map((d, i) => {
@@ -151,12 +159,7 @@ const ViaGrok: React.FC = () => (
         bar
         ask="What should we post this week?"
         say="Cold brew at home is climbing fast."
-        rail={
-          <div style={{ padding: "18px 14px" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 12, height: 60, padding: "0 12px", borderRadius: 16, background: "#fff", boxShadow: `0 0 0 1.500px ${G.line}`, fontSize: 22, whiteSpace: "nowrap" }}><Logo name="grokbot" ext="png" size={34} />Grok bot</span>
-            <div style={{ display: "grid", gap: 26, padding: "28px 10px" }}>{[110, 84, 104, 76, 96].map((w) => <span key={w} style={{ display: "flex", alignItems: "center", gap: 12 }}><Bar w={38} h={38} /><span style={{ display: "grid", gap: 8 }}><Bar w={w} h={13} /><Bar w={w * 0.6} h={10} tone="#eaf0ec" /></span></span>)}</div>
-          </div>
-        }
+        rail={RAIL.grok}
       >
         <div style={{ ...card, padding: "18px 24px 20px", ...show(t, 2.9) }}>
           <div style={{ display: "flex", alignItems: "center", fontSize: 22 }}>Searches, last 14 days<span style={{ marginLeft: "auto", ...show(t, 3.9, 6) }}><Pill tone="ok" style={{ fontSize: 20 }}>Up 140%</Pill></span></div>
@@ -192,7 +195,7 @@ const ViaMuse: React.FC = () => (
         railWidth={92}
         ask="Find cafes in Austin we could sell to"
         say="I found 38. These three fit you best."
-        rail={<div style={{ display: "grid", justifyItems: "center", gap: 36, paddingTop: 30 }}><Logo name="muse" ext="webp" size={46} style={{ mixBlendMode: "multiply" }} />{["chat", "bulb", "tick", "shapes", "image"].map((i) => <Icon key={i} name={i} size={30} />)}</div>}
+        rail={RAIL.muse}
       >
         <div style={{ ...card, padding: "4px 24px", ...show(t, 2.9) }}>
           {CAFES.map((c, i) => {
