@@ -271,8 +271,8 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   href={`https://app.loraloop.com/signup?lang=${typeof window !== "undefined" ? (localStorage.getItem("loraloop_language") ?? "en") : "en"}`}
                   className={cn(
                     "rounded-[8px] px-4 py-2 text-[15px] font-medium text-white transition-colors",
-                    // The Lora page uses the green look with ink buttons (.lx-green in site.css).
-                    location.pathname.startsWith("/lora") ? "bg-[#0d1510] hover:bg-[#24332a]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
+                    // The product pages use the green look with ink buttons (.lx-green in site.css).
+                    /^\/(lora|market-intelligence)/.test(location.pathname) ? "bg-[#0d1510] hover:bg-[#24332a]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
                   )}
                 >
                   Get started

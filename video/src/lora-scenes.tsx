@@ -5,7 +5,7 @@ import { Ask, Button, Check, Cursor, Face, field, Flip, G, is, label, lerp, Logo
 
 /* ─── 1. Social: a week of posts, approved in one go ───────────────────────── */
 
-const ART: Record<string, React.ReactNode> = {
+export const ART: Record<string, React.ReactNode> = {
   cup: <><path d="M26 34h40v16a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18z" fill="#fff8ee" /><path d="M66 40h6a8 8 0 0 1 0 16h-7" fill="none" stroke="#fff8ee" strokeWidth="5" /><path d="M39 26c-4-5 4-7 0-12M52 26c-4-5 4-7 0-12" stroke="#fff8ee" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".8" /></>,
   glass: <><path d="M32 18h34l-5 54H37z" fill="#fff" opacity=".55" /><path d="M34.5 36h29L61 70H37.5z" fill="#4a2c1b" /><rect x="40" y="40" width="10" height="10" rx="2" fill="#fff" opacity=".6" /><rect x="50" y="49" width="9" height="9" rx="2" fill="#fff" opacity=".45" /></>,
   bean: <><ellipse cx="42" cy="46" rx="15" ry="22" fill="#fff4e4" transform="rotate(-28 42 46)" /><path d="M33 29c10 8-2 20 16 34" stroke="#8a5a36" strokeWidth="3" fill="none" /><ellipse cx="64" cy="54" rx="10" ry="15" fill="#fff4e4" opacity=".75" transform="rotate(24 64 54)" /></>,

@@ -596,6 +596,7 @@ const homeVideoSchema = {
 const STATIC_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/lora', priority: '0.9', changefreq: 'monthly' },
+  { path: '/market-intelligence', priority: '0.9', changefreq: 'monthly' },
   { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
   { path: '/solution', priority: '0.8', changefreq: 'monthly' },
   { path: '/blog', priority: '0.9', changefreq: 'daily' },

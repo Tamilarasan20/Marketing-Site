@@ -93,6 +93,14 @@ export const pageMeta: PageMeta[] = [
     ],
   },
   {
+    path: '/market-intelligence',
+    title: 'Market Intelligence for your own AI',
+    description: 'See if AI recommends you, what competitors run and what customers want. Ask in Claude, ChatGPT, Grok, Muse or Manus, and pay per lookup.',
+    h1: "See what's working in your market",
+    summary: 'Connect Loraloop to the AI you already use and ask about AI answers, search, competitor ads, social trends, reviews, people and companies. Loraloop checks 150+ sources and brings the answer back into your chat.',
+    links: [{ href: '/lora', label: 'Lora, the AI marketer' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs', label: 'MCP connector documentation' }],
+  },
+  {
     path: '/pricing',
     title: 'Pricing: Plans and Credits',
     description: 'Loraloop plans start at $39 a month (Starter), $99 (Pro) and $199 (Scale), 25% off annual.',

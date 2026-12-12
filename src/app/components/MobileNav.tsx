@@ -47,7 +47,7 @@ export default function MobileNav() {
             href="https://app.loraloop.com/signup"
             data-ml-goal="signup_click"
             data-ml-goal-location="mobile_header"
-            className={`rounded-[8px] px-3 py-1.5 text-[14px] font-medium text-white ${location.pathname.startsWith("/lora") ? "bg-[#0d1510]" : "bg-[#1f5eff]"}`}
+            className={`rounded-[8px] px-3 py-1.5 text-[14px] font-medium text-white ${/^\/(lora|market-intelligence)/.test(location.pathname) ? "bg-[#0d1510]" : "bg-[#1f5eff]"}`}
           >
             Get started
           </a>
