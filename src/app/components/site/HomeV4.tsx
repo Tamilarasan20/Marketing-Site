@@ -6,6 +6,7 @@ import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
 import { AdsView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "./views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "./sections";
 import { LoopVideo } from "./LoopVideo";
+import { LoraShowcase } from "./LoraShowcase";
 import { HOME_VIDEO } from "../../data/homeVideo";
 import { HOME_DEFINITION, HOME_FAQ, HOME_H1, HOME_LEAD, HOME_STACK } from "../../data/homeContent";
 import { segments } from "../../data/segments";
@@ -20,6 +21,8 @@ import imgGemini from "../../../assets/platform-gemini.svg";
 export interface SitePageContent {
   /** Prefix for analytics locations, e.g. "home" gives "home_hero". */
   id: string;
+  /** The Lora page: green look, and large video cards in place of the product tiles. */
+  lora?: boolean;
   avatar?: string;
   kicker: string;
   h1: [string, string];
@@ -179,7 +182,7 @@ function HowItWorks() {
           <li key={s.n} className="flex min-w-0 flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)]">
             <div className="p-6 md:p-7">
               <p className="lx-mono text-[12px] text-[var(--lx-mute)]">{s.n}</p>
-              <h3 className="mt-3 text-[20px] leading-[1.35] tracking-[-0.015em]">
+              <h3 className="mt-3 text-[20px] font-normal leading-[1.35] tracking-[-0.015em]">
                 <span className="font-medium">{s.title}</span> <span className="text-[var(--lx-slate)]">{s.rest}</span>
               </h3>
             </div>
@@ -201,7 +204,7 @@ function ProductTiles() {
       <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
         {TILES.map((t) => (
           <li key={t.title} className={cn("min-w-0", t.span)}>
-            <Link to={t.to} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)] transition-colors hover:bg-[#e9e8e2]">
+            <Link to={t.to} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)] transition-colors hover:bg-[var(--lx-mist-ink)]">
               <div className="flex items-start justify-between gap-4 p-6 md:p-7">
                 <p className="text-[19px] leading-[1.35] tracking-[-0.02em]">
                   <span className="font-medium">{t.title}</span> <span className="text-[var(--lx-slate)]">{t.rest}</span>
@@ -295,7 +298,7 @@ function Segments() {
       <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {segments.map((s) => (
           <li key={s.slug}>
-            <Link to={s.slug} className="group flex h-full flex-col justify-between gap-8 rounded-[20px] bg-[var(--lx-mist)] p-6 transition-colors hover:bg-[#e9e8e2]">
+            <Link to={s.slug} className="group flex h-full flex-col justify-between gap-8 rounded-[20px] bg-[var(--lx-mist)] p-6 transition-colors hover:bg-[var(--lx-mist-ink)]">
               <div>
                 <p className="text-[17px] font-medium tracking-[-0.012em]">{s.menuLabel}</p>
                 <p className="mt-1 text-[14.5px] text-[var(--lx-slate)]">{s.menuNote}</p>
@@ -383,12 +386,12 @@ function Plans() {
 export default function HomeV4({ content = HOME_CONTENT }: { content?: SitePageContent }) {
   return (
     <Content.Provider value={content}>
-      <div className="lx">
+      <div className={cn("lx", content.lora && "lx-green")}>
         <Hero />
         <div className="border-t border-[var(--lx-line)] py-12">
           <StackMarquee items={HOME_STACK} />
         </div>
-        <ProductTiles />
+        {content.lora ? <LoraShowcase {...content.tiles} /> : <ProductTiles />}
         <HowItWorks />
         <AuditBand />
         <PlatformBand />

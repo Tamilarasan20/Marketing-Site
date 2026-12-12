@@ -9,5 +9,7 @@ import { Config } from "@remotion/cli/config";
 
 Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
+// Logos and portraits come from the site itself, so a video never shows an old one.
+Config.setPublicDir("../public");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);

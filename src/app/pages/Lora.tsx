@@ -4,6 +4,7 @@ import { LORA_DEFINITION, LORA_FAQ, LORA_H1, LORA_LEAD, LORA_TITLE } from "../da
 
 const CONTENT: SitePageContent = {
   id: "lora",
+  lora: true,
   avatar: "/lora-144.webp",
   kicker: "Lora, by Loraloop",
   h1: LORA_H1,

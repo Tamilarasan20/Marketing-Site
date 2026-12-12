@@ -41,6 +41,9 @@ export function LoopVideo({
   audio = false,
   details,
   deepLink = false,
+  simple = false,
+  width = 1280,
+  height = 720,
 }: {
   name: string;
   label: string;
@@ -48,10 +51,16 @@ export function LoopVideo({
   audio?: boolean;
   details?: VideoDetails;
   deepLink?: boolean;
+  /** A silent loop inside a card: mp4 only, pause button only, no full screen. */
+  simple?: boolean;
+  width?: number;
+  height?: number;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const bigRef = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
+  // A card's poster waits until the card is near: a page can hold many of them.
+  const [near, setNear] = useState(!simple);
   const [still, setStill] = useState(false);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -79,8 +88,11 @@ export function LoopVideo({
     }
     if (typeof IntersectionObserver === "undefined") {
       setLoad(true);
+      setNear(true);
       return;
     }
+    const nearIo = new IntersectionObserver(([e]) => e?.isIntersecting && setNear(true), { rootMargin: "900px 0px" });
+    nearIo.observe(v);
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e) return;
@@ -91,10 +103,14 @@ export function LoopVideo({
           v.pause();
         }
       },
-      { rootMargin: "200px 0px" },
+      // A card starts once it is in view, so its first (finished) frame is what people see first.
+      simple ? { threshold: 0.35 } : { rootMargin: "200px 0px" },
     );
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      nearIo.disconnect();
+    };
   }, []);
 
   // Sources are added only once `load` flips, so the element needs an explicit load + play.
@@ -178,9 +194,9 @@ export function LoopVideo({
 
   const poster = `/video/${name}.jpg`;
   return (
-    <div className={`lx-video ${className ?? ""}`}>
+    <div className={`lx-video group/video ${className ?? ""}`}>
       {still ? (
-        <img src={poster} alt={label} loading="lazy" decoding="async" width={1280} height={720} />
+        <img src={poster} alt={label} loading="lazy" decoding="async" width={width} height={height} />
       ) : (
         <>
           <video
@@ -189,10 +205,10 @@ export function LoopVideo({
             loop
             playsInline
             preload="none"
-            poster={poster}
+            poster={near ? poster : undefined}
             aria-label={label}
-            width={1280}
-            height={720}
+            width={width}
+            height={height}
             onPlay={(e) => {
               // Only the modal plays while it is open; anything that restarts this one is undone.
               if (expandedRef.current) e.currentTarget.pause();
@@ -200,13 +216,13 @@ export function LoopVideo({
             }}
             onPause={() => setPaused(true)}
             onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-            onDoubleClick={() => open()}
-            title="Double-click to watch with sound"
+            onDoubleClick={simple ? undefined : () => open()}
+            title={simple ? undefined : "Double-click to watch with sound"}
           >
-            {load && <source src={`/video/${name}.webm`} type="video/webm" />}
+            {load && !simple && <source src={`/video/${name}.webm`} type="video/webm" />}
             {load && <source src={`/video/${name}.mp4`} type="video/mp4" />}
           </video>
-          <div className="absolute bottom-3 right-3 flex items-center gap-2">
+          <div className={`absolute bottom-3 right-3 flex items-center gap-2 ${simple && !paused ? "transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/video:opacity-100 focus-within:!opacity-100" : ""}`}>
             {audio && (
               <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Mute sound"} aria-pressed={!muted} className={BTN}>
                 {muted ? <VolumeX className="size-3.5" aria-hidden="true" /> : <Volume2 className="size-3.5" aria-hidden="true" />}
@@ -215,9 +231,11 @@ export function LoopVideo({
             <button type="button" onClick={toggle} aria-label={paused ? "Play video" : "Pause video"} className={BTN}>
               {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
             </button>
-            <button type="button" onClick={() => open()} aria-label="Watch full screen" className={BTN}>
-              <Maximize2 className="size-3.5" aria-hidden="true" />
-            </button>
+            {!simple && (
+              <button type="button" onClick={() => open()} aria-label="Watch full screen" className={BTN}>
+                <Maximize2 className="size-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </>
       )}
