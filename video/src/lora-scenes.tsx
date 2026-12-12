@@ -1,7 +1,7 @@
 import React from "react";
 import { count, mono, prog } from "./kit";
 import { HowCreate, HowImprove, HowPlan, HowSchedule, STEP } from "./lora-how";
-import { Ask, Button, Check, Cursor, Face, field, Flip, G, is, label, lerp, Logo, LogoTile, on, Pill, show, Spinner, SQUARE, Stage, Tick, typed, WIDE, Window } from "./lora-kit";
+import { Ask, Button, Check, Cursor, field, Flip, G, is, label, lerp, Logo, LogoTile, on, Pill, show, Spinner, SQUARE, Stage, Tick, typed, WIDE, Window } from "./lora-kit";
 
 /* ─── 1. Social: a week of posts, approved in one go ───────────────────────── */
 
@@ -399,6 +399,9 @@ export const OwnAi: React.FC = () => (
     {(t) => {
       const pick = Math.floor(t * 1.25) % AIS.length;
       const current = t > 4 ? 0 : pick;
+      const [logo, ext] = AIS[current];
+      // The reply comes from the visitor's own AI, so it carries that app's logo, not Lora's face.
+      const ai = <span style={{ width: 50, height: 50, borderRadius: 16, border: `1.5px solid ${G.line}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Logo name={logo} ext={ext} size={30} style={{ mixBlendMode: "multiply" }} /></span>;
       const bubble: React.CSSProperties = { marginLeft: "auto", width: "fit-content", background: G.ink, color: "#fff", borderRadius: "20px 20px 6px 20px", padding: "14px 20px", fontSize: 22 };
       return (
         <>
@@ -414,9 +417,10 @@ export const OwnAi: React.FC = () => (
             <div style={{ padding: "26px 28px" }}>
               <div style={{ ...bubble, ...show(t, 0.4) }}>What needs my OK today?</div>
               <div style={{ display: "flex", gap: 14, marginTop: 24, ...show(t, 1.2) }}>
-                <Face who="lora" size={50} />
+                {ai}
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 22 }}>Three things are ready for you:</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 18, color: G.ink2 }}><Check size={20} />Used Loraloop</div>
+                    <div style={{ marginTop: 10, fontSize: 22 }}>Three things are ready for you:</div>
                   <div style={{ ...field, marginTop: 14, overflow: "hidden" }}>
                     {WAIT.map((w, i) => (
                       <div key={w.logo} style={{ display: "flex", alignItems: "center", gap: 14, height: 74, padding: "0 18px", borderTop: i ? `1.5px solid ${G.line}` : 0, fontSize: 21, ...show(t, 1.6 + i * 0.3, 6) }}>
@@ -426,14 +430,14 @@ export const OwnAi: React.FC = () => (
                   </div>
                 </div>
               </div>
-              <div style={{ ...bubble, marginTop: 24, ...show(t, 3.8) }}>Approve all three</div>
-              <div style={{ display: "flex", gap: 14, marginTop: 24, alignItems: "center", ...show(t, 4.6) }}>
-                <Face who="lora" size={50} />
-                <span style={{ fontSize: 22 }}>{t < 5.1 ? <Spinner t={t} /> : "Done. All three are live."}</span>
+              <div style={{ ...bubble, marginTop: 18, ...show(t, 3.8) }}>Approve all three</div>
+              <div style={{ display: "flex", gap: 14, marginTop: 18, alignItems: "center", ...show(t, 4.6) }}>
+                {ai}
+                {t < 5.1 ? <span style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 18, color: G.ink2 }}><Spinner t={t} size={20} />Using Loraloop</span> : <span style={{ fontSize: 22 }}>Done. All three are live.</span>}
               </div>
             </div>
             <div style={{ position: "absolute", left: 28, right: 28, bottom: 62, height: 70, ...field, borderRadius: 20, display: "flex", alignItems: "center", padding: "0 12px 0 22px", fontSize: 21, color: G.ink3 }}>
-              Ask Lora anything
+              Ask anything
               <span style={{ marginLeft: "auto", width: 46, height: 46, borderRadius: 14, background: G.ink, display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 17V4M4 9.5L10 3.5l6 6" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             </div>
           </div>
