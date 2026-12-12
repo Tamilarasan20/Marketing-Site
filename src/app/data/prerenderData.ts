@@ -7,4 +7,5 @@ export { authors, getAuthor, DEFAULT_AUTHOR } from './authors';
 export { tools } from './toolsData';
 export { pageMeta } from './pageMeta';
 export { HOME_VIDEO, formatTime } from './homeVideo';
+export { LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_DEFINITION, LORA_FAQ } from './loraContent';
 export { HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ } from './homeContent';

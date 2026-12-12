@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { EVENTS, trackEvent } from "../../../lib/mixpanel";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -15,6 +15,20 @@ import imgChatGPT from "../../../assets/platform-chatgpt.png";
 import imgGrok from "../../../assets/platform-grok.svg";
 import imgMuse from "../../../assets/platform-muse.png";
 import imgGemini from "../../../assets/platform-gemini.svg";
+
+/** What differs between the pages built from these sections: the home page and the Lora page. */
+export interface SitePageContent {
+  /** Prefix for analytics locations, e.g. "home" gives "home_hero". */
+  id: string;
+  avatar?: string;
+  kicker: string;
+  h1: [string, string];
+  lead: string;
+  tiles: { kicker: string; lead: string; rest: string };
+  definition: typeof HOME_DEFINITION;
+  faq: typeof HOME_FAQ;
+  cta: { lead: string; rest: string };
+}
 
 /**
  * The question each assistant gets when a visitor clicks its logo, so the assistant reads the
@@ -36,6 +50,7 @@ const ASSISTANTS: { name: string; img: string; href: string }[] = [
 ];
 
 function AskAi() {
+  const { id } = useContext(Content);
   return (
     <div className="mt-4">
       <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-[var(--lx-mute)]">
@@ -46,7 +61,7 @@ function AskAi() {
             href={a.href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, location: "home_hero" })}
+            onClick={() => trackEvent(EVENTS.ASK_AI_CLICKED, { assistant: a.name, location: `${id}_hero` })}
             title={`Ask ${a.name} about Loraloop`}
             aria-label={`Ask ${a.name} about Loraloop (opens in a new tab)`}
             className="inline-flex items-center gap-1.5 text-[var(--lx-slate)] underline-offset-4 transition-colors hover:text-[var(--lx-ink)] hover:underline"
@@ -68,20 +83,35 @@ const [H1_LEAD, H1_REST] = (() => {
   return [HOME_H1.slice(0, cut), HOME_H1.slice(cut + 1)];
 })();
 
+const HOME_CONTENT: SitePageContent = {
+  id: "home",
+  kicker: "The AI marketing team for scaling brands and agencies",
+  h1: [H1_LEAD, H1_REST],
+  lead: HOME_LEAD,
+  tiles: { kicker: "What Loraloop does", lead: "One AI team for every channel.", rest: "Each specialist works from the same brand knowledge, so the output reads like one team." },
+  definition: HOME_DEFINITION,
+  faq: HOME_FAQ,
+  cta: { lead: "More marketing shipped every day.", rest: "Nothing goes live until you approve it." },
+};
+
+const Content = createContext(HOME_CONTENT);
+
 /* ─── Hero ────────────────────────────────────────────────────────────────── */
 
 function Hero() {
+  const { id, avatar, kicker, h1, lead } = useContext(Content);
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden pt-16">
       <Container className="relative">
         <div className="pb-16 pt-20 md:pb-24 md:pt-28">
-          <Kicker>The AI marketing team for scaling brands and agencies</Kicker>
+          {avatar && <img src={avatar} alt="" width={72} height={72} className="mb-6 size-[72px] rounded-full" />}
+          <Kicker>{kicker}</Kicker>
           <h1 id="hero-heading" className="lx-display mt-6 max-w-[880px]">
-            <span>{H1_LEAD}</span> <span className="lx-soft">{H1_REST}</span>
+            <span>{h1[0]}</span> <span className="lx-soft">{h1[1]}</span>
           </h1>
-          <p className="lx-lead mt-6 max-w-[620px]">{HOME_LEAD}</p>
+          <p className="lx-lead mt-6 max-w-[620px]">{lead}</p>
           <div className="mt-9">
-            <StartForm location="home_hero" />
+            <StartForm location={`${id}_hero`} />
           </div>
           <AskAi />
         </div>
@@ -98,7 +128,7 @@ function Hero() {
                 tags: HOME_VIDEO.tags,
                 description: HOME_VIDEO.summary,
                 chapters: HOME_VIDEO.chapters,
-                cta: { label: "Start free trial", href: "https://app.loraloop.com/signup" },
+                cta: { label: "Get started", href: "https://app.loraloop.com/signup" },
               }}
               label="Product demo: Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email." />
           </div>
@@ -163,10 +193,11 @@ function HowItWorks() {
 }
 
 function ProductTiles() {
+  const { tiles } = useContext(Content);
   return (
     <Section aria-labelledby="product-heading">
-      <Kicker>What Loraloop does</Kicker>
-      <Heading id="product-heading" className="mt-4 max-w-[820px]" lead="One AI team for every channel." rest="Each specialist works from the same brand knowledge, so the output reads like one team." />
+      <Kicker>{tiles.kicker}</Kicker>
+      <Heading id="product-heading" className="mt-4 max-w-[820px]" lead={tiles.lead} rest={tiles.rest} />
       <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
         {TILES.map((t) => (
           <li key={t.title} className={cn("min-w-0", t.span)}>
@@ -224,6 +255,7 @@ function PlatformBand() {
 const AUDIT_POINTS = ["Spend with zero conversions", "Broken or missing tracking", "Low-value placements and hours", "Budgets split too thin", "Creative fatigue"];
 
 function AuditBand() {
+  const { id } = useContext(Content);
   return (
     <Section aria-labelledby="audit-band-heading">
       <div className="grid gap-10 rounded-[24px] bg-[var(--lx-mist)] p-6 md:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
@@ -232,7 +264,7 @@ function AuditBand() {
           <Heading id="audit-band-heading" className="mt-4" lead="See what your Meta budget is wasting." rest="Before you change anything." />
           <p className="lx-lead mt-5 max-w-[520px]">Connect your ad account and get a score, the spend at stake each month and a ranked list of fixes. Included in the Pro and Scale plans.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location="home_band">Get an audit</Button>
+            <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location={`${id}_band`}>Get an audit</Button>
           </div>
         </div>
         <ul className="border-t border-[var(--lx-line)]">
@@ -283,7 +315,7 @@ function Segments() {
 /* ─── Answer block (what AI search quotes) ───────────────────────────────── */
 
 function Definition() {
-  const { question, answer, roles, data, contrast } = HOME_DEFINITION;
+  const { question, answer, roles, data, contrast } = useContext(Content).definition;
   return (
     <Section tone="mist" aria-labelledby="definition-heading">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -348,23 +380,25 @@ function Plans() {
   );
 }
 
-export default function HomeV4() {
+export default function HomeV4({ content = HOME_CONTENT }: { content?: SitePageContent }) {
   return (
-    <div className="lx">
-      <Hero />
-      <div className="border-t border-[var(--lx-line)] py-12">
-        <StackMarquee items={HOME_STACK} />
+    <Content.Provider value={content}>
+      <div className="lx">
+        <Hero />
+        <div className="border-t border-[var(--lx-line)] py-12">
+          <StackMarquee items={HOME_STACK} />
+        </div>
+        <ProductTiles />
+        <HowItWorks />
+        <AuditBand />
+        <PlatformBand />
+        <Segments />
+        <ControlsSection />
+        <Definition />
+        <Plans />
+        <FaqSection items={content.faq} />
+        <CtaBand lead={content.cta.lead} rest={content.cta.rest} location={`${content.id}_final_cta`} />
       </div>
-      <ProductTiles />
-      <HowItWorks />
-      <AuditBand />
-      <PlatformBand />
-      <Segments />
-      <ControlsSection />
-      <Definition />
-      <Plans />
-      <FaqSection items={HOME_FAQ} />
-      <CtaBand lead="More marketing shipped every day." rest="Nothing goes live until you approve it." location="home_final_cta" />
-    </div>
+    </Content.Provider>
   );
 }
