@@ -88,7 +88,7 @@ const [H1_LEAD, H1_REST] = (() => {
 
 const HOME_CONTENT: SitePageContent = {
   id: "home",
-  kicker: "The AI marketing team for scaling brands and agencies",
+  kicker: "The AI marketing team for everyone",
   h1: [H1_LEAD, H1_REST],
   lead: HOME_LEAD,
   tiles: { kicker: "What Loraloop does", lead: "One AI team for every channel.", rest: "Each specialist works from the same brand knowledge, so the output reads like one team." },

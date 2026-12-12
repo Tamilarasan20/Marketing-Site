@@ -160,9 +160,9 @@ export const pageMeta: PageMeta[] = [
   {
     path: '/about',
     title: 'About Loraloop',
-    description: 'Loraloop builds an AI marketing team for lean marketing teams at scaling brands: ads, SEO, email and social, with human approval on every move.',
+    description: 'Loraloop builds an AI marketing team for anyone who does marketing or sales: ads, AEO, SEO, email and social, with human approval on every move.',
     h1: 'About Loraloop',
-    summary: 'Loraloop builds AI agents that plan and run marketing for lean teams at scaling B2B SaaS, D2C, eCommerce and CPG brands and the agencies that serve them.',
+    summary: 'Loraloop builds AI agents that plan and run marketing for anyone, from one person to a large team: creators, founders, marketers, sales teams, brands, startups, agencies and local businesses.',
   },
   {
     path: '/docs',

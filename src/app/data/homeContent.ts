@@ -66,7 +66,7 @@ export const HOME_DEFINITION = {
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: 'Who is Loraloop built for?',
-    a: 'Marketing teams of one to ten at scaling companies: B2B SaaS, D2C and eCommerce brands, CPG brands and marketing agencies, typically 15 to 200 employees. The marketing manager or growth lead runs it day to day, and the VP of Marketing, CMO or founder sees the results in one daily briefing.',
+    a: 'Anyone who does marketing or sales, from one person to a large team. Creators, freelancers, founders, marketers, media buyers and sales teams use it, and so do eCommerce, DTC and CPG brands, SaaS startups, agencies and local businesses. There is no minimum size.',
   },
   {
     q: 'Does Loraloop replace our agency?',

@@ -76,6 +76,10 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Does Loraloop work with Shopify and Klaviyo?', a: 'Yes. It reads products and orders from Shopify and writes and schedules campaigns and flows in Klaviyo or Mailchimp once you approve them.' },
       { q: 'Will it change our ad budgets without asking?', a: 'Not by default. Budget changes are proposed with the reason and wait for your media buyer or marketing manager. You can allow small automatic changes inside spend limits if you want.' },
+      { q: 'Can it run email, social, blog and ads from one place?', a: 'Yes. Loraloop connects to Shopify, Klaviyo, Meta Ads, Google Ads, your social accounts and your blog, so one person can plan, approve and track all of it without hiring a specialist for each channel.' },
+      { q: 'Does it help with ad fatigue and rising acquisition costs?', a: 'Yes. It checks frequency, click-through and cost every day, drafts new hooks and variations when an ad starts to tire, and proposes moving budget to the ads that are working.' },
+      { q: 'Can it turn raw footage into video ads?', a: 'Yes. Give it raw footage, product shots or an idea, and it makes image, UGC-style and video ad variations for you to review before anything launches.' },
+      { q: 'Is Loraloop for CPG brands too?', a: 'Yes. CPG brands use it for social content, ads, email and search content, and to see which brands AI assistants recommend in their category.' },
       { q: 'Can it plan seasonal campaigns like BFCM?', a: 'Yes. Set your key dates and offers, and Lora plans the campaign across ads, email, social and SEO and produces the assets ahead of time for approval.' },
     ],
     ctaLead: 'Keep the store growing',
@@ -116,6 +120,8 @@ export const segments: Segment[] = [
     stack: ['Google Analytics', 'Search Console', 'LinkedIn', 'LinkedIn Ads', 'Google Ads', 'WordPress', 'Webflow', 'Slack'],
     faq: [
       { q: 'Does Loraloop write content that ranks?', a: 'It starts from real search data: volume, difficulty and what already ranks. Articles are structured for Google and for AI answers, and nothing publishes until someone on your team approves it.' },
+      { q: 'Does it cover AEO and GEO as well as SEO?', a: 'Yes. Articles are written to rank on Google and to be quoted in AI answers from ChatGPT, Claude, Perplexity and Google, with clear definitions, comparisons and direct answers.' },
+      { q: 'Is it a fit for an early-stage startup?', a: 'Yes. A founder or first marketer can start with social and search from $39 a month, then move to the $99 plan when ads and email matter.' },
       { q: 'Can it post on LinkedIn for our founder?', a: 'Yes. It drafts posts in the founder\'s voice from your brand knowledge base and schedules them after approval.' },
       { q: 'Can it track competitors?', a: 'Yes. It watches competitor ads each week and uses market data to show the keywords and backlinks they win.' },
     ],
@@ -152,6 +158,10 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Can each client have its own workspace?', a: 'Yes. Each workspace has its own brand knowledge, connected accounts, approvals and team access.' },
       { q: 'Can clients approve work themselves?', a: 'Yes. Invite the client to approve drafts in their workspace, or keep approvals inside your team.' },
+      { q: 'Does it help performance marketing agencies?', a: 'Yes. It checks each client\'s Meta and Google accounts daily, drafts new hooks, copy and ad variations from what is already working, and queues budget changes for your buyers to review.' },
+      { q: 'Can it turn client footage into ad variations?', a: 'Yes. Give it raw footage, product shots or an idea, and it makes image, UGC-style and video ad variations for you to review before anything launches.' },
+      { q: 'Can it watch reviews and social mentions for each client?', a: 'Yes. It tracks reviews, comments and mentions for every client brand and drafts replies for approval.' },
+      { q: 'Can we manage several of our own brands?', a: 'Yes. Give each brand its own workspace with its own voice, accounts and approvals, and switch between them from one login.' },
       { q: 'Does Loraloop replace our team?', a: 'No. It replaces the repetitive production and reporting work so your strategists and buyers can handle more clients.' },
     ],
     ctaLead: 'Scale client output',
@@ -187,7 +197,8 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Can Loraloop change budgets on its own?', a: 'Only if you allow it. The default is that every budget change waits for approval. You can let small changes run inside spend caps you set, and every change records the before-state so it can be undone.' },
       { q: 'Can I approve changes from Slack?', a: 'Yes. Ad change proposals and alerts can go to Slack, where you approve or reject them.' },
-      { q: 'Does it make new ad creative?', a: 'Yes. It drafts hooks, copy and variations from your brand knowledge, your winning ads and competitor angles, for you to review before launch.' },
+      { q: 'I am a founder without a media buyer. Is this for me?', a: 'Yes, if you already have a product that sells. Connect your store and ad accounts, and Loraloop checks them daily, drafts new ads and proposes budget changes for you to approve. Plans with ads start at $99 a month.' },
+      { q: 'Does it make new ad creative?', a: 'Yes. It drafts hooks, copy and image variations from your brand knowledge, your winning ads and competitor angles, and turns raw footage into video ads. You review everything before launch.' },
     ],
     ctaLead: 'Spend less time in Ads Manager,',
     ctaRest: 'more time on strategy.',
@@ -257,6 +268,7 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Can Loraloop handle many locations?', a: 'Yes. Plan and schedule content per location from one calendar, or give each location or franchisee its own workspace.' },
       { q: 'Can sensitive replies wait for a person?', a: 'Yes. Set which replies always need approval. Anything about health, pricing disputes or complaints can be held for your team.' },
+      { q: 'Does it track reviews and social mentions?', a: 'Yes. It watches reviews, comments and mentions for each location, tells you what people are saying and drafts replies for you to approve.' },
       { q: 'Does it help with local search?', a: 'Yes. It writes service and area pages from local search data and runs local Google and Meta ads within your budget.' },
     ],
     ctaLead: 'Fill the calendar',

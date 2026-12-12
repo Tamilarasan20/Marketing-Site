@@ -324,7 +324,7 @@ ${renderContentToHtml(post.content)}
   const html = buildPage({
     path: '/blog',
     title: 'Blog: AI Marketing, Meta Ads Creative Testing, SEO and GEO Guides',
-    description: `${blogPosts.length} practical guides for marketing managers, growth leads and media buyers at scaling brands: AI marketing agents, Meta and Google ads, SEO/GEO, reporting and automation.`,
+    description: `${blogPosts.length} practical guides for marketers, founders, creators, sales teams and agencies: AI marketing agents, Meta and Google ads, SEO/GEO, reporting and automation.`,
     extraHead: `<link rel="alternate" type="application/rss+xml" title="Loraloop Blog" href="${SITE}/rss.xml" />
   <script type="application/ld+json">${JSON.stringify(blogSchema)}</script>`,
     bodyHtml: `<main><h1>Loraloop Blog</h1><p>Guides on ${categories.map(esc).join(', ')}.</p><ul>\n${listHtml}\n</ul></main>`,
@@ -466,7 +466,8 @@ const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@
 const softwareSchema = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE,
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG_ID },
-  description: 'An AI marketing team that runs ads, social, GEO, AEO, SEO and email for lean marketing teams, with human approval on every change.',
+  description: 'An AI marketing team that runs ads, social, GEO, AEO, SEO and email for creators, marketers, sales teams, founders, brands, agencies and local businesses of any size, with human approval on every change.',
+  audience: { '@type': 'Audience', audienceType: 'Creators, freelancers and social media managers; marketers; sales teams, SDRs and ADRs; developers and automation teams; eCommerce, DTC and CPG brands; B2B SaaS companies and startups; marketing and performance agencies; media buyers and growth leads; founders; lean in-house marketing teams; local and multi-location businesses' },
   offers: [
     { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Pro', price: '99', priceCurrency: 'USD' },
@@ -655,7 +656,7 @@ const latestPostDate = blogPosts.map(p => parseIsoDate(p.date)).sort().at(-1) ||
     <title>Loraloop Blog</title>
     <link>${SITE}/blog</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>AI marketing agents, Meta and Google ads, SEO and GEO guides for marketing managers, growth leads and media buyers at scaling brands.</description>
+    <description>AI marketing agents, Meta and Google ads, SEO and GEO guides for marketers, founders, creators, sales teams and agencies.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
@@ -717,14 +718,34 @@ Sitemap: ${SITE}/sitemap.xml
   ).join('\n\n');
   const llms = `# Loraloop
 
-> Loraloop is an autonomous AI marketing team for lean marketing teams at scaling companies: mid-market B2B SaaS, scale-up D2C and eCommerce brands, CPG brands and fractional marketing agencies (typically 15 to 200 employees, $2M to $50M revenue). It replaces the agency retainer and the ten-dashboard stack for marketing managers and growth leads, reporting to VPs of Marketing, CMOs and founders. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Angie, Meta and Google ads manager; Clara, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
+> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads and email and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Angie, Meta and Google ads manager; Clara, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
 
 Site: ${SITE}
-Pricing: ${SITE}/pricing (Starter from $39/mo, Pro from $99/mo, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
+Pricing: ${SITE}/pricing (Starter from $39/mo for social and search, Pro from $99/mo with ads and email, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
 Blog index: ${SITE}/blog
 RSS: ${SITE}/rss.xml
 Sitemap: ${SITE}/sitemap.xml
 MCP server: ${MCP_URL}
+
+## Who Loraloop is for
+
+Anyone, at any size. People:
+
+- **Creators, freelancers and social media managers** who want posts written, scheduled and published to every channel from one calendar: ${SITE}/lora
+- **Marketers who work in Claude, ChatGPT, Grok or another AI assistant** and want it to plan, schedule and publish for them: ${SITE}/lora
+- **Sales teams, SDRs and ADRs** who want to find the right people and companies, spot funding, hiring and tech changes, and prepare for calls inside their own AI: ${SITE}/market-intelligence
+- **Developers and automation teams** who want marketing tools and data for their AI agents through one MCP server: ${SITE}/docs
+
+Businesses:
+
+- **eCommerce, DTC and CPG brands** on Shopify, Klaviyo and Meta that want email, social, blog and ads run from one place without hiring a specialist for each: ${SITE}/for-ecommerce
+- **B2B SaaS companies and growth-stage startups** growing inbound through AEO, GEO, SEO and content, with performance reporting done for them: ${SITE}/for-saas
+- **Marketing agencies, fractional CMOs and multi-brand operators** running content, approvals and reports for many clients, with a separate workspace for each: ${SITE}/for-agencies
+- **Performance marketing agencies** that want raw footage and ideas turned into many image, UGC and video ad variations, and every client account checked daily: ${SITE}/for-agencies
+- **Media buyers and growth leads** who want CPA, ROAS and CTR checked daily, competitor ads tracked and budget changes proposed in Slack within set limits: ${SITE}/for-media-buyers
+- **Founders scaling paid ads** with a proven product but no media buyer or agency retainer: ${SITE}/for-media-buyers
+- **Lean in-house marketing teams and solo marketers** who want scheduling, email, routine ad checks and reporting handled so they can focus on strategy: ${SITE}/for-marketing-teams
+- **Local and multi-location businesses** such as clinics, home services and franchises that need local SEO, social posts, review and mention tracking, replies and local search ads: ${SITE}/for-local-businesses
 
 ## Set up Loraloop for your human
 
@@ -772,6 +793,8 @@ ${pageMeta.filter(m => m.path.startsWith('/for-')).map(m => `- [${m.title}](${SI
 
 ## Product pages
 
+- [Lora, your AI marketer](${SITE}/lora): runs social, ads, AEO, SEO and email, and waits for your approval.
+- [Market Intelligence](${SITE}/market-intelligence): competitor ads, social posts, reviews, search, AI answers, people and company data inside your own AI.
 - [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
 - [AI SEO and GEO Strategist (Sophie)](${SITE}/ai-seo-geo-strategist): keyword research, optimized articles, AI-search visibility.
 - [AI Ads Manager (Angie)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.

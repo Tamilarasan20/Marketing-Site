@@ -8,10 +8,10 @@ export default function About() {
           <div className="flex flex-col gap-14">
             <p className="font-['Satoshi',sans-serif] font-bold leading-[1.05] text-[#0f172a] text-4xl sm:text-5xl lg:text-[64px] tracking-[-0.03em] text-balance">About Loraloop</p>
             <div className="flex flex-col gap-4 font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[18px] md:text-[20px]">
-              <p>Loraloop is the execution layer for lean marketing teams at scaling companies: B2B SaaS, D2C and eCommerce brands, CPG brands and the fractional agencies that serve them.</p>
-              <p>We built it for a specific situation. A company doing $2M to $50M in revenue, 15 to 200 people, growing fast and determined to keep headcount flat. One or two marketers who are expected to ship 50+ posts, articles and emails a month, keep Meta and Google campaigns healthy, watch the competition and report to leadership, while also owning the strategy.</p>
+              <p>Loraloop does the marketing work for anyone, from one person to a large team: creators, founders, marketers, sales teams, brands, startups, agencies and local businesses.</p>
+              <p>We built it for a situation most people know. There are posts, articles and emails to ship, ads to keep healthy, competitors to watch and results to report, and only one or two people to do it all. Sometimes that is a marketing team. Often it is a founder or a creator on their own.</p>
               <p>The usual answers are a $3k to $10k a month agency retainer that churns account managers every six months, or ten disconnected tools and ten dashboards that nobody has time to read.</p>
-              <p>Loraloop replaces both with a team of AI employees that plan, produce, publish and optimise around the clock. Your marketing manager sets the direction and approves the work. Your VP of Marketing or founder gets one daily briefing instead of ten logins. Nothing publishes and no budget moves without a human signing off.</p>
+              <p>Loraloop replaces both with a team of AI employees that plan, produce, publish and optimise around the clock. You set the direction and approve the work. You get one daily briefing instead of ten logins. Nothing publishes and no budget moves without a human signing off.</p>
               <p>Our aim is simple: give a marketing team of one the output of a team of ten, without the retainer, the turnover or the headcount.</p>
             </div>
           </div>
