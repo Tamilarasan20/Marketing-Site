@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
           <div className="flex flex-col gap-3">
             <h1 className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#101828] text-4xl md:text-5xl tracking-[-1.2px]">Privacy Policy</h1>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-base">
-              Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: May 1, 2026
+              Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: December 24, 2026
             </p>
           </div>
 
@@ -161,6 +161,7 @@ export default function PrivacyPolicy() {
               <li>As required for legal or compliance purposes</li>
               <li>Until you request deletion</li>
             </ul>
+            <p>We keep an encrypted copy of your chats with our AI agents, and of the files you attach to them, in our own storage, so they are not lost if a server fails. When you delete a chat, this copy is deleted too.</p>
           </Section>
 
           <Section title="10. Data Security">
