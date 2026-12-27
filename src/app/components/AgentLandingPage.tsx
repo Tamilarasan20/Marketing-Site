@@ -6,6 +6,7 @@ import { Container, Heading, Kicker, Section, Tile } from "./site/ui";
 import { ControlsSection, CtaBand, FaqSection, StartForm } from "./site/sections";
 import { AdsView, ApprovalView, BriefingView, EmailView, GradesView, QueueView, SeoView, StrategyView } from "./site/views";
 import { LoopVideo } from "./site/LoopVideo";
+import { translate } from "../../i18n/site/text";
 
 /** Remotion loops in public/video/<key>.*, each ending on the owner's approval (source in video/). */
 const VIDEO_LABELS: Record<string, string> = {
@@ -31,10 +32,10 @@ const HERO_VIEWS: Record<string, [ReactNode, ReactNode]> = {
 export default function AgentLandingPage({ agent }: { agent: Agent }) {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = agent.metaTitle;
+    document.title = translate(agent.metaTitle);
     const meta = document.querySelector('meta[name="description"]');
     const prevDesc = meta?.getAttribute("content") ?? null;
-    if (meta) meta.setAttribute("content", agent.metaDescription);
+    if (meta) meta.setAttribute("content", translate(agent.metaDescription));
     window.scrollTo(0, 0);
     return () => {
       document.title = prevTitle;

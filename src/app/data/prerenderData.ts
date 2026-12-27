@@ -8,4 +8,7 @@ export { tools } from './toolsData';
 export { pageMeta } from './pageMeta';
 export { HOME_VIDEO, formatTime } from './homeVideo';
 export { LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ } from './loraContent';
+export { ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath } from '../../i18n/site/languages';
+export { keyOf } from '../../i18n/site/dictionary';
+export { finder, translateHtml } from '../../i18n/site/html';
 export { HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ } from './homeContent';

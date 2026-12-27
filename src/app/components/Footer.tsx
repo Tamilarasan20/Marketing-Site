@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
-import { COPYRIGHT, FOOTER_COLUMNS, LEGAL_LINKS, type SiteLink } from "../data/siteLinks";
+import { Link, useLocation } from "react-router";
+import { COPYRIGHT, FOOTER_COLUMNS, languageLinks, LEGAL_LINKS, type SiteLink } from "../data/siteLinks";
+import { language } from "../../i18n/site/text";
 import "../../styles/site-footer.css";
 
 function FooterLink({ label, to }: SiteLink): ReactNode {
@@ -9,6 +10,7 @@ function FooterLink({ label, to }: SiteLink): ReactNode {
 
 /** The same footer as the standalone Home 2 page: links in data/siteLinks.ts, look in styles/site-footer.css. */
 export default function Footer() {
+  const { pathname } = useLocation();
   return (
     <footer className="site-foot">
       <div className="site-foot-in">
@@ -28,6 +30,11 @@ export default function Footer() {
             </div>
           ))}
         </div>
+        <nav className="site-foot-languages" aria-label="Language">
+          {languageLinks(pathname).map(({ label, tag, href }) => (
+            <a key={tag} href={href} hrefLang={tag} lang={tag} translate="no" aria-current={tag === language.tag ? "true" : undefined}>{label}</a>
+          ))}
+        </nav>
         <div className="site-foot-legal">
           <span>{COPYRIGHT}</span>
           {LEGAL_LINKS.map((link) => <FooterLink key={link.to} {...link} />)}

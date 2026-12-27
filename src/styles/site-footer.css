@@ -9,7 +9,9 @@
 .site-foot a:focus-visible{outline:2px solid #14a148;outline-offset:3px;border-radius:6px}
 .site-foot .site-foot-brand{align-self:start;gap:9px;min-height:0;font-size:17px;font-weight:600;letter-spacing:-.02em;color:#f1f6f2}
 .site-foot-brand img{width:26px;height:26px}
-.site-foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:48px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);font-size:14px}
+.site-foot-languages{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:48px;font-size:14px}
+.site-foot-languages [aria-current]{color:#f1f6f2}
+.site-foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);font-size:14px}
 .site-foot-legal span{margin-right:auto}
 @media(max-width:820px){
   .site-foot-in{padding-inline:20px}

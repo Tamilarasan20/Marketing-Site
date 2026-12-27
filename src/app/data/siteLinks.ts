@@ -1,3 +1,4 @@
+import { isTranslatedPath, localPath, SITE_LANGUAGES } from '../../i18n/site/languages';
 import { segments } from './segments';
 
 /**
@@ -68,6 +69,10 @@ export const LEGAL_LINKS: SiteLink[] = [
 
 export const COPYRIGHT = '© 2026 Orimoretail Pvt. Ltd.';
 
+/** This page in every language, or the home page where the page exists in English only. */
+export const languageLinks = (path: string) =>
+  SITE_LANGUAGES.map((l) => ({ label: l.label, tag: l.tag, href: localPath(l.prefix && !isTranslatedPath(path) ? '/' : path, l) }));
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const a = ({ label, to }: SiteLink) => `<a href="${esc(to)}"${to.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
 
@@ -76,6 +81,7 @@ export const footerHtml = () => `<footer class="site-foot"><div class="site-foot
   <div class="site-foot-cols"><a class="site-foot-brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
     ${FOOTER_COLUMNS.map((c) => `<div><p>${esc(c.heading)}</p><ul>${c.links.map((l) => `<li>${a(l)}</li>`).join('')}</ul></div>`).join('\n    ')}
   </div>
+  <nav class="site-foot-languages" aria-label="Language">${languageLinks('/').map((l) => `<a href="${l.href}" hreflang="${l.tag}" lang="${l.tag}" translate="no">${l.label}</a>`).join('')}</nav>
   <div class="site-foot-legal"><span>${COPYRIGHT}</span>${LEGAL_LINKS.map(a).join('')}</div>
 </div></footer>`;
 

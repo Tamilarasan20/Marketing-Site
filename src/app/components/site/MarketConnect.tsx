@@ -1,9 +1,10 @@
 import { Fragment, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Heading, Kicker, Section, SIGNUP_URL } from "./ui";
+import { translate } from "../../../i18n/site/text";
 
 const ADDRESS = "https://mcp.loraloop.com/api/mcp";
-const FIRST_QUESTION = "Does AI recommend my brand?";
+const FIRST_QUESTION = translate("Does AI recommend my brand?");
 const logo = (file: string) => `/home-2/logos/${file}`;
 
 interface Tool {

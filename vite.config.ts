@@ -3,7 +3,9 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import homeConfig from './home.config.json'
+import { readFileSync } from 'fs'
 import { footerHtml, productsHtml } from './src/app/data/siteLinks'
+import { ENGLISH, languageOf } from './src/i18n/site/languages'
 
 // Home 2 is a standalone page. It gets the site's footer and products here, so every page shows the
 // same ones, and in development it is served at the addresses it has in production.
@@ -22,13 +24,27 @@ const home2: Plugin = {
   },
 }
 
+// In development, /es, /pt-br, /fr and /de pages get their texts here. In a build, prerender.mjs adds them.
+const siteText: Plugin = {
+  name: 'site-text',
+  apply: 'serve',
+  transformIndexHtml(html, { originalUrl = '/' }) {
+    const language = languageOf(originalUrl.split('?')[0]!)
+    if (language === ENGLISH) return html
+    const texts = readFileSync(path.resolve(__dirname, `src/i18n/site/locales/${language.code}.json`), 'utf8')
+    return html.replace('<html lang="en"', `<html lang="${language.tag}"`).replace('<head>', () => `<head><script>window.__SITE_TEXT__=${texts.replace(/</g, '\\u003c')}</script>`)
+  },
+}
+
 export default defineConfig({
   plugins: [
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
-    react(),
+    // Our JSX runtime shows the texts in the page's language (src/i18n/site).
+    react({ jsxImportSource: '@/i18n/site' }),
     tailwindcss(),
     home2,
+    siteText,
   ],
   resolve: {
     alias: {

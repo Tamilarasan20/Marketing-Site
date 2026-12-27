@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useLocation } from "react-router";
 import HomeV4 from "../components/site/HomeV4";
 import config from "../../../home.config.json";
+import { withoutLanguage } from "../../i18n/site/languages";
 
 // Two home pages. home.config.json says which one "/" shows; each also has its own address.
 // Home 1 (/home-1) is HomeV4. Home 2 (/home-2) is the standalone page in home-2/index.html.
-const shellPath = typeof window === "undefined" ? "" : window.location.pathname;
+const shellPath = typeof window === "undefined" ? "" : withoutLanguage(window.location.pathname);
 
 export const Home1 = HomeV4;
 

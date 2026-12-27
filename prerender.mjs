@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { unlinkSync } from 'fs';
+import { createHash } from 'crypto';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://loraloop.com';
@@ -25,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -187,12 +188,36 @@ const home2Template = readFileSync(join(distDir, 'home-2', 'index.html'), 'utf8'
 const { home: HOME, desktopAndHosting: DESKTOP_AND_HOSTING } = JSON.parse(readFileSync(join(__dirname, 'home.config.json'), 'utf8'));
 if (HOME !== 1 && HOME !== 2) throw new Error(`home.config.json: "home" must be 1 or 2, got ${HOME}`);
 
-function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = '', ogType = 'website', ogImage = OG_IMAGE, ogImageWidth = OG_IMAGE_WIDTH, ogImageHeight = OG_IMAGE_HEIGHT, ogImageAlt, hideUntilMount = false, template: source = template, index = true }) {
-  const url = `${SITE}${path}`;
+// The landing pages in Spanish, Portuguese, French and German (src/i18n/site). A React page loads its
+// language's texts from a file before the app starts; a text without a translation stays English.
+const inEnglish = { language: ENGLISH, t: (text) => text };
+const siteTexts = new Set();
+const translated = TRANSLATIONS.map((language) => {
+  const texts = JSON.parse(readFileSync(join(__dirname, 'src/i18n/site/locales', `${language.code}.json`), 'utf8'));
+  const code = `window.__SITE_TEXT__=${JSON.stringify(texts)}`;
+  const file = `/assets/text-${language.code}-${createHash('sha256').update(code).digest('hex').slice(0, 8)}.js`;
+  writeFileSync(join(distDir, file), code, 'utf8');
+  const lookUp = finder(texts, language);
+  const missing = new Set();
+  const find = (text) => {
+    const found = lookUp(text);
+    siteTexts.add(keyOf(text));
+    if (found === undefined) missing.add(keyOf(text));
+    return found;
+  };
+  return { language, file, find, missing, t: (text) => find(text) ?? text };
+});
+const everyLanguage = [inEnglish, ...translated];
+
+function buildPage({ in: { language, file } = inEnglish, path, title, fullTitle, description, bodyHtml, extraHead = '', ogType = 'website', ogImage = OG_IMAGE, ogImageWidth = OG_IMAGE_WIDTH, ogImageHeight = OG_IMAGE_HEIGHT, ogImageAlt, hideUntilMount = false, template: source = template, index = true }) {
+  const url = `${SITE}${localPath(path, language)}`;
+  const versions = index && isTranslatedPath(path) ? SITE_LANGUAGES : [ENGLISH];
   const t = esc(fullTitle || `${title} | Loraloop`);
   const d = esc(description);
   const img = esc(ogImage);
   let html = source
+    .replace(/<html lang="[^"]*"/, `<html lang="${language.tag}"`)
+    .replace('<script type="module"', file ? `<script defer src="${file}"></script>\n    $&` : '$&')
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
     // The SPA hides #root until React mounts (App.tsx removes this tag). Blog-style pages
     // already carry readable content, so show it immediately. Designed app pages (home,
@@ -212,8 +237,8 @@ function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = 
   <meta name="robots" content="${index ? 'index' : 'noindex'}, follow" />
   <meta name="author" content="Loraloop" />
   <link rel="canonical" href="${url}" />
-  <link rel="alternate" hreflang="en" href="${url}" />
-  <link rel="alternate" hreflang="x-default" href="${url}" />
+  ${versions.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${SITE}${localPath(path, l)}" />`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${SITE}${path}" />
   <meta property="og:title" content="${t}" />
   <meta property="og:description" content="${d}" />
   <meta property="og:url" content="${url}" />
@@ -223,7 +248,7 @@ function buildPage({ path, title, fullTitle, description, bodyHtml, extraHead = 
   <meta property="og:image:width" content="${ogImageWidth}" />
   <meta property="og:image:height" content="${ogImageHeight}" />
   <meta property="og:image:alt" content="${esc(ogImageAlt || fullTitle || `${title} | Loraloop`)}" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="${language.ogLocale}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="${TWITTER_HANDLE}" />
   <meta name="twitter:title" content="${t}" />
@@ -474,26 +499,34 @@ const softwareSchema = {
     { '@type': 'Offer', name: 'Scale', price: '199', priceCurrency: 'USD' },
   ],
 };
+const softwareIn = (t) => ({ ...softwareSchema, description: t(softwareSchema.description) });
 const ldTag = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 const faqPage = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-const linkList = (links = []) => links.length ? `<ul>${links.map(l => `<li><a href="${SITE}${l.href}">${esc(l.label)}</a></li>`).join('')}</ul>` : '';
-const faqHtml = (items = []) => items.length ? `<h2>Frequently asked questions</h2>${items.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}` : '';
+const linkList = (links = [], { language, t } = inEnglish) => links.length ? `<ul>${links.map(l => `<li><a href="${SITE}${localHref(l.href, language)}">${esc(t(l.label))}</a></li>`).join('')}</ul>` : '';
+const faqHtml = (items = [], { t } = inEnglish) => items.length ? `<h2>${esc(t('Frequently asked questions'))}</h2>${items.map(f => `<h3>${esc(t(f.q))}</h3><p>${esc(t(f.a))}</p>`).join('')}` : '';
+const faqIn = (items = [], { t }) => items.map((f) => ({ q: t(f.q), a: t(f.a) }));
 
-for (const m of pageMeta) {
-  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: m.title, item: `${SITE}${m.path}` }] };
-  const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}${m.path}`, name: m.title, description: m.description, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG_ID } };
-  const schemas = [webPage, crumbs, ...(m.product ? [softwareSchema] : []), ...(m.faq?.length ? [faqPage(m.faq)] : [])];
-  writePage(m.path, buildPage({
+for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLanguage : [inEnglish]) {
+  const { language, t } = lang;
+  const path = localPath(m.path, language);
+  const title = t(m.title);
+  const description = t(m.description);
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home'), item: `${SITE}${language.prefix}` }, { '@type': 'ListItem', position: 2, name: title, item: `${SITE}${path}` }] };
+  const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}${path}`, name: title, description, ...(language === ENGLISH ? {} : { inLanguage: language.tag }), isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG_ID } };
+  const schemas = [webPage, crumbs, ...(m.product ? [softwareIn(t)] : []), ...(m.faq?.length ? [faqPage(faqIn(m.faq, lang))] : [])];
+  const fullBody = language === ENGLISH ? fullBodies[m.path] : undefined;
+  writePage(path, buildPage({
+    in: lang,
     path: m.path,
-    title: m.title,
-    fullTitle: m.fullTitle,
-    description: m.description,
+    title,
+    fullTitle: m.fullTitle && t(m.fullTitle),
+    description,
     // Legal pages show their full text at once (readable without JavaScript); designed pages stay hidden until React mounts.
-    hideUntilMount: !fullBodies[m.path],
+    hideUntilMount: !fullBody,
     extraHead: schemas.map(ldTag).join('\n  '),
-    bodyHtml: fullBodies[m.path]
-      ? `<main>${fullBodies[m.path]}</main>`
-      : `<main><h1>${esc(m.h1)}</h1><p>${esc(m.summary)}</p>${linkList(m.links)}${faqHtml(m.faq)}</main>`,
+    bodyHtml: fullBody
+      ? `<main>${fullBody}</main>`
+      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${linkList(m.links, lang)}${faqHtml(m.faq, lang)}</main>`,
   }));
 }
 
@@ -530,15 +563,15 @@ const homeVideoSchema = {
   const homeTitle = 'Loraloop: AI Marketing Team for Ads, Social, GEO, AEO, SEO, Email & Blogs';
   const homeDescription = "Loraloop's AI agents run your Meta & Google ads, Klaviyo email, social, GEO, AEO, SEO and blogs on autopilot. Get cited by ChatGPT, Claude, Grok, Muse and more.";
   // The home page and the Lora page share this outline; only the home page has the sections from `definition` on.
-  const body = ({ h1, lead, definition, faq }) => `<main>
+  const body = ({ h1, lead, definition, faq, lang = inEnglish }) => `<main>
   <h1>${esc(h1)}</h1>
-  <p>${esc(lead)}</p>
-  <p>Works with ${HOME_STACK.map(esc).join(', ')} and 4,000+ more integrations.</p>
-  <h2>${esc(HOME_VIDEO.name)}</h2>
+  <p>${esc(lang.t(lead))}</p>
+  <p>${esc(lang.t('Works with the tools you already run, plus 4,000+ more'))}: ${HOME_STACK.map(esc).join(', ')}.</p>
+  <h2>${esc(lang.t(HOME_VIDEO.name))}</h2>
   <video controls muted playsinline preload="none" poster="${HOME_VIDEO.thumbnailUrl}" width="1280" height="720" title="${esc(HOME_VIDEO.name)}"><source src="${SITE}/video/home.webm" type="video/webm" /><source src="${HOME_VIDEO.contentUrl}" type="video/mp4" /></video>
-  <p>${esc(HOME_VIDEO.description)}</p>
-  <h3>What the demo shows</h3>
-  <ol>${videoChapters.map(c => `<li><a href="${SITE}/?t=${c.start}#demo-video">${formatTime(c.start)} ${esc(c.title)}</a>: ${esc(c.text)}</li>`).join('')}</ol>
+  <p>${esc(lang.t(HOME_VIDEO.description))}</p>
+  <h3>${esc(lang.t('What the demo shows'))}</h3>
+  <ol>${videoChapters.map(c => `<li><a href="${SITE}/?t=${c.start}#demo-video">${formatTime(c.start)} ${esc(lang.t(c.title))}</a>: ${esc(lang.t(c.text))}</li>`).join('')}</ol>
   ${definition ? `<h2>${esc(definition.question)}</h2>
   <p>${esc(definition.answer)}</p>
   <ul>${definition.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
@@ -550,23 +583,29 @@ const homeVideoSchema = {
   <p>Connect your Meta ad account and get a score, the spend at stake each month and a ranked list of fixes. <a href="${SITE}/free-meta-ads-audit">Get a Meta ads audit</a>.</p>
   <h2>Who it's for</h2>
   ${linkList([...pageMeta.filter(m => m.path.startsWith('/for-')).map(m => ({ href: m.path, label: m.title })), { href: '/pricing', label: 'Pricing' }, { href: '/blog', label: 'Guides and playbooks' }])}` : ''}
-  ${faqHtml(faq)}
+  ${faqHtml(faq, lang)}
 </main>`;
   const bodyHtml = body({ h1: HOME_H1, lead: HOME_LEAD, definition: HOME_DEFINITION, faq: HOME_FAQ });
   // FAQ answers for search engines come from the page they are on.
   const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
-  const home2Faq = [...home2Template.matchAll(/<summary>(.*?)<\/summary><p>(.*?)<\/p>/g)].map(([, q, a]) => ({ q: strip(q), a: strip(a) }));
-  if (!home2Faq.length) throw new Error('home-2: no FAQ found');
-  const homePage = (version, path) => buildPage({
+  const faqOf = (html) => [...html.matchAll(/<summary>(.*?)<\/summary><p>(.*?)<\/p>/g)].map(([, q, a]) => ({ q: strip(q), a: strip(a) }));
+  if (!faqOf(home2Template).length) throw new Error('home-2: no FAQ found');
+  const homePage = (version, path, lang = inEnglish) => {
+    const { language, t } = lang;
+    const [head, page] = home2Template.split(/(?=<body)/);
+    const home2 = lang === inEnglish ? home2Template : head + translateHtml(page.replace(/<\/html>\s*$/, ''), language, lang.find) + '</html>\n';
+    return buildPage({
+    // Home 2 has its texts in its HTML, so it needs no text file.
+    in: { language },
     path,
     // Only "/" is for search engines. /home-1 and /home-2 are the same pages at a fixed address.
     index: path === '/',
-    ...(version === 2 ? { template: home2Template } : {}),
-    title: homeTitle,
-    fullTitle: homeTitle,
-    description: homeDescription,
+    ...(version === 2 ? { template: home2 } : {}),
+    title: t(homeTitle),
+    fullTitle: t(homeTitle),
+    description: t(homeDescription),
     // Social preview: the site-wide default, public/og-image.png (1200x630, product shot).
-    ogImageAlt: 'Loraloop: your AI marketing team for paid ads, GEO, AEO, SEO, email, social and analytics',
+    ogImageAlt: t('Loraloop: your AI marketing team for paid ads, GEO, AEO, SEO, email, social and analytics'),
     hideUntilMount: true,
     extraHead: [
       `<meta property="og:video" content="${HOME_VIDEO.contentUrl}" />`,
@@ -574,21 +613,28 @@ const homeVideoSchema = {
       '<meta property="og:video:type" content="video/mp4" />',
       '<meta property="og:video:width" content="1280" />',
       '<meta property="og:video:height" content="720" />',
-      ...[orgSchema, websiteSchema, softwareSchema, homeVideoSchema, faqPage(version === 2 ? home2Faq : HOME_FAQ)].map(ldTag),
+      ...[orgSchema, websiteSchema, softwareIn(t), homeVideoSchema, faqPage(version === 2 ? faqOf(home2) : HOME_FAQ)].map(ldTag),
     ].join('\n  '),
     bodyHtml,
-  });
-  writePage(LORA_PATH, buildPage({
-    path: LORA_PATH,
-    title: LORA_TITLE,
-    description: LORA_DESCRIPTION,
-    hideUntilMount: true,
-    extraHead: [softwareSchema, faqPage(LORA_FAQ), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Lora', item: `${SITE}${LORA_PATH}` }] }].map(ldTag).join('\n  '),
-    bodyHtml: body({ h1: LORA_H1.join(' '), lead: LORA_LEAD, faq: LORA_FAQ }),
-  }));
+    });
+  };
+  for (const lang of everyLanguage) {
+    const { language, t } = lang;
+    const path = localPath(LORA_PATH, language);
+    writePage(path, buildPage({
+      in: lang,
+      path: LORA_PATH,
+      title: t(LORA_TITLE),
+      description: t(LORA_DESCRIPTION),
+      hideUntilMount: true,
+      extraHead: [softwareIn(t), faqPage(faqIn(LORA_FAQ, lang)), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home'), item: `${SITE}${language.prefix}` }, { '@type': 'ListItem', position: 2, name: 'Lora', item: `${SITE}${path}` }] }].map(ldTag).join('\n  '),
+      bodyHtml: body({ h1: LORA_H1.map(t).join(' '), lead: LORA_LEAD, faq: LORA_FAQ, lang }),
+    }));
+  }
   writePage('/home-1', homePage(1, '/home-1'));
   writePage('/home-2', homePage(2, '/home-2'));
   writePage('/', homePage(HOME, '/'));
+  for (const lang of translated) writePage(lang.language.prefix, homePage(2, '/', lang));
   // Switched-off pages send visitors and crawlers home.
   if (!DESKTOP_AND_HOSTING) for (const path of ['/download', '/hosting']) writePage(path, `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Loraloop</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${SITE}/" /><meta http-equiv="refresh" content="0; url=/" /></head><body><a href="/">Loraloop</a></body></html>`);
 }
@@ -620,7 +666,7 @@ const latestPostDate = blogPosts.map(p => parseIsoDate(p.date)).sort().at(-1) ||
 
 {
   const homeVideoXml = `<video:video><video:thumbnail_loc>${HOME_VIDEO.thumbnailUrl}</video:thumbnail_loc><video:title>${esc(HOME_VIDEO.name)}</video:title><video:description>${esc(HOME_VIDEO.description)}</video:description><video:content_loc>${HOME_VIDEO.contentUrl}</video:content_loc><video:duration>${HOME_VIDEO.durationSeconds}</video:duration><video:publication_date>${HOME_VIDEO.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly>${HOME_VIDEO.keywords.map(k => `<video:tag>${esc(k)}</video:tag>`).join('')}</video:video>`;
-  const staticUrls = STATIC_ROUTES.map(r => `  <url><loc>${SITE}${r.path}</loc><lastmod>${r.path === '/blog' ? latestPostDate : today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority>${r.path === '/' ? homeVideoXml : ''}</url>`);
+  const staticUrls = STATIC_ROUTES.flatMap(r => (isTranslatedPath(r.path) ? SITE_LANGUAGES : [ENGLISH]).map(l => `  <url><loc>${SITE}${localPath(r.path, l)}</loc><lastmod>${r.path === '/blog' ? latestPostDate : today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority>${r.path === '/' && l === ENGLISH ? homeVideoXml : ''}</url>`));
   const postUrls = blogPosts.map(p => {
     const hero = heroImage(p);
     const img = hero ? `<image:image><image:loc>${esc(hero.url)}</image:loc><image:title>${esc(p.title)}</image:title><image:caption>${esc(hero.alt)}</image:caption></image:image>` : '';
@@ -816,3 +862,10 @@ ${sections}
 }
 
 try { unlinkSync(tmpOut); } catch (_) {}
+
+// scripts/translate-site.mjs reads this list.
+mkdirSync(join(__dirname, 'node_modules/.cache'), { recursive: true });
+writeFileSync(join(__dirname, 'node_modules/.cache/site-texts.json'), JSON.stringify([...siteTexts], null, 1), 'utf8');
+for (const { language, missing } of translated) {
+  if (missing.size) console.warn(`⚠ ${language.label}: ${missing.size} of ${siteTexts.size} texts are still in English (pnpm translate). First: ${[...missing].slice(0, 3).map((text) => JSON.stringify(text.slice(0, 60))).join(', ')}`);
+}

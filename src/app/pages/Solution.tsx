@@ -5,6 +5,7 @@ import { Container, Heading, Kicker, Section, Tile } from "../components/site/ui
 import { ControlsSection, CtaBand, FaqSection, StartForm } from "../components/site/sections";
 import { AdsView, ApprovalView, BriefingView, EmailView, SeoView } from "../components/site/views";
 import { agentList } from "../data/agents";
+import { translate } from "../../i18n/site/text";
 
 /** One product view per agent, showing what that agent produces. */
 const AGENT_VIEW: Record<string, ReactNode> = {
@@ -61,7 +62,7 @@ export default function Solution() {
   const [params] = useSearchParams();
 
   useEffect(() => {
-    document.title = "AI Marketing Employees for Every Channel | Loraloop";
+    document.title = `${translate("AI Marketing Employees for Every Channel")} | Loraloop`;
     const raw = (params.get("agent") ?? "").toLowerCase();
     const key = LEGACY_AGENT[raw] ?? raw;
     if (!key) return;

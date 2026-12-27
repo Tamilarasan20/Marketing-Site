@@ -4,6 +4,8 @@ import { Button, Heading, Kicker, Section, SIGNUP_URL, Tile } from "./ui";
 import { ApprovalView } from "./views";
 import { HOME_GUARDRAILS } from "../../data/homeContent";
 import { cn } from "../ui/utils";
+import { localHref } from "../../../i18n/site/languages";
+import { language } from "../../../i18n/site/text";
 
 /** Website field that starts the trial with the site prefilled (same contract as the old hero form). */
 export function StartForm({ location, dark = false }: { location: string; dark?: boolean }) {
@@ -16,7 +18,7 @@ export function StartForm({ location, dark = false }: { location: string; dark?:
       onSubmit={(e) => {
         e.preventDefault();
         if (!valid) return setError("Enter your website, like yourbrand.com");
-        window.location.href = `${SIGNUP_URL}?website=${encodeURIComponent(site.trim())}`;
+        window.location.href = localHref(`${SIGNUP_URL}?website=${encodeURIComponent(site.trim())}`, language);
       }}
       className="flex w-full max-w-[480px] flex-col gap-2"
     >

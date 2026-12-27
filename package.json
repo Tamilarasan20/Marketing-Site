@@ -6,6 +6,7 @@
   "scripts": {
     "build": "vite build && node prerender.mjs",
     "dev": "vite",
+    "translate": "node scripts/translate-site.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

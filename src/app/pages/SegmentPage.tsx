@@ -7,6 +7,7 @@ import { ShopExamples } from "../components/site/ShopExamples";
 import { SHARED_FAQ, segmentBySlug, segments } from "../data/segments";
 import { segmentExtras, type Tone } from "../data/segmentExtras";
 import { cn } from "../components/ui/utils";
+import { translate } from "../../i18n/site/text";
 
 const TONE: Record<Tone, string> = {
   up: "text-[var(--lx-green)]",
@@ -40,7 +41,7 @@ export default function SegmentPage() {
   const { pathname } = useLocation();
   const s = segmentBySlug(pathname.replace(/\/$/, ""));
   useEffect(() => {
-    if (s) document.title = `${s.title} | Loraloop`;
+    if (s) document.title = `${translate(s.title)} | Loraloop`;
   }, [s]);
   if (!s) return <NotFound />;
   const x = segmentExtras[s.slug];

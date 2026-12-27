@@ -15,6 +15,7 @@ import {
   META_AUDIT_URL,
   type AuditCheck,
 } from "../data/metaAudit";
+import { translate } from "../../i18n/site/text";
 
 const GROUPS: AuditCheck["group"][] = ["Waste", "Tracking", "Budget", "Creative and delivery"];
 
@@ -69,7 +70,7 @@ function SampleReport() {
 
 export default function FreeMetaAdsAudit() {
   useEffect(() => {
-    document.title = `${META_AUDIT_TITLE} | Loraloop`;
+    document.title = `${translate(META_AUDIT_TITLE)} | Loraloop`;
   }, []);
 
   return (

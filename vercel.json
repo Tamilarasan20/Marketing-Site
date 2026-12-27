@@ -1,6 +1,8 @@
 {
   "installCommand": "pnpm install --no-frozen-lockfile",
   "redirects": [
+    { "source": "/:language(es|pt-br|fr|de)/:section(blog|tools|compare|authors|docs|terms|privacy-policy|data-deletion|download|hosting)/:rest*", "destination": "/:section/:rest*", "permanent": false },
+    { "source": "/pt/:rest*", "destination": "/pt-br/:rest*", "permanent": false },
     { "source": "/for-founders", "destination": "/", "permanent": true },
     { "source": "/for-freelancers", "destination": "/for-agencies", "permanent": true },
     { "source": "/for-creators", "destination": "/", "permanent": true },

@@ -5,10 +5,11 @@ import { MarketHero } from "../components/site/MarketHero";
 import { MarketPrice } from "../components/site/MarketPrice";
 import { MarketUses } from "../components/site/MarketUses";
 import { MarketVia } from "../components/site/MarketVia";
+import { translate } from "../../i18n/site/text";
 
 export default function MarketIntelligence() {
   useEffect(() => {
-    document.title = "Market Intelligence for your own AI | Loraloop";
+    document.title = `${translate("Market Intelligence for your own AI")} | Loraloop`;
   }, []);
   return (
     <div className="lx lx-green">

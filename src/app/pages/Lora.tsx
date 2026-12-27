@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import HomeV4, { type SitePageContent } from "../components/site/HomeV4";
 import { LORA_FAQ, LORA_H1, LORA_LEAD, LORA_TITLE } from "../data/loraContent";
+import { translate } from "../../i18n/site/text";
 
 const CONTENT: SitePageContent = {
   id: "lora",
@@ -16,7 +17,7 @@ const CONTENT: SitePageContent = {
 
 export default function Lora() {
   useEffect(() => {
-    document.title = `${LORA_TITLE} | Loraloop`;
+    document.title = `${translate(LORA_TITLE)} | Loraloop`;
   }, []);
   return <HomeV4 content={CONTENT} />;
 }

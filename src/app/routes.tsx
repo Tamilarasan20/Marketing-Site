@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Navigate, createBrowserRouter } from "react-router";
+import { Navigate, type RouteObject } from "react-router";
 import Layout from "./components/Layout";
 import Home, { Home1, Home2 } from "./pages/Home";
 import { DESKTOP_AND_HOSTING } from "./data/features";
@@ -37,7 +37,7 @@ const Download = lazy(() => import("./pages/Download"));
 const Hosting = lazy(() => import("./pages/Hosting"));
 const ToHome = () => <Navigate to="/" replace />;
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
@@ -78,4 +78,4 @@ export const router = createBrowserRouter([
       { path: "*", Component: NotFound },
     ],
   },
-]);
+];
