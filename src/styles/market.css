@@ -149,34 +149,19 @@
 }
 
 /* connect your AI */
-.mi-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mi-ways button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 12px;border:1px solid var(--lx-line);border-radius:16px;background:#fff;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.mi-ways{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.mi-ways button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:78px;padding:0 4px;border:1px solid var(--lx-line);border-radius:16px;background:#fff;font-size:14.5px;line-height:1.2;transition:border-color .2s,box-shadow .2s}
 .mi-ways button:hover{border-color:#c4c4c4}
 .mi-ways button[aria-pressed=true]{border-color:var(--lx-ink);box-shadow:0 0 0 1px var(--lx-ink)}
 .mi-ways img{width:24px;height:24px;object-fit:contain}
-.mi-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--lx-line);border-radius:22px;background:#fff}
-.mi-steps li{display:flex;flex-direction:column;min-width:0;min-height:290px;padding:26px}
-.mi-steps li+li{border-left:1px solid var(--lx-line)}
-.mi-num{display:grid;place-items:center;width:34px;height:34px;border-radius:99px;background:var(--lx-mist);color:var(--lx-blue);font-size:15px}
-.mi-steps h3{margin-top:20px;font-size:20px;font-weight:500;letter-spacing:-.02em}
-.mi-steps p{margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--lx-slate);text-wrap:pretty}
-.mi-steps li>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:auto;padding-top:20px}
-.mi-do{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--lx-line);border-radius:99px;font-size:15px;transition:border-color .2s}
-.mi-do:hover{border-color:var(--lx-mute)}
-.mi-do.main{border-color:var(--lx-ink);background:var(--lx-ink);color:#fff}
+.mi-link{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;align-items:center;padding:26px 26px 20px;border:1px solid var(--lx-line);border-radius:22px;background:#fff}
+.mi-link h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.mi-link p{margin-top:6px;font-size:16px;line-height:1.5;color:var(--lx-slate);text-wrap:pretty}
+.mi-link .mi-then{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--lx-line);font-size:15.5px}
+.mi-then a{display:inline-block;padding:4px 0;color:var(--lx-ink);text-decoration:underline;text-underline-offset:3px}
 .mi-copy{display:flex;align-items:center;gap:10px;width:100%;padding:6px 6px 6px 14px;border-radius:14px;background:var(--lx-mist)}
 .mi-copy code{flex:1;min-width:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.mi-copy button{flex:none;min-width:70px;min-height:40px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--lx-line);font-size:14px}
+.mi-copy button{flex:none;min-width:70px;min-height:40px;padding:0 12px;border-radius:10px;background:var(--lx-ink);color:#fff;font-size:14px}
 .mi-note{min-height:22px;margin-top:12px;font-size:14px;color:var(--lx-slate)}
-.mi-others{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:10px;font-size:15.5px;color:var(--lx-slate)}
-.mi-others b{font-weight:400;color:var(--lx-blue);white-space:nowrap}
-.mi-others:hover b{text-decoration:underline;text-underline-offset:4px}
-.mi-faces{display:flex;gap:8px}
-.mi-faces img{width:26px;height:26px;object-fit:contain}
-@media(max-width:900px){
-  .mi-steps{grid-template-columns:minmax(0,1fr)}
-  .mi-steps li{min-height:0;padding:22px 20px}
-  .mi-steps li+li{border-left:0;border-top:1px solid var(--lx-line)}
-  .mi-steps h3{margin-top:14px}
-}
-@media(max-width:640px){.mi-ways{grid-template-columns:repeat(2,minmax(0,1fr))}.mi-ways button{gap:8px;padding:0 6px;font-size:15px;white-space:nowrap}}
+@media(max-width:900px){.mi-ways{grid-template-columns:repeat(3,minmax(0,1fr))}.mi-ways button{min-height:68px;gap:6px}}
+@media(max-width:640px){.mi-ways button{font-size:13.5px}.mi-link{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 18px 14px}.mi-link .mi-then{padding-top:10px}}

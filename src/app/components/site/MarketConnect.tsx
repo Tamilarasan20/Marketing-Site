@@ -1,35 +1,31 @@
-import { Fragment, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState } from "react";
 import { Heading, Kicker, Section, SIGNUP_URL } from "./ui";
 import { translate } from "../../../i18n/site/text";
 
-const ADDRESS = "https://mcp.loraloop.com/api/mcp";
-const FIRST_QUESTION = translate("Does AI recommend my brand?");
-const logo = (file: string) => `/home-2/logos/${file}`;
+const LINE = translate("set up Loraloop - https://loraloop.com/llms.txt");
 
 interface Tool {
   name: string;
   logo: string;
-  /** Step 1: what to do, then a button, the address to paste, or both. */
-  title: string;
+  /** What the tool does with the line, then what is left for you. */
   how: string;
-  open?: [label: string, href: string];
-  paste?: boolean;
-  /** Who asks you to sign in, in step 2. */
-  asks: string;
+  then: string;
+  needsKey?: boolean;
   note?: string;
 }
 
-/** Same steps as "Pick your AI" on the home page (home-2/index.html). Change both together. */
+/** Same line and texts as "Pick your AI" on the home page (home-2/index.html). Change both together. */
 const TOOLS: Tool[] = [
-  { name: "Claude", logo: "claude.svg", title: "Add Loraloop to Claude", how: "The name and address are already filled in. Just press Add.", open: ["Open in Claude", `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loraloop&connectorUrl=${encodeURIComponent(ADDRESS)}`], asks: "Claude" },
-  { name: "ChatGPT", logo: "chatgpt.webp", title: "Create a connector", how: "In Settings, open Connectors, then Advanced. Turn on Developer Mode, press Create and paste this.", paste: true, asks: "ChatGPT", note: "You need ChatGPT Plus, Pro or Business." },
-  { name: "Grok", logo: "grok.svg", title: "Add a custom connector", how: "Choose Custom, name it Loraloop and paste this address.", open: ["Open Grok", "https://grok.com/connectors"], paste: true, asks: "Grok", note: "You need a paid Grok plan." },
-  { name: "Manus, others", logo: "manus.svg", title: "Add a custom connector", how: "Paste this address in your tool's connector or MCP settings.", paste: true, asks: "your tool" },
+  { name: "Claude", logo: "claude.svg", how: "Claude reads the guide and shows you what to press.", then: "Log in to Loraloop when Claude asks, then allow access." },
+  { name: "ChatGPT", logo: "chatgpt.webp", how: "ChatGPT reads the guide and shows you what to press.", then: "Log in to Loraloop when ChatGPT asks, then allow access.", note: "You need ChatGPT Plus, Pro or Business." },
+  { name: "Grok bot", logo: "grok.svg", how: "Grok reads the guide and shows you what to press.", then: "Log in to Loraloop when Grok asks, then allow access.", note: "You need a paid Grok plan." },
+  { name: "Muse", logo: "muse.webp", how: "Muse reads the guide and shows you what to press.", then: "Log in to Loraloop when Muse asks, then allow access." },
+  { name: "Mausbot", logo: "mausbot.svg", how: "Mausbot reads the guide and shows you what to press.", then: "Log in to Loraloop when Mausbot asks, then allow access." },
+  { name: "OpenClaw", logo: "openclaw-color.png", how: "OpenClaw reads the guide and sets itself up.", then: "Create an API key in Loraloop, then paste it when OpenClaw asks.", needsKey: true },
+  { name: "Hermes", logo: "hermes.png", how: "Hermes reads the guide and sets itself up.", then: "Create an API key in Loraloop, then paste it when Hermes asks.", needsKey: true },
+  { name: "Codex", logo: "codex-color.png", how: "Codex reads the guide and sets itself up.", then: "Create an API key in Loraloop, then paste it when Codex asks.", needsKey: true },
+  { name: "Manus & more", logo: "manus.svg", how: "Your tool reads the guide and shows you what to press.", then: "Log in to Loraloop when your tool asks, then allow access." },
 ];
-
-/** These set up in a different way, so their steps stay on the home page. */
-const OTHERS = [["Muse", "muse.webp"], ["Mausbot", "mausbot.svg"], ["OpenClaw", "openclaw-color.png"], ["Hermes", "hermes.png"], ["Codex", "codex-color.png"]];
 
 function Copy({ text, label }: { text: string; label: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -44,7 +40,7 @@ function Copy({ text, label }: { text: string; label: string }) {
   };
   return (
     <div className="mi-copy">
-      <code ref={ref}>{text.split(/(?=\/api)/).map((part, i) => <Fragment key={part}>{i > 0 && <wbr />}{part}</Fragment>)}</code>
+      <code ref={ref}>{text}</code>
       <button type="button" aria-label={`Copy ${label}`} onClick={() => (navigator.clipboard ? navigator.clipboard.writeText(text).then(() => say("Copied"), select) : select())}>
         <span aria-live="polite">{said}</span>
       </button>
@@ -52,51 +48,36 @@ function Copy({ text, label }: { text: string; label: string }) {
   );
 }
 
-/** Pick your AI, then three steps that match it. */
+/** Pick your AI, then paste one line into it. */
 export function MarketConnect() {
   const [at, setAt] = useState(0);
   const t = TOOLS[at]!;
   return (
     <Section id="connect" tone="mist" aria-labelledby="connect-heading">
       <Kicker>Set it up</Kicker>
-      <Heading id="connect-heading" className="mt-4 max-w-[820px]" lead="Pick your AI." rest="Connect in three steps." />
+      <Heading id="connect-heading" className="mt-4 max-w-[820px]" lead="Pick your AI." rest="Connect it once." />
       <div className="mi-ways mt-8 md:mt-10" role="group" aria-label="Choose your AI tool">
         {TOOLS.map((x, i) => (
           <button key={x.name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
-            <img src={logo(x.logo)} alt="" width={24} height={24} />
+            <img src={`/home-2/logos/${x.logo}`} alt="" width={24} height={24} />
             {x.name}
           </button>
         ))}
       </div>
-      <ol className="mi-steps mt-4">
-        <li>
-          <span className="mi-num">1</span>
-          <h3>{t.title}</h3>
+      <div className="mi-link mt-4">
+        <div aria-live="polite">
+          <h3>Paste this line</h3>
           <p>{t.how}</p>
-          <div>
-            {t.open && <a className={`mi-do${t.paste ? "" : " main"}`} href={t.open[1]} target="_blank" rel="noopener noreferrer">{t.open[0]}</a>}
-            {t.paste && <Copy text={ADDRESS} label="the address" />}
-          </div>
-        </li>
-        <li>
-          <span className="mi-num">2</span>
-          <h3>Sign in and approve</h3>
-          <p>Log in to Loraloop when {t.asks} asks, then allow access.</p>
-          <div><a className="mi-do" href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="market_connect">Create an account</a></div>
-        </li>
-        <li>
-          <span className="mi-num">3</span>
-          <h3>Ask your first question</h3>
-          <p>Try this one. Connect your social accounts later, when you're ready to post.</p>
-          <div><Copy text={FIRST_QUESTION} label="the question" /></div>
-        </li>
-      </ol>
+        </div>
+        <Copy text={LINE} label="the line" />
+        <p className="mi-then">
+          <span>{t.then}</span>{" "}
+          {t.needsKey
+            ? <a href="https://app.loraloop.com/settings" target="_blank" rel="noopener noreferrer">Get your key</a>
+            : <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="market_connect">Create an account</a>}
+        </p>
+      </div>
       <p className="mi-note">{t.note}</p>
-      {/* A plain link: the home page is its own HTML file. */}
-      <a className="mi-others" href="/#connect">
-        <span className="mi-faces">{OTHERS.map(([name, file]) => <img key={name} src={logo(file!)} alt="" width={26} height={26} loading="lazy" />)}</span>
-        <span>Using Muse, Mausbot, OpenClaw, Hermes or Codex? <b>See the steps <ArrowRight className="inline size-4" aria-hidden="true" /></b></span>
-      </a>
     </Section>
   );
 }
