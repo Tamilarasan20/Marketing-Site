@@ -1,4 +1,4 @@
-import { Heading, Kicker, Section } from "./ui";
+import { Heading, Kicker, Section, SWIPE_ROW } from "./ui";
 import { LoopVideo } from "./LoopVideo";
 import { cn } from "../ui/utils";
 
@@ -33,7 +33,7 @@ export function LoraShowcase({ kicker, lead, rest }: { kicker: string; lead: str
       <Kicker>{kicker}</Kicker>
       <Heading id="product-heading" className="mt-4 max-w-[820px]" lead={lead} rest={rest} />
       {/* 13 + 8 columns match the videos' shapes (1300 and 800 wide, both 800 tall), so a row lines up. */}
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(21,minmax(0,1fr))]">
+      <ul className={cn("mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-[repeat(21,minmax(0,1fr))]", SWIPE_ROW)}>
         {CARDS.map((c) => (
           <li
             key={c.video}

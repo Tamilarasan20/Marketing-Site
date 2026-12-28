@@ -25,6 +25,15 @@ export default function MobileNav() {
   const location = useLocation();
 
   useEffect(() => setOpen(false), [location]);
+  // The sheet is hidden from 768px up, so close it there or the page stays scroll-locked with no way out.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)");
+    const close = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -47,7 +56,7 @@ export default function MobileNav() {
             href="https://app.loraloop.com/signup"
             data-ml-goal="signup_click"
             data-ml-goal-location="mobile_header"
-            className={`rounded-[8px] px-3 py-1.5 text-[14px] font-medium text-white ${/^\/(lora|market-intelligence)/.test(location.pathname) ? "bg-[#0d1510]" : "bg-[#1f5eff]"}`}
+            className={`rounded-[8px] px-3 py-1.5 text-[14px] font-medium text-white ${/^\/(lora|market-intelligence)/.test(location.pathname) ? "bg-[#111111]" : "bg-[#1f5eff]"}`}
           >
             Get started
           </a>

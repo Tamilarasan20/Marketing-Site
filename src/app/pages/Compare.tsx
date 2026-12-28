@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { Check, ChevronRight } from 'lucide-react';
-import '../data/registerAdditionalBlogData';
-import { getBlogPostBySlug } from '../data/blogData';
+import { getBlogSummary } from '../data/blogList';
 import { comparisons, getComparison } from '../data/comparisons';
 
 const h2 = "font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-2xl md:text-3xl mt-12 mb-4 tracking-[-0.5px]";
@@ -40,7 +39,7 @@ export default function Compare() {
       </div>
     );
   }
-  const post = getBlogPostBySlug(c.blogSlug);
+  const post = getBlogSummary(c.blogSlug);
 
   return (
     <div className="bg-white pt-24 md:pt-32 pb-24 px-4 sm:px-6 md:px-20">

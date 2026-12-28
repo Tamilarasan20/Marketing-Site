@@ -76,13 +76,16 @@ export const languageLinks = (path: string) =>
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const a = ({ label, to }: SiteLink) => `<a href="${esc(to)}"${to.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
 
+/** The light and dark switch. The script in dark-theme.ts makes it work, and site-footer.css shows the current choice. */
+const themeButton = '<button type="button" class="site-foot-theme" aria-label="Switch between light and dark"><span>Light</span><span>Dark</span></button>';
+
 /** The footer as HTML for Home 2. Keep the markup the same as components/Footer.tsx. */
 export const footerHtml = () => `<footer class="site-foot"><div class="site-foot-in">
   <div class="site-foot-cols"><a class="site-foot-brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
     ${FOOTER_COLUMNS.map((c) => `<div><p>${esc(c.heading)}</p><ul>${c.links.map((l) => `<li>${a(l)}</li>`).join('')}</ul></div>`).join('\n    ')}
   </div>
   <nav class="site-foot-languages" aria-label="Language">${languageLinks('/').map((l) => `<a href="${l.href}" hreflang="${l.tag}" lang="${l.tag}" translate="no">${l.label}</a>`).join('')}</nav>
-  <div class="site-foot-legal"><span>${COPYRIGHT}</span>${LEGAL_LINKS.map(a).join('')}</div>
+  <div class="site-foot-legal"><span>${COPYRIGHT}</span>${LEGAL_LINKS.map(a).join('')}${themeButton}</div>
 </div></footer>`;
 
 /** The two products as HTML for Home 2's menu. */

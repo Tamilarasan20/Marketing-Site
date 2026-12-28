@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { Clock } from 'lucide-react';
-import '../data/registerAdditionalBlogData';
-import { blogPosts, getHeroImage } from '../data/blogData';
+import { blogList } from '../data/blogList';
 import { authors, DEFAULT_AUTHOR } from '../data/authors';
 import { BlogThumbnail } from '../components/BlogThumbnail';
 
@@ -16,7 +15,7 @@ export default function AuthorPage() {
       </div>
     );
   }
-  const posts = [...blogPosts].reverse().filter((p) => (p.author ?? DEFAULT_AUTHOR) === author.slug);
+  const posts = [...blogList].reverse().filter((p) => (p.author ?? DEFAULT_AUTHOR) === author.slug);
 
   return (
     <div className="bg-white pt-24 md:pt-32 pb-24 px-4 sm:px-6 md:px-20">
@@ -40,15 +39,15 @@ export default function AuthorPage() {
         </div>
 
         <h2 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-2xl md:text-3xl mt-10 mb-6">{posts.length} articles by {author.name}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {posts.map((post) => {
-            const hero = getHeroImage(post);
+            const { hero } = post;
             return (
-              <Link key={post.id} to={`/blog/${post.slug}`} className="group flex flex-col rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-lg transition-all overflow-hidden">
-                <div className="h-[180px] overflow-hidden"><BlogThumbnail src={hero?.src} alt={hero?.alt} category={post.category} /></div>
-                <div className="flex flex-col gap-2 p-5">
+              <Link key={post.id} to={`/blog/${post.slug}`} className="group flex flex-col max-sm:flex-row rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-lg transition-all overflow-hidden">
+                <div className="h-[180px] max-sm:h-auto max-sm:w-[112px] max-sm:shrink-0 overflow-hidden"><BlogThumbnail src={hero?.card} alt={hero?.alt} category={post.category} /></div>
+                <div className="flex flex-col gap-2 p-3.5 sm:p-5 min-w-0">
                   <span className="text-xs font-['Satoshi',sans-serif] font-bold text-[#1877f2] bg-[#eff6ff] px-2.5 py-0.5 rounded-full self-start">{post.category}</span>
-                  <h3 className="font-['Satoshi',sans-serif] font-bold leading-[1.3] text-[#0f172a] text-lg group-hover:text-[#1877f2] line-clamp-2">{post.title}</h3>
+                  <h3 className="font-['Satoshi',sans-serif] font-bold leading-[1.3] text-[#0f172a] text-base sm:text-lg group-hover:text-[#1877f2] line-clamp-2">{post.title}</h3>
                   <span className="flex items-center gap-1 text-xs text-[#94a3b8] font-['General_Sans',sans-serif]"><Clock size={11} />{post.date}</span>
                 </div>
               </Link>

@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from "react";
-import { useParams, Link } from "react-router";
+import { Link } from "react-router";
 import { ChevronRight, Link as LinkIcon, Clock, Check, X } from "lucide-react";
 import imgCallToActionSection from "../../imports/BlogL2-1/226049655f3871f3dac264b316138eae1882ff2f.png";
 import imgFeatureImageSmall from "../../imports/BlogL2-1/18110a4df5acac34f23ec4990a55463713d90bef.png";
@@ -8,11 +8,8 @@ import imgLogos1 from "../../imports/BlogL2-1/6f9e851061034196060606283f0f5c6f66
 import imgLogos2 from "../../imports/BlogL2-1/72ee0c7d47bda910cca59fa484d03b9bb78885a3.png";
 import imgLogos3 from "../../imports/BlogL2-1/d1c6a905b8b39c18046fbb8588b05eca44cfbfd5.png";
 import imgLogos4 from "../../imports/BlogL2-1/c19b58cb0cef79f0c6f9f6c2d6119a3abcab1737.png";
-import imgLogos5 from "../../imports/BlogL2-1/215585c81b06ce6b25e4697e64c75a244401e297.png";
-import imgLogos6 from "../../imports/BlogL2-1/c7fe7372891e9f00b719c9bfb401718a19a7515e.png";
-import imgLogos7 from "../../imports/BlogL2-1/62fcac5886e5a57ef8f7cf8f439afb75ac5ab2c9.png";
-import { getBlogPost, getBlogPostBySlug, getHeroImage, getRelatedPosts } from "../data/blogData";
-import type { ContentSection } from "../data/blogData";
+import { getBlogSummary, getRelatedPosts } from "../data/blogList";
+import type { BlogPost, ContentSection } from "../data/blogData";
 import { getAuthor } from "../data/authors";
 import { getToolBySlug } from "../data/toolsData";
 import { BlogThumbnail } from "../components/BlogThumbnail";
@@ -25,20 +22,6 @@ const aiTools = [
   { name: "Grok", icon: imgLogos3 },
   { name: "Google AI", icon: imgLogos4 },
 ];
-
-function getReadTime(content: ContentSection[]): number {
-  const words = content.reduce((acc, section) => {
-    if ('text' in section) return acc + section.text.split(' ').length;
-    if ('items' in section) {
-      if (Array.isArray(section.items)) {
-        if (typeof section.items[0] === 'string') return acc + (section.items as string[]).join(' ').split(' ').length;
-        return acc + (section.items as { q: string; a: string }[]).reduce((s, i) => s + i.q.split(' ').length + i.a.split(' ').length, 0);
-      }
-    }
-    return acc;
-  }, 0);
-  return Math.max(1, Math.ceil(words / 230));
-}
 
 function getSummarizeUrl(llm: string, pageUrl: string): string {
   const prompt = encodeURIComponent(`Summarize this article for me: ${pageUrl}`);
@@ -369,9 +352,7 @@ function renderSection(section: ContentSection, index: number) {
   }
 }
 
-export default function BlogDetail() {
-  const { slug } = useParams();
-  const post = slug ? (getBlogPostBySlug(slug) ?? getBlogPost(Number(slug))) : undefined;
+export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
   const [copied, setCopied] = useState(false);
 
@@ -400,13 +381,12 @@ export default function BlogDetail() {
     );
   }
 
-  const hero = getHeroImage(post);
+  const { hero, readTime } = getBlogSummary(post.slug)!;
   const author = getAuthor(post.author);
   // Hand-picked related posts (relatedSlugs) first, then same-category posts: real internal links.
   const relatedReading = getRelatedPosts(post, 4);
   const displayRelated = relatedReading.slice(0, 3);
   const relatedTools = (post.relatedTools ?? []).map((slug) => getToolBySlug(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
-  const readTime = getReadTime(post.content);
   const contents = getContents(post.content);
 
   return (
@@ -552,7 +532,8 @@ export default function BlogDetail() {
 
             {/* Sidebar */}
             <div className="w-full lg:w-[280px] flex flex-col gap-6 lg:sticky lg:top-24 shrink-0">
-              <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-3xl p-6">
+              {/* Beside the article on wide screens. Below it, on a phone, a list of contents is no help. */}
+              <div className="max-lg:hidden bg-[#f8fafc] border border-[#e2e8f0] rounded-3xl p-6">
                 <h3 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-base mb-4">In this article</h3>
                 <div className="h-px bg-[#e2e8f0] mb-4" />
                 <div className="flex flex-col gap-1">
@@ -565,7 +546,7 @@ export default function BlogDetail() {
               </div>
 
               {/* Read time */}
-              <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl px-5 py-4 flex items-center gap-3">
+              <div className="max-lg:hidden bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl px-5 py-4 flex items-center gap-3">
                 <Clock size={16} className="text-[#64748b] shrink-0" />
                 <span className="font-['General_Sans',sans-serif] font-medium text-[#475569] text-sm">{readTime} min read</span>
               </div>
@@ -596,18 +577,17 @@ export default function BlogDetail() {
                 <span className="font-['Satoshi',sans-serif] font-bold text-sm text-white">View All</span>
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {displayRelated.map((article) => {
-                const relHero = getHeroImage(article);
-                const rt = getReadTime(article.content);
+                const { hero: relHero, readTime: rt } = article;
                 return (
-                  <Link key={article.id} to={`/blog/${article.slug}`} className="group flex flex-col gap-4 rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-md transition-all duration-200 overflow-hidden">
-                    <div className="h-[180px] overflow-hidden">
+                  <Link key={article.id} to={`/blog/${article.slug}`} className="group flex flex-col max-sm:flex-row sm:gap-4 rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-md transition-all duration-200 overflow-hidden">
+                    <div className="h-[180px] max-sm:h-auto max-sm:w-[112px] max-sm:shrink-0 overflow-hidden">
                       <div className="w-full h-full group-hover:scale-105 transition-transform duration-300">
-                        <BlogThumbnail src={relHero?.src} alt={relHero?.alt} category={article.category} />
+                        <BlogThumbnail src={relHero?.card} alt={relHero?.alt} category={article.category} />
                       </div>
                     </div>
-                    <div className="flex flex-col gap-2 px-5 pb-5">
+                    <div className="flex flex-col gap-2 p-3.5 sm:px-5 sm:pt-0 sm:pb-5 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-['Satoshi',sans-serif] font-bold text-[#1877f2] bg-[#eff6ff] px-2.5 py-0.5 rounded-full">{article.category}</span>
                         <span className="flex items-center gap-1 text-xs text-[#94a3b8] font-['General_Sans',sans-serif] font-medium"><Clock size={11} />{rt} min</span>

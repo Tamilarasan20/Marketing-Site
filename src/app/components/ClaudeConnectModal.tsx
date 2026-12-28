@@ -8,11 +8,6 @@ import {
 // ── Types ─────────────────────────────────────────────────────────────────
 type Tab = 'mcp' | 'plugin';
 
-interface Step {
-  title: string;
-  description: React.ReactNode;
-}
-
 // ── Copy-to-clipboard snippet ─────────────────────────────────────────────
 function CopyBox({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
