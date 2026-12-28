@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { useParams, Link } from "react-router";
 import { ChevronRight, Link as LinkIcon, Clock, Check, X } from "lucide-react";
 import imgCallToActionSection from "../../imports/BlogL2-1/226049655f3871f3dac264b316138eae1882ff2f.png";
@@ -16,6 +16,7 @@ import type { ContentSection } from "../data/blogData";
 import { getAuthor } from "../data/authors";
 import { getToolBySlug } from "../data/toolsData";
 import { BlogThumbnail } from "../components/BlogThumbnail";
+import { SIGNUP_URL } from "../components/site/ui";
 
 const aiTools = [
   { name: "ChatGPT", icon: imgLogos },
@@ -50,6 +51,33 @@ function getSummarizeUrl(llm: string, pageUrl: string): string {
   };
   return urls[llm] ?? `https://www.perplexity.ai/search?q=${prompt}`;
 }
+
+const FAQ_ID = "faq";
+
+function headingId(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/** "In this article", from the headings on the page, so every entry has a place to go. */
+function getContents(content: ContentSection[]): { id: string; label: string }[] {
+  return content.flatMap((section, i) => {
+    if (section.type === "heading") return [{ id: headingId(section.text), label: section.text }];
+    if (section.type === "faq" && content[i - 1]?.type !== "heading") return [{ id: FAQ_ID, label: "Frequently asked questions" }];
+    return [];
+  });
+}
+
+/** Scrolls without a route change, which would jump to the top of the page first. */
+function goToSection(e: MouseEvent, id: string) {
+  const el = document.getElementById(id);
+  if (!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  el.scrollIntoView();
+  window.history.replaceState(window.history.state, "", `#${id}`);
+}
+
+// Added to the page's scroll padding, which already clears the header.
+const BELOW_BANNER = { scrollMarginTop: "var(--launch-banner-h, 0px)" };
 
 const ICON_SIZE = 30;
 
@@ -97,7 +125,7 @@ function renderSection(section: ContentSection, index: number) {
   switch (section.type) {
     case "heading":
       return (
-        <h2 key={index} className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#0f172a] text-3xl md:text-[32px] mt-14 mb-4 tracking-[-0.5px]">
+        <h2 key={index} id={headingId(section.text)} style={BELOW_BANNER} className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#0f172a] text-3xl md:text-[32px] mt-14 mb-4 tracking-[-0.5px]">
           {section.text}
         </h2>
       );
@@ -143,7 +171,7 @@ function renderSection(section: ContentSection, index: number) {
       );
     case "faq":
       return (
-        <div key={index} className="flex flex-col gap-4 mt-4">
+        <div key={index} id={FAQ_ID} style={BELOW_BANNER} className="flex flex-col gap-4 mt-4">
           {section.items.map((item, i) => (
             <details key={i} className="border border-[#e2e8f0] rounded-2xl overflow-hidden group">
               <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none bg-[#f8fafc] hover:bg-[#f0f7ff] transition-colors">
@@ -162,12 +190,12 @@ function renderSection(section: ContentSection, index: number) {
         <div key={index} className="bg-gradient-to-br from-[#1877f2] to-[#0d5ed9] rounded-3xl p-8 md:p-10 mt-12 text-white">
           <p className="font-['Satoshi',sans-serif] font-bold leading-[1.4] text-xl md:text-2xl mb-6 text-white/95">{section.text}</p>
           <a
-            href="https://loraloop.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={SIGNUP_URL}
+            data-ml-goal="signup_click"
+            data-ml-goal-location="blog_article"
             className="inline-block bg-white text-[#1877f2] font-['Satoshi',sans-serif] font-bold px-8 py-4 rounded-full text-base hover:bg-blue-50 transition-colors shadow-sm"
           >
-            Get started →
+            Try Loraloop →
           </a>
         </div>
       );
@@ -379,10 +407,11 @@ export default function BlogDetail() {
   const displayRelated = relatedReading.slice(0, 3);
   const relatedTools = (post.relatedTools ?? []).map((slug) => getToolBySlug(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
   const readTime = getReadTime(post.content);
+  const contents = getContents(post.content);
 
   return (
     <div className="bg-white">
-      <div className="pt-20 md:pt-28 pb-36">
+      <div className="pt-20 md:pt-28 pb-10">
 
         {/* Header */}
         <div className="px-4 sm:px-6 md:px-20 py-10 md:py-14 border-b border-[#f1f5f9]">
@@ -527,11 +556,11 @@ export default function BlogDetail() {
                 <h3 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-base mb-4">In this article</h3>
                 <div className="h-px bg-[#e2e8f0] mb-4" />
                 <div className="flex flex-col gap-1">
-                  {post.tableOfContents.map((item, i) => (
-                    <span key={i} className="font-['General_Sans',sans-serif] font-medium text-[#1877f2] text-sm leading-[1.6] py-1 px-2 rounded-lg hover:bg-[#eff6ff] cursor-pointer transition-colors block">
-                      {i + 1}. {item}
-                    </span>
-                  ))}
+                  {contents.map((item, i) => (
+                      <a key={item.id} href={`#${item.id}`} onClick={(e) => goToSection(e, item.id)} className="font-['General_Sans',sans-serif] font-medium text-[#1877f2] text-sm leading-[1.6] py-1 px-2 rounded-lg hover:bg-[#eff6ff] transition-colors block">
+                        {i + 1}. {item.label}
+                      </a>
+                    ))}
                 </div>
               </div>
 
@@ -551,7 +580,7 @@ export default function BlogDetail() {
                 </div>
                 <div className="absolute top-6 left-1/2 -translate-x-1/2 flex flex-col gap-3 items-center w-[220px]">
                   <p className="font-['Satoshi',sans-serif] font-bold leading-[1.4] text-base text-center text-white">Your AI marketing team that delivers results, never sleeps!</p>
-                  <a href="https://loraloop.com" target="_blank" rel="noopener noreferrer" className="bg-white text-[#0073ff] px-5 py-2.5 rounded-full font-['Satoshi',sans-serif] font-bold text-sm hover:bg-blue-50 transition-colors">Get Started</a>
+                  <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_sidebar" className="bg-white text-[#0073ff] px-5 py-2.5 rounded-full font-['Satoshi',sans-serif] font-bold text-sm hover:bg-blue-50 transition-colors">Try Loraloop</a>
                 </div>
               </div>
             </div>
@@ -593,19 +622,14 @@ export default function BlogDetail() {
           </div>
         </div>
 
-        {/* Floating bar */}
-        <div className="fixed bottom-4 left-3 right-3 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-max z-50 backdrop-blur-[10px] bg-[rgba(0,0,0,0.88)] rounded-2xl md:rounded-[30px] shadow-xl px-4 py-3">
-          <div className="flex flex-row items-center gap-3 overflow-x-auto">
-            <p className="font-['General_Sans',sans-serif] font-medium text-[#9ca3af] text-xs whitespace-nowrap flex-shrink-0">Quick Summarise with</p>
-            <div className="w-px h-4 bg-[#444] flex-shrink-0" />
-            {aiTools.map((ai) => (
-              <a key={ai.name} href={getSummarizeUrl(ai.name, currentUrl)} target="_blank" rel="noopener noreferrer"
-                className="bg-white flex gap-1.5 items-center px-3 py-1.5 rounded-2xl border border-[#e5e7eb] hover:bg-gray-100 transition-colors flex-shrink-0">
-                <img loading="lazy" decoding="async" src={ai.icon} alt={ai.name} className="w-4 h-4" />
-                <span className="font-['Satoshi',sans-serif] font-bold text-[#1f2937] text-sm whitespace-nowrap">{ai.name}</span>
-              </a>
-            ))}
-          </div>
+        {/* Stays in view while reading and stops above the footer. Sticky, because the page-enter animation
+            on a parent stops position: fixed from following the screen. */}
+        <div className="sticky bottom-4 mx-3 mt-10 md:mx-auto md:w-max z-40 backdrop-blur-[10px] bg-[rgba(0,0,0,0.88)] rounded-2xl md:rounded-full shadow-xl pl-5 pr-2.5 py-2.5 flex items-center justify-between gap-5">
+          <p className="font-['General_Sans',sans-serif] font-medium text-white text-sm md:text-[15px] leading-[1.35]">Let AI do your marketing. You approve everything.</p>
+          <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_bar"
+            className="shrink-0 inline-flex h-11 items-center rounded-full bg-[#1877f2] px-5 font-['Satoshi',sans-serif] font-bold text-white text-sm whitespace-nowrap hover:bg-[#1466d8] transition-colors">
+            Try Loraloop
+          </a>
         </div>
 
       </div>
