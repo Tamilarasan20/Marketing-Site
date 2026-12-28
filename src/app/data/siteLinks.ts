@@ -91,3 +91,7 @@ export const footerHtml = () => `<footer class="site-foot"><div class="site-foot
 /** The two products as HTML for Home 2's menu. */
 export const productsHtml = () =>
   PRODUCTS.map((p) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="44" height="44"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`).join('');
+
+/** The Solutions menu as HTML for Home 2. The heading shows on small screens only, where the menu has no button. */
+export const solutionsHtml = () =>
+  `<p>Solutions</p>${segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('')}`;
