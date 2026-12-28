@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import '../data/registerAdditionalBlogData';
-import { getBlogPostBySlug } from '../data/blogData';
+import { getBlogSummary } from '../data/blogList';
 import { getCalculator } from '../data/calculatorsData';
 import NextToolsSection from './NextToolsSection';
 import ToolCtaSection from './ToolCtaSection';
@@ -15,7 +14,7 @@ interface Props {
 export default function CalculatorLayout({ slug, children }: Props) {
   const info = getCalculator(slug);
   if (!info) return null;
-  const related = info.relatedPosts.map((s) => getBlogPostBySlug(s)).filter(Boolean);
+  const related = info.relatedPosts.map((s) => getBlogSummary(s)).filter(Boolean);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">

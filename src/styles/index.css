@@ -2,6 +2,7 @@
 @import './tailwind.css';
 @import './theme.css';
 @import './site.css';
+@import './dark.css';
 
 /* ─── Global smoothness & rendering ─────────────────────────────────────── */
 html {

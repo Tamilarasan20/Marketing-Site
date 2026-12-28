@@ -1,5 +1,3 @@
-import { blogCovers } from './blogCovers';
-
 export type ContentSection =
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; text: string }
@@ -2584,40 +2582,3 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
-
-export function getBlogPost(id: number): BlogPost | undefined {
-  return blogPosts.find(post => post.id === id);
-}
-
-/**
- * Related posts for internal linking: hand-picked `relatedSlugs` first, then same-category
- * posts (newest first) to fill up to `count`. Never returns the post itself.
- */
-export function getRelatedPosts(post: BlogPost, count = 4, pool: BlogPost[] = blogPosts): BlogPost[] {
-  const picked: BlogPost[] = [];
-  const seen = new Set<string>([post.slug]);
-  for (const slug of post.relatedSlugs ?? []) {
-    const match = pool.find((p) => p.slug === slug);
-    if (match && !seen.has(match.slug)) { picked.push(match); seen.add(match.slug); }
-  }
-  if (picked.length < count) {
-    const sameCategory = [...pool].reverse().filter((p) => p.category === post.category && !seen.has(p.slug));
-    for (const p of sameCategory) { if (picked.length >= count) break; picked.push(p); seen.add(p.slug); }
-  }
-  if (picked.length < count) {
-    for (const p of [...pool].reverse()) { if (picked.length >= count) break; if (!seen.has(p.slug)) { picked.push(p); seen.add(p.slug); } }
-  }
-  return picked.slice(0, count);
-}
-
-/** The post's cover photo (blogCovers.ts), else its first `image` section: card thumbnail, header and Open Graph image. */
-export function getHeroImage(post: BlogPost): { src: string; alt: string } | undefined {
-  const cover = blogCovers[post.slug];
-  if (cover) return { src: cover.src, alt: cover.alt };
-  const section = post.content.find((s) => s.type === 'image');
-  return section && section.type === 'image' ? { src: section.src, alt: section.alt } : undefined;
-}
-
-export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  return blogPosts.find(post => post.slug === slug);
-}

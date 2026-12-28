@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,16 +22,26 @@ gtag('config', 'G-TKEBRE69SP');
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<!-- The page is painted without waiting for the fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/src/styles/site-footer.css">
 <style>
 @font-face{font-family:Pixel;src:url(/home-2/GeistPixel-400.woff2) format("woff2");font-display:swap}
 :root{
-  --bg:#fbfdfb; --tint:#f1f6f2; --card:#fff; --ink:#0d1510; --ink2:#4d5a51; --ink3:#68756c;
-  --line:rgba(13,30,19,.13); --line2:rgba(13,30,19,.08);
-  --acc:#0d8138; --brand:#14a148; --warn:#8a4b00; --warn-bg:#fff0d8; --ok-bg:#dff5e6;
+  --bg:#fcfcfc; --tint:#f4f4f4; --card:#fff; --ink:#111; --ink2:#525252; --ink3:#6e6e6e;
+  --line:rgba(0,0,0,.12); --line2:rgba(0,0,0,.07);
+  --acc:#111; --brand:#14a148; --warn:#8a4b00; --warn-bg:#fff0d8; --ok-bg:#eee;
   --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; --pixel:Pixel,"Geist Mono",monospace;
   --w:1280px; --pad:48px; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light;
+}
+/* Both looks are neutral: green is left to the logo, one word in the headline and small status marks.
+   Dark is the default.
+   Colours not listed here get their dark value from dark-theme.ts. */
+[data-theme=dark]{
+  --bg:#0c0c0c; --tint:#121212; --card:#171717; --surface:#171717; --ink:#f2f2f2; --ink2:#a6a6a6; --ink3:#8a8a8a;
+  --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.08);
+  --acc:#f2f2f2; --warn:#f0b45c; --warn-bg:#2b2316; --ok-bg:#242424; --solid:#f2f2f2; --on-solid:#0c0c0c; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -41,16 +51,16 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 h1,h2{font-weight:400}
 h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
-h2 em{font-style:normal;color:var(--acc)}
+h2 em{font-style:normal;color:var(--ink3)}
 h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .px{font-family:var(--pixel);letter-spacing:-.035em;color:var(--acc)}
 .mono{font:13px/1.4 var(--mono);color:var(--ink3)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 14px;z-index:99}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s}
 .btn:hover{border-color:var(--ink3)}
-.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}.btn.pri:hover{background:#27322b}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}.btn.pri:hover{background:#2e2e2e}
 .btn.sm{min-height:40px;padding:0 15px;font-size:14.5px;border-radius:10px}
-.tile{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#fff;border-radius:11px;box-shadow:0 0 0 1px var(--line2),0 6px 14px -9px rgba(13,30,19,.4)}
+.tile{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#fff;border-radius:11px;box-shadow:0 0 0 1px var(--line2),0 6px 14px -9px rgba(0,0,0,.4)}
 .tile img{width:60%;height:60%;object-fit:contain}
 .tag{font-size:13.5px;font-weight:500;border-radius:99px;padding:4px 11px;background:var(--ok-bg);color:#0a5f2a;white-space:nowrap}
 .tag.wait{background:var(--warn-bg);color:var(--warn)}
@@ -70,7 +80,7 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 
 /* demo video */
 #demo-video>.wrap{padding-block:var(--pad)}
-.film{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(13,30,19,.45)}
+.film{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(0,0,0,.45)}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 #film-bar{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}#film-bar[hidden]{display:none}
 #hear span{opacity:.65;font-weight:400}#hold{padding:0;width:44px}
@@ -78,7 +88,7 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 #integrations,#guardrails{position:absolute;top:0;scroll-margin-top:64px}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(251,253,251,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(252,252,252,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.on{border-color:var(--line)}
 .nav-in{width:min(var(--w),100% - 48px);margin:0 auto;height:64px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.02em}
@@ -86,9 +96,12 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .links{display:flex;gap:28px}.links a,.login{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink2)}
 .links>a:hover,.login:hover{color:var(--ink)}
 .prod{position:relative}.prod button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.prod button:hover,.prod.on button{color:var(--ink)}.prod svg{transition:transform .2s}.prod.on svg{transform:rotate(180deg)}
-#prods{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(13,30,19,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods{visibility:visible;opacity:1;transform:none}
+#prods{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods{visibility:visible;opacity:1;transform:none}
 #prods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}
 .nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+#burger,.links .m-login{display:none}
+#burger{width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);place-items:center}
+#burger .x,.nav.open #burger .bars{display:none}.nav.open #burger .x{display:block}
 
 /* hero picture: assistant, Loraloop, networks */
 .hero{position:relative;padding-top:64px}
@@ -97,18 +110,18 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .say{position:absolute;z-index:3;left:3.75cqw;top:5.2cqw}
 h1{font-size:5.9cqw;line-height:1.02;letter-spacing:-.045em}
 @media(min-width:821px){html:not([lang=en]) h1{font-size:5cqw}} /* longer words in the translations */
-h1 span{display:block}h1 em{font-style:normal}
+h1 span{display:block}h1 em{font-style:normal}h1 .px{color:#0d8138}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:2cqw}
 .pic{position:relative;aspect-ratio:1280/690}
 .draw{position:absolute;left:0;top:0;width:1280px;height:690px;transform-origin:0 0}
 #wires{position:absolute;inset:0;overflow:visible}
-.wire{fill:none;stroke:rgba(13,30,19,.11);stroke-width:1.2;transition:stroke .5s,stroke-width .5s}
-.wire.hot{stroke:var(--brand);stroke-width:1.9}
-.pulse{fill:none;stroke:var(--brand);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.05 .95;opacity:0;animation:run 2.6s linear infinite;transition:opacity .5s}
+.wire{fill:none;stroke:rgba(0,0,0,.11);stroke-width:1.2;transition:stroke .5s,stroke-width .5s}
+.wire.hot{stroke:var(--ink);stroke-width:1.9}
+.pulse{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.05 .95;opacity:0;animation:run 2.6s linear infinite;transition:opacity .5s}
 .pulse.hot{opacity:1}
 @keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
 .ai{position:absolute;left:48px;top:374px;width:320px}
-.card{display:flex;align-items:center;gap:16px;height:88px;padding:0 22px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line2),0 20px 36px -24px rgba(13,30,19,.45)}
+.card{display:flex;align-items:center;gap:16px;height:88px;padding:0 22px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line2),0 20px 36px -24px rgba(0,0,0,.45)}
 .face{display:grid;place-items:center;width:42px;height:42px;flex:none}
 .face img{grid-area:1/1;width:42px;height:42px;object-fit:contain;opacity:0;transform:scale(.7);transition:opacity .45s,transform .6s var(--ease)}
 .face img.hot{opacity:1;transform:none}
@@ -121,10 +134,10 @@ h1 span{display:block}h1 em{font-style:normal}
 .steps s{margin-left:auto;color:var(--acc);text-decoration:none;font-size:15px;animation:step .3s var(--ease) both}
 @keyframes step{from{opacity:0;transform:translateY(5px)}}
 .hub{position:absolute;left:538px;top:500px;width:132px;height:132px;transform:translate(-50%,-50%)}
-.hub img{width:100%;height:100%;filter:drop-shadow(0 22px 26px rgba(10,80,36,.3))}
+.hub img{width:100%;height:100%;filter:drop-shadow(0 22px 26px rgba(0,0,0,.3))}
 .gate{position:absolute;left:538px;top:500px;width:310px;height:310px;margin:-155px 0 0 -155px;z-index:1}
 .gate:not(.model-ready){visibility:hidden}
-.gate::after{content:"";position:absolute;left:24%;right:20%;bottom:34px;height:16px;border-radius:50%;background:rgba(10,60,28,.22);filter:blur(13px);z-index:-1}
+.gate::after{content:"";position:absolute;left:24%;right:20%;bottom:34px;height:16px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(13px);z-index:-1}
 .gateway-webgl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-40px}
 .draw:has(.gate.model-ready) .hub{visibility:hidden}
 .net{position:absolute;left:776px;width:464px;height:98px;margin-top:-49px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;border-radius:18px;transition:background .5s,box-shadow .5s}
@@ -132,30 +145,30 @@ h1 span{display:block}h1 em{font-style:normal}
 .net .when{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--ink2);white-space:nowrap;transition:color .5s}
 .net .logos{display:flex;flex:none;gap:7px}.net .logos:has(:nth-child(5)){flex-wrap:wrap;width:122px}
 .net .tile{width:36px;height:36px;border-radius:10px}
-.net.hot{background:#fff;box-shadow:0 0 0 1px var(--line2),0 18px 34px -22px rgba(13,30,19,.45)}
+.net.hot{background:#fff;box-shadow:0 0 0 1px var(--line2),0 18px 34px -22px rgba(0,0,0,.45)}
 .net.hot .when{color:var(--acc);font-weight:500}
 .tile i{font:500 17px/1 var(--sans);font-style:normal;color:var(--ink)}
 .more{position:absolute;left:776px;top:618px;width:464px;padding:0 22px;transform:translateY(-50%);font:calc(12px/var(--k,1))/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink3);text-align:center}
 .small{display:none}
 .lead{display:grid;justify-items:center;padding:4px var(--pad) 44px}
-.give{width:min(100%,500px);padding:6px;border-radius:17px;background:#0b120d;color:#f1f6f2;box-shadow:0 16px 26px -22px rgba(13,30,19,.7)}
+.give{width:min(100%,500px);padding:6px;border-radius:17px;background:#111;color:#f2f2f2;box-shadow:0 16px 26px -22px rgba(0,0,0,.7)}
 .give>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 11px;padding:6px 8px 10px}
 .give h2{font-size:14px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 .give ul{display:flex;gap:6px}
 .give .tile{width:18px;height:18px;border-radius:5px;background:none;box-shadow:none}.give .tile img{width:100%;height:100%;border-radius:5px;object-fit:contain}
 .give .tile i{display:grid;place-items:center;width:100%;height:100%;border-radius:5px;background:#fff;font-size:12px}
 .give .inv{filter:brightness(0) invert(1)}.give .neg{filter:invert(1)}
-.give p{display:flex;align-items:center;gap:9px;padding:5px 5px 5px 13px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#1c2620}
-.give p::before{content:"$";font:13px/1.45 var(--mono);color:rgba(241,246,242,.5)}
+.give p{display:flex;align-items:center;gap:9px;padding:5px 5px 5px 13px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#242424}
+.give p::before{content:"$";font:13px/1.45 var(--mono);color:rgba(242,242,242,.5)}
 .give code{flex:1;min-width:0;font:13px/1.45 var(--mono);letter-spacing:-.02em;overflow-wrap:anywhere}
 .give .btn{flex:none;color:var(--ink);min-height:34px;min-width:66px;padding:0 12px;font-size:13.5px;border-radius:8px}
 
 /* the loop: jobs on the left, the result on the right */
-.panel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -48px rgba(13,30,19,.5)}
+.panel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -48px rgba(0,0,0,.5)}
 .tabs{display:flex;flex-direction:column;gap:6px;padding:16px;border-right:1px solid var(--line);background:var(--bg)}
 .tabs button{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:14px 12px;border:1px solid transparent;border-radius:14px;background:none;transition:background .2s}
 .tabs button:hover{background:var(--tint)}
-.tabs button[aria-selected=true]{background:#fff;border-color:var(--line);box-shadow:0 10px 20px -16px rgba(13,30,19,.5)}
+.tabs button[aria-selected=true]{background:#fff;border-color:var(--line);box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
 .tabs b{display:block;font-weight:500;font-size:19px;letter-spacing:-.02em}
 .tabs small{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
 .view{padding:clamp(20px,2.6vw,34px);min-height:472px;display:flex;flex-direction:column}
@@ -167,12 +180,12 @@ h1 span{display:block}h1 em{font-style:normal}
 .ad b,.plan b{font-weight:500}.ad small,.plan small{display:block;font-size:14.5px;color:var(--ink2)}
 .chg{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line2);font-size:16.5px}
 .chg img{width:24px;height:24px;object-fit:contain}.chg b{font-weight:500}.chg small{display:block;font-size:14.5px;color:var(--ink2)}.chg .n{font:400 22px/1 var(--pixel)}.chg s{color:var(--ink3);margin-right:8px}
-.cells{height:18px;background:linear-gradient(90deg,var(--brand) calc(var(--d)*1%),rgba(13,30,19,.1) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px)}
+.cells{height:18px;background:linear-gradient(90deg,var(--ink) calc(var(--d)*1%),rgba(0,0,0,.1) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px)}
 .ad .n{font:400 20px/1 var(--pixel);text-align:right;white-space:nowrap}
 .take{margin-top:auto;padding-top:22px;font-size:16.5px}.take b{font-weight:500;color:var(--acc)}
 .cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1;margin-top:16px}
 .cal>div{background:var(--tint);border-radius:12px;padding:10px 8px;font-size:14px;color:var(--ink2)}
-.post{margin-top:calc(8px + var(--i)*34px);padding:7px;border-radius:11px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2),0 12px 18px -14px rgba(13,30,19,.5);font-size:14px;line-height:1.35}
+.post{margin-top:calc(8px + var(--i)*34px);padding:7px;border-radius:11px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2),0 12px 18px -14px rgba(0,0,0,.5);font-size:14px;line-height:1.35}
 .post svg{display:block;width:100%;height:auto;border-radius:6px}
 .post span{display:flex;align-items:center;gap:6px;margin:8px 0 3px;font-weight:500;white-space:nowrap}.post img{width:15px;height:15px}
 .plan{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line2);font-size:16.5px}
@@ -180,9 +193,9 @@ h1 span{display:block}h1 em{font-style:normal}
 
 /* two cards: the chores, then the plan on paper */
 .pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.pair>article{position:relative;display:flex;flex-direction:column;gap:56px;padding:28px 28px 76px;background:radial-gradient(rgba(13,30,19,.15) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
-.pair>article+article{border-left:1px solid var(--line);background:radial-gradient(52% 44% at 56% 74%,rgba(20,161,72,.3),transparent 74%),radial-gradient(rgba(13,30,19,.15) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
-.vds{margin:auto;width:100%;max-width:410px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;box-shadow:0 18px 26px -20px rgba(13,30,19,.4)}
+.pair>article{position:relative;display:flex;flex-direction:column;gap:56px;padding:28px 28px 76px;background:radial-gradient(rgba(0,0,0,.15) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
+.pair>article+article{border-left:1px solid var(--line);background:radial-gradient(rgba(0,0,0,.15) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
+.vds{margin:auto;width:100%;max-width:410px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;box-shadow:0 18px 26px -20px rgba(0,0,0,.4)}
 .vds li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:13px;height:54px;font-size:16.5px}.vds li+li{border-top:1px solid var(--line2)}
 .vds b{font-weight:500}.vds .tile{width:32px;height:32px;border-radius:9px}
 .vds .pr{position:relative;font:400 21px/1 var(--pixel);letter-spacing:-.02em;white-space:nowrap;transition:color .5s calc(var(--i)*.14s + .5s)}
@@ -191,7 +204,7 @@ h1 span{display:block}h1 em{font-style:normal}
 .in .vds .pr{color:var(--ink3)}.in .vds .pr::after,html:not(.js) .vds .pr::after{transform:none}
 .go{position:absolute;left:0;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);z-index:2}
 .fine{margin-top:18px;font:13px/1.6 var(--mono);letter-spacing:-.02em;color:var(--ink3);max-width:78em}
-.slip{margin:auto;width:100%;max-width:420px;transform:rotate(-1.2deg);filter:drop-shadow(0 18px 20px rgba(13,30,19,.16))}
+.slip{margin:auto;width:100%;max-width:420px;transform:rotate(-1.2deg);filter:drop-shadow(0 18px 20px rgba(0,0,0,.16))}
 .slip>div{background:#fff;padding:20px 20px 28px;font:14px/1.45 var(--mono);--z:10px;-webkit-mask:conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) 50%/calc(var(--z)*1.4) 100%;mask:conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) 50%/calc(var(--z)*1.4) 100%}
 .slip .hd,.slip .sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.slip .hd{color:var(--ink3);padding-bottom:8px}
 .slip .rows{height:160px;overflow:hidden}.slip ul{transition:transform .5s cubic-bezier(.65,0,.35,1)}
@@ -201,12 +214,12 @@ h1 span{display:block}h1 em{font-style:normal}
 .slip .sum b{font:400 30px/1 var(--pixel);letter-spacing:-.03em}
 
 /* the demo: a chat on the left fills the week on the right */
-.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;padding:16px;border-radius:26px;background:#0a3a21}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;padding:16px;border-radius:26px;background:#e9e9e9}
 .chat,.week{background:#fff;border-radius:14px;padding:20px;min-width:0;display:flex;flex-direction:column}
 .pick{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;padding:4px;border-radius:13px;background:var(--tint)}
 .pick button{display:grid;place-items:center;min-height:44px;padding:0;border:0;border-radius:10px;background:none;transition:background .2s}
 .pick button:hover{background:rgba(255,255,255,.7)}
-.pick button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(13,30,19,.18)}
+.pick button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .pick img{width:22px;height:22px;object-fit:contain;border-radius:5px}
 #who-name{display:block;font-weight:500}
 .ask{align-self:flex-end;max-width:88%;margin:20px 0 18px;padding:11px 16px;border-radius:14px 14px 4px 14px;background:var(--tint);font-size:16px;line-height:1.45}
@@ -230,11 +243,11 @@ h1 span{display:block}h1 em{font-style:normal}
 /* use cases */
 .cats{display:flex;gap:2px;width:max-content;max-width:100%;padding:5px;margin-bottom:18px;border-radius:15px;background:var(--tint)}
 .cats button{min-height:44px;padding:0 18px;border:0;border-radius:11px;background:none;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ink2);transition:background .2s,color .2s}
-.cats button:hover{color:var(--ink)}.cats button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(13,30,19,.18)}
+.cats button:hover{color:var(--ink)}.cats button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .asks[hidden]{display:none}
 .asks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px 12px;align-content:space-between;align-items:center;min-height:190px;padding:24px 18px 14px 24px;background:var(--card);transition:background .2s}
-.asks li:hover{background:#f7fbf8}
+.asks li:hover{background:#fafafa}
 .asks p{order:-1;grid-column:1/-1;padding-right:8px;font-size:20px;line-height:1.35;letter-spacing:-.02em;text-wrap:pretty}
 .asks .logos{display:flex;gap:6px}.asks .tile{width:30px;height:30px;border-radius:9px}
 .asks button{min-height:44px;min-width:60px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;color:var(--acc)}.asks button:hover{background:var(--tint)}
@@ -245,12 +258,12 @@ h1 span{display:block}h1 em{font-style:normal}
 .cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .cmp table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:16px;line-height:1.4}
 .cmp th,.cmp td{padding:17px 18px;vertical-align:top;font-weight:400}
-.cmp tr>*:first-child{width:21%;padding-left:26px;font-weight:500}.cmp tr>*:nth-child(2){width:25%;background:#eaf8ef}
+.cmp tr>*:first-child{width:21%;padding-left:26px;font-weight:500}.cmp tr>*:nth-child(2){width:25%;background:#f4f4f4}
 .cmp tbody tr>*{border-top:1px solid var(--line)}
 .cmp thead th{padding-block:22px;font-size:19px;font-weight:500;letter-spacing:-.02em}.cmp thead img{display:inline-block;vertical-align:-5px;margin-right:9px}
 .cmp tbody td{color:var(--ink2)}.cmp tbody td:nth-child(2){color:var(--ink);font-weight:500}
 .cmp td:has(i){padding-left:50px;position:relative}
-.cmp i{position:absolute;left:18px;top:17px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:500 13px/1 var(--sans);font-style:normal;background:rgba(13,30,19,.07);color:var(--ink2)}
+.cmp i{position:absolute;left:18px;top:17px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:500 13px/1 var(--sans);font-style:normal;background:rgba(0,0,0,.07);color:var(--ink2)}
 .cmp .y i{background:var(--ok-bg);color:#0a5f2a}.cmp td.y:nth-child(2) i{background:var(--brand);color:#fff}
 .cmp .cost b{display:block;font:400 28px/1.1 var(--pixel);letter-spacing:-.03em;color:var(--ink)}.cmp .cost td:nth-child(2) b{color:var(--acc)}.cmp .cost span{display:block;margin-top:5px;font-weight:400}
 
@@ -270,7 +283,7 @@ ol.bento{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .ways button:not([aria-pressed=true]) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .flow li{display:flex;flex-direction:column;min-width:0;padding:22px 20px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .3s,box-shadow .3s}
-.flow li.now{border-color:var(--ink);box-shadow:0 22px 34px -28px rgba(13,30,19,.7)}
+.flow li.now{border-color:var(--ink);box-shadow:0 22px 34px -28px rgba(0,0,0,.7)}
 .flow .num{display:grid;place-items:center;width:44px;height:44px;margin:0 0 20px;border-radius:50%;background:var(--tint);font-size:26px;line-height:1;transition:background .3s,color .3s}
 .flow .now .num{background:var(--ink);color:#fff}.flow .did .num{background:var(--brand);color:#fff}
 .flow h3{font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
@@ -283,7 +296,7 @@ ol.bento{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .art>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px}.art>div+div{border-top:1px solid var(--line2)}
 .art s{color:var(--ink3)}
 .sw{width:42px;height:25px;border-radius:99px;background:var(--brand);position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff}
-.sw.off{background:#aeb9b1}.sw.off::after{right:auto;left:3px}
+.sw.off{background:#b5b5b5}.sw.off::after{right:auto;left:3px}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
@@ -297,7 +310,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 /* close */
 .scene{position:relative;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(90deg,#c7dafd,#bed7fe 30%,#b3d1fb)}
 .sky{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;padding:clamp(64px,7vw,104px) 24px 0;text-align:center}
-.sky h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.05em}.sky .px{color:#0a5c29}
+.sky h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.05em}.sky .px{color:var(--ink)}
 .land{position:relative;margin-top:-7.5vw}
 .land picture img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .mark{position:absolute;left:49%;bottom:19.6%;width:11.5%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 .7vw .5vw rgba(60,45,20,.38))}
@@ -306,6 +319,11 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 @media(min-width:1021px) and (max-width:1180px){.week{padding:16px 14px}.week .cal{gap:5px}.week .post span{flex-wrap:wrap;gap:2px 4px;font-size:12px;letter-spacing:-.03em}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1020px){
   .links{display:none}.nav-in{grid-template-columns:1fr auto}
+  /* The links become a sheet under the bar. It scrolls by itself and never locks the page. */
+  #burger{display:grid}.nav-r{gap:12px}.nav.open{background:var(--bg);border-color:var(--line)}
+  .nav.open .links{display:block;position:absolute;inset:100% 0 auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:8px calc(12px + var(--pad)) 24px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 30px 40px -30px rgba(0,0,0,.4)}
+  .nav.open .links>a{display:flex;min-height:50px;font-size:17px;color:var(--ink);border-top:1px solid var(--line2)}
+  .links .prod button{display:none}.links #prods{position:static;width:auto;padding:0 0 8px;border:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}.links #prods a{padding-inline:0}
   .panel,.demo{grid-template-columns:minmax(0,1fr)}
   .flow{grid-template-columns:minmax(0,1fr)}
   .flow li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px;padding:20px}.flow .num{grid-row:1/4;margin:0}.do{padding-top:16px}.do .btn:not(.sm){justify-self:start}
@@ -327,12 +345,9 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   .small{display:flex;flex-direction:column;align-items:center;padding:40px var(--pad) 34px}
   .small .duo{display:flex;gap:9px}
   .small .tile{width:50px;height:50px;border-radius:14px}
-  .small i{width:1px;height:26px;background:var(--brand);margin:10px 0}
-  .slot{position:relative;display:grid;place-items:center;width:132px;height:132px}
-  .slot>img{width:100px;filter:drop-shadow(0 14px 16px rgba(10,80,36,.28))}
-  .slot:has(.gate.model-ready)>img{visibility:hidden}
-  .slot .gate{left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px}
-  .slot .gate::after{bottom:26px;height:13px;filter:blur(10px)}
+  .small i{width:1px;height:26px;background:var(--line);margin:10px 0}
+  .slot{display:grid;place-items:center;height:120px}
+  .slot>img{width:104px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))}
   .small .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;width:100%;max-width:420px}
   .inside{margin-top:18px;font:12px/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink3)}
   .small .six .tile{width:100%;height:auto;aspect-ratio:1;border-radius:24%}
@@ -359,6 +374,61 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 @media(max-width:620px){.got,.asks{grid-template-columns:minmax(0,1fr)}.got li{padding:20px 20px 24px}.got div{margin-bottom:12px}.got b{font-size:44px}.asks li{min-height:0;gap:14px 12px;padding:20px 12px 10px 20px}}
 @media(max-width:480px){.pick{grid-template-columns:repeat(5,minmax(0,1fr))}.flow li{column-gap:14px;padding:18px 16px}.flow .num{grid-row:1/3}.do{grid-column:1/-1}.do .btn:not(.sm){justify-self:stretch}.give p{gap:6px;padding-left:10px}.give p::before{font-size:11.5px}.give code{font-size:11.5px;letter-spacing:-.045em}.give .btn{min-width:58px;padding:0 8px}.login,.slip li span{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.pulse{display:none}}
+
+/* dark mode exceptions */
+[data-theme=dark] h1 .px{color:#4fcb7c}[data-theme=dark] h2 em{color:var(--ink3)}
+[data-theme=dark] .btn.pri:hover{background:#d9d9d9}
+[data-theme=dark] .nav{background:rgba(12,12,12,.88)}
+[data-theme=dark] .gate::after{background:rgba(0,0,0,.5)}
+[data-theme=dark] :is(.wire.hot,.pulse){stroke:#d9d9d9}[data-theme=dark] .small i{background:var(--line)}
+[data-theme=dark] .cells{background:linear-gradient(90deg,#d9d9d9 calc(var(--d)*1%),rgba(255,255,255,.12) 0)}
+[data-theme=dark] .demo{background:#1f1f1f}[data-theme=dark] :is(.chat,.week){background:#121212}
+[data-theme=dark] .give{background:#171717;color:var(--ink)}[data-theme=dark] .give p{background:#0c0c0c}
+[data-theme=dark] .pair>article+article{background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
+[data-theme=dark] :is(.cats button,.ways button,.pick button)[aria-pressed=true]{background:#2b2b2b;color:var(--ink)}
+[data-theme=dark] .vs button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+[data-theme=dark] .cmp tr>*:nth-child(2){background:#202020}
+/* Logos are drawn for white tiles, and some are black, so they keep a light tile. */
+[data-theme=dark] :is(.tile,.face):has(>img){background:#f2f2f2}[data-theme=dark] .face{border-radius:12px}[data-theme=dark] .face img{width:32px;height:32px}
+[data-theme=dark] .give .tile{background:none}
+[data-theme=dark] :is(.pick,.ways,.msg,.reply,.post,.slip,.chg) img:is([src*=chatgpt],[src*=hermes],[src*=tiktok],[src*="/x."],[src*=threads],[src*=grok]){background:#f2f2f2;border-radius:5px;box-shadow:0 0 0 2px #f2f2f2}
+/* The closing picture is a sunny day: dim it and let it rise out of the dark page. */
+[data-theme=dark] .scene{background:var(--bg)}[data-theme=dark] .sky .px{color:var(--ink)}
+[data-theme=dark] .land{filter:brightness(.72)}
+[data-theme=dark] .land picture img{-webkit-mask:linear-gradient(transparent 4%,#000 55%);mask:linear-gradient(transparent 4%,#000 55%)}
+
+/* Phones get their own shorter page: tighter spacing, the point of each section, and less example detail. */
+@media(max-width:620px){
+  .sec>.wrap{padding-block:44px}#demo-video>.wrap{padding-block:20px}
+  .sh{gap:10px;margin-bottom:22px}.sh p{font-size:16px;line-height:1.45}
+  .say{padding-top:22px}.small{padding-block:26px 24px}.small i{height:16px;margin:7px 0}.lead{padding-bottom:30px}
+  .got{grid-template-columns:repeat(2,minmax(0,1fr))}.got li{padding:16px}.got div{min-height:0;margin-bottom:10px}.got div>span,.got p{display:none}
+  .got b{font-size:34px}.got h3{font-size:16px}
+  .pick{grid-template-columns:repeat(5,minmax(0,1fr))}.pick button:nth-child(n+6),.reply ul{display:none}
+  .ask{margin:14px 0 12px}.ok{margin-top:14px}.ok .btn{width:100%}
+  .tabs img{width:44px}.tabs button{gap:4px;padding:8px 4px}.view{padding:18px 16px}.msg{margin-bottom:16px;font-size:15px}
+  .ad{padding:10px 0}.ad:nth-of-type(n+5){display:none}.chg,.plan{padding:12px 0}.take{padding-top:16px;font-size:15.5px}
+  .cats{margin-bottom:12px}.cats button{font-size:15px}
+  .asks li{gap:6px 12px;padding:14px 8px 6px 16px}.asks p{font-size:17px}.asks .tile{width:26px;height:26px;border-radius:8px}
+  /* One line per row: the job, then a mark for Loraloop and one for the choice above. */
+  .cmp tr{grid-template-columns:minmax(0,1fr) 82px 82px;align-items:center}.cmp thead td{display:block}
+  .cmp tbody th{grid-column:auto;font-size:15px}.cmp tr>*{border:0!important;height:100%}.cmp tr+tr,.cmp tbody{border-top:1px solid var(--line)}
+  .cmp tr>*,.cmp thead th{display:grid;align-items:center;padding:11px 6px!important}.cmp tr>*:first-child{padding-left:16px!important}
+  .cmp thead th{justify-items:center;text-align:center;font-size:13.5px;line-height:1.2;letter-spacing:0}.cmp thead img{margin:0 auto 4px;display:block}
+  .cmp td{justify-items:center;text-align:center}.cmp i{position:static}.cmp td:has(i) span,.cmp .cost span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .cmp .cost b{font-size:17px}
+  .cmp tr>*:nth-child(2){background:#f4f4f4}
+  .fine{margin-top:12px;font-size:12px;line-height:1.5}
+  .pair>article{gap:18px;padding:20px 16px 34px}.vds li:nth-child(n+4){display:none}.vds li{height:48px}
+  .ways{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .flow{gap:10px}.flow li{padding:16px}.flow .num{width:36px;height:36px;font-size:21px}.flow h3{font-size:19px}.flow p{font-size:15.5px;margin-top:4px}.do{padding-top:12px}
+  .art{display:none}.bento>*{padding:16px 18px}.bento p{margin-top:3px;font-size:15.5px}
+  .faq{gap:16px}summary{min-height:56px;font-size:17px}details p{padding:0 12px 18px 0;font-size:16px}
+  .sky{padding-top:48px;gap:18px}
+}
+@media(max-width:620px){
+  [data-theme=dark] .cmp tr>*:nth-child(2){background:#202020}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
@@ -377,10 +447,11 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 
 <nav class="nav" id="nav" aria-label="Main"><div class="nav-in">
   <a class="brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
-  <div class="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a></div>
+  <div class="links" id="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
   <div class="nav-r">
     <a class="login" href="https://app.loraloop.com/signin">Log in</a>
     <a class="btn sm pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_header">Get started</a>
+    <button type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 6h16M4 12h16M4 18h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </div></nav>
 
@@ -393,19 +464,19 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
     </div>
     <div class="pic"><div class="draw" id="draw">
       <svg id="wires" aria-hidden="true" viewBox="0 0 1280 690" width="1280" height="690"></svg>
-      <div class="ai" aria-hidden="true"><div class="card"><span class="face"><img src="/home-2/logos/claude.svg" alt=""><img src="/home-2/logos/chatgpt.webp" alt=""><img src="/home-2/logos/grokbot.png" alt=""><img src="/home-2/logos/muse.webp" alt=""><img src="/home-2/logos/hermes.png" alt=""></span><div><b id="a-name">Claude</b><span class="mono" id="a-job">weekly posts</span></div></div><ul class="steps" id="a-steps"></ul></div>
-      <div class="hub" aria-hidden="true"><img src="/home-2/favicon.svg" alt=""></div>
+      <div class="ai" aria-hidden="true"><div class="card"><span class="face"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"></span><div><b id="a-name">Claude</b><span class="mono" id="a-job">weekly posts</span></div></div><ul class="steps" id="a-steps"></ul></div>
+      <div class="hub" aria-hidden="true"><img src="/home-2/favicon.svg" alt="" loading="lazy"></div>
       <div class="gate" id="gate" aria-hidden="true"></div>
-      <div class="net" style="top:98px"><div><h2>Post on social</h2><span class="when">Agentic social media scheduler</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt=""></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt=""></span><span class="tile"><img src="/home-2/logos/x.svg" alt=""></span><span class="tile"><img src="/home-2/logos/facebook.svg" alt=""></span><span class="tile"><img src="/home-2/logos/youtube.svg" alt=""></span></span></div>
-      <div class="net" style="top:204px"><div><h2>Watch competitors</h2><span class="when">Market data &amp; tools</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/reddit.svg" alt=""></span></span></div>
-      <div class="net" style="top:310px"><div><h2>Run your ads</h2><span class="when">Manage ads in one place</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt=""></span></span></div>
-      <div class="net" style="top:416px"><div><h2>Get found in search</h2><span class="when">AEO and SEO</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt=""></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt=""></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt=""></span><span class="tile"><img src="/home-2/logos/wordpress.svg" alt=""></span></span></div>
-      <div class="net" style="top:522px"><div><h2>Send emails</h2><span class="when">Campaigns and welcome flows</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt=""></span><span class="tile"><img src="/home-2/logos/mailchimp.svg" alt=""></span></span></div>
+      <div class="net" style="top:98px"><div><h2>Post on social</h2><span class="when">Agentic social media scheduler</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/x.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/facebook.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/youtube.svg" alt="" loading="lazy"></span></span></div>
+      <div class="net" style="top:204px"><div><h2>Watch competitors</h2><span class="when">Market data &amp; tools</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"></span></span></div>
+      <div class="net" style="top:310px"><div><h2>Run your ads</h2><span class="when">Manage ads in one place</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span></div>
+      <div class="net" style="top:416px"><div><h2>Get found in search</h2><span class="when">AEO and SEO</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/wordpress.png" alt="" loading="lazy"></span></span></div>
+      <div class="net" style="top:522px"><div><h2>Send emails</h2><span class="when">Campaigns and welcome flows</span></div><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/mailchimp.png" alt="" loading="lazy"></span></span></div>
       <div class="more">+4,000 more apps inside</div>
     </div></div>
     <div class="small" aria-hidden="true">
       <div class="duo"><span class="tile"><img src="/home-2/logos/claude.svg" alt=""></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt=""></span><span class="tile"><img src="/home-2/logos/grokbot.png" alt=""></span><span class="tile"><img src="/home-2/logos/muse.webp" alt=""></span><span class="tile"><img src="/home-2/logos/hermes.png" alt=""></span></div>
-      <i></i><span class="slot" id="slot"><img src="/home-2/favicon.svg" alt=""></span><i></i>
+      <i></i><span class="slot" id="slot"><img src="/home-2/mark-3d.webp" alt="" width="417" height="440"></span><i></i>
       <div class="six"><span class="tile"><img src="/home-2/logos/instagram.svg" alt=""></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt=""></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt=""></span></div>
       <p class="inside">+4,000 more apps inside</p>
     </div>
@@ -428,7 +499,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 <section class="sec tint" id="get"><div class="wrap"><i id="integrations"></i>
   <div class="sh" data-r><h2>Everything your AI needs to <em>do your marketing</em></h2><p>Your AI is already smart. One Loraloop account gives it the tools, the data and the access.</p></div>
   <ul class="got" data-r>
-    <li><div><b>4,000+</b><span><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/slack.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/wordpress.svg" alt="" loading="lazy"></span></span></div><h3>Apps it can use</h3><p>From Shopify to Slack. Connect what you already have.</p></li>
+    <li><div><b>4,000+</b><span><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/slack.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/wordpress.png" alt="" loading="lazy"></span></span></div><h3>Apps it can use</h3><p>From Shopify to Slack. Connect what you already have.</p></li>
     <li><div><b>4,000+</b><span><span class="tile"><img src="/home-2/logos/semrush.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/moz.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/trustpilot.svg" alt="" loading="lazy"></span></span></div><h3>Data &amp; services</h3><p>Competitor ads, keywords, reviews and trends from 150+ sources.</p></li>
     <li><div><b>19</b><span><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/youtube.svg" alt="" loading="lazy"></span></span></div><h3>Channels to post on</h3><p>Write, plan and schedule everything from one calendar.</p></li>
     <li><div><b>24/7</b><span></span></div><h3>Agents that keep going</h3><p>Set a goal once. They keep working after you close the chat.</p></li>
@@ -441,9 +512,9 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   <div class="sh" data-r><h2>Ask once. <em>Approve the week.</em></h2><p>Pick your AI and try the button. This one is only an example, so nothing gets posted.</p></div>
   <div class="demo" data-r role="group" aria-label="Example: scheduling a week of posts from a chat">
     <div class="chat">
-      <div class="pick" role="group" aria-label="Choose an AI tool"><button type="button" aria-pressed="true" title="Claude" aria-label="Claude"><img src="/home-2/logos/claude.svg" alt=""></button><button type="button" aria-pressed="false" title="ChatGPT" aria-label="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt=""></button><button type="button" aria-pressed="false" title="Grok bot" aria-label="Grok bot"><img src="/home-2/logos/grokbot.png" alt=""></button><button type="button" aria-pressed="false" title="Muse" aria-label="Muse"><img src="/home-2/logos/muse.webp" alt=""></button><button type="button" aria-pressed="false" title="Manus" aria-label="Manus"><img src="/home-2/logos/manus.svg" alt=""></button><button type="button" aria-pressed="false" title="Mausbot" aria-label="Mausbot"><img src="/home-2/logos/mausbot.svg" alt=""></button><button type="button" aria-pressed="false" title="OpenClaw" aria-label="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt=""></button><button type="button" aria-pressed="false" title="Hermes" aria-label="Hermes"><img src="/home-2/logos/hermes.png" alt=""></button><button type="button" aria-pressed="false" title="Codex" aria-label="Codex"><img src="/home-2/logos/codex-color.png" alt=""></button><button type="button" aria-pressed="false" title="Any other AI" aria-label="Any other AI"><img src="/home-2/logos/other.svg" alt=""></button></div>
+      <div class="pick" role="group" aria-label="Choose an AI tool"><button type="button" aria-pressed="true" title="Claude" aria-label="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="ChatGPT" aria-label="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Grok bot" aria-label="Grok bot"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Muse" aria-label="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Manus" aria-label="Manus"><img src="/home-2/logos/manus.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Mausbot" aria-label="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="OpenClaw" aria-label="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Hermes" aria-label="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Codex" aria-label="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Any other AI" aria-label="Any other AI"><img src="/home-2/logos/other.svg" alt="" loading="lazy"></button></div>
       <p class="ask">We're launching cold brew. Plan three posts for this week.</p>
-      <div class="reply"><img id="who" src="/home-2/logos/claude.svg" alt=""><div><b id="who-name">Claude</b>
+      <div class="reply"><img id="who" src="/home-2/logos/claude.svg" alt="" loading="lazy"><div><b id="who-name">Claude</b>
         <p>I checked what other coffee brands are posting, then wrote three posts in your voice with Loraloop.</p>
         <ul><li><b>Instagram</b><span>18 hours, zero bitterness</span></li><li><b>LinkedIn</b><span>Why we waited a year to launch</span></li><li><b>TikTok</b><span>Pour it like our baristas do</span></li></ul>
       </div></div>
@@ -453,10 +524,10 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
       <div class="vh"><h3>This week</h3><span class="tag wait" id="state">Waiting for you</span></div>
         <div class="cal" id="cal">
           <div>Mon</div>
-          <div>Tue<div class="post" style="--i:0"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff9a2b"/><use href="#brew"/></svg><span><img src="/home-2/logos/instagram.svg" alt="Instagram">9:00 am</span><p>18 hours, zero bitterness</p></div></div>
-          <div>Wed<div class="post" style="--i:1"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#7cc3ff"/><use href="#brew"/></svg><span><img src="/home-2/logos/linkedin.svg" alt="LinkedIn">12:30 pm</span><p>Why we waited a year to launch</p></div></div>
+          <div>Tue<div class="post" style="--i:0"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff9a2b"/><use href="#brew"/></svg><span><img src="/home-2/logos/instagram.svg" alt="Instagram" loading="lazy">9:00 am</span><p>18 hours, zero bitterness</p></div></div>
+          <div>Wed<div class="post" style="--i:1"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#7cc3ff"/><use href="#brew"/></svg><span><img src="/home-2/logos/linkedin.svg" alt="LinkedIn" loading="lazy">12:30 pm</span><p>Why we waited a year to launch</p></div></div>
           <div>Thu</div>
-          <div>Fri<div class="post" style="--i:2"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff7a6b"/><use href="#brew"/></svg><span><img src="/home-2/logos/tiktok.svg" alt="TikTok">5:00 pm</span><p>Pour it like our baristas do</p></div></div>
+          <div>Fri<div class="post" style="--i:2"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff7a6b"/><use href="#brew"/></svg><span><img src="/home-2/logos/tiktok.svg" alt="TikTok" loading="lazy">5:00 pm</span><p>Pour it like our baristas do</p></div></div>
         </div>
     </div>
   </div>
@@ -466,13 +537,13 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   <div class="sh" data-r><h2>Eyes, hands and a <em>night shift</em></h2><p>Here's what that looks like on a normal week.</p></div>
   <div class="panel" data-r>
     <div class="tabs" role="tablist" aria-label="What Loraloop gives your AI">
-      <button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="true"><img src="/home-2/research.webp" alt="" width="349" height="293"><span><b>Eyes</b><small>It sees what's working in your market.</small></span></button>
-      <button type="button" role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1"><img src="/home-2/publish.webp" alt="" width="353" height="321"><span><b>Hands</b><small>It posts, runs ads and drafts emails.</small></span></button>
-      <button type="button" role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1"><img src="/home-2/autopilot.webp" alt="" width="341" height="305"><span><b>Night shift</b><small>It keeps going after you close the chat.</small></span></button>
+      <button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="true"><img src="/home-2/research.webp" alt="" width="349" height="293" loading="lazy"><span><b>Eyes</b><small>It sees what's working in your market.</small></span></button>
+      <button type="button" role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1"><img src="/home-2/publish.webp" alt="" width="353" height="321" loading="lazy"><span><b>Hands</b><small>It posts, runs ads and drafts emails.</small></span></button>
+      <button type="button" role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1"><img src="/home-2/autopilot.webp" alt="" width="341" height="305" loading="lazy"><span><b>Night shift</b><small>It keeps going after you close the chat.</small></span></button>
     </div>
     <div>
       <div class="view" id="v1" role="tabpanel" aria-labelledby="t1">
-        <p class="msg"><img src="/home-2/logos/claude.svg" alt="">Which competitor ads have been running the longest?</p>
+        <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Which competitor ads have been running the longest?</p>
         <div class="vh"><h3>Longest-running competitor ads</h3><span class="mono">Example data</span></div>
         <div class="ad"><span><b>Brand A</b><small>Taste test on the street</small></span><span class="cells" style="--d:92"></span><span class="n">71 days</span></div>
         <div class="ad"><span><b>Brand B</b><small>Founder explains the roast</small></span><span class="cells" style="--d:60"></span><span class="n">46 days</span></div>
@@ -481,15 +552,15 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
         <p class="take"><b>Try this:</b> taste tests keep running and discounts don't. Open your launch with one.</p>
       </div>
       <div class="view" id="v2" role="tabpanel" aria-labelledby="t2" hidden>
-        <p class="msg"><img src="/home-2/logos/chatgpt.webp" alt="">Which ads are wasting money? Fix it.</p>
+        <p class="msg"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy">Which ads are wasting money? Fix it.</p>
         <div class="vh"><h3>Daily budget changes</h3><span class="tag wait">Needs your OK</span></div>
-        <div class="chg"><img src="/home-2/logos/meta-ads.svg" alt="Meta"><span><b>Discount banner</b><small>Few clicks this week</small></span><span class="n"><s>$40</s> $15</span></div>
-        <div class="chg"><img src="/home-2/logos/meta-ads.svg" alt="Meta"><span><b>Taste test video</b><small>Lowest cost per sale</small></span><span class="n"><s>$25</s> $50</span></div>
-        <div class="chg"><img src="/home-2/logos/google-ads.svg" alt="Google"><span><b>Brand search</b><small>Doing fine, so no change</small></span><span class="n">$20</span></div>
+        <div class="chg"><img src="/home-2/logos/meta-ads.svg" alt="Meta" loading="lazy"><span><b>Discount banner</b><small>Few clicks this week</small></span><span class="n"><s>$40</s> $15</span></div>
+        <div class="chg"><img src="/home-2/logos/meta-ads.svg" alt="Meta" loading="lazy"><span><b>Taste test video</b><small>Lowest cost per sale</small></span><span class="n"><s>$25</s> $50</span></div>
+        <div class="chg"><img src="/home-2/logos/google-ads.svg" alt="Google" loading="lazy"><span><b>Brand search</b><small>Doing fine, so no change</small></span><span class="n">$20</span></div>
         <p class="take"><b>Same total:</b> still $85 a day. Nothing changes until you approve.</p>
       </div>
       <div class="view" id="v3" role="tabpanel" aria-labelledby="t3" hidden>
-        <p class="msg"><img src="/home-2/logos/grokbot.png" alt="">Grow our Instagram reach. Plan every week for me.</p>
+        <p class="msg"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy">Grow our Instagram reach. Plan every week for me.</p>
         <div class="vh"><h3>Next week's plan</h3><span class="mono">Example plan, ready Monday</span></div>
         <div class="plan"><i>Tue</i><span><b>Street taste test</b><small>TikTok, because short tests are holding up in your market</small></span><span class="tag">Approved</span></div>
         <div class="plan"><i>Wed</i><span><b>Meet the roaster</b><small>LinkedIn, because founder stories get your best replies</small></span><span class="tag">Approved</span></div>
@@ -504,12 +575,12 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   <div class="sh" data-r><h2>Unlimited <em>use cases</em></h2><p>There's no fixed list of features. If you can ask for it, your AI can work on it.</p></div>
   <div class="cats" data-r role="group" aria-label="Choose a kind of work"><button type="button" aria-pressed="true" aria-controls="use-0">Social</button><button type="button" aria-pressed="false" aria-controls="use-1">Research</button><button type="button" aria-pressed="false" aria-controls="use-2">Ads</button><button type="button" aria-pressed="false" aria-controls="use-3">Search</button><button type="button" aria-pressed="false" aria-controls="use-4">Email</button><button type="button" aria-pressed="false" aria-controls="use-5">Reports</button></div>
   <div data-r>
-    <ul class="asks" id="use-0" aria-label="Social"><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-00">Turn this launch note into a week of posts.</p><button type="button" data-copy="ask-00" aria-label="Copy: Turn this launch note into a week of posts.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/facebook.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-01">Fill the empty days in next week's calendar.</p><button type="button" data-copy="ask-01" aria-label="Copy: Fill the empty days in next week's calendar.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/wordpress.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-02">Make a TikTok slideshow from our best blog post.</p><button type="button" data-copy="ask-02" aria-label="Copy: Make a TikTok slideshow from our best blog post.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/x.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/threads.svg" alt="" loading="lazy"></span></span><p id="ask-03">Rewrite this LinkedIn post for X and Threads.</p><button type="button" data-copy="ask-03" aria-label="Copy: Rewrite this LinkedIn post for X and Threads.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-04">Which posts got the most saves this month?</p><button type="button" data-copy="ask-04" aria-label="Copy: Which posts got the most saves this month?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-05">Write this week's posts in the style of our top one.</p><button type="button" data-copy="ask-05" aria-label="Copy: Write this week's posts in the style of our top one.">Copy</button></li></ul>
-    <ul class="asks" id="use-1" aria-label="Research" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-10">What did my competitors post this week?</p><button type="button" data-copy="ask-10" aria-label="Copy: What did my competitors post this week?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-11">Which competitor ads have run the longest?</p><button type="button" data-copy="ask-11" aria-label="Copy: Which competitor ads have run the longest?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/trustpilot.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/app-store.svg" alt="" loading="lazy"></span></span><p id="ask-12">What do people complain about in our market?</p><button type="button" data-copy="ask-12" aria-label="Copy: What do people complain about in our market?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/youtube.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span></span><p id="ask-13">Find creators who already talk about our topic.</p><button type="button" data-copy="ask-13" aria-label="Copy: Find creators who already talk about our topic.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"></span></span><p id="ask-14">What is trending in our category right now?</p><button type="button" data-copy="ask-14" aria-label="Copy: What is trending in our category right now?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/trustpilot.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span></span><p id="ask-15">Compare our reviews with our three biggest rivals.</p><button type="button" data-copy="ask-15" aria-label="Copy: Compare our reviews with our three biggest rivals.">Copy</button></li></ul>
-    <ul class="asks" id="use-2" aria-label="Ads" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span></span><p id="ask-20">Which ads are wasting money this week?</p><button type="button" data-copy="ask-20" aria-label="Copy: Which ads are wasting money this week?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-21">Move budget to the ads that sell.</p><button type="button" data-copy="ask-21" aria-label="Copy: Move budget to the ads that sell.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-22">Write five new openings for our best ad.</p><button type="button" data-copy="ask-22" aria-label="Copy: Write five new openings for our best ad.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-23">Tell me when an ad starts to get tired.</p><button type="button" data-copy="ask-23" aria-label="Copy: Tell me when an ad starts to get tired.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span></span><p id="ask-24">Find searches we should stop paying for.</p><button type="button" data-copy="ask-24" aria-label="Copy: Find searches we should stop paying for.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-25">Make a video ad from this product page.</p><button type="button" data-copy="ask-25" aria-label="Copy: Make a video ad from this product page.">Copy</button></li></ul>
-    <ul class="asks" id="use-3" aria-label="Search" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt="" loading="lazy"></span></span><p id="ask-30">Does ChatGPT mention us? Who does it pick instead?</p><button type="button" data-copy="ask-30" aria-label="Copy: Does ChatGPT mention us? Who does it pick instead?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/wordpress.svg" alt="" loading="lazy"></span></span><p id="ask-31">Find a question we should answer, then draft it.</p><button type="button" data-copy="ask-31" aria-label="Copy: Find a question we should answer, then draft it.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/search-console.svg" alt="" loading="lazy"></span></span><p id="ask-32">Which pages dropped on Google this month?</p><button type="button" data-copy="ask-32" aria-label="Copy: Which pages dropped on Google this month?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/semrush.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span></span><p id="ask-33">What keywords does our biggest rival rank for?</p><button type="button" data-copy="ask-33" aria-label="Copy: What keywords does our biggest rival rank for?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span></span><p id="ask-34">Check our site for technical problems.</p><button type="button" data-copy="ask-34" aria-label="Copy: Check our site for technical problems.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/wordpress.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span></span><p id="ask-35">Rewrite the titles on our ten busiest pages.</p><button type="button" data-copy="ask-35" aria-label="Copy: Rewrite the titles on our ten busiest pages.">Copy</button></li></ul>
-    <ul class="asks" id="use-4" aria-label="Email" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/mailchimp.svg" alt="" loading="lazy"></span></span><p id="ask-40">Write a welcome series for new subscribers.</p><button type="button" data-copy="ask-40" aria-label="Copy: Write a welcome series for new subscribers.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span></span><p id="ask-41">Win back people who left a cart.</p><button type="button" data-copy="ask-41" aria-label="Copy: Win back people who left a cart.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/mailchimp.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span></span><p id="ask-42">Turn this month's posts into a newsletter.</p><button type="button" data-copy="ask-42" aria-label="Copy: Turn this month's posts into a newsletter.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span></span><p id="ask-43">Give me five subject lines for the sale.</p><button type="button" data-copy="ask-43" aria-label="Copy: Give me five subject lines for the sale.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span></span><p id="ask-44">Which emails brought in the most sales?</p><button type="button" data-copy="ask-44" aria-label="Copy: Which emails brought in the most sales?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/mailchimp.svg" alt="" loading="lazy"></span></span><p id="ask-45">Plan the emails for our Black Friday sale.</p><button type="button" data-copy="ask-45" aria-label="Copy: Plan the emails for our Black Friday sale.">Copy</button></li></ul>
-    <ul class="asks" id="use-5" aria-label="Reports" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-50">What changed since last week, and why?</p><button type="button" data-copy="ask-50" aria-label="Copy: What changed since last week, and why?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/slack.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span></span><p id="ask-51">Send the team a summary in Slack every Monday.</p><button type="button" data-copy="ask-51" aria-label="Copy: Send the team a summary in Slack every Monday.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span></span><p id="ask-52">Which channel brings our best customers?</p><button type="button" data-copy="ask-52" aria-label="Copy: Which channel brings our best customers?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-53">Make a client report for last month.</p><button type="button" data-copy="ask-53" aria-label="Copy: Make a client report for last month.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span></span><p id="ask-54">How did the launch do across every channel?</p><button type="button" data-copy="ask-54" aria-label="Copy: How did the launch do across every channel?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span></span><p id="ask-55">What should we do next week?</p><button type="button" data-copy="ask-55" aria-label="Copy: What should we do next week?">Copy</button></li></ul>
+    <ul class="asks" id="use-0" aria-label="Social"><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-00">Turn this launch note into a week of posts.</p><button type="button" data-copy="ask-00" aria-label="Copy: Turn this launch note into a week of posts.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/wordpress.png" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-02">Make a TikTok slideshow from our best blog post.</p><button type="button" data-copy="ask-02" aria-label="Copy: Make a TikTok slideshow from our best blog post.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-05">Write this week's posts in the style of our top one.</p><button type="button" data-copy="ask-05" aria-label="Copy: Write this week's posts in the style of our top one.">Copy</button></li></ul>
+    <ul class="asks" id="use-1" aria-label="Research" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-10">What did my competitors post this week?</p><button type="button" data-copy="ask-10" aria-label="Copy: What did my competitors post this week?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-11">Which competitor ads have run the longest?</p><button type="button" data-copy="ask-11" aria-label="Copy: Which competitor ads have run the longest?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/trustpilot.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/app-store.svg" alt="" loading="lazy"></span></span><p id="ask-12">What do people complain about in our market?</p><button type="button" data-copy="ask-12" aria-label="Copy: What do people complain about in our market?">Copy</button></li></ul>
+    <ul class="asks" id="use-2" aria-label="Ads" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span></span><p id="ask-20">Which ads are wasting money this week?</p><button type="button" data-copy="ask-20" aria-label="Copy: Which ads are wasting money this week?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-21">Move budget to the ads that sell.</p><button type="button" data-copy="ask-21" aria-label="Copy: Move budget to the ads that sell.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-25">Make a video ad from this product page.</p><button type="button" data-copy="ask-25" aria-label="Copy: Make a video ad from this product page.">Copy</button></li></ul>
+    <ul class="asks" id="use-3" aria-label="Search" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt="" loading="lazy"></span></span><p id="ask-30">Does ChatGPT mention us? Who does it pick instead?</p><button type="button" data-copy="ask-30" aria-label="Copy: Does ChatGPT mention us? Who does it pick instead?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/wordpress.png" alt="" loading="lazy"></span></span><p id="ask-31">Find a question we should answer, then draft it.</p><button type="button" data-copy="ask-31" aria-label="Copy: Find a question we should answer, then draft it.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/search-console.svg" alt="" loading="lazy"></span></span><p id="ask-32">Which pages dropped on Google this month?</p><button type="button" data-copy="ask-32" aria-label="Copy: Which pages dropped on Google this month?">Copy</button></li></ul>
+    <ul class="asks" id="use-4" aria-label="Email" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/mailchimp.png" alt="" loading="lazy"></span></span><p id="ask-40">Write a welcome series for new subscribers.</p><button type="button" data-copy="ask-40" aria-label="Copy: Write a welcome series for new subscribers.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span></span><p id="ask-41">Win back people who left a cart.</p><button type="button" data-copy="ask-41" aria-label="Copy: Win back people who left a cart.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/mailchimp.png" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span></span><p id="ask-42">Turn this month's posts into a newsletter.</p><button type="button" data-copy="ask-42" aria-label="Copy: Turn this month's posts into a newsletter.">Copy</button></li></ul>
+    <ul class="asks" id="use-5" aria-label="Reports" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-50">What changed since last week, and why?</p><button type="button" data-copy="ask-50" aria-label="Copy: What changed since last week, and why?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/slack.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span></span><p id="ask-51">Send the team a summary in Slack every Monday.</p><button type="button" data-copy="ask-51" aria-label="Copy: Send the team a summary in Slack every Monday.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-53">Make a client report for last month.</p><button type="button" data-copy="ask-53" aria-label="Copy: Make a client report for last month.">Copy</button></li></ul>
   </div>
   <p class="fine">Copy one into your AI, or just ask in your own words.</p>
 </div></section>
@@ -518,7 +589,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   <div class="sh" data-r><h2>Does more than a scheduler. <em>Costs less than an agency.</em></h2></div>
   <div class="cats vs" data-r role="group" aria-label="Compare Loraloop with"><button type="button" aria-pressed="true">Your AI alone</button><button type="button" aria-pressed="false">A scheduler</button><button type="button" aria-pressed="false">An agency</button></div>
   <div class="cmp" data-r><table id="cmp" data-vs="1">
-    <thead><tr><td></td><th scope="col"><img src="/home-2/favicon.svg" alt="" width=24 height=24>Loraloop</th><th scope="col">Your AI alone</th><th scope="col">A scheduler</th><th scope="col">An agency</th></tr></thead>
+    <thead><tr><td></td><th scope="col"><img src="/home-2/favicon.svg" alt="" width=24 height=24 loading="lazy">Loraloop</th><th scope="col">Your AI alone</th><th scope="col">A scheduler</th><th scope="col">An agency</th></tr></thead>
     <tbody>
       <tr><th scope="row">Works from your own AI</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Claude, ChatGPT, Grok bot and more</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>It is your AI</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Many do now</span></td><td class="n"><i role="img" aria-label="No">×</i><span>No</span></td></tr>
       <tr><th scope="row">Posts to your accounts</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>19 channels, one calendar</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Not on its own</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>Yes</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>Yes</span></td></tr>
@@ -536,12 +607,12 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   <div class="sh" data-r><h2>No data subscriptions, pay per lookup <em>From <span class="px">1</span> credit</em></h2></div>
   <div class="pair" data-r>
     <article><h3>No tools to subscribe to</h3>
-      <ul class="vds"><li style="--i:0"><span class="tile"><img src="/home-2/logos/semrush.svg" alt=""></span><b>Semrush</b><span class="pr">$139.95<small>/mo</small></span></li><li style="--i:1"><span class="tile"><img src="/home-2/logos/serpstat.svg" alt=""></span><b>Serpstat</b><span class="pr">$59<small>/mo</small></span></li><li style="--i:2"><span class="tile"><img src="/home-2/logos/majestic.svg" alt=""></span><b>Majestic</b><span class="pr">$49.99<small>/mo</small></span></li><li style="--i:3"><span class="tile"><img src="/home-2/logos/moz.svg" alt=""></span><b>Moz</b><span class="pr">$49<small>/mo</small></span></li><li style="--i:4"><span class="tile"><img src="/home-2/logos/spyfu.svg" alt=""></span><b>SpyFu</b><span class="pr">$39<small>/mo</small></span></li></ul>
+      <ul class="vds"><li style="--i:0"><span class="tile"><img src="/home-2/logos/semrush.svg" alt="" loading="lazy"></span><b>Semrush</b><span class="pr">$139.95<small>/mo</small></span></li><li style="--i:1"><span class="tile"><img src="/home-2/logos/serpstat.svg" alt="" loading="lazy"></span><b>Serpstat</b><span class="pr">$59<small>/mo</small></span></li><li style="--i:2"><span class="tile"><img src="/home-2/logos/majestic.svg" alt="" loading="lazy"></span><b>Majestic</b><span class="pr">$49.99<small>/mo</small></span></li><li style="--i:3"><span class="tile"><img src="/home-2/logos/moz.svg" alt="" loading="lazy"></span><b>Moz</b><span class="pr">$49<small>/mo</small></span></li><li style="--i:4"><span class="tile"><img src="/home-2/logos/spyfu.svg" alt="" loading="lazy"></span><b>SpyFu</b><span class="pr">$39<small>/mo</small></span></li></ul>
     </article>
     <article><span class="go" aria-hidden="true">→</span><h3>Pay per lookup</h3>
       <div class="slip"><div>
         <p class="hd"><span>Lookup</span><span>You pay</span></p>
-        <div class="rows"><ul id="tape"><li><b>Competitor ads</b><img src="/home-2/logos/meta-ads.svg" alt=""><span>Meta</span><em>1 credit</em></li><li><b>Video comments</b><img src="/home-2/logos/tiktok.svg" alt=""><span>TikTok</span><em>1 credit</em></li><li><b>Keyword volume</b><img src="/home-2/logos/google.svg" alt=""><span>Google</span><em>1 credit</em></li><li><b>Failed lookup</b><img src="/home-2/logos/reddit.svg" alt=""><span>Reddit</span><em>free</em></li></ul></div>
+        <div class="rows"><ul id="tape"><li><b>Competitor ads</b><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"><span>Meta</span><em>1 credit</em></li><li><b>Video comments</b><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"><span>TikTok</span><em>1 credit</em></li><li><b>Keyword volume</b><img src="/home-2/logos/google.svg" alt="" loading="lazy"><span>Google</span><em>1 credit</em></li><li><b>Failed lookup</b><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"><span>Reddit</span><em>free</em></li></ul></div>
         <p class="sum"><span>Total</span><b id="sofar">3 credits</b></p>
       </div></div>
     </article>
@@ -551,7 +622,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 
 <section class="sec tint" id="connect"><div class="wrap">
   <div class="sh" data-r><h2>Pick your AI. <em>Connect in three steps.</em></h2><p>Choose the tool you use and the steps change to match it.</p></div>
-  <div class="ways" data-r role="group" aria-label="Choose your AI tool"><button type="button" aria-pressed="true" title="Claude"><img src="/home-2/logos/claude.svg" alt=""><span>Claude</span></button><button type="button" aria-pressed="false" title="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt=""><span>ChatGPT</span></button><button type="button" aria-pressed="false" title="Grok bot"><img src="/home-2/logos/grok.svg" alt=""><span>Grok bot</span></button><button type="button" aria-pressed="false" title="Muse"><img src="/home-2/logos/muse.webp" alt=""><span>Muse</span></button><button type="button" aria-pressed="false" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt=""><span>Mausbot</span></button><button type="button" aria-pressed="false" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt=""><span>OpenClaw</span></button><button type="button" aria-pressed="false" title="Hermes"><img src="/home-2/logos/hermes.png" alt=""><span>Hermes</span></button><button type="button" aria-pressed="false" title="Codex"><img src="/home-2/logos/codex-color.png" alt=""><span>Codex</span></button><button type="button" aria-pressed="false" title="Manus &amp; more"><img src="/home-2/logos/other.svg" alt=""><span>Manus &amp; more</span></button></div>
+  <div class="ways" data-r role="group" aria-label="Choose your AI tool"><button type="button" aria-pressed="true" title="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"><span>Claude</span></button><button type="button" aria-pressed="false" title="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"><span>ChatGPT</span></button><button type="button" aria-pressed="false" title="Grok bot"><img src="/home-2/logos/grok.svg" alt="" loading="lazy"><span>Grok bot</span></button><button type="button" aria-pressed="false" title="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"><span>Muse</span></button><button type="button" aria-pressed="false" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"><span>Mausbot</span></button><button type="button" aria-pressed="false" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"><span>OpenClaw</span></button><button type="button" aria-pressed="false" title="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"><span>Hermes</span></button><button type="button" aria-pressed="false" title="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"><span>Codex</span></button><button type="button" aria-pressed="false" title="Manus &amp; more"><img src="/home-2/logos/other.svg" alt="" loading="lazy"><span>Manus &amp; more</span></button></div>
   <ol class="flow" data-r>
     <li class="now"><span class="num">1</span><h3 id="t-1">Add Loraloop to Claude</h3><p id="h-1">The name and address are already filled in. Just press Add.</p>
       <div class="do"><a class="btn pri" id="b-1" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Loraloop&amp;connectorUrl=https%3A%2F%2Fmcp.loraloop.com%2Fapi%2Fmcp" target="_blank" rel="noopener">Open in Claude</a>
@@ -642,20 +713,28 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   $('prod').addEventListener('click',function(e){menu(e.detail&&matchMedia('(hover:hover)').matches?true:!prod.classList.contains('on'))});
   $('prods').addEventListener('click',function(){menu(false)});
   prod.addEventListener('focusout',function(e){if(!prod.contains(e.relatedTarget))menu(false)});
-  addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);sheet(false)}});
+
+  // Small screens: the button opens the same links as a sheet. A link, a tap outside or Escape closes it.
+  function sheet(on){$('nav').classList.toggle('open',on);$('burger').setAttribute('aria-expanded',String(on))}
+  $('burger').addEventListener('click',function(){sheet(!$('nav').classList.contains('open'))});
+  $('links').addEventListener('click',function(e){if(e.target.closest('a'))sheet(false)});
+  document.addEventListener('click',function(e){if(!$('nav').contains(e.target))sheet(false)});
 
   addEventListener('scroll',function(){$('nav').classList.toggle('on',scrollY>8)},{passive:true});
   var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   all('[data-r]').forEach(function(e){seen.observe(e)});
 
   // The demo plays silently while it is on screen. "Watch with sound" starts it over with the normal player controls.
-  var film=$('film'),listening=false,stopped=still;
+  // Phones wait for a tap: the video is 6 MB.
+  var film=$('film'),listening=false,stopped=still||matchMedia('(max-width:820px)').matches;
   function go(){var p=film.play();if(p)p.catch(function(){})}
   function icon(){$('hold').setAttribute('aria-label',stopped?'Play video':'Pause video');$('hold').querySelector('path').setAttribute('d',stopped?'M1 1v12l10-6z':'M1 1h3.500v12H1zM7.500 1H11v12H7.500z')}
   function listen(sec,sound){listening=true;film.controls=true;film.loop=false;film.muted=!sound;$('film-bar').hidden=true;film.currentTime=sec;go()}
   icon();
   $('hear').addEventListener('click',function(){listen(0,true);film.focus();if(window.minilytics)window.minilytics('goal','demo_video_play',{location:'home2'})});
   $('hold').addEventListener('click',function(){stopped=!stopped;icon();if(stopped)film.pause();else go()});
+  film.addEventListener('click',function(){if(stopped&&!listening)$('hold').click()});
   new IntersectionObserver(function(es){if(listening)return;if(es[0].isIntersecting&&!stopped)go();else film.pause()},{threshold:.25}).observe(film);
   // Google's "key moments" open /?t=24#demo-video.
   var from=/[?&]t=(\d+)/.exec(location.search);if(from&&location.hash==='#demo-video')listen(+from[1],false);
@@ -721,12 +800,14 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
     navigator.clipboard.writeText(src.textContent).then(function(){say('Copied')},select);
   })});
 
-  // One 3D mark serves both layouts and moves to the one on screen. Without a real GPU the flat mark stays.
-  var narrow=matchMedia('(max-width:820px)');
-  function place(){(narrow.matches?$('slot'):draw).appendChild($('gate'))}
-  place();narrow.addEventListener('change',place);
-  var gl=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});
-  if(gl){
+  // The 3D mark is for wide screens, and loads once the page is ready. Phones, and devices without a real GPU, keep the picture.
+  var narrow=matchMedia('(max-width:820px)'),asked=false;
+  function later(){if(!asked&&!narrow.matches){asked=true;if(window.requestIdleCallback)requestIdleCallback(mark,{timeout:2000});else setTimeout(mark,300)}}
+  if(document.readyState==='complete')later();else addEventListener('load',later);
+  narrow.addEventListener('change',later);
+  function mark(){
+    var gl=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});
+    if(!gl)return;
     var info=gl.getExtension('WEBGL_debug_renderer_info');
     var soft=/swiftshader|llvmpipe|softpipe|lavapipe|software|basic render/i.test(gl.getParameter(info?info.UNMASKED_RENDERER_WEBGL:gl.RENDERER));
     var lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();

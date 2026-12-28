@@ -1,0 +1,34 @@
+/* Dark values for the shared colour variables. Colours written in place get theirs from dark-theme.ts.
+ * The palette is neutral: black, greys and white. Green is the logo's colour, so it only appears there and in
+ * small status marks (ticks, "Approved", switches), never on buttons, headings or backgrounds. */
+[data-theme=dark]{color-scheme:dark;--solid:#f2f2f2;--on-solid:#0c0c0c;--surface:#0c0c0c}
+
+[data-theme=dark] .lx{
+  --surface:#171717;--lx-ink:#f2f2f2;--lx-slate:#a6a6a6;--lx-mute:#8a8a8a;--lx-line:#292929;--lx-mist:#151515;--lx-mist-ink:#1d1d1d;
+  --lx-ground:#0c0c0c;--lx-blue:#f2f2f2;--lx-blue-ink:#fff;--lx-blue-wash:#242424;--lx-green:#4fcb7c;--lx-amber:#f0b45c;
+}
+[data-theme=dark] .lx:not(.lx-green){background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px)}
+/* Text on a white fill */
+[data-theme=dark] .lx .text-white:is([class*="bg-[var(--lx-btn"],[class*="bg-[var(--lx-ink"],[class*="bg-[var(--lx-blue"]){color:var(--on-solid)}
+[data-theme=dark] .lx .text-white[class*="hover:bg-[var(--lx-btn"]:hover{background:#d9d9d9}
+
+/* Market Intelligence: its lines and bars */
+[data-theme=dark] :is(.mi-cloud path.on,.mi-cloud path.mi-main,.mi-cloud path.mi-pulse){stroke:#d9d9d9}
+[data-theme=dark] .mi-answer li>i>i{background:#d9d9d9}
+[data-theme=dark] .mi-src.on{box-shadow:0 0 0 1.5px #fff}
+
+/* Logos are drawn for white tiles, and some are black, so a tile that only holds an image stays light. */
+[data-theme=dark] .bg-white:has(>img:only-child),[data-theme=dark] .mi-src{background:#f2f2f2}
+[data-theme=dark] .lx img:is([src*="/chatgpt."],[src*="/tiktok"],[src*="/x."],[src*="/threads."],[src*="/grok."],[src*="/hermes."]),
+[data-theme=dark] img.w-4:is([src*="808cf4a87ce2"],[src*="d1c6a905b8b3"]){background:#f2f2f2;border-radius:4px;box-shadow:0 0 0 2px #f2f2f2}
+[data-theme=dark] .lx img[src*="fill='%23111110'"]{filter:invert(1)}
+[data-theme=dark] :is(.mi-via h3 img,.mi-tools img){padding:3px;border-radius:7px;background:#f2f2f2;mix-blend-mode:normal}
+
+/* Main buttons are white with dark text, as on the homepage. */
+[data-theme=dark] :is(a[data-ml-goal=signup_click]:is([class*="bg-[#111111]"],[class*="bg-[#1f5eff]"]),button.bg-gray-900.text-white,
+  :is(a,button).bg-white:is(.text-black,[class*="text-[#08090A]"],[class*="px-8 py-4"],[class*="px-7 py-3.5"],[class*="text-[#0073ff]"])){background:var(--solid);color:var(--on-solid)}
+[data-theme=dark] :is(a[data-ml-goal=signup_click]:is([class*="bg-[#111111]"],[class*="bg-[#1f5eff]"]),
+  :is(a,button).bg-white:is(.text-black,[class*="px-8 py-4"],[class*="px-7 py-3.5"],[class*="text-[#0073ff]"])):hover{background:#d9d9d9}
+
+/* The product clips are light, so they get a clean top edge instead of a fade into the dark card. */
+[data-theme=dark] .lx [class*="#000_9px"]{-webkit-mask-image:none;mask-image:none}

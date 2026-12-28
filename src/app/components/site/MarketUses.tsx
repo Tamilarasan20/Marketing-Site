@@ -1,6 +1,7 @@
 import { LoopVideo } from "./LoopVideo";
 import { CARD_VIDEO } from "./LoraShowcase";
-import { Heading, Kicker, Section } from "./ui";
+import { Heading, Kicker, Section, SWIPE_ROW } from "./ui";
+import { cn } from "../ui/utils";
 
 /** `video` is a file in public/video. Source: video/src/market-scenes.tsx, rendered by video/render-lora.sh. */
 const USES = [
@@ -16,7 +17,7 @@ export function MarketUses() {
     <Section id="uses" aria-labelledby="uses-heading">
       <Kicker>What people use it for</Kicker>
       <Heading id="uses-heading" className="mt-4 max-w-[820px]" lead="Ask a question." rest="Get something you can use today." />
-      <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2">
+      <ul className={cn("mt-8 grid gap-4 sm:mt-10 md:mt-12 md:grid-cols-2", SWIPE_ROW)}>
         {USES.map((u) => (
           <li key={u.video} className="flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-[var(--lx-line)] bg-[var(--lx-mist)]">
             <h3 className="p-6 text-[20px] font-normal leading-[1.35] tracking-[-0.015em] md:p-7">

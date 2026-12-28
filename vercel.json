@@ -49,6 +49,14 @@
   ],
   "headers": [
     {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(home-2|video|videos|agents|blog)/(.*)\\.(svg|png|webp|jpg|woff2|js|mp4|webm)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
       "source": "/(logo-512\\.png|lora-512\\.png)",
       "headers": [
         { "key": "Content-Type", "value": "image/png" },
@@ -79,7 +87,7 @@
       "destination": "https://loraloop-main-api.vercel.app/:path*"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|assets/).*)",
       "destination": "/_spa.html"
     }
   ]

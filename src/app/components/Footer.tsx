@@ -38,6 +38,10 @@ export default function Footer() {
         <div className="site-foot-legal">
           <span>{COPYRIGHT}</span>
           {LEGAL_LINKS.map((link) => <FooterLink key={link.to} {...link} />)}
+          <button type="button" className="site-foot-theme" aria-label="Switch between light and dark">
+            <span>Light</span>
+            <span>Dark</span>
+          </button>
         </div>
       </div>
     </footer>

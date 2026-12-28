@@ -12,6 +12,10 @@ export function Container({ className, frame = false, children }: { className?: 
   );
 }
 
+/** On phones a list of large cards is one row to swipe, not a long stack. The next card shows at the edge. */
+export const SWIPE_ROW =
+  "max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none] max-sm:[&>li]:w-[84%] max-sm:[&>li]:shrink-0 max-sm:[&>li]:snap-start";
+
 type Tone = "white" | "mist" | "navy";
 
 export function Section({
@@ -31,7 +35,7 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={cn(className)} data-tone={tone}>
-      <Container frame={frame} className="py-20 md:py-28">
+      <Container frame={frame} className="py-12 sm:py-20 md:py-28">
         {children}
       </Container>
     </section>

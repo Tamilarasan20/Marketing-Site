@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Brain,
   Target,
   Users,
   BarChart2,

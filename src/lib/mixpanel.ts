@@ -1,5 +1,5 @@
-import mixpanel, { type Dict } from 'mixpanel-browser';
-import { supabase } from './supabase';
+import type { Dict, Mixpanel } from 'mixpanel-browser';
+import { loadSupabase } from './session';
 
 const TOKEN =
   import.meta.env.VITE_MIXPANEL_TOKEN || 'ceda257f9d088c023f451b4ab0612e7f';
@@ -10,10 +10,26 @@ const ENABLED = Boolean(TOKEN) && typeof window !== 'undefined';
 let initialized = false;
 let lastTrackedPath: string | null = null;
 
-export function initAnalytics(): void {
-  if (!ENABLED || initialized) return;
+// The library is large, so it is downloaded once the browser is idle. Calls made before that wait here.
+let mixpanel: Mixpanel | null = null;
+let waiting: ((mp: Mixpanel) => void)[] = [];
 
-  mixpanel.init(TOKEN, {
+function send(job: (mp: Mixpanel) => void): void {
+  if (!mixpanel) {
+    waiting.push(job);
+    return;
+  }
+  try {
+    job(mixpanel);
+  } catch (err) {
+    if (!IS_PROD) console.warn('[mixpanel] call failed', err);
+  }
+}
+
+async function load(): Promise<void> {
+  // This build downloads the session recorder only for the visits it records.
+  const { default: mp } = await import('mixpanel-browser/dist/mixpanel-with-async-modules.cjs.js');
+  mp.init(TOKEN, {
     debug: !IS_PROD,
     persistence: 'localStorage',
     ignore_dnt: false,
@@ -23,17 +39,29 @@ export function initAnalytics(): void {
     record_sessions_percent: IS_PROD ? 10 : 100,
     record_mask_text_selector: '[data-private], input[type="password"]',
   });
+  mixpanel = mp;
+  waiting.forEach(send);
+  waiting = [];
+}
 
+export function initAnalytics(): void {
+  if (!ENABLED || initialized) return;
   initialized = true;
+
+  // A blocked or failed download only means this visit is not counted.
+  const start = () => void load().catch(() => { waiting = []; });
+  if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 3000 });
+  else setTimeout(start, 1500);
 
   // Track the initial pageview once.
   trackPageview();
 
   // Hook Supabase auth so identify/reset happen automatically.
-  wireSupabaseAuth();
+  void wireSupabaseAuth().catch(() => { /* anon user, ignore */ });
 }
 
-function wireSupabaseAuth(): void {
+async function wireSupabaseAuth(): Promise<void> {
+  const supabase = await loadSupabase();
   if (!supabase) return;
 
   supabase.auth.getUser().then(({ data }) => {
@@ -70,11 +98,7 @@ function identifyMinilytics(user: { email?: string; user_metadata?: { full_name?
 
 export function trackEvent(name: string, props?: Dict): void {
   if (!ENABLED || !initialized) return;
-  try {
-    mixpanel.track(name, props);
-  } catch (err) {
-    if (!IS_PROD) console.warn('[mixpanel] track failed', err);
-  }
+  send((mp) => mp.track(name, props));
 }
 
 export function identifyUser(
@@ -82,25 +106,21 @@ export function identifyUser(
   traits?: { email?: string | null; name?: string | null } & Dict,
 ): void {
   if (!ENABLED || !initialized || !userId) return;
-  try {
-    mixpanel.identify(userId);
-    const { email, name, ...rest } = traits ?? {};
-    mixpanel.people.set({
+  const { email, name, ...rest } = traits ?? {};
+  send((mp) => {
+    mp.identify(userId);
+    mp.people.set({
       ...(email ? { $email: email } : {}),
       ...(name ? { $name: name } : {}),
       ...rest,
     });
-  } catch (err) {
-    if (!IS_PROD) console.warn('[mixpanel] identify failed', err);
-  }
+  });
 }
 
 export function resetUser(): void {
   if (!ENABLED || !initialized) return;
-  try {
-    mixpanel.reset();
-    lastTrackedPath = null;
-  } catch { /* noop */ }
+  lastTrackedPath = null;
+  send((mp) => mp.reset());
 }
 
 export function trackPageview(path?: string): void {
@@ -108,9 +128,7 @@ export function trackPageview(path?: string): void {
   const p = path ?? window.location.pathname + window.location.search;
   if (p === lastTrackedPath) return;
   lastTrackedPath = p;
-  try {
-    mixpanel.track_pageview({ page: p });
-  } catch { /* noop */ }
+  send((mp) => mp.track_pageview({ page: p }));
 }
 
 // Canonical event names. Always go through these to avoid typos.
@@ -126,5 +144,3 @@ export const EVENTS = {
 } as const;
 
 export type AnalyticsEvent = (typeof EVENTS)[keyof typeof EVENTS];
-
-export default mixpanel;

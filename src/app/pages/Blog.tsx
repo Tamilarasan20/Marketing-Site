@@ -1,24 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { Clock } from "lucide-react";
-import "../data/registerAdditionalBlogData";
-import { blogPosts as allBlogPosts, getHeroImage } from "../data/blogData";
-import type { ContentSection } from "../data/blogData";
+import { blogList as allBlogPosts } from "../data/blogList";
 import { BlogThumbnail } from "../components/BlogThumbnail";
 
 const POSTS_PER_PAGE = 15;
-
-function getReadTime(content: ContentSection[]): number {
-  const words = content.reduce((acc, section) => {
-    if ('text' in section) return acc + section.text.split(' ').length;
-    if ('items' in section && Array.isArray(section.items)) {
-      if (typeof section.items[0] === 'string') return acc + (section.items as string[]).join(' ').split(' ').length;
-      return acc + (section.items as { q: string; a: string }[]).reduce((s, i) => s + i.q.split(' ').length + i.a.split(' ').length, 0);
-    }
-    return acc;
-  }, 0);
-  return Math.max(1, Math.ceil(words / 230));
-}
 
 // Newest posts first (highest ID = most recent)
 const newestFirst = [...allBlogPosts].reverse();
@@ -51,8 +37,7 @@ export default function Blog() {
 
   // Featured = newest post overall (shown above the grid, not duplicated in it)
   const featuredPost = newestFirst[0];
-  const featuredHero = getHeroImage(featuredPost);
-  const featuredReadTime = getReadTime(featuredPost.content);
+  const { hero: featuredHero, readTime: featuredReadTime } = featuredPost;
 
   const goTo = (page: number) => {
     setCurrentPage(page);
@@ -74,9 +59,9 @@ export default function Blog() {
       <div className="pt-20 md:pt-32 pb-10">
 
         {/* Featured post — always the newest */}
-        <div className="px-4 sm:px-6 md:px-20 py-12 md:py-20">
-          <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row gap-10 md:gap-14 items-start md:items-center">
-            <Link to={`/blog/${featuredPost.slug}`} className="h-[320px] md:h-[400px] w-full md:w-[560px] rounded-3xl overflow-hidden shrink-0 hover:scale-[1.01] transition-transform duration-300">
+        <div className="px-4 sm:px-6 md:px-20 pt-4 pb-10 sm:py-12 md:py-20">
+          <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row gap-6 sm:gap-10 md:gap-14 items-start md:items-center">
+            <Link to={`/blog/${featuredPost.slug}`} className="h-[200px] sm:h-[320px] md:h-[400px] w-full md:w-[560px] rounded-3xl overflow-hidden shrink-0 hover:scale-[1.01] transition-transform duration-300">
               <BlogThumbnail src={featuredHero?.src} alt={featuredHero?.alt} category={featuredPost.category} />
             </Link>
             <div className="flex flex-col gap-5 w-full">
@@ -86,11 +71,11 @@ export default function Blog() {
                 <span className="font-['Satoshi',sans-serif] font-bold text-xs text-white bg-[#1877f2] px-3 py-1 rounded-full">Latest</span>
               </div>
               <Link to={`/blog/${featuredPost.slug}`}>
-                <h1 className="font-['Satoshi',sans-serif] font-bold leading-[1.05] text-[#0f172a] text-4xl sm:text-5xl lg:text-[64px] tracking-[-0.03em] text-balance hover:text-[#1877f2] transition-colors">
+                <h1 className="font-['Satoshi',sans-serif] font-bold leading-[1.05] text-[#0f172a] text-[30px] sm:text-5xl lg:text-[64px] tracking-[-0.03em] text-balance hover:text-[#1877f2] transition-colors">
                   {featuredPost.title}
                 </h1>
               </Link>
-              <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[18px] md:text-[20px]">
+              <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px] sm:text-[18px] md:text-[20px] max-sm:line-clamp-3">
                 {featuredPost.description}
               </p>
               <div className="flex items-center gap-3">
@@ -141,27 +126,27 @@ export default function Blog() {
 
             {/* Cards */}
             {pagePosts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {pagePosts.map((post) => {
-                  const hero = getHeroImage(post);
-                  const rt = getReadTime(post.content);
+                  const { hero, readTime: rt } = post;
                   return (
                     <Link key={post.id} to={`/blog/${post.slug}`}
-                      className="group flex flex-col rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-lg transition-all duration-200 overflow-hidden">
-                      <div className="h-[220px] overflow-hidden">
+                      className="group flex flex-col max-sm:flex-row rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-lg transition-all duration-200 overflow-hidden">
+                      {/* On phones a card is a short row: small picture, title and date. */}
+                      <div className="h-[220px] max-sm:h-auto max-sm:w-[112px] max-sm:shrink-0 overflow-hidden">
                         <div className="w-full h-full group-hover:scale-105 transition-transform duration-300">
-                          <BlogThumbnail src={hero?.src} alt={hero?.alt} category={post.category} />
+                          <BlogThumbnail src={hero?.card} alt={hero?.alt} category={post.category} />
                         </div>
                       </div>
-                      <div className="flex flex-col gap-3 p-5">
+                      <div className="flex flex-col gap-1.5 sm:gap-3 p-3.5 sm:p-5 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="font-['Satoshi',sans-serif] font-bold text-xs text-[#1877f2] bg-[#eff6ff] px-2.5 py-0.5 rounded-full">{post.category}</span>
                           <span className="flex items-center gap-1 text-xs text-[#94a3b8] font-['General_Sans',sans-serif] font-medium"><Clock size={11} />{rt} min</span>
                         </div>
-                        <h3 className="font-['Satoshi',sans-serif] font-semibold leading-[1.25] text-[#111827] text-[22px] tracking-[-0.015em] group-hover:text-[#1877f2] transition-colors line-clamp-2">
+                        <h3 className="font-['Satoshi',sans-serif] font-semibold leading-[1.25] text-[#111827] text-[16px] sm:text-[22px] tracking-[-0.015em] group-hover:text-[#1877f2] transition-colors line-clamp-3 sm:line-clamp-2">
                           {post.title}
                         </h3>
-                        <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px] line-clamp-3">
+                        <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px] line-clamp-3 max-sm:hidden">
                           {post.description}
                         </p>
                         <div className="flex items-center justify-between pt-1">

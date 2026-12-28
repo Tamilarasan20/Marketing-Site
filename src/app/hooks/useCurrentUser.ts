@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '../../lib/supabase';
+import { loadSupabase } from '../../lib/session';
 
 export type CurrentUser = {
   name: string;
@@ -19,22 +19,27 @@ export function useCurrentUser(): { user: CurrentUser | null; loading: boolean }
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
+    let gone = false;
+    let stop: (() => void) | undefined;
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(extractUser(session));
-      setLoading(false);
-    });
+    loadSupabase().then((supabase) => {
+      if (gone) return;
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+      // Reports the current session right away, then every change.
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        setUser(extractUser(session));
+        setLoading(false);
+      });
+      stop = () => subscription.unsubscribe();
+    }).catch(() => setLoading(false));
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(extractUser(session));
-      setLoading(false);
-    });
-
-    return () => subscription.unsubscribe();
+    return () => {
+      gone = true;
+      stop?.();
+    };
   }, []);
 
   return { user, loading };

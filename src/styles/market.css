@@ -5,7 +5,7 @@
 .mi-px{font-family:Pixel,"Geist Mono",monospace;letter-spacing:-.035em;color:var(--lx-blue)}
 
 .mi-stage{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;align-items:center}
-.mi-card{position:relative;z-index:1;border:1px solid var(--lx-line);border-radius:20px;background:#fff;box-shadow:0 30px 50px -36px rgba(13,30,19,.45)}
+.mi-card{position:relative;z-index:1;border:1px solid var(--lx-line);border-radius:20px;background:#fff;box-shadow:0 30px 50px -36px rgba(0,0,0,.45)}
 .mi-ask{padding:20px 22px 24px;animation:mi-in .5s both}
 .mi-who{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
 .mi-who img{width:28px;height:28px;object-fit:contain}
@@ -14,13 +14,13 @@
 .mi-cloud{position:relative;aspect-ratio:520/440}
 .mi-cloud svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mi-cloud path{fill:none;stroke:var(--lx-line);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:stroke .4s}
-.mi-cloud path.on,.mi-cloud path.mi-main{stroke:#8fcfa6}
-.mi-cloud path.mi-pulse{stroke:#14a148;stroke-width:3;stroke-linecap:round;stroke-dasharray:.22 1.3;stroke-dashoffset:.22;opacity:0;animation:mi-run .75s var(--t) cubic-bezier(.4,0,.3,1) both}
+.mi-cloud path.on,.mi-cloud path.mi-main{stroke:#8a8a8a}
+.mi-cloud path.mi-pulse{stroke:#111;stroke-width:3;stroke-linecap:round;stroke-dasharray:.22 1.3;stroke-dashoffset:.22;opacity:0;animation:mi-run .75s var(--t) cubic-bezier(.4,0,.3,1) both}
 .mi-src{position:absolute;display:grid;place-items:center;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--lx-line);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .mi-src img{width:56%;height:56%;object-fit:contain;opacity:.45;filter:grayscale(.75);transition:opacity .4s,filter .4s}
-.mi-src.on{transform:scale(1.24);box-shadow:0 0 0 1.5px #14a148,0 16px 26px -14px rgba(13,90,40,.5)}
+.mi-src.on{transform:scale(1.24);box-shadow:0 0 0 1.5px #111,0 16px 26px -14px rgba(0,0,0,.5)}
 .mi-src.on img{opacity:1;filter:none}
-.mi-mark{position:absolute;left:50%;top:50%;width:27%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 18px rgba(10,80,36,.26));animation:mi-float 5s ease-in-out infinite}
+.mi-mark{position:absolute;left:50%;top:50%;width:27%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 18px rgba(0,0,0,.26));animation:mi-float 5s ease-in-out infinite}
 
 .mi-answer{padding:22px}
 .mi-title{font-size:17px;font-weight:500;letter-spacing:-.015em}
@@ -31,7 +31,7 @@
 .mi-answer li small{margin-left:8px;font-size:13px;color:var(--lx-slate)}
 .mi-answer li b{font-weight:500;white-space:nowrap}
 .mi-answer li>i{display:block;height:6px;border-radius:9px;background:var(--lx-mist);overflow:hidden}
-.mi-answer li>i>i{display:block;height:100%;border-radius:9px;background:#14a148;transform-origin:left;animation:mi-grow .8s calc(1.4s + var(--i)*.16s) cubic-bezier(.2,.8,.2,1) both}
+.mi-answer li>i>i{display:block;height:100%;border-radius:9px;background:#111;transform-origin:left;animation:mi-grow .8s calc(1.4s + var(--i)*.16s) cubic-bezier(.2,.8,.2,1) both}
 .mi-tip{margin-top:8px;padding:11px 14px;border-radius:12px;background:var(--lx-mist);font-size:14.5px;line-height:1.4;animation:mi-in .5s 2s both}
 .mi-tip b{font-weight:500;color:var(--lx-blue)}
 
@@ -71,7 +71,7 @@
 .mi-data ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-left:1px solid var(--lx-line)}
 .mi-data ul li{display:flex;flex-direction:column;gap:14px;padding:24px 10px 24px 20px;transition:background .2s}
 .mi-data ul li:hover{background:var(--lx-mist)}
-.mi-tile{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--lx-line),0 8px 14px -10px rgba(13,30,19,.35)}
+.mi-tile{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--lx-line),0 8px 14px -10px rgba(0,0,0,.35)}
 .mi-tile img{width:24px;height:24px;object-fit:contain}
 .mi-data b{display:block;font-size:15.5px;font-weight:500;letter-spacing:-.01em}
 .mi-data small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--lx-slate);text-wrap:balance}
@@ -91,13 +91,13 @@
 
 /* what it costs */
 .mi-from{display:block;color:var(--lx-blue)}
-.mi-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--lx-line);border-radius:22px;background:radial-gradient(rgba(13,30,19,.11) 1px,transparent 1.2px) 0 0/16px 16px,#eef4ef}
+.mi-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--lx-line);border-radius:22px;background:radial-gradient(rgba(0,0,0,.11) 1px,transparent 1.2px) 0 0/16px 16px,#f3f3f3}
 .mi-pair>div{position:relative;display:flex;flex-direction:column;padding:26px 28px 46px}
 .mi-pair>div+div{border-left:1px solid var(--lx-line)}
 .mi-pair h3{font-size:19px;font-weight:500;letter-spacing:-.015em}
-.mi-go{position:absolute;left:-21px;top:50%;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--lx-line),0 10px 20px -10px rgba(13,30,19,.4);font-size:18px}
+.mi-go{position:absolute;left:-21px;top:50%;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--lx-line),0 10px 20px -10px rgba(0,0,0,.4);font-size:18px}
 .mi-tools,.mi-slip{width:min(100%,440px);margin:38px auto 0}
-.mi-tools{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--lx-line),0 30px 44px -32px rgba(13,30,19,.45)}
+.mi-tools{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--lx-line),0 30px 44px -32px rgba(0,0,0,.45)}
 .mi-tools li{display:flex;align-items:center;gap:14px;height:59px;padding:0 20px}
 .mi-tools li+li{border-top:1px solid var(--lx-line)}
 .mi-tools img{width:24px;height:24px;object-fit:contain}
@@ -106,7 +106,7 @@
 .mi-tools s::after{content:"";position:absolute;left:-5px;right:-5px;top:52%;height:1.5px;background:var(--lx-ink);transform-origin:left}
 @supports(animation-timeline:view()){.mi-tools s::after{animation:mi-grow linear both;animation-timeline:view();animation-range:entry 100% cover calc(38% + var(--i)*3%)}}
 .mi-tools small{font-size:13px}
-.mi-slip{filter:drop-shadow(0 24px 24px rgba(13,60,30,.16));transform:rotate(-1.4deg)}
+.mi-slip{filter:drop-shadow(0 24px 24px rgba(0,0,0,.16));transform:rotate(-1.4deg)}
 .mi-slip>div{padding:20px 22px 32px;background:#fff;font-family:"Geist Mono",ui-monospace,monospace;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
 .mi-slip-head,.mi-slip-sum{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lx-slate)}
 .mi-slip ul{display:flex;flex-direction:column;justify-content:flex-end;height:205px;margin-top:8px;overflow:hidden}
@@ -142,12 +142,17 @@
 @media(min-width:768px){.mi-via li.flip{flex-direction:column-reverse}.mi-via li.flip>div:first-child{padding:0 6px 8px}}
 @media(max-width:1023px){.mi-via li{padding:16px;gap:20px;border-radius:24px}.mi-via h3{font-size:22px}.mi-via li p{font-size:16px}}
 @media(max-width:767px){.mi-via{grid-template-columns:minmax(0,1fr)}}
+/* Phones: one row to swipe, like SWIPE_ROW in site/ui.tsx */
+@media(max-width:639px){
+  .mi-via{display:flex;gap:12px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .mi-via li{flex:none;width:84%;scroll-snap-align:start}
+}
 
 /* connect your AI */
 .mi-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mi-ways button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 12px;border:1px solid var(--lx-line);border-radius:16px;background:#fff;font-size:16px;transition:border-color .2s,box-shadow .2s}
-.mi-ways button:hover{border-color:#b9d8c3}
-.mi-ways button[aria-pressed=true]{border-color:#14a148;box-shadow:0 0 0 1px #14a148}
+.mi-ways button:hover{border-color:#c4c4c4}
+.mi-ways button[aria-pressed=true]{border-color:var(--lx-ink);box-shadow:0 0 0 1px var(--lx-ink)}
 .mi-ways img{width:24px;height:24px;object-fit:contain}
 .mi-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--lx-line);border-radius:22px;background:#fff}
 .mi-steps li{display:flex;flex-direction:column;min-width:0;min-height:290px;padding:26px}

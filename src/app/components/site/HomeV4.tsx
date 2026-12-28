@@ -2,7 +2,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { EVENTS, trackEvent } from "../../../lib/mixpanel";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Button, Container, Heading, Kicker, Section, Tile } from "./ui";
+import { Button, Container, Heading, Kicker, Section, SWIPE_ROW, Tile } from "./ui";
 import { AdsView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "./views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "./sections";
 import { LoopVideo } from "./LoopVideo";
@@ -106,7 +106,7 @@ function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden pt-16">
       <Container className="relative">
-        <div className="pb-16 pt-20 md:pb-24 md:pt-28">
+        <div className="pb-10 pt-12 sm:pb-16 sm:pt-20 md:pb-24 md:pt-28">
           {avatar && <img src={avatar} alt="" width={72} height={72} className="mb-6 size-[72px] rounded-full" />}
           <Kicker>{kicker}</Kicker>
           <h1 id="hero-heading" className="lx-display mt-6 max-w-[880px]">
@@ -180,7 +180,7 @@ function HowItWorks() {
     <Section aria-labelledby="how-heading">
       <Kicker>How it works</Kicker>
       <Heading id="how-heading" className="mt-4 max-w-[820px]" lead="From goal to published campaign," rest="Loraloop does the real marketing work." />
-      <ol className="mt-12 grid gap-4 md:grid-cols-2">
+      <ol className={cn("mt-8 grid gap-4 sm:mt-12 md:grid-cols-2", SWIPE_ROW)}>
         {HOW.map((s) => (
           <li key={s.n} className={cn("flex min-w-0 flex-col overflow-hidden bg-[var(--lx-mist)]", lora ? "rounded-[22px] border border-[var(--lx-line)]" : "rounded-[20px]")}>
             <div className="p-6 md:p-7">
