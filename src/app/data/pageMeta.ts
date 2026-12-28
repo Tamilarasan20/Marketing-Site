@@ -36,7 +36,7 @@ export interface PageMeta {
 
 const AGENT_LINKS = [
   { href: '/ai-marketing-lead', label: 'Lora, AI Marketing Lead' },
-  { href: '/ai-ads-manager', label: 'Angie, AI Ads Manager' },
+  { href: '/ai-ads-manager', label: 'Sam, AI Ads Manager' },
   { href: '/ai-seo-geo-strategist', label: 'Sophie, AI SEO and GEO Strategist' },
   { href: '/ai-email-marketer', label: 'Clara, AI Email Marketer' },
 ];
@@ -127,10 +127,10 @@ export const pageMeta: PageMeta[] = [
   },
   {
     path: '/ai-ads-manager',
-    title: 'Angie, the AI Ads Manager for Meta and Google',
-    description: 'Angie generates and tests Meta and Google ad creative, checks your accounts daily and proposes budget changes for your approval.',
-    h1: "Hi, I'm Angie, your AI Ads Manager.",
-    summary: 'Angie builds ad creative, runs tests, watches cost per result and frequency every day, and proposes scaling or pausing with the reason. No budget changes without your sign-off.',
+    title: 'Sam, the AI Ads Manager for Meta and Google',
+    description: 'Sam generates and tests Meta and Google ad creative, checks your accounts daily and proposes budget changes for your approval.',
+    h1: "Hi, I'm Sam, your AI Ads Manager.",
+    summary: 'Sam builds ad creative, runs tests, watches cost per result and frequency every day, and proposes scaling or pausing with the reason. No budget changes without your sign-off.',
     links: [{ href: '/blog/meta-ads-creative-testing-framework-2026', label: 'Meta ads creative testing framework' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-ads-manager')],
   },
   {

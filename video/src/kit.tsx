@@ -107,7 +107,7 @@ const btnCenter = {
   y: WIN.y + WIN.h - CARD.bottom - CARD.pad - BTN.h / 2,
 };
 
-export const AGENT_COLORS = { Lora: "#1f5eff", Angie: "#12b5e8", Sophie: "#6d5bff", Clara: "#e0663f" } as const;
+export const AGENT_COLORS = { Lora: "#1f5eff", Sam: "#12b5e8", Sophie: "#6d5bff", Clara: "#e0663f" } as const;
 
 export interface LoopProps {
   kicker: string;

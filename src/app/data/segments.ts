@@ -1,6 +1,6 @@
 /**
  * Industry pages (/for-*). One template, six target groups from the owner's ICP list.
- * Every job below maps to a feature that exists in the main app (Angie ads, Sophie SEO/GEO,
+ * Every job below maps to a feature that exists in the main app (Sam ads, Sophie SEO/GEO,
  * Clara email, Lora planning and briefing, approvals, workspaces, competitor ads, market data).
  * No customer numbers: add real ones when the owner supplies them.
  */
@@ -58,7 +58,7 @@ export const segments: Segment[] = [
     lead: 'Fresh ad creative, Klaviyo flows that bring customers back, product content and buyer-intent SEO, planned from your Shopify and ad data and shipped after your OK.',
     answer: 'Loraloop is an AI marketing team for Shopify, DTC and CPG brands. It connects to Shopify, Klaviyo, Meta Ads, Google Ads and Google Analytics, keeps ad creative fresh, builds email flows, writes product and buying-guide content, and reports revenue each morning.',
     jobs: [
-      { tag: 'Paid social', title: 'Creative refreshed before it fatigues', body: 'Angie watches frequency and click-through every day, drafts new hooks and variations, and proposes moving budget to the winners.', tools: ['Meta Ads', 'TikTok Ads'] },
+      { tag: 'Paid social', title: 'Creative refreshed before it fatigues', body: 'Sam watches frequency and click-through every day, drafts new hooks and variations, and proposes moving budget to the winners.', tools: ['Meta Ads', 'TikTok Ads'] },
       { tag: 'Search ads', title: 'Wasted Google spend found weekly', body: 'Search terms that spend without converting become negative keywords, with each change and its reason waiting for your OK.', tools: ['Google Ads'] },
       { tag: 'Email', title: 'Flows that earn the second order', body: 'Clara writes welcome, post-purchase, replenishment and win-back flows in your voice and schedules campaigns around your launches.', tools: ['Klaviyo', 'Mailchimp'] },
       { tag: 'Content', title: 'Product content from your real catalogue', body: 'Posts, captions and launch assets built from your products, offers and reviews, not invented details.', tools: ['Shopify', 'Instagram', 'TikTok'] },
@@ -67,7 +67,7 @@ export const segments: Segment[] = [
     ],
     week: [
       { day: 'Mon', task: 'Briefing: weekend revenue, ROAS by campaign, 3 drafts waiting' },
-      { day: 'Tue', task: 'Angie proposes pausing 2 fatigued ads and scaling a UGC winner' },
+      { day: 'Tue', task: 'Sam proposes pausing 2 fatigued ads and scaling a UGC winner' },
       { day: 'Wed', task: 'Clara schedules the launch email and a win-back for lapsed buyers' },
       { day: 'Thu', task: 'Sophie publishes a buying guide for a high-volume category term' },
       { day: 'Fri', task: 'Competitor scan: a rival started a free-shipping offer' },
@@ -106,7 +106,7 @@ export const segments: Segment[] = [
       { tag: 'SEO', title: 'Articles that rank for buyer searches', body: 'Sophie picks topics from real keyword volume and difficulty, writes the article and publishes it to your CMS after review.', tools: ['Search Console', 'WordPress', 'Webflow'] },
       { tag: 'GEO', title: 'Cited when buyers ask ChatGPT', body: 'Answer-first sections, definitions and comparisons structured so AI assistants quote and recommend you.', tools: ['Google AI Overviews', 'ChatGPT', 'Perplexity'] },
       { tag: 'Social', title: 'LinkedIn that never goes quiet', body: 'Founder and company posts drafted weekly from your product news, customer wins and articles.', tools: ['LinkedIn', 'X'] },
-      { tag: 'Paid', title: 'Search and social ads kept efficient', body: 'Angie monitors Google, Meta and LinkedIn campaigns and proposes budget and keyword changes with the reason.', tools: ['Google Ads', 'LinkedIn Ads', 'Meta Ads'] },
+      { tag: 'Paid', title: 'Search and social ads kept efficient', body: 'Sam monitors Google, Meta and LinkedIn campaigns and proposes budget and keyword changes with the reason.', tools: ['Google Ads', 'LinkedIn Ads', 'Meta Ads'] },
       { tag: 'Intelligence', title: 'Competitors tracked every week', body: 'New ads, offers and messaging from competitors, plus market data on the keywords and backlinks they win.', tools: ['Meta Ad Library', 'Market data'] },
       { tag: 'Reporting', title: 'A weekly report leadership reads', body: 'Traffic, signups, content shipped and paid performance in one briefing instead of five dashboards.', tools: ['Google Analytics', 'Search Console'] },
     ],
@@ -114,7 +114,7 @@ export const segments: Segment[] = [
       { day: 'Mon', task: 'Briefing: organic signups up, 2 articles waiting for review' },
       { day: 'Tue', task: 'Sophie publishes a comparison page for a competitor term' },
       { day: 'Wed', task: 'Three LinkedIn posts drafted from the product changelog' },
-      { day: 'Thu', task: 'Angie flags a Google keyword spending without signups' },
+      { day: 'Thu', task: 'Sam flags a Google keyword spending without signups' },
       { day: 'Fri', task: 'Competitor scan: a rival launched a new pricing page' },
     ],
     stack: ['Google Analytics', 'Search Console', 'LinkedIn', 'LinkedIn Ads', 'Google Ads', 'WordPress', 'Webflow', 'Slack'],
@@ -143,13 +143,13 @@ export const segments: Segment[] = [
       { tag: 'Workspaces', title: 'One workspace per client', body: 'Separate brand knowledge, connections, calendars and team access for every client, so nothing crosses over.', tools: ['Workspaces'] },
       { tag: 'Reporting', title: 'Client reports that write themselves', body: 'A weekly report per client with what shipped, what it returned and what needs a decision.', tools: ['Google Analytics', 'Meta Ads', 'Google Ads'] },
       { tag: 'Content', title: 'Daily production across every client', body: 'Posts, articles and emails drafted in each client\'s voice and sent to the right approver.', tools: ['Instagram', 'LinkedIn', 'WordPress'] },
-      { tag: 'Paid media', title: 'More accounts per media buyer', body: 'Angie checks every client\'s Meta and Google accounts daily and queues the fixes, so buyers review instead of digging.', tools: ['Meta Ads', 'Google Ads'] },
+      { tag: 'Paid media', title: 'More accounts per media buyer', body: 'Sam checks every client\'s Meta and Google accounts daily and queues the fixes, so buyers review instead of digging.', tools: ['Meta Ads', 'Google Ads'] },
       { tag: 'Approvals', title: 'Client sign-off built in', body: 'Route drafts to the client or to your team lead, and approve from the app, email or Slack.', tools: ['Slack'] },
       { tag: 'Intelligence', title: 'Competitor tracking for every client', body: 'New ads and offers from each client\'s competitors, plus market data on the keywords they win, ready for your next strategy call.', tools: ['Meta Ad Library', 'Market data'] },
     ],
     week: [
       { day: 'Mon', task: 'Client reports drafted for all accounts, ready to send' },
-      { day: 'Tue', task: 'Angie queues fixes in 4 client ad accounts' },
+      { day: 'Tue', task: 'Sam queues fixes in 4 client ad accounts' },
       { day: 'Wed', task: 'Next week\'s content calendars sent for client approval' },
       { day: 'Thu', task: 'Two client articles published after sign-off' },
       { day: 'Fri', task: 'Competitor scan per client: new offers and ads' },
@@ -176,7 +176,7 @@ export const segments: Segment[] = [
     kicker: 'Loraloop for media buyers',
     h1Lead: 'Your ad accounts, checked every morning.',
     h1Rest: 'Changes ready before you are.',
-    lead: 'Angie reads CPA, ROAS, CTR and frequency across Meta and Google, finds what is fatiguing or wasting spend, drafts new creative and proposes the fix. You approve in the app or Slack.',
+    lead: 'Sam reads CPA, ROAS, CTR and frequency across Meta and Google, finds what is fatiguing or wasting spend, drafts new creative and proposes the fix. You approve in the app or Slack.',
     answer: 'Loraloop is an AI media buyer for Meta and Google Ads. It monitors accounts daily, flags creative fatigue and wasted spend, generates new ad variations, tracks competitor ads and proposes budget changes that apply only within limits you set.',
     jobs: [
       { tag: 'Monitoring', title: 'A daily check of every account', body: 'CPA, ROAS, CTR and frequency compared with your targets, with anything off flagged in the morning briefing.', tools: ['Meta Ads', 'Google Ads'] },

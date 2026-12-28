@@ -4,7 +4,7 @@ import { cn } from "../ui/utils";
 
 /*
  * Data-rich product views built from the app's own vocabulary: daily briefing, approvals,
- * Angie's budget proposals and evaluations, GEO citations, Klaviyo flows, competitor ads
+ * Sam's budget proposals and evaluations, GEO citations, Klaviyo flows, competitor ads
  * (Meta Ad Library), the publishing calendar, recurring tasks. Example data for a fictional
  * brand (Brewly, a coffee subscription); captions on the page say so.
  */
@@ -223,7 +223,7 @@ export function AdsView() {
     { n: "Brand search", p: "Google Ads", from: "$60", to: "$80", on: true, s: "Steady" },
   ];
   return (
-    <AppWindow title="Angie" right="Today 6:00 AM" bodyClass="p-0">
+    <AppWindow title="Sam" right="Today 6:00 AM" bodyClass="p-0">
       <div className="flex items-center gap-2 border-b border-[var(--lx-line)] px-3 py-2">
         <span className="flex flex-1 items-center gap-1.5 rounded-[6px] border border-[var(--lx-line)] px-2 py-1 text-[10.5px] text-[var(--lx-mute)]"><Search className="size-3" />Search ad sets</span>
         <Chip tone="blue">Optimized today</Chip>
@@ -241,7 +241,7 @@ export function AdsView() {
         </tbody>
       </table>
       <div className="lx-r m-2.5 flex gap-2 rounded-[8px] border border-[var(--lx-line)] bg-white p-2 shadow-sm" style={at(5)}>
-        <Avatar name="Angie" color="#12b5e8" />
+        <Avatar name="Sam" color="#12b5e8" />
         <span className="text-[11px]"><span className="font-medium">Moved $160/day to your top performers.</span> <span className="text-[var(--lx-slate)]">1 ad set paused. Next check tomorrow, 6:00 AM.</span></span>
       </div>
     </AppWindow>
@@ -363,7 +363,7 @@ export function SocialView() {
 /* ─── 8. Approvals queue ───────────────────────────────────────────────── */
 export function ApprovalView() {
   const items = [
-    { t: "Meta budget: Prospecting UGC $150 → $190/day", who: "Angie", why: "CPA down 18% in 7 days", tag: <Tick from={<Chip tone="amber">Needs OK</Chip>} to={<Chip tone="green">✓ Approved</Chip>} /> },
+    { t: "Meta budget: Prospecting UGC $150 → $190/day", who: "Sam", why: "CPA down 18% in 7 days", tag: <Tick from={<Chip tone="amber">Needs OK</Chip>} to={<Chip tone="green">✓ Approved</Chip>} /> },
     { t: "Klaviyo: post-purchase email 1 of 3", who: "Clara", why: "On brand · 94 / 100", tag: <Chip tone="amber">Needs OK</Chip> },
     { t: "Article: Meta ads after Cyber Monday", who: "Sophie", why: "Published to WordPress", tag: <Chip tone="green">Approved</Chip> },
   ];

@@ -293,7 +293,7 @@ export const guideBlogPostsB: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Angie, Loraloop's ads specialist, drafts new ad variations from your brand knowledge and best performers, tracks which angles competitors are scaling in the Meta Ad Library and spots fatigued ads early. Every new ad and budget change waits for your approval before it runs." },
+      { type: 'paragraph', text: "Sam, Loraloop's ads specialist, drafts new ad variations from your brand knowledge and best performers, tracks which angles competitors are scaling in the Meta Ad Library and spots fatigued ads early. Every new ad and budget change waits for your approval before it runs." },
 
       { type: 'faq', items: [
         { q: 'What does an ad look like on Facebook?', a: 'Primary text above an image, video or carousel, a headline below, a call-to-action button and a destination such as a website, form or Messenger.' },

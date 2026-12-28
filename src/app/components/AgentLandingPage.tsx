@@ -11,7 +11,7 @@ import { translate } from "../../i18n/site/text";
 /** Remotion loops in public/video/<key>.*, each ending on the owner's approval (source in video/). */
 const VIDEO_LABELS: Record<string, string> = {
   lora: "Short demo: Lora lays out a gift-season plan week by week, then waits for the owner to approve it. Example data.",
-  angie: "Short demo: Angie spots a tired ad, drafts two new cuts on the same budget, then waits for the owner to approve the launch. Example data.",
+  sam: "Short demo: Sam spots a tired ad, drafts two new cuts on the same budget, then waits for the owner to approve the launch. Example data.",
   sophie: "Short demo: Sophie checks which AI assistants name the brand, drafts FAQ answers, then waits for the owner to approve publishing. Example data.",
   clara: "Short demo: Clara builds a win-back email series for lapsed subscribers, then waits for the owner to approve sending. Example data.",
 };
@@ -19,13 +19,13 @@ const VIDEO_LABELS: Record<string, string> = {
 /** The two product views under each agent's hero, picked for what that agent produces. */
 const HERO_VIEWS: Record<string, [ReactNode, ReactNode]> = {
   lora: [<BriefingView key="a" />, <StrategyView key="b" />],
-  angie: [<AdsView key="a" />, <ApprovalView key="b" />],
+  sam: [<AdsView key="a" />, <ApprovalView key="b" />],
   sophie: [<SeoView key="a" />, <GradesView key="b" />],
   clara: [<EmailView key="a" />, <QueueView key="b" />],
 };
 
 /**
- * Agent landing page (Lora, Angie, Sophie, Clara) in the home page's design system:
+ * Agent landing page (Lora, Sam, Sophie, Clara) in the home page's design system:
  * `.lx` ground, two-tone headlines, mono kickers, warm tiles, the site's StartForm,
  * guardrails, FAQ and closing CTA. Content comes from data/agents.ts.
  */

@@ -50,7 +50,7 @@ export const HomeLoop: React.FC = () => (
         <div style={{ ...cap, marginTop: 22, ...rise(t, T.step2 - 0.2) }}>Proposed for next week</div>
         <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 9 }}>
           {([
-            ["Angie", "Swap the tired 'Morning ritual' ad for 2 new cuts", "Meta"],
+            ["Sam", "Swap the tired 'Morning ritual' ad for 2 new cuts", "Meta"],
             ["Sophie", "Update the espresso beans guide with a gift section", "Blog"],
             ["Clara", "Restock email for Ethiopia Guji to the waitlist", "Klaviyo"],
           ] as const).map(([who, what, ch], i) => (
@@ -74,7 +74,7 @@ export const LoraLoop: React.FC = () => {
   const weeks = ["Dec 1", "Dec 8", "Dec 15", "Dec 22"];
   const lanes = [
     { who: "Sophie", what: "Gift guide + 3 posts", from: 0, len: 1.6 },
-    { who: "Angie", what: "Gift-sub ads, Meta and Google", from: 0.6, len: 2.6 },
+    { who: "Sam", what: "Gift-sub ads, Meta and Google", from: 0.6, len: 2.6 },
     { who: "Clara", what: "Gift reminder emails", from: 1.4, len: 2.2 },
     { who: "Lora", what: "Weekly read-out", from: 0, len: 4 },
   ] as const;
@@ -84,7 +84,7 @@ export const LoraLoop: React.FC = () => {
       steps={["Reads last season's results", "Lays out who does what, when", "Starts once you approve"]}
       title="Lora"
       right="Gift season"
-      approval={{ agent: "Lora", ask: "Approve the gift-season plan?", detail: "Sophie, Angie and Clara get their tasks after you approve.", after: "Approved by you. Tasks sent to the team." }}
+      approval={{ agent: "Lora", ask: "Approve the gift-season plan?", detail: "Sophie, Sam and Clara get their tasks after you approve.", after: "Approved by you. Tasks sent to the team." }}
       body={(t) => (
         <div>
           <div style={{ display: "flex", justifyContent: "flex-end", ...rise(t, 0.4) }}>
@@ -121,8 +121,8 @@ export const LoraLoop: React.FC = () => {
   );
 };
 
-/* ─── Angie: creative fatigue, two new cuts, same budget ────────────────── */
-export const AngieLoop: React.FC = () => {
+/* ─── Sam: creative fatigue, two new cuts, same budget ────────────────── */
+export const SamLoop: React.FC = () => {
   const ads = [
     { n: "Morning ritual", fmt: "Reel · 15s", g: "linear-gradient(150deg,#e8c39e,#8a5a36)", ctr: [2.4, 2.3, 2.1, 1.8, 1.5, 1.2, 0.9], freq: "4.8", tired: true },
     { n: "Roaster's notes", fmt: "Carousel", g: "linear-gradient(150deg,#c9d8f2,#4a6fb8)", ctr: [1.6, 1.7, 1.9, 1.8, 2.0, 2.1, 2.2], freq: "2.1", tired: false },
@@ -131,11 +131,11 @@ export const AngieLoop: React.FC = () => {
   const cuts = [["Pour-over, top-down", "linear-gradient(150deg,#d9ead9,#5d8f6a)"], ["Customer voice note", "linear-gradient(150deg,#efe3c2,#a8873a)"]];
   return (
     <Loop
-      kicker="Angie · AI ads manager"
+      kicker="Sam · AI ads manager"
       steps={["Spots ads your buyers are tired of", "Drafts fresh cuts on the same budget", "Launches only after your OK"]}
-      title="Angie · Meta creatives"
+      title="Sam · Meta creatives"
       right="Last 7 days"
-      approval={{ agent: "Angie", ask: "Launch 2 new cuts, pause 'Morning ritual'?", detail: "Same daily budget. No extra spend.", button: "Launch", after: "Approved by you. Live in Meta in a few minutes." }}
+      approval={{ agent: "Sam", ask: "Launch 2 new cuts, pause 'Morning ritual'?", detail: "Same daily budget. No extra spend.", button: "Launch", after: "Approved by you. Live in Meta in a few minutes." }}
       body={(t) => {
         const swap = prog(t, T.step2, 0.5);
         return (

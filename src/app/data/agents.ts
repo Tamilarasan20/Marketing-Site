@@ -521,25 +521,25 @@ const clara: Agent = {
     "Brief her once from your inbox. Clara handles the campaigns while you focus on the business.",
 };
 
-// ── Angie — Ads Manager ──────────────────────────────────────────────────────
-const angie: Agent = {
-  key: "angie",
-  name: "Angie",
+// ── Sam — Ads Manager ──────────────────────────────────────────────────────
+const sam: Agent = {
+  key: "sam",
+  name: "Sam",
   role: "Ads Manager",
   emoji: "📢",
   slug: "/ai-ads-manager",
   ...THEME,
-  metaTitle: "Angie — Your AI Ads Manager for Meta & Google | Loraloop",
+  metaTitle: "Sam — Your AI Ads Manager for Meta & Google | Loraloop",
   metaDescription:
-    "Angie plans, builds, and optimizes your paid campaigns across Meta and Google. She writes copy, generates creative, watches spend daily, and shifts budget to what works — you approve before anything goes live.",
+    "Sam plans, builds, and optimizes your paid campaigns across Meta and Google. Sam writes copy, generates creative, watches spend daily, and shifts budget to what works — you approve before anything goes live.",
   hero: {
     badge: "AI Ads Manager",
     tagline: "AI Ads Manager",
     subhead:
-      "Angie plans, builds, and optimizes your paid campaigns across Meta and Google. She writes the copy, generates the creative, watches spend daily, and shifts budget to what's working. You approve. She launches.",
+      "Sam plans, builds, and optimizes your paid campaigns across Meta and Google. Sam writes the copy, generates the creative, watches spend daily, and shifts budget to what's working. You approve. Sam launches.",
     trust: "From $99/mo on Pro · Meta + Google · You approve every campaign",
   },
-  compareHeading: "The old way vs. the Angie way",
+  compareHeading: "The old way vs. the Sam way",
   oldWayHeadline: "Boosting posts and hoping something sticks.",
   newWayHeadline: "Full-funnel campaigns, optimized 24/7.",
   oldWay: [
@@ -562,12 +562,12 @@ const angie: Agent = {
   ],
   featuresHeading: "Paid campaigns, fully handled. You just approve.",
   featuresSub:
-    "Angie runs the whole paid program — build, creative, optimization, and reporting — across Meta and Google, and never spends without your sign-off.",
+    "Sam runs the whole paid program — build, creative, optimization, and reporting — across Meta and Google, and never spends without your sign-off.",
   features: [
     {
       icon: Rocket,
       title: "Campaigns built end-to-end",
-      desc: "Angie structures campaigns, ad sets, and audiences across Meta and Google — ready for your approval.",
+      desc: "Sam structures campaigns, ad sets, and audiences across Meta and Google — ready for your approval.",
     },
     {
       icon: Sparkles,
@@ -582,7 +582,7 @@ const angie: Agent = {
     {
       icon: Target,
       title: "Audience testing",
-      desc: "Angie runs structured tests on audiences, hooks, and formats to find what actually scales.",
+      desc: "Sam runs structured tests on audiences, hooks, and formats to find what actually scales.",
     },
     {
       icon: BarChart2,
@@ -599,7 +599,7 @@ const angie: Agent = {
     { freq: "Daily", icon: Activity, title: "Performance check", desc: "Every active campaign is checked for spend pacing, ROAS, CPA and frequency, with an alert when something moves outside its normal range." },
     { freq: "Daily", icon: TrendingUp, title: "Budget recommendations", desc: "Winners are flagged to scale and losers to pause. Nothing changes in your ad account until you approve." },
     { freq: "Weekly", icon: PenLine, title: "Fresh copy and creative angles", desc: "New hooks, headlines and creative briefs land in your approval queue, so your account never runs stale creative." },
-    { freq: "Weekly", icon: Lightbulb, title: "Test read-outs and next tests", desc: "Angie reads out finished tests, logs what was learned and queues the next test." },
+    { freq: "Weekly", icon: Lightbulb, title: "Test read-outs and next tests", desc: "Sam reads out finished tests, logs what was learned and queues the next test." },
     { freq: "Every two weeks", icon: Users, title: "Audience refresh", desc: "Retargeting windows, lookalikes and exclusions are reviewed as your data grows." },
     { freq: "Monthly", icon: CalendarClock, title: "Strategy and budget review", desc: "What worked, what didn't, and where next month's budget should go across Meta and Google." },
   ],
@@ -615,41 +615,41 @@ const angie: Agent = {
   testimonials: [
     {
       quote:
-        "Angie cut our CAC by a third in the first month and I stopped living inside Ads Manager. I just approve her plans and she runs the rest.",
+        "Sam cut our CAC by a third in the first month and I stopped living inside Ads Manager. I just approve the plans and Sam runs the rest.",
       name: "Ravi M.",
       title: "Founder, fitness brand",
     },
     {
       quote:
-        "The creative variants are the unlock — she tests hooks we'd never have tried, then puts budget behind the winners automatically.",
+        "The creative variants are the unlock — Sam tests hooks we'd never have tried, then puts budget behind the winners automatically.",
       name: "Nina P.",
       title: "Growth lead",
     },
   ],
   faqs: [
     {
-      q: "Which ad platforms does Angie run?",
-      a: "Meta (Facebook and Instagram) and Google Ads, including search, performance, and social placements. Angie builds inside your own ad accounts, so billing and history stay with you.",
+      q: "Which ad platforms does Sam run?",
+      a: "Meta (Facebook and Instagram) and Google Ads, including search, performance, and social placements. Sam builds inside your own ad accounts, so billing and history stay with you.",
     },
     {
-      q: "Does Angie make the creative too?",
-      a: "Yes. Angie generates on-brand ad copy plus image and video variants for each ad, then tests them so budget flows to the creative that performs.",
+      q: "Does Sam make the creative too?",
+      a: "Yes. Sam generates on-brand ad copy plus image and video variants for each ad, then tests them so budget flows to the creative that performs.",
     },
     {
       q: "How does the budget optimization work?",
-      a: "Every day Angie reviews performance and reallocates spend toward the ads and audiences with the best return, pausing underperformers. You set the total budget and guardrails; she manages within them.",
+      a: "Every day Sam reviews performance and reallocates spend toward the ads and audiences with the best return, pausing underperformers. You set the total budget and guardrails; Sam manages within them.",
     },
     {
       q: "Can I control spend and approve campaigns?",
-      a: "Always. Nothing launches until you approve the plan, creative, and budget. You can set spend caps and adjust anytime — Angie never spends beyond your limits.",
+      a: "Always. Nothing launches until you approve the plan, creative, and budget. You can set spend caps and adjust anytime — Sam never spends beyond your limits.",
     },
     {
       q: "What results should I expect?",
-      a: "Most accounts see cost per acquisition fall and ROAS improve within the first few weeks as Angie tests creative and shifts budget to winners. Her reporting shows spend, return, and CAC so the impact is clear.",
+      a: "Most accounts see cost per acquisition fall and ROAS improve within the first few weeks as Sam tests creative and shifts budget to winners. The reporting shows spend, return, and CAC so the impact is clear.",
     },
     {
       q: "Which platforms do you integrate with?",
-      a: "Meta Ads, Google Ads, and your analytics stack, with more added regularly. Angie plugs into your existing accounts — no migration required.",
+      a: "Meta Ads, Google Ads, and your analytics stack, with more added regularly. Sam plugs into your existing accounts — no migration required.",
     },
   ],
   ctaSubhead:
@@ -657,7 +657,7 @@ const angie: Agent = {
 };
 
 // ── Roster ───────────────────────────────────────────────────────────────────
-export const agents = { lora, angie, sophie, clara } as const;
+export const agents = { lora, sam, sophie, clara } as const;
 
 /** Ordered roster for nav menus and the footer. */
-export const agentList: Agent[] = [lora, angie, sophie, clara];
+export const agentList: Agent[] = [lora, sam, sophie, clara];

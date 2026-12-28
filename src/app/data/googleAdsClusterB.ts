@@ -84,8 +84,8 @@ export const googleAdsClusterB: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Protects Your Account When Tracking Breaks' },
-      { type: 'paragraph', text: "Loraloop's ads agent, Angie, watches for a conversion flatline every 15 minutes and alerts you when a tag that was firing goes quiet. Its nightly audit checks that conversion tracking exists, that the numbers behave normally, and that a micro-conversion is not set as a primary goal. When tracking looks dead, Angie holds back its proposed fixes, because pausing keywords or tightening targets on broken data does damage." },
-      { type: 'paragraph', text: "Angie can also help set tracking up: show your current conversion setup, create a conversion action for a website tag or offline uploads (secondary by default, so it does not change bidding until you choose), import GA4 key events once the property is linked, and upload offline conversions. Each of these waits for your approval." },
+      { type: 'paragraph', text: "Loraloop's ads agent, Sam, watches for a conversion flatline every 15 minutes and alerts you when a tag that was firing goes quiet. Its nightly audit checks that conversion tracking exists, that the numbers behave normally, and that a micro-conversion is not set as a primary goal. When tracking looks dead, Sam holds back its proposed fixes, because pausing keywords or tightening targets on broken data does damage." },
+      { type: 'paragraph', text: "Sam can also help set tracking up: show your current conversion setup, create a conversion action for a website tag or offline uploads (secondary by default, so it does not change bidding until you choose), import GA4 key events once the property is linked, and upload offline conversions. Each of these waits for your approval." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -95,7 +95,7 @@ export const googleAdsClusterB: BlogPost[] = [
         { q: 'Do I need offline conversion import?', a: 'If your leads become customers later (B2B, high-ticket services, anything with a sales call), yes. Importing closed sales lets bidding optimize toward revenue instead of form fills.' },
         { q: 'How do I know if Google Ads conversion tracking is broken?', a: 'Conversions drop to zero or far below normal while clicks stay steady, or a conversion action shows as inactive. Check daily, and re-test after every website change.' },
       ]},
-      { type: 'cta', text: 'Know within the hour when your tracking breaks: Angie watches conversions every 15 minutes and holds changes until the data is trustworthy.' },
+      { type: 'cta', text: 'Know within the hour when your tracking breaks: Sam watches conversions every 15 minutes and holds changes until the data is trustworthy.' },
     ],
   },
 
@@ -173,7 +173,7 @@ export const googleAdsClusterB: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Where an AI Agent Fits, and Where It Does Not' },
-      { type: 'paragraph', text: "An AI agent is strongest at the repetitive work that decides most results: reading every search term, catching wasted spend, keeping bids and budgets inside your targets, refreshing weak ads, spotting disapprovals and reporting what changed. Loraloop's ads agent, Angie, does that nightly on your own Google Ads account, which you connect and keep owning. New campaigns are created paused, every change waits for your approval by default, and each one can be undone." },
+      { type: 'paragraph', text: "An AI agent is strongest at the repetitive work that decides most results: reading every search term, catching wasted spend, keeping bids and budgets inside your targets, refreshing weak ads, spotting disapprovals and reporting what changed. Loraloop's ads agent, Sam, does that nightly on your own Google Ads account, which you connect and keep owning. New campaigns are created paused, every change waits for your approval by default, and each one can be undone." },
       { type: 'paragraph', text: "An AI agent is weaker at what a good strategist brings: inventing a better offer, deciding which market to enter, or judging brand risk in a sensitive category. Many businesses get the best of both by letting the agent handle the daily work and booking a few hours of expert review each quarter. Agencies use the same idea in reverse: Loraloop works with manager accounts, so one team can run many client accounts and send each client branded reports." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
@@ -184,7 +184,7 @@ export const googleAdsClusterB: BlogPost[] = [
         { q: 'Will an AI agent replace my Google Ads agency?', a: 'For many small accounts, it can replace the day-to-day management. For larger or more complex accounts, it works best alongside a specialist who handles strategy, offers and creative direction.' },
         { q: 'Who owns my Google Ads account if I use Loraloop?', a: 'You do. You connect your own Google Ads account to Loraloop and can disconnect it at any time; the account and its history stay yours.' },
       ]},
-      { type: 'cta', text: 'Get daily Google Ads management for less than an hour of agency time: Angie does the work and you keep the final say.' },
+      { type: 'cta', text: 'Get daily Google Ads management for less than an hour of agency time: Sam does the work and you keep the final say.' },
     ],
   },
 
@@ -322,7 +322,7 @@ export const googleAdsClusterB: BlogPost[] = [
         'Learning period: the time after a new bid strategy or large change while Smart Bidding recalibrates.',
         'Campaign experiment: a test that splits traffic between the original campaign and a changed version to measure the difference.',
         'Recommendations: Google\'s suggested changes. Many increase spend; review each one.',
-        'Ads agent: AI software working on your side of the account that audits, drafts and executes changes with your approval, such as Loraloop\'s Angie.',
+        'Ads agent: AI software working on your side of the account that audits, drafts and executes changes with your approval, such as Loraloop\'s Sam.',
       ]},
 
       { type: 'heading', text: 'Frequently Asked Questions' },
@@ -333,7 +333,7 @@ export const googleAdsClusterB: BlogPost[] = [
         { q: 'What is Ad Rank?', a: 'Ad Rank decides whether and where your ad shows. It combines your bid, the quality of your ad and landing page, Ad Rank thresholds, the context of the search and the expected impact of your assets.' },
         { q: 'What is the difference between Performance Max and AI Max?', a: 'Performance Max is a separate campaign type that runs across all Google channels. AI Max is a setting inside a standard Search campaign that widens matching and adds generated copy and URL expansion.' },
       ]},
-      { type: 'cta', text: 'Want the terms put to work? Angie reads your Google Ads account every night and explains, in plain English, what changed and what to approve.' },
+      { type: 'cta', text: 'Want the terms put to work? Sam reads your Google Ads account every night and explains, in plain English, what changed and what to approve.' },
     ],
   },
 
@@ -358,7 +358,7 @@ export const googleAdsClusterB: BlogPost[] = [
       'Frequently Asked Questions',
     ],
     content: [
-      { type: 'paragraph', text: "Using AI to manage Google Ads works best when you treat it like a new team member: give it accurate data, clear goals and firm limits, start it on low-risk work, and widen its freedom only as it proves itself. This guide is the setup sequence we recommend for founders and small teams, using Loraloop's ads agent, Angie, as the worked example. The steps apply to any AI you trust with an ad account." },
+      { type: 'paragraph', text: "Using AI to manage Google Ads works best when you treat it like a new team member: give it accurate data, clear goals and firm limits, start it on low-risk work, and widen its freedom only as it proves itself. This guide is the setup sequence we recommend for founders and small teams, using Loraloop's ads agent, Sam, as the worked example. The steps apply to any AI you trust with an ad account." },
       { type: 'callout', text: "Quick answer: 1) Fix conversion tracking. 2) Set your target CPA or ROAS, spend caps and which changes need approval. 3) Connect Google Ads and run a first audit. 4) Approve the backlog of negative keywords and obvious waste. 5) Have the AI draft new or rebuilt campaigns, created paused. 6) Spend 10 to 15 minutes a day approving its proposals. 7) After a run of good results, let small, reversible changes run on their own." },
       { type: 'image',
         src: 'https://images.pexels.com/photos/7772022/pexels-photo-7772022.jpeg?auto=compress&cs=tinysrgb&w=1200',
@@ -394,11 +394,11 @@ export const googleAdsClusterB: BlogPost[] = [
       { type: 'paragraph', text: "Most accounts carry months of unreviewed search terms. The first week is about clearing that backlog: approve the negative keyword proposal, the website placement exclusions, and pauses for campaigns that spent with zero conversions over a long period. These are low-risk, spend-reducing changes, and each can be undone if you disagree later." },
 
       { type: 'heading', text: 'Step 5: Build or Rebuild Campaigns With AI' },
-      { type: 'paragraph', text: "Ask Lora in chat for what you need, for example \"a Search campaign for emergency plumbing in Leeds, $60 a day, target $45 per lead\". Angie drafts the campaign, ad group, keywords and a responsive search ad within Google's character limits, adds sitelinks and callouts on request, and creates everything paused for your approval. It can also draft Performance Max, Display, Demand Gen, Video, Shopping and App campaigns the same way, suggest keyword ideas, and create conversion actions if tracking is missing." },
+      { type: 'paragraph', text: "Ask Lora in chat for what you need, for example \"a Search campaign for emergency plumbing in Leeds, $60 a day, target $45 per lead\". Sam drafts the campaign, ad group, keywords and a responsive search ad within Google's character limits, adds sitelinks and callouts on request, and creates everything paused for your approval. It can also draft Performance Max, Display, Demand Gen, Video, Shopping and App campaigns the same way, suggest keyword ideas, and create conversion actions if tracking is missing." },
 
       { type: 'heading', text: 'Step 6: Settle Into a Daily Approval Routine' },
       { type: 'table', headers: ['When', 'What happens', 'Your part'], rows: [
-        ['Overnight', 'Angie pulls data, audits the account and files proposals', 'Nothing'],
+        ['Overnight', 'Sam pulls data, audits the account and files proposals', 'Nothing'],
         ['Morning', 'Proposals wait in the inbox with reasons and expected impact', '10 to 15 minutes: approve, edit or reject'],
         ['Two daily windows', 'Approved changes run, each with an undo', 'Nothing'],
         ['Following days', 'Each change is graded against a matched comparison', 'Glance at what worked'],
@@ -416,7 +416,7 @@ export const googleAdsClusterB: BlogPost[] = [
         { q: 'Will an AI make changes I did not approve?', a: 'With Loraloop\'s default settings, no: every change waits for your approval. You can later choose to let small, reversible changes run on their own.' },
         { q: 'How much time does AI-managed Google Ads take each week?', a: 'For most small accounts, 10 to 15 minutes a day approving proposals, plus a few minutes reading the weekly report.' },
       ]},
-      { type: 'cta', text: 'Set up AI-managed Google Ads in an afternoon: connect your account, set your limits and let Angie run the first audit.' },
+      { type: 'cta', text: 'Set up AI-managed Google Ads in an afternoon: connect your account, set your limits and let Sam run the first audit.' },
     ],
   },
 
@@ -493,7 +493,7 @@ export const googleAdsClusterB: BlogPost[] = [
 
       { type: 'heading', text: 'How Loraloop Helps' },
       { type: 'paragraph', text: "Google's API does not reveal who you compete with, so Loraloop never names competitors from your Google Ads data. Its nightly audit reports competitive pressure as search impression share lost to ad rank, which tells you when rivals are outbidding or outranking you on the searches that matter. For the competitors' ads themselves, use the Ads Transparency Center as described above. On Meta, Loraloop does track competitors' ads from the Meta Ad Library and compares their creative over time, which often reveals the same offers and angles they use on Google." },
-      { type: 'paragraph', text: "When you find an angle worth testing, ask Angie for a new responsive search ad built around it. It is created paused, waits for your approval, and can be run as a test against your current ad in the same ad group." },
+      { type: 'paragraph', text: "When you find an angle worth testing, ask Sam for a new responsive search ad built around it. It is created paused, waits for your approval, and can be run as a test against your current ad in the same ad group." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -503,7 +503,7 @@ export const googleAdsClusterB: BlogPost[] = [
         { q: 'What is Auction Insights in Google Ads?', a: 'A report in your Google Ads account showing which other advertisers appear in the same auctions as you, with impression share, overlap rate, position above rate, top of page rate and outranking share.' },
         { q: 'Should I copy my competitors\' Google ads?', a: 'No. Use them to find what everyone says, then say something different and more specific. Ads that look like every other ad on the page rarely win the click.' },
       ]},
-      { type: 'cta', text: "Know when competitors start winning your searches: Angie tracks impression share lost to rank every night and drafts ads around the angles they miss." },
+      { type: 'cta', text: "Know when competitors start winning your searches: Sam tracks impression share lost to rank every night and drafts ads around the angles they miss." },
     ],
   },
 ];

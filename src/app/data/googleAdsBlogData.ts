@@ -5,7 +5,7 @@ import type { PostRelations } from './blogRelations';
 
 // Google Ads cluster (ids 172-182), published October 10, 2026: the pillar post below plus
 // supporting posts in googleAdsClusterA/B, linked to each other and to the free Google Ads tools.
-// Loraloop capability claims follow the Angie Google Ads capability list in the app repo
+// Loraloop capability claims follow the Sam Google Ads capability list in the app repo
 // (google-ads.executors.ts, docs/angie/ads-capabilities.md) as of this date.
 const pillarPosts: BlogPost[] = [
   {
@@ -29,7 +29,7 @@ const pillarPosts: BlogPost[] = [
     ],
     content: [
       { type: 'paragraph', text: "The best AI for Google Ads in 2026 is not a single tool. It is two layers working together. The first layer is Google's own AI: AI Max for Search, Performance Max and Smart Bidding now decide most of the matching, bidding and asset mixing inside an account, and they are free. The second layer is an AI that works for you rather than for the ad platform: it reads your search terms and conversion data every day, finds the money being wasted, drafts the fixes and new campaigns, and asks before it spends more. This guide explains both layers, the six jobs AI can take off your plate, and the part most guides skip: which changes an AI should make on its own, and which should always wait for a person." },
-      { type: 'callout', text: "Quick answer: Turn on Google's native AI first (AI Max for Search, Performance Max and Smart Bidding) with clean conversion tracking. Then add an AI layer that does the daily work Google will not do for you: removing wasted search terms, keeping bids and budgets inside your targets, refreshing weak ads and reporting what changed. Let it make small, reversible, spend-reducing changes on its own; keep new ads, budget increases, targeting changes and switching campaigns on behind a human approval. Loraloop's ads agent, Angie, is built for that second layer." },
+      { type: 'callout', text: "Quick answer: Turn on Google's native AI first (AI Max for Search, Performance Max and Smart Bidding) with clean conversion tracking. Then add an AI layer that does the daily work Google will not do for you: removing wasted search terms, keeping bids and budgets inside your targets, refreshing weak ads and reporting what changed. Let it make small, reversible, spend-reducing changes on its own; keep new ads, budget increases, targeting changes and switching campaigns on behind a human approval. Loraloop's ads agent, Sam, is built for that second layer." },
       { type: 'image',
         src: 'https://images.pexels.com/photos/16368540/pexels-photo-16368540.jpeg?auto=compress&cs=tinysrgb&w=1200',
         alt: 'Laptop screen showing the Google search home page on a desk',
@@ -89,7 +89,7 @@ const pillarPosts: BlogPost[] = [
         ['Changing locations, audiences or the ad schedule', 'Medium to high: can stop delivery', 'Always a person'],
         ["Applying Google's own recommendations", 'Varies: many increase spend', 'Review one at a time'],
       ]},
-      { type: 'paragraph', text: "Loraloop is set up close to this table. By default every change Angie proposes waits for your approval. New ads, switching a campaign on, targeting changes, ad schedules and audience exclusions wait for a person at every autonomy level, and the nightly optimizer only tightens and lowers; it never raises a budget or bid on its own." },
+      { type: 'paragraph', text: "Loraloop is set up close to this table. By default every change Sam proposes waits for your approval. New ads, switching a campaign on, targeting changes, ad schedules and audience exclusions wait for a person at every autonomy level, and the nightly optimizer only tightens and lowers; it never raises a budget or bid on its own." },
       { type: 'paragraph', text: "Two details separate a careful AI from a reckless one. First, it should judge keywords and search terms only on data old enough for conversions to have arrived. Loraloop's nightly scan reads the last 30 days but leaves out the most recent 3 for exactly that reason. Second, it should stop when tracking breaks. If a tag dies, every keyword looks like it stopped converting, and an aggressive AI will start pausing your best campaigns. Loraloop checks for a conversion flatline every 15 minutes and holds back fixes on an account whose conversion tracking is down." },
 
       { type: 'heading', text: '10 Questions to Ask Before an AI Touches Your Google Ads Account' },
@@ -117,7 +117,7 @@ const pillarPosts: BlogPost[] = [
       { type: 'paragraph', text: "Notice that Google's native AI never leaves the stack. Every other layer sits on top of it and on top of clean conversion tracking, not instead of them." },
 
       { type: 'heading', text: 'How Loraloop Runs Google Ads' },
-      { type: 'paragraph', text: "Loraloop is an autonomous AI marketing team: agents that plan, create, run and report on your marketing across ads, social content and SEO/GEO, with you approving the decisions. For Google Ads, the specialist is Angie, the ads agent. You connect Google Ads once (multiple ad accounts and manager accounts are supported) and review Angie's work in the Loraloop inbox or on approval cards in chat." },
+      { type: 'paragraph', text: "Loraloop is an autonomous AI marketing team: agents that plan, create, run and report on your marketing across ads, social content and SEO/GEO, with you approving the decisions. For Google Ads, the specialist is Sam, the ads agent. You connect Google Ads once (multiple ad accounts and manager accounts are supported) and review Sam's work in the Loraloop inbox or on approval cards in chat." },
       { type: 'subheading', text: 'Every night' },
       { type: 'numbered-list', items: [
         'Pull: search terms, keywords, placements, ads and responsive search ad assets for the last 30 days, leaving out the newest 3 so late conversions can arrive.',
@@ -127,8 +127,8 @@ const pillarPosts: BlogPost[] = [
         'Verify: grade each change against a matched comparison, so you see whether it worked, not just that it happened.',
       ]},
       { type: 'subheading', text: 'When you ask' },
-      { type: 'paragraph', text: "Ask Lora in chat for a new Search campaign and Angie drafts the full build: campaign, ad group, keywords and a responsive search ad inside Google's character limits, with sitelinks and callouts added the same way. It is created paused and waits for your approval. Search is the most complete build today; Performance Max, Display, Demand Gen, Video, Shopping and App campaigns are drafted the same way, paused and approval-gated. You can also ask for keyword ideas, a performance breakdown by device, location, network or Performance Max channel, delivery alerts for disapproved ads and campaigns that are not serving, a bidding-strategy experiment on part of the traffic, or a branded PDF report." },
-      { type: 'subheading', text: 'How much freedom Angie gets' },
+      { type: 'paragraph', text: "Ask Lora in chat for a new Search campaign and Sam drafts the full build: campaign, ad group, keywords and a responsive search ad inside Google's character limits, with sitelinks and callouts added the same way. It is created paused and waits for your approval. Search is the most complete build today; Performance Max, Display, Demand Gen, Video, Shopping and App campaigns are drafted the same way, paused and approval-gated. You can also ask for keyword ideas, a performance breakdown by device, location, network or Performance Max channel, delivery alerts for disapproved ads and campaigns that are not serving, a bidding-strategy experiment on part of the traffic, or a branded PDF report." },
+      { type: 'subheading', text: 'How much freedom Sam gets' },
       { type: 'paragraph', text: "The default is approve-everything. After ten changes in a row that met or beat their goal, Loraloop suggests letting small changes under a daily dollar threshold run on their own. It never promotes itself; a person makes that call. Daily, monthly and per-campaign spend caps, quiet hours, banned brand phrases and a kill switch apply at every level." },
       { type: 'subheading', text: 'When Loraloop is not the right fit' },
       { type: 'paragraph', text: "If you are a PPC specialist who wants to write your own scripts and rule logic across dozens of accounts, a dedicated PPC rule engine will suit you better. If your biggest problem is a messy product catalog, fix the feed in Merchant Center first; Loraloop does not edit product feeds. Loraloop fits best when nobody on the team has time to run Google Ads every day and you would rather approve good work than do it yourself." },

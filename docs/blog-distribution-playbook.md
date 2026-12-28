@@ -185,7 +185,7 @@ If the terms of service and customer consent allow it, publish an aggregated, an
 
 ### Dogfood it
 
-Run a small Google Ads Search campaign for "google ads wasted spend", "negative keyword tool" and "google ads budget calculator" pointing at the free tools, managed by Angie with approvals. Publish the results after 60 days as a "what Loraloop did for Loraloop" post.
+Run a small Google Ads Search campaign for "google ads wasted spend", "negative keyword tool" and "google ads budget calculator" pointing at the free tools, managed by Sam with approvals. Publish the results after 60 days as a "what Loraloop did for Loraloop" post.
 
 ### Six-week Google Ads calendar
 
