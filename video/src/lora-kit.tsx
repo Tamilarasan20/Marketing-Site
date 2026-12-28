@@ -55,7 +55,7 @@ export const LogoTile: React.FC<{ name: string; ext?: string; size?: number }> =
   </span>
 );
 
-export type Agent = "lora" | "angie" | "sophie" | "clara";
+export type Agent = "lora" | "sam" | "sophie" | "clara";
 export const Face: React.FC<{ who: Agent; size?: number; style?: React.CSSProperties }> = ({ who, size = 40, style }) => (
   <Img src={staticFile(`agents/${who}.webp`)} style={{ width: size, height: size, borderRadius: 999, flexShrink: 0, ...style }} />
 );

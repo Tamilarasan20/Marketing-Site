@@ -764,7 +764,7 @@ Sitemap: ${SITE}/sitemap.xml
   ).join('\n\n');
   const llms = `# Loraloop
 
-> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads and email and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Angie, Meta and Google ads manager; Clara, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
+> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads and email and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Sam, Meta and Google ads manager; Clara, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
 
 Site: ${SITE}
 Pricing: ${SITE}/pricing (Starter from $39/mo for social and search, Pro from $99/mo with ads and email, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
@@ -843,7 +843,7 @@ ${pageMeta.filter(m => m.path.startsWith('/for-')).map(m => `- [${m.title}](${SI
 - [Market Intelligence](${SITE}/market-intelligence): competitor ads, social posts, reviews, search, AI answers, people and company data inside your own AI.
 - [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
 - [AI SEO and GEO Strategist (Sophie)](${SITE}/ai-seo-geo-strategist): keyword research, optimized articles, AI-search visibility.
-- [AI Ads Manager (Angie)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.
+- [AI Ads Manager (Sam)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.
 - [AI Email Marketer (Clara)](${SITE}/ai-email-marketer): Klaviyo and Mailchimp flows and campaigns.
 - [Free marketing tools](${SITE}/tools): ad copy, hooks, landing page copy, brand voice, content pillars and more.
 

@@ -22,7 +22,7 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const SPECIALISTS: Product[] = [
-  { label: 'Angie', note: 'Ads', to: '/ai-ads-manager', img: '/agents/angie.webp' },
+  { label: 'Sam', note: 'Ads', to: '/ai-ads-manager', img: '/agents/sam.webp' },
   { label: 'Sophie', note: 'SEO and AI answers', to: '/ai-seo-geo-strategist', img: '/agents/sophie.webp' },
   { label: 'Clara', note: 'Email', to: '/ai-email-marketer', img: '/agents/clara.webp' },
 ];
@@ -32,7 +32,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
     heading: 'Product',
     links: [
       ...PRODUCTS.map(({ label, to }) => ({ label, to })),
-      { label: 'Angie, ads', to: '/ai-ads-manager' },
+      { label: 'Sam, ads', to: '/ai-ads-manager' },
       { label: 'Sophie, SEO and AI answers', to: '/ai-seo-geo-strategist' },
       { label: 'Clara, email', to: '/ai-email-marketer' },
       { label: 'Pricing', to: '/pricing' },

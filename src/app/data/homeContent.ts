@@ -15,7 +15,7 @@ export const HOME_STACK = ['Shopify', 'Klaviyo', 'Meta Ads', 'Google Ads', 'Goog
 export const HOME_GUARDRAILS: { title: string; body: string }[] = [
   {
     title: 'Autonomy you choose, per area',
-    body: 'Observe only, suggest, approve every change (the default), or let Angie act on her own inside limits you set.',
+    body: 'Observe only, suggest, approve every change (the default), or let Sam act alone inside limits you set.',
   },
   {
     title: 'Approvals where you work',
@@ -53,7 +53,7 @@ export const HOME_DEFINITION = {
     'An AI marketing team is a group of AI agents that each own a marketing job and work from one shared brand knowledge base. Instead of a tool that writes a single draft, it plans the work, produces it, launches it after approval and reports the results.',
   roles: [
     'Lora, marketing lead: plans the week, coordinates the team and sends the daily briefing.',
-    "Angie, ads manager: builds and tests Meta and Google ad creative, watches competitors' ads and proposes budget changes.",
+    "Sam, ads manager: builds and tests Meta and Google ad creative, watches competitors' ads and proposes budget changes.",
     'Sophie, SEO and GEO strategist: picks keywords from real search volume and ranking data and writes articles that rank on Google and get cited by AI search.',
     'Clara, email marketer: writes Klaviyo and Mailchimp campaigns and flows.',
   ],

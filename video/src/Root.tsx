@@ -1,14 +1,14 @@
 import React from "react";
 import { Composition } from "remotion";
 import { DURATION_S, FPS, H, W } from "./kit";
-import { AngieLoop, ClaraLoop, HomeLoop, LoraLoop, SophieLoop } from "./scenes";
+import { SamLoop, ClaraLoop, HomeLoop, LoraLoop, SophieLoop } from "./scenes";
 import { SECONDS } from "./lora-kit";
 import { LORA_VIDEOS } from "./lora-scenes";
 import { MARKET_VIDEOS } from "./market-scenes";
 import { SHOP_VIDEOS } from "./shop-scenes";
 import { VIA_VIDEOS } from "./via-scenes";
 
-const LOOPS = { home: HomeLoop, lora: LoraLoop, angie: AngieLoop, sophie: SophieLoop, clara: ClaraLoop };
+const LOOPS = { home: HomeLoop, lora: LoraLoop, sam: SamLoop, sophie: SophieLoop, clara: ClaraLoop };
 
 export const RemotionRoot: React.FC = () => (
   <>

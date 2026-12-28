@@ -10,13 +10,13 @@ import { translate } from "../../i18n/site/text";
 /** One product view per agent, showing what that agent produces. */
 const AGENT_VIEW: Record<string, ReactNode> = {
   lora: <BriefingView />,
-  angie: <AdsView />,
+  sam: <AdsView />,
   sophie: <SeoView />,
   clara: <EmailView />,
 };
 
 /** Old ?agent= links (from the previous home page) map onto today's roster. */
-const LEGACY_AGENT: Record<string, string> = { elena: "angie", emma: "clara" };
+const LEGACY_AGENT: Record<string, string> = { elena: "sam", emma: "clara" };
 
 const OLD_WAY = [
   "AI tools that only draft. You still plan, publish and report by hand.",
@@ -34,7 +34,7 @@ const NEW_WAY = [
 
 const HOW = [
   { title: "Lora plans the week", body: "She reads your goals, store, ad and analytics data, and sets the week's priorities across channels." },
-  { title: "The specialists produce the work", body: "Angie builds and tunes ads, Sophie writes for Google and AI search, Clara builds emails and flows." },
+  { title: "The specialists produce the work", body: "Sam builds and tunes ads, Sophie writes for Google and AI search, Clara builds emails and flows." },
   { title: "You approve", body: "Everything lands in one approval queue in the app, your inbox or Slack. Nothing goes live until you say yes." },
   { title: "They learn and report", body: "Results come back in a morning briefing and a weekly report, and your edits shape the next drafts." },
 ];
@@ -42,7 +42,7 @@ const HOW = [
 const FAQ = [
   {
     q: "What are Loraloop's AI employees?",
-    a: "Four AI agents that each own a marketing job: Lora plans and reports, Angie runs Meta and Google ads, Sophie handles SEO and AI search, and Clara runs email. They share one brand knowledge base, so the work reads like one team.",
+    a: "Four AI agents that each own a marketing job: Lora plans and reports, Sam runs Meta and Google ads, Sophie handles SEO and AI search, and Clara runs email. They share one brand knowledge base, so the work reads like one team.",
   },
   {
     q: "What if I don't have a marketing team?",

@@ -110,7 +110,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is an AI marketing platform where a team of AI agents plans and executes marketing with a human approval step before anything publishes or spends. For creative testing, Angie, the ads agent, generates ad creatives and copy from your Brand DNA, drafts the test campaign and then handles daily optimisation such as shifting budget toward winners and pausing losers. Each generated ad costs 10 credits, so the $99 Pro plan covers roughly 70 ads a month and Scale covers around 200. You still set the angles and approve every launch. It is a way to keep the weekly batch full without hiring a bigger team." },
+      { type: 'paragraph', text: "Loraloop is an AI marketing platform where a team of AI agents plans and executes marketing with a human approval step before anything publishes or spends. For creative testing, Sam, the ads agent, generates ad creatives and copy from your Brand DNA, drafts the test campaign and then handles daily optimisation such as shifting budget toward winners and pausing losers. Each generated ad costs 10 credits, so the $99 Pro plan covers roughly 70 ads a month and Scale covers around 200. You still set the angles and approve every launch. It is a way to keep the weekly batch full without hiring a bigger team." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -221,7 +221,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "The hardest part of testing volume for a small team is production, and that is where Loraloop helps. Angie, the ads agent, generates ad creative, copy and a campaign draft for 10 credits per ad, drawing on the Brand DNA knowledge base so every variant sounds like you. The Pro plan at $99 a month includes 700 credits, roughly 70 generated ads, which covers the 4 to 8 a week range in the table above. Nothing launches or spends until you approve it, and Angie's daily optimisation shifts budget to winners and pauses losers once the batch is live." },
+      { type: 'paragraph', text: "The hardest part of testing volume for a small team is production, and that is where Loraloop helps. Sam, the ads agent, generates ad creative, copy and a campaign draft for 10 credits per ad, drawing on the Brand DNA knowledge base so every variant sounds like you. The Pro plan at $99 a month includes 700 credits, roughly 70 generated ads, which covers the 4 to 8 a week range in the table above. Nothing launches or spends until you approve it, and Sam's daily optimisation shifts budget to winners and pauses losers once the batch is live." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -329,7 +329,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is built around the idea that marketing should run daily, not when someone remembers. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, which is where a fatiguing ad shows up before it becomes a ROAS problem. Angie, the ads agent, handles daily optimisation such as shifting budget to winners and pausing losers, and can generate replacement creatives and copy from your Brand DNA at 10 credits per ad. Every pause, budget change or new launch waits for your approval, so you keep the final call while the monitoring runs on its own." },
+      { type: 'paragraph', text: "Loraloop is built around the idea that marketing should run daily, not when someone remembers. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, which is where a fatiguing ad shows up before it becomes a ROAS problem. Sam, the ads agent, handles daily optimisation such as shifting budget to winners and pausing losers, and can generate replacement creatives and copy from your Brand DNA at 10 credits per ad. Every pause, budget change or new launch waits for your approval, so you keep the final call while the monitoring runs on its own." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -437,7 +437,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'paragraph', text: "Add the three scores. Anything at 7 or above goes into next week's batch. Keep one slot each week for a low-scoring, far-from-winner angle. Those are your long shots, and the occasional long shot that lands is how an account finds its next two-month winner instead of its next two-week iteration." },
 
       { type: 'heading', text: 'Where Loraloop Fits In' },
-      { type: 'paragraph', text: "Loraloop's ads agent, Angie, tracks competitor ads, which covers the Ad Library part of the research above without the weekly manual pull. The platform's Brand DNA knowledge base holds your audience, products and positioning, so when you feed it a new angle Angie can generate the creative, copy and campaign draft for 10 credits per ad, giving you the three executions per angle described here without a production scramble. You review and approve before anything launches. It does not replace the research, which is still about reading what customers actually say, but it removes most of the production bottleneck between finding an angle and testing it." },
+      { type: 'paragraph', text: "Loraloop's ads agent, Sam, tracks competitor ads, which covers the Ad Library part of the research above without the weekly manual pull. The platform's Brand DNA knowledge base holds your audience, products and positioning, so when you feed it a new angle Sam can generate the creative, copy and campaign draft for 10 credits per ad, giving you the three executions per angle described here without a production scramble. You review and approve before anything launches. It does not replace the research, which is still about reading what customers actually say, but it removes most of the production bottleneck between finding an angle and testing it." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -558,7 +558,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'paragraph', text: "By the end of the month you will know your account's format bias. Most brands land on a mix such as 60% statics and 40% video by ad count, with video taking a larger share of spend because it finds new people. Revisit the mix every quarter, because audiences and placements shift." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop helps most on the static side of this plan. Angie, the ads agent, generates ad creatives and copy from your Brand DNA for 10 credits per ad, so producing four statics on one angle for Week 1 is a few minutes of review rather than a design queue, and the Pro plan's 700 credits cover roughly 70 ads a month. Angie also drafts the campaign and, once live, handles daily optimisation such as shifting budget to winners and pausing losers. Creator video still needs creators, but Loraloop's social tools can help with captions and scheduling around the campaign. Nothing launches without your approval." },
+      { type: 'paragraph', text: "Loraloop helps most on the static side of this plan. Sam, the ads agent, generates ad creatives and copy from your Brand DNA for 10 credits per ad, so producing four statics on one angle for Week 1 is a few minutes of review rather than a design queue, and the Pro plan's 700 credits cover roughly 70 ads a month. Sam also drafts the campaign and, once live, handles daily optimisation such as shifting budget to winners and pausing losers. Creator video still needs creators, but Loraloop's social tools can help with captions and scheduling around the campaign. Nothing launches without your approval." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -672,7 +672,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop sits in the agent-style row of the table above. It learns your brand once through its Brand DNA knowledge base, then Angie, the ads agent, generates ad creative, copy and a campaign draft for 10 credits per ad, so the Pro plan from $99 a month covers roughly 70 generated ads and Scale from $199 covers around 200. Once ads are live, Angie handles daily optimisation such as shifting budget to winners and pausing losers, and tracks competitor ads. The human approval step is built in: nothing publishes or changes budget without your sign-off. It handles the middle of the sandwich, and you keep the research and the final call." },
+      { type: 'paragraph', text: "Loraloop sits in the agent-style row of the table above. It learns your brand once through its Brand DNA knowledge base, then Sam, the ads agent, generates ad creative, copy and a campaign draft for 10 credits per ad, so the Pro plan from $99 a month covers roughly 70 generated ads and Scale from $199 covers around 200. Once ads are live, Sam handles daily optimisation such as shifting budget to winners and pausing losers, and tracks competitor ads. The human approval step is built in: nothing publishes or changes budget without your sign-off. It handles the middle of the sandwich, and you keep the research and the final call." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -787,7 +787,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'paragraph', text: "A note on team size. One strategist, one designer or editor, a buyer, and a rotating bench of three to five creators can sustain 20 ads a week at the $30,000 to $100,000 monthly spend level. Below that, one person with templates and AI tooling can realistically ship 8 to 10. Above it, add a second strategist per product line before you add more designers." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop takes several rows of the tools table off a small team's plate. Its Brand DNA knowledge base holds your voice, audience and products, so Angie, the ads agent, can generate the statics and copy for a brief in minutes at 10 credits per ad, which makes the iteration half of a 20-ad week realistic for one person. Angie also tracks competitor ads, drafts the test campaign, and handles daily optimisation such as shifting budget to winners and pausing losers once the batch is live. Lora, the marketing lead, sends a morning briefing with recommendations, which doubles as the Monday performance read. You approve every launch and budget change." },
+      { type: 'paragraph', text: "Loraloop takes several rows of the tools table off a small team's plate. Its Brand DNA knowledge base holds your voice, audience and products, so Sam, the ads agent, can generate the statics and copy for a brief in minutes at 10 credits per ad, which makes the iteration half of a 20-ad week realistic for one person. Sam also tracks competitor ads, drafts the test campaign, and handles daily optimisation such as shifting budget to winners and pausing losers once the batch is live. Lora, the marketing lead, sends a morning briefing with recommendations, which doubles as the Monday performance read. You approve every launch and budget change." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -902,7 +902,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "The demand Andromeda creates is for more distinct creative every week, which is a production problem for most small teams. Loraloop's ads agent, Angie, generates ad creatives and copy from your Brand DNA at 10 credits per ad, so a brand on the Pro plan can draft roughly 70 ads a month and a Scale plan around 200, enough to keep a varied bench supplied. Because Brand DNA holds your audience segments and positioning, you can ask for ads aimed at different personas and proof types rather than variations of one. Angie also drafts the campaign and runs daily optimisation such as shifting budget to winners and pausing losers, with every launch and budget change waiting for your approval." },
+      { type: 'paragraph', text: "The demand Andromeda creates is for more distinct creative every week, which is a production problem for most small teams. Loraloop's ads agent, Sam, generates ad creatives and copy from your Brand DNA at 10 credits per ad, so a brand on the Pro plan can draft roughly 70 ads a month and a Scale plan around 200, enough to keep a varied bench supplied. Because Brand DNA holds your audience segments and positioning, you can ask for ads aimed at different personas and proof types rather than variations of one. Sam also drafts the campaign and runs daily optimisation such as shifting budget to winners and pausing losers, with every launch and budget change waiting for your approval." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1017,7 +1017,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop's ads agent, Angie, works with Meta Ads and is built for the loop described here: it generates the ad creative and copy for the weekly feeder batch from your Brand DNA at 10 credits per ad, drafts the test campaign, and then runs daily optimisation such as shifting budget toward winners and pausing losers. Lora's morning briefing surfaces which test ads are clearing their rate metrics and which incumbents are fading, so the Monday promotion decision is a short review rather than a spreadsheet session. Every launch, pause and budget change waits for your approval, which matters when the system you are working with already makes most of the other decisions for you." },
+      { type: 'paragraph', text: "Loraloop's ads agent, Sam, works with Meta Ads and is built for the loop described here: it generates the ad creative and copy for the weekly feeder batch from your Brand DNA at 10 credits per ad, drafts the test campaign, and then runs daily optimisation such as shifting budget toward winners and pausing losers. Lora's morning briefing surfaces which test ads are clearing their rate metrics and which incumbents are fading, so the Monday promotion decision is a short review rather than a spreadsheet session. Every launch, pause and budget change waits for your approval, which matters when the system you are working with already makes most of the other decisions for you." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1130,7 +1130,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop's daily reporting is designed around the idea that creative problems should be caught on rate metrics, not weeks later on ROAS. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, and Angie, the ads agent, runs daily optimisation on Meta such as shifting budget toward ads that are clearing their rate metrics and pausing those that are not, with every change waiting for your approval. When a diagnosis points to the opening, Angie can generate new hook variations and copy from your Brand DNA at 10 credits per ad so the fix is in next week's batch. The metrics setup in Ads Manager is still yours to do; this makes acting on them faster." },
+      { type: 'paragraph', text: "Loraloop's daily reporting is designed around the idea that creative problems should be caught on rate metrics, not weeks later on ROAS. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, and Sam, the ads agent, runs daily optimisation on Meta such as shifting budget toward ads that are clearing their rate metrics and pausing those that are not, with every change waiting for your approval. When a diagnosis points to the opening, Sam can generate new hook variations and copy from your Brand DNA at 10 credits per ad so the fix is in next week's batch. The metrics setup in Ads Manager is still yours to do; this makes acting on them faster." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
