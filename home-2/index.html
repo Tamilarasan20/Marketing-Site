@@ -96,7 +96,8 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .links{display:flex;gap:28px}.links a,.login{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink2)}
 .links>a:hover,.login:hover{color:var(--ink)}
 .prod{position:relative}.prod button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.prod button:hover,.prod.on button{color:var(--ink)}.prod svg{transition:transform .2s}.prod.on svg{transform:rotate(180deg)}
-#prods{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods{visibility:visible;opacity:1;transform:none}
+#prods,#sols{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods,.prod.on #sols{visibility:visible;opacity:1;transform:none}
+#sols{display:grid;grid-template-columns:1fr 1fr;width:600px}#sols p{display:none}#sols a{display:block;padding:12px;border-radius:12px;line-height:1.4}#sols a:hover{background:var(--tint)}#sols b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#sols small{font-size:14px;color:var(--ink2)}
 #prods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}
 .nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
 #burger,.links .m-login{display:none}
@@ -281,17 +282,14 @@ ol.bento{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .ways button[aria-pressed=true]{padding:0 16px 0 12px}
 .ways img{width:24px;height:24px;object-fit:contain;border-radius:5px}
 .ways button:not([aria-pressed=true]) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-.flow li{display:flex;flex-direction:column;min-width:0;padding:22px 20px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .3s,box-shadow .3s}
-.flow li.now{border-color:var(--ink);box-shadow:0 22px 34px -28px rgba(0,0,0,.7)}
-.flow .num{display:grid;place-items:center;width:44px;height:44px;margin:0 0 20px;border-radius:50%;background:var(--tint);font-size:26px;line-height:1;transition:background .3s,color .3s}
-.flow .now .num{background:var(--ink);color:#fff}.flow .did .num{background:var(--brand);color:#fff}
-.flow h3{font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
-.flow p{margin-top:7px;font-size:17px;line-height:1.45;color:var(--ink2)}
-.do{display:grid;gap:10px;margin-top:auto;padding-top:22px}.do .btn:not(.sm){justify-content:center}.do .url{margin-top:0}.do [hidden]{display:none}
-.flow .url{padding-left:13px;gap:8px}.flow .url code{font-size:12.5px;letter-spacing:-.04em}
-.do code{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.note{margin-top:18px;font-size:16px;color:var(--ink2)}.note a[hidden]{display:none!important}.note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+/* One card: the line to paste and what happens next. */
+.link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px;align-items:center;margin-top:14px;padding:26px 28px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.link h3{font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.link p{margin-top:7px;font-size:17px;line-height:1.45;color:var(--ink2)}
+.link .url{margin-top:0}
+.link .then{grid-column:1/-1;margin:0;padding-top:16px;border-top:1px solid var(--line2);font-size:16px}
+.then a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+.note{margin-top:18px;font-size:16px;color:var(--ink2)}
 .art{margin-top:26px;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:3px 15px;font-size:15.5px}
 .art>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px}.art>div+div{border-top:1px solid var(--line2)}
 .art s{color:var(--ink3)}
@@ -317,6 +315,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 
 @media(max-width:1260px){.got b{font-size:clamp(36px,3.7vw,46px)}.got .tile{width:28px;height:28px}.got .tile:nth-child(4){display:none}}
 @media(min-width:1021px) and (max-width:1180px){.week{padding:16px 14px}.week .cal{gap:5px}.week .post span{flex-wrap:wrap;gap:2px 4px;font-size:12px;letter-spacing:-.03em}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1021px) and (max-width:1180px){.nav-in{column-gap:18px}.links{gap:16px}.nav-r{gap:14px}}
 @media(max-width:1020px){
   .links{display:none}.nav-in{grid-template-columns:1fr auto}
   /* The links become a sheet under the bar. It scrolls by itself and never locks the page. */
@@ -324,9 +323,8 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   .nav.open .links{display:block;position:absolute;inset:100% 0 auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:8px calc(12px + var(--pad)) 24px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 30px 40px -30px rgba(0,0,0,.4)}
   .nav.open .links>a{display:flex;min-height:50px;font-size:17px;color:var(--ink);border-top:1px solid var(--line2)}
   .links .prod button{display:none}.links #prods{position:static;width:auto;padding:0 0 8px;border:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}.links #prods a{padding-inline:0}
+  .links #sols{position:static;width:auto;gap:0 16px;padding:12px 0;border:0;border-top:1px solid var(--line2);border-radius:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}#sols p{display:block;grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}.links #sols a{display:flex;align-items:center;min-height:48px;padding:4px 0;line-height:1.3}.links #sols b{font-size:15px}#sols small{display:none}
   .panel,.demo{grid-template-columns:minmax(0,1fr)}
-  .flow{grid-template-columns:minmax(0,1fr)}
-  .flow li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px;padding:20px}.flow .num{grid-row:1/4;margin:0}.do{padding-top:16px}.do .btn:not(.sm){justify-self:start}
   .week .cal>div{min-height:240px}
   .got,.asks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cmp th,.cmp td{padding-inline:14px}.cmp td:has(i){padding-left:44px}.cmp i{left:13px}.cmp tr>*:first-child{padding-left:18px}
@@ -372,7 +370,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 }
 @media(max-width:560px){.ways{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:auto;gap:0}.ways button,.ways button[aria-pressed=true]{min-width:0;padding:0}.ways span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media(max-width:620px){.got,.asks{grid-template-columns:minmax(0,1fr)}.got li{padding:20px 20px 24px}.got div{margin-bottom:12px}.got b{font-size:44px}.asks li{min-height:0;gap:14px 12px;padding:20px 12px 10px 20px}}
-@media(max-width:480px){.pick{grid-template-columns:repeat(5,minmax(0,1fr))}.flow li{column-gap:14px;padding:18px 16px}.flow .num{grid-row:1/3}.do{grid-column:1/-1}.do .btn:not(.sm){justify-self:stretch}.give p{gap:6px;padding-left:10px}.give p::before{font-size:11.5px}.give code{font-size:11.5px;letter-spacing:-.045em}.give .btn{min-width:58px;padding:0 8px}.login,.slip li span{display:none!important}}
+@media(max-width:480px){.pick{grid-template-columns:repeat(5,minmax(0,1fr))}.give p{gap:6px;padding-left:10px}.give p::before{font-size:11.5px}.give code{font-size:11.5px;letter-spacing:-.045em}.give .btn{min-width:58px;padding:0 8px}.login,.slip li span{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.pulse{display:none}}
 
 /* dark mode exceptions */
@@ -421,7 +419,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   .fine{margin-top:12px;font-size:12px;line-height:1.5}
   .pair>article{gap:18px;padding:20px 16px 34px}.vds li:nth-child(n+4){display:none}.vds li{height:48px}
   .ways{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .flow{gap:10px}.flow li{padding:16px}.flow .num{width:36px;height:36px;font-size:21px}.flow h3{font-size:19px}.flow p{font-size:15.5px;margin-top:4px}.do{padding-top:12px}
+  .link{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 16px 14px}.link h3{font-size:20px}.link p{font-size:15.5px;margin-top:4px}.link .then{padding-top:10px;font-size:15px}
   .art{display:none}.bento>*{padding:16px 18px}.bento p{margin-top:3px;font-size:15.5px}
   .faq{gap:16px}summary{min-height:56px;font-size:17px}details p{padding:0 12px 18px 0;font-size:16px}
   .sky{padding-top:48px;gap:18px}
@@ -447,7 +445,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 
 <nav class="nav" id="nav" aria-label="Main"><div class="nav-in">
   <a class="brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
-  <div class="links" id="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
+  <div class="links" id="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><div class="prod"><button type="button" id="sol" aria-expanded="false" aria-controls="sols">Solutions<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="sols"><!--site-solutions--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
   <div class="nav-r">
     <a class="login" href="https://app.loraloop.com/signin">Log in</a>
     <a class="btn sm pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_header">Get started</a>
@@ -621,18 +619,14 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 </div></section>
 
 <section class="sec tint" id="connect"><div class="wrap">
-  <div class="sh" data-r><h2>Pick your AI. <em>Connect in three steps.</em></h2><p>Choose the tool you use and the steps change to match it.</p></div>
+  <div class="sh" data-r><h2>Pick your AI. <em>Connect it once.</em></h2><p>Choose the tool you use and add Loraloop to it.</p></div>
   <div class="ways" data-r role="group" aria-label="Choose your AI tool"><button type="button" aria-pressed="true" title="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"><span>Claude</span></button><button type="button" aria-pressed="false" title="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"><span>ChatGPT</span></button><button type="button" aria-pressed="false" title="Grok bot"><img src="/home-2/logos/grok.svg" alt="" loading="lazy"><span>Grok bot</span></button><button type="button" aria-pressed="false" title="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"><span>Muse</span></button><button type="button" aria-pressed="false" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"><span>Mausbot</span></button><button type="button" aria-pressed="false" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"><span>OpenClaw</span></button><button type="button" aria-pressed="false" title="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"><span>Hermes</span></button><button type="button" aria-pressed="false" title="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"><span>Codex</span></button><button type="button" aria-pressed="false" title="Manus &amp; more"><img src="/home-2/logos/other.svg" alt="" loading="lazy"><span>Manus &amp; more</span></button></div>
-  <ol class="flow" data-r>
-    <li class="now"><span class="num">1</span><h3 id="t-1">Add Loraloop to Claude</h3><p id="h-1">The name and address are already filled in. Just press Add.</p>
-      <div class="do"><a class="btn pri" id="b-1" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Loraloop&amp;connectorUrl=https%3A%2F%2Fmcp.loraloop.com%2Fapi%2Fmcp" target="_blank" rel="noopener">Open in Claude</a>
-      <div class="url" id="u-1" hidden><code id="url">https://mcp.loraloop.com/api/mcp</code><button class="btn sm pri" type="button" data-copy="url">Copy</button></div></div></li>
-    <li><span class="num">2</span><h3 id="t-2">Sign in and approve</h3><p id="h-2">Log in to Loraloop when Claude asks, then allow access.</p>
-      <div class="do"><a class="btn" id="b-2" href="https://app.loraloop.com/signup" target="_blank" rel="noopener">Create an account</a></div></li>
-    <li><span class="num">3</span><h3>Ask for something</h3><p>Try this first. Connect your social accounts in Loraloop when you're ready to post.</p>
-      <div class="do"><div class="url"><code id="first">What did my competitors post this week?</code><button class="btn sm pri" type="button" data-copy="first">Copy</button></div></div></li>
-  </ol>
-  <p class="note" id="note"><span>Prefer a plugin? Loraloop is also in Claude's own directory. That version can't make AI pictures or video.</span> <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Open the directory</a></p>
+  <div class="link" data-r>
+    <div aria-live="polite"><h3>Paste this line</h3><p id="h-1">Claude reads the guide and shows you what to press.</p></div>
+    <div class="url"><code id="line">set up Loraloop - https://loraloop.com/llms.txt</code><button class="btn sm pri" type="button" data-copy="line">Copy</button></div>
+    <p class="then"><span id="h-2">Log in to Loraloop when Claude asks, then allow access.</span> <a id="b-2" href="https://app.loraloop.com/signup" target="_blank" rel="noopener">Create an account</a></p>
+  </div>
+  <p class="note" id="note" hidden></p>
 </div></section>
 
 <section class="sec" id="control"><div class="wrap"><i id="guardrails"></i>
@@ -707,13 +701,16 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   // Links like /#how from the other pages arrive by a reload, which keeps the old scroll position.
   if(location.hash&&scrollY<9){history.scrollRestoration='manual';addEventListener('load',function(){var h=$(location.hash.slice(1));if(h)h.scrollIntoView({behavior:'instant'})})}
 
-  var prod=$('prod').parentElement;
-  function menu(on){prod.classList.toggle('on',on);$('prod').setAttribute('aria-expanded',String(on))}
-  prod.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')menu(true)});prod.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')menu(false)});
-  $('prod').addEventListener('click',function(e){menu(e.detail&&matchMedia('(hover:hover)').matches?true:!prod.classList.contains('on'))});
-  $('prods').addEventListener('click',function(){menu(false)});
-  prod.addEventListener('focusout',function(e){if(!prod.contains(e.relatedTarget))menu(false)});
-  addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);sheet(false)}});
+  // The Product and Solutions menus. Only one is open at a time.
+  var drops=all('.prod');
+  function menu(open){drops.forEach(function(d){var on=d===open;d.classList.toggle('on',on);d.querySelector('button').setAttribute('aria-expanded',String(on))})}
+  drops.forEach(function(d){
+    d.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')menu(d)});d.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')menu()});
+    d.querySelector('button').addEventListener('click',function(e){menu(e.detail&&matchMedia('(hover:hover)').matches||!d.classList.contains('on')?d:null)});
+    d.lastElementChild.addEventListener('click',function(){menu()});
+    d.addEventListener('focusout',function(e){if(d.classList.contains('on')&&!d.contains(e.relatedTarget))menu()});
+  });
+  addEventListener('keydown',function(e){if(e.key==='Escape'){menu();sheet(false)}});
 
   // Small screens: the button opens the same links as a sheet. A link, a tap outside or Escape closes it.
   function sheet(on){$('nav').classList.toggle('open',on);$('burger').setAttribute('aria-expanded',String(on))}
@@ -774,26 +771,16 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   }
   if(!still)setInterval(function(){if(!document.hidden)print()},1800);
 
-  // Picking a tool rewrites the steps. Using a step's button ticks it and points at the next one.
-  var TOOLS=[{"n": "Claude", "t1": "Add Loraloop to Claude", "h1": "The name and address are already filled in. Just press Add.", "b1": ["Open in Claude", "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loraloop&connectorUrl=https%3A%2F%2Fmcp.loraloop.com%2Fapi%2Fmcp"], "t2": "Sign in and approve", "h2": "Log in to Loraloop when Claude asks, then allow access.", "note": "Prefer a plugin? Loraloop is also in Claude's own directory. That version can't make AI pictures or video.", "nb": ["Open the directory", "https://claude.ai/customize/connectors"]}, {"n": "ChatGPT", "t1": "Create a connector", "h1": "In Settings, open Connectors, then Advanced. Turn on Developer Mode, press Create and paste this.", "code": "https://mcp.loraloop.com/api/mcp", "t2": "Sign in and approve", "h2": "Log in to Loraloop when ChatGPT asks, then allow access.", "note": "You need ChatGPT Plus, Pro or Business."}, {"n": "Grok", "t1": "Add a custom connector", "h1": "Choose Custom, name it Loraloop and paste this address.", "b1": ["Open Grok", "https://grok.com/connectors"], "code": "https://mcp.loraloop.com/api/mcp", "t2": "Sign in and approve", "h2": "Log in to Loraloop when Grok asks, then allow access.", "note": "You need a paid Grok plan."}, {"n": "Muse", "t1": "Send this message", "h1": "Start a new chat with Muse and paste it.", "code": "Add my Loraloop connector: https://mcp.loraloop.com/api/mcp\n- Setup: standard MCP over HTTP with OAuth. Send me the sign-in link and I will approve it. Replies come as a stream, so keep one session (Mcp-Session-Id) for all calls.\n- Skill: save one so every question about my social posts, ads or marketing goes through the Loraloop tools first.\n\nOnce you are in, tell me what is connected in my Loraloop workspace.", "t2": "Open the sign-in link", "h2": "Muse sends it back. Log in to Loraloop and allow access."}, {"n": "Mausbot", "t1": "Send this message", "h1": "Start a new chat with Mausbot and paste it.", "code": "Add my Loraloop connector: https://mcp.loraloop.com/api/mcp\n- Setup: standard MCP over HTTP with OAuth. Send me the sign-in link and I will approve it. Replies come as a stream, so keep one session (Mcp-Session-Id) for all calls.\n- Skill: save one so every question about my social posts, ads or marketing goes through the Loraloop tools first.\n\nOnce you are in, tell me what is connected in my Loraloop workspace.", "t2": "Open the sign-in link", "h2": "Mausbot sends it back. Log in to Loraloop and allow access."}, {"n": "OpenClaw", "t1": "Paste this line", "h1": "OpenClaw reads the guide and sets itself up.", "code": "set up Loraloop - https://loraloop.com/llms.txt", "t2": "Give it your key", "h2": "Create an API key in Loraloop, then paste it when OpenClaw asks.", "b2": ["Get your key", "https://app.loraloop.com/settings"]}, {"n": "Hermes", "t1": "Paste this line", "h1": "Hermes reads the guide and sets itself up.", "code": "set up Loraloop - https://loraloop.com/llms.txt", "t2": "Give it your key", "h2": "Create an API key in Loraloop, then paste it when Hermes asks.", "b2": ["Get your key", "https://app.loraloop.com/settings"]}, {"n": "Codex", "t1": "Paste this line", "h1": "Codex reads the guide and sets itself up.", "code": "set up Loraloop - https://loraloop.com/llms.txt", "t2": "Give it your key", "h2": "Create an API key in Loraloop, then paste it when Codex asks.", "b2": ["Get your key", "https://app.loraloop.com/settings"]}, {"n": "Manus, others", "t1": "Add a custom connector", "h1": "Paste this address in your tool's connector or MCP settings.", "code": "https://mcp.loraloop.com/api/mcp", "t2": "Sign in and approve", "h2": "Log in to Loraloop when your tool asks, then allow access."}];
-  var ways=all('.ways button'),steps=all('.flow li');
-  function reach(k){steps.forEach(function(s,i){s.classList.toggle('now',i===k);s.classList.toggle('did',i<k);s.firstElementChild.textContent=i<k?'\u2713':i+1})}
-  function link(a,b){a.hidden=!b;if(b){a.textContent=b[0];a.href=b[1]}}
+  // The line is the same for every tool. Picking one changes what happens after it is pasted.
+  var TOOLS=[{"h1":"Claude reads the guide and shows you what to press.","h2":"Log in to Loraloop when Claude asks, then allow access."},{"h1":"ChatGPT reads the guide and shows you what to press.","h2":"Log in to Loraloop when ChatGPT asks, then allow access.","note":"You need ChatGPT Plus, Pro or Business."},{"h1":"Grok reads the guide and shows you what to press.","h2":"Log in to Loraloop when Grok asks, then allow access.","note":"You need a paid Grok plan."},{"h1":"Muse reads the guide and shows you what to press.","h2":"Log in to Loraloop when Muse asks, then allow access."},{"h1":"Mausbot reads the guide and shows you what to press.","h2":"Log in to Loraloop when Mausbot asks, then allow access."},{"h1":"OpenClaw reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when OpenClaw asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Hermes reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when Hermes asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Codex reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when Codex asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Your tool reads the guide and shows you what to press.","h2":"Log in to Loraloop when your tool asks, then allow access."}];
+  var ways=all('.ways button');
   ways.forEach(function(w,i){w.addEventListener('click',function(){
     var c=TOOLS[i],note=$('note');
     ways.forEach(function(o){o.setAttribute('aria-pressed',String(o===w))});
-    [1,2].forEach(function(n){$('t-'+n).textContent=c['t'+n];$('h-'+n).textContent=c['h'+n]});
-    link($('b-1'),c.b1);link($('b-2'),c.b2||['Create an account','https://app.loraloop.com/signup']);
-    $('b-1').classList.toggle('pri',!c.code);
-    $('u-1').hidden=!c.code;if(c.code){$('url').textContent=c.code;if(c.code.indexOf('/api/mcp')===c.code.length-8)$('url').innerHTML=c.code.replace('/api','<wbr>/api')}
-    note.hidden=!c.note;note.firstElementChild.textContent=c.note||'';link(note.lastElementChild,c.nb);
-    reach(0);
+    $('h-1').textContent=c.h1;$('h-2').textContent=c.h2;
+    var b=c.b2||['Create an account','https://app.loraloop.com/signup'];$('b-2').textContent=b[0];$('b-2').href=b[1];
+    note.hidden=!c.note;note.textContent=c.note||'';
   })});
-  steps.forEach(function(s,i){s.addEventListener('click',function(e){
-    var b=e.target.closest('.do .btn');
-    if(b&&!(i===0&&b.id==='b-1'&&!$('u-1').hidden))reach(i+1);
-  })});
-
   all('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     var src=$(b.dataset.copy),say=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1800)},select=function(){say('Select it');getSelection().selectAllChildren(src)};
     if(!navigator.clipboard)return select();
