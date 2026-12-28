@@ -181,7 +181,7 @@ h1 span{display:block}h1 em{font-style:normal}h1 .px{color:#0d8138}
 .ad b,.plan b{font-weight:500}.ad small,.plan small{display:block;font-size:14.5px;color:var(--ink2)}
 .chg{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line2);font-size:16.5px}
 .chg img{width:24px;height:24px;object-fit:contain}.chg b{font-weight:500}.chg small{display:block;font-size:14.5px;color:var(--ink2)}.chg .n{font:400 22px/1 var(--pixel)}.chg s{color:var(--ink3);margin-right:8px}
-.cells{height:18px;background:linear-gradient(90deg,var(--ink) calc(var(--d)*1%),rgba(0,0,0,.1) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px)}
+.cells{height:8px;border-radius:8px;background:rgba(0,0,0,.1)}.cells::before{content:"";display:block;width:calc(var(--d)*1%);height:100%;border-radius:inherit;background:var(--ink)}
 .ad .n{font:400 20px/1 var(--pixel);text-align:right;white-space:nowrap}
 .take{margin-top:auto;padding-top:22px;font-size:16.5px}.take b{font-weight:500;color:var(--acc)}
 .cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1;margin-top:16px}
@@ -379,7 +379,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 [data-theme=dark] .nav{background:rgba(12,12,12,.88)}
 [data-theme=dark] .gate::after{background:rgba(0,0,0,.5)}
 [data-theme=dark] :is(.wire.hot,.pulse){stroke:#d9d9d9}[data-theme=dark] .small i{background:var(--line)}
-[data-theme=dark] .cells{background:linear-gradient(90deg,#d9d9d9 calc(var(--d)*1%),rgba(255,255,255,.12) 0)}
+[data-theme=dark] .cells{background:rgba(255,255,255,.12)}[data-theme=dark] .cells::before{background:#d9d9d9}
 [data-theme=dark] .demo{background:#1f1f1f}[data-theme=dark] :is(.chat,.week){background:#121212}
 [data-theme=dark] .give{background:#171717;color:var(--ink)}[data-theme=dark] .give p{background:#0c0c0c}
 [data-theme=dark] .pair>article+article{background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
