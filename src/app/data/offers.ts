@@ -158,5 +158,8 @@ export function toolOffer(slug: string): TopicOffer {
   return { topic, ...OFFERS[topic], ...(exact && { title: exact.title }) };
 }
 
-/** The same line as in "Pick your AI" on the home page, plus what to do once it is set up. */
-export const setupLine = ({ ask }: Offer) => `set up Loraloop - https://loraloop.com/llms.txt - then ${ask}`;
+/** The same line as in "Pick your AI" on the home page. */
+export const SETUP_PROMPT = 'Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.';
+
+/** The line, plus what to do once it is set up. */
+export const setupLine = ({ ask }: Offer) => `${SETUP_PROMPT} Once it is connected, ${ask}.`;

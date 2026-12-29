@@ -215,7 +215,7 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .asks button{min-height:44px;min-width:60px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;color:var(--acc)}.asks button:hover{background:var(--tint)}
 
 /* comparison */
-#compare h2 em,#pay h2 em{display:block}
+#compare h2 em,#lookups h2 em{display:block}
 .vs{display:none}
 .cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .cmp table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:16px;line-height:1.4}
@@ -384,7 +384,18 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 }
 /* Keep the example operable at phone widths and at larger text sizes. */
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(36px,5vw,76px) var(--pad)}
-.pitch,.preview{min-width:0}
+.pitch{min-width:0}
+/* The picture of what Loraloop connects, next to the headline. Phones show it below. */
+.hero .small{display:flex;flex-direction:column;align-items:center;min-width:0}
+.small .duo{display:flex;gap:9px}
+.small .duo .tile{width:50px;height:50px;border-radius:14px}
+.small i{width:1px;height:26px;background:var(--line);margin:10px 0}
+.slot{display:grid;place-items:center;height:120px}
+.slot>img{width:104px;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))}
+.small .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;width:100%;max-width:420px}
+.small .six .tile{width:100%;height:auto;aspect-ratio:1;border-radius:24%}
+.inside{margin-top:18px;font:12px/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink3)}
+.hero .lead{grid-column:1/-1;padding:0}
 .pitch h1{font-size:clamp(50px,6vw,86px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
 .pitch em{color:#128541;font-style:normal}
 [data-theme=dark] .pitch em{color:#58d78b}
@@ -392,15 +403,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 .safe{display:inline-flex;gap:9px;align-items:baseline}
 .safe:before{content:"✓";color:var(--brand)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
-.terms,.sample,.paths small{color:var(--ink2);font-size:14px}
-.sample{margin-bottom:10px}
-#try{display:flex;flex-direction:column;padding:10px;gap:0;box-shadow:0 20px 60px -28px #0005;border:1px solid var(--line)}
-#try [hidden]{display:none}
-#try .ok{margin:0;padding:4px 20px 18px;background:var(--bg);border-radius:0 0 14px 14px}
-#try .chat,#try .week{background:var(--bg);border-radius:14px 14px 0 0}
-#try .reply ul{display:block}
-#try .post span{flex-wrap:wrap}
-#try .cal{gap:4px}
+.terms,.paths small{color:var(--ink2);font-size:14px}
 .stack{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-evenly;gap:18px 30px;padding-block:26px;border-block:1px solid var(--line)}
 .stack i{position:absolute}
 .stack a{display:flex;align-items:center;font-size:18px;font-weight:500}
@@ -416,7 +419,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 #pay .btn{margin-top:24px}
 @media(max-width:1020px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
- .pitch,.preview{width:min(100%,620px);margin:auto}
+ .pitch{width:min(100%,620px);margin:auto}
  .paths{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
@@ -426,7 +429,6 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
  .pitch h1{font-size:clamp(40px,11vw,60px)}
  .pitch p{margin:16px 0 10px}
  .stack a{font-size:15px}
- #try .ok{padding:4px 12px 14px}
  .cta .btn{flex:auto;padding-inline:12px}
 }
 </style>
@@ -464,29 +466,16 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
       <div class="cta"><a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_hero">Get started</a><a class="btn" href="#demo-video">Watch demo · 1:26</a></div>
     <a class="terms" href="#pay">Social from $39/month · Ads and email from $99</a>
   </div>
-  <div class="preview">
-    <div class="sample">Interactive example · Nothing gets published</div>
-  <div class="demo" id="try" role="group" aria-label="Example: scheduling a week of posts from a chat">
-    <div class="chat">
-      <div class="pick" role="group" aria-label="Choose an AI tool"><button type="button" aria-pressed="true" title="Claude" aria-label="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="ChatGPT" aria-label="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Grok bot" aria-label="Grok bot"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Muse" aria-label="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Manus" aria-label="Manus"><img src="/home-2/logos/manus.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Mausbot" aria-label="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="OpenClaw" aria-label="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Hermes" aria-label="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Codex" aria-label="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Any other AI" aria-label="Any other AI"><img src="/home-2/logos/other.svg" alt="" loading="lazy"></button></div>
-      <p class="ask">We're launching cold brew. Plan three posts for this week.</p>
-      <div class="reply"><img id="who" src="/home-2/logos/claude.svg" alt="" loading="lazy"><div><b id="who-name">Claude</b>
-        <p>I checked what other coffee brands are posting, then wrote three posts in your voice with Loraloop.</p>
-        <ul><li><b>Instagram</b><span>18 hours, zero bitterness</span></li><li><b>LinkedIn</b><span>Why we waited a year to launch</span></li><li><b>TikTok</b><span>Pour it like our baristas do</span></li></ul>
-      </div></div>
-
+    <div class="small" aria-hidden="true">
+      <div class="duo"><span class="tile"><img src="/home-2/logos/claude.svg" alt=""></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt=""></span><span class="tile"><img src="/home-2/logos/grokbot.png" alt=""></span><span class="tile"><img src="/home-2/logos/muse.webp" alt=""></span><span class="tile"><img src="/home-2/logos/hermes.png" alt=""></span></div>
+      <i></i><span class="slot" id="slot"><img src="/home-2/mark-3d.webp" alt="" width="417" height="440"></span><i></i>
+      <div class="six"><span class="tile"><img src="/home-2/logos/instagram.svg" alt=""></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt=""></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt=""></span></div>
+      <p class="inside">+4,000 more apps inside</p>
     </div>
-    <div class="week" hidden>
-      <div class="vh"><h3>This week</h3><span class="tag wait" id="state">Waiting for you</span></div>
-        <div class="cal" id="cal">
-          <div>Mon</div>
-          <div>Tue<div class="post" style="--i:0"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff9a2b"/><use href="#brew"/></svg><span><img src="/home-2/logos/instagram.svg" alt="Instagram" loading="lazy">9:00 am</span><p>18 hours, zero bitterness</p></div></div>
-          <div>Wed<div class="post" style="--i:1"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#7cc3ff"/><use href="#brew"/></svg><span><img src="/home-2/logos/linkedin.svg" alt="LinkedIn" loading="lazy">12:30 pm</span><p>Why we waited a year to launch</p></div></div>
-          <div>Thu</div>
-          <div>Fri<div class="post" style="--i:2"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff7a6b"/><use href="#brew"/></svg><span><img src="/home-2/logos/tiktok.svg" alt="TikTok" loading="lazy">5:00 pm</span><p>Pour it like our baristas do</p></div></div>
-        </div>
-    </div>
-        <div class="ok"><button class="btn pri" type="button" id="approve">Approve all three</button><span id="hint" aria-live="polite">Nothing goes out until you do.</span></div>
+  <div class="lead">
+  <div class="give" id="give">
+    <div><h2>Give this to your AI</h2><ul aria-label="Works with"><li class="tile" title="Claude"><img src="/home-2/logos/claude.svg" alt="Claude"></li><li class="tile" title="ChatGPT"><img class="inv" src="/home-2/logos/chatgpt.webp" alt="ChatGPT"></li><li class="tile" title="Grok bot"><img src="/home-2/logos/grokbot.png" alt="Grok bot"></li><li class="tile" title="Muse"><img src="/home-2/logos/muse.webp" alt="Muse"></li><li class="tile" title="Manus"><i role="img" aria-label="Manus">M</i></li><li class="tile" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="Mausbot"></li><li class="tile" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="OpenClaw"></li><li class="tile" title="Hermes"><img class="neg" src="/home-2/logos/hermes.png" alt="Hermes"></li><li class="tile" title="Codex"><img src="/home-2/logos/codex-color.png" alt="Codex"></li><li class="tile" title="Any MCP app"><img class="neg" src="/home-2/logos/other.svg" alt="Any MCP app"></li></ul></div>
+    <p><code id="setup">Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.</code><button class="btn" type="button" data-copy="setup">Copy</button></p>
   </div>
   </div>
 </div></header>
@@ -514,8 +503,32 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
     <div id="film-bar"><button class="btn sm pri" type="button" id="hear"><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1v12l11-6z"/></svg>Watch with sound <span>1:26</span></button><button class="btn sm" type="button" id="hold" aria-label="Pause video"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1h3.500v12H1zM7.500 1H11v12H7.500z"/></svg></button></div>
   </div>
 </div></section>
+<section class="sec" id="try"><div class="wrap">
+  <div class="sh" data-r><h2>Ask once. <em>Approve the week.</em></h2><p>Pick your AI and try the button. This one is only an example, so nothing gets posted.</p></div>
+  <div class="demo" data-r role="group" aria-label="Example: scheduling a week of posts from a chat">
+    <div class="chat">
+      <div class="pick" role="group" aria-label="Choose an AI tool"><button type="button" aria-pressed="true" title="Claude" aria-label="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="ChatGPT" aria-label="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Grok bot" aria-label="Grok bot"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Muse" aria-label="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Manus" aria-label="Manus"><img src="/home-2/logos/manus.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Mausbot" aria-label="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="OpenClaw" aria-label="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Hermes" aria-label="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Codex" aria-label="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Any other AI" aria-label="Any other AI"><img src="/home-2/logos/other.svg" alt="" loading="lazy"></button></div>
+      <p class="ask">We're launching cold brew. Plan three posts for this week.</p>
+      <div class="reply"><img id="who" src="/home-2/logos/claude.svg" alt="" loading="lazy"><div><b id="who-name">Claude</b>
+        <p>I checked what other coffee brands are posting, then wrote three posts in your voice with Loraloop.</p>
+        <ul><li><b>Instagram</b><span>18 hours, zero bitterness</span></li><li><b>LinkedIn</b><span>Why we waited a year to launch</span></li><li><b>TikTok</b><span>Pour it like our baristas do</span></li></ul>
+      </div></div>
+      <div class="ok"><button class="btn pri" type="button" id="approve">Approve all three</button><span id="hint" aria-live="polite">Nothing goes out until you do.</span></div>
+    </div>
+    <div class="week">
+      <div class="vh"><h3>This week</h3><span class="tag wait" id="state">Waiting for you</span></div>
+        <div class="cal" id="cal">
+          <div>Mon</div>
+          <div>Tue<div class="post" style="--i:0"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff9a2b"/><use href="#brew"/></svg><span><img src="/home-2/logos/instagram.svg" alt="Instagram" loading="lazy">9:00 am</span><p>18 hours, zero bitterness</p></div></div>
+          <div>Wed<div class="post" style="--i:1"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#7cc3ff"/><use href="#brew"/></svg><span><img src="/home-2/logos/linkedin.svg" alt="LinkedIn" loading="lazy">12:30 pm</span><p>Why we waited a year to launch</p></div></div>
+          <div>Thu</div>
+          <div>Fri<div class="post" style="--i:2"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff7a6b"/><use href="#brew"/></svg><span><img src="/home-2/logos/tiktok.svg" alt="TikTok" loading="lazy">5:00 pm</span><p>Pour it like our baristas do</p></div></div>
+        </div>
+    </div>
+  </div>
+</div></section>
 <section class="sec tint" id="how"><div class="wrap">
-  <div class="sh" data-r><h2>A cold brew launch, step by step</h2><p>Here's what that looks like on a normal week.</p></div>
+  <div class="sh" data-r><h2>Eyes, hands and a <em>night shift</em></h2><p>Here's what that looks like on a normal week.</p></div>
   <div class="panel" data-r>
     <div class="tabs" role="tablist" aria-label="What Loraloop gives your AI">
       <button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="true"><img src="/home-2/research.webp" alt="" width="349" height="293" loading="lazy"><span><b>Eyes</b><small>It sees what's working in your market.</small></span></button>
@@ -576,11 +589,11 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   </div>
 </div></section>
 <section class="sec tint" id="connect"><div class="wrap">
-  <div class="sh" data-r><h2>Pick your AI. <em>Connect it once.</em></h2><p>Connect your accounts, describe a campaign and approve the drafts.</p></div>
+  <div class="sh" data-r><h2>Pick your AI. <em>Connect it once.</em></h2><p>Choose the tool you use and add Loraloop to it.</p></div>
   <div class="ways" data-r role="group" aria-label="Choose your AI tool"><button type="button" aria-pressed="true" title="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"><span>Claude</span></button><button type="button" aria-pressed="false" title="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"><span>ChatGPT</span></button><button type="button" aria-pressed="false" title="Grok bot"><img src="/home-2/logos/grok.svg" alt="" loading="lazy"><span>Grok bot</span></button><button type="button" aria-pressed="false" title="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"><span>Muse</span></button><button type="button" aria-pressed="false" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"><span>Mausbot</span></button><button type="button" aria-pressed="false" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"><span>OpenClaw</span></button><button type="button" aria-pressed="false" title="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"><span>Hermes</span></button><button type="button" aria-pressed="false" title="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"><span>Codex</span></button><button type="button" aria-pressed="false" title="Manus &amp; more"><img src="/home-2/logos/other.svg" alt="" loading="lazy"><span>Manus &amp; more</span></button></div>
   <div class="link" data-r>
     <div aria-live="polite"><h3>Paste this line</h3><p id="h-1">Claude reads the guide and shows you what to press.</p></div>
-    <div class="url"><code id="setup">set up Loraloop - https://loraloop.com/llms.txt</code><button class="btn sm pri" type="button" data-copy="setup">Copy</button></div>
+    <div class="url"><code id="line">Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.</code><button class="btn sm pri" type="button" data-copy="line">Copy</button></div>
     <p class="then"><span id="h-2">Log in to Loraloop when Claude asks, then allow access.</span> <a id="b-2" href="https://app.loraloop.com/signup" target="_blank" rel="noopener">Create an account</a></p>
   </div>
   <p class="note" id="note" hidden></p>
@@ -602,7 +615,23 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   </table></div>
   <p class="fine">A general guide, checked December 2026. Schedulers are tools like Buffer and Postiz, and what they include depends on the plan. Agency prices vary a lot by size and scope.</p>
 </div></section>
-<section class="sec" id="pay"><div class="wrap">
+<section class="sec" id="lookups"><div class="wrap">
+  <div class="sh" data-r><h2>No data subscriptions, pay per lookup <em>From <span class="px">1</span> credit</em></h2></div>
+  <div class="pair" data-r>
+    <article><h3>No tools to subscribe to</h3>
+      <ul class="vds"><li style="--i:0"><span class="tile"><img src="/home-2/logos/semrush.svg" alt="" loading="lazy"></span><b>Semrush</b><span class="pr">$139.95<small>/mo</small></span></li><li style="--i:1"><span class="tile"><img src="/home-2/logos/serpstat.svg" alt="" loading="lazy"></span><b>Serpstat</b><span class="pr">$59<small>/mo</small></span></li><li style="--i:2"><span class="tile"><img src="/home-2/logos/majestic.svg" alt="" loading="lazy"></span><b>Majestic</b><span class="pr">$49.99<small>/mo</small></span></li><li style="--i:3"><span class="tile"><img src="/home-2/logos/moz.svg" alt="" loading="lazy"></span><b>Moz</b><span class="pr">$49<small>/mo</small></span></li><li style="--i:4"><span class="tile"><img src="/home-2/logos/spyfu.svg" alt="" loading="lazy"></span><b>SpyFu</b><span class="pr">$39<small>/mo</small></span></li></ul>
+    </article>
+    <article><span class="go" aria-hidden="true">→</span><h3>Pay per lookup</h3>
+      <div class="slip"><div>
+        <p class="hd"><span>Lookup</span><span>You pay</span></p>
+        <div class="rows"><ul id="tape"><li><b>Competitor ads</b><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"><span>Meta</span><em>1 credit</em></li><li><b>Video comments</b><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"><span>TikTok</span><em>1 credit</em></li><li><b>Keyword volume</b><img src="/home-2/logos/google.svg" alt="" loading="lazy"><span>Google</span><em>1 credit</em></li><li><b>Failed lookup</b><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"><span>Reddit</span><em>free</em></li></ul></div>
+        <p class="sum"><span>Total</span><b id="sofar">3 credits</b></p>
+      </div></div>
+    </article>
+  </div>
+  <p class="fine">Credits come with your Loraloop plan. Most lookups cost 1 credit, and failed ones are free. Example receipt. Tool prices: each vendor's lowest paid plan billed monthly, December 2026.</p>
+</div></section>
+<section class="sec tint" id="pay"><div class="wrap">
   <div class="sh"><h2>Monthly plans</h2><p>Credits refresh every month. Cancel anytime.</p></div>
   <div class="paths">
     <a data-ml-goal="plan_preview" data-ml-goal-plan="starter" href="/pricing#starter"><small>Starter</small><strong>$39 / 200 credits</strong><span>Social and search</span></a>
@@ -611,7 +640,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   </div>
   <a class="btn pri" data-ml-goal="calculator_click" href="/pricing#credits">Estimate monthly credits</a>
 </div></section>
-<section class="sec tint" id="faq"><div class="wrap faq">
+<section class="sec" id="faq"><div class="wrap faq">
   <h2>Questions</h2>
   <div>
     <details open><summary><h3>What does Loraloop do?</h3></summary><p>It connects to the AI tool you already use and lets it do marketing work: research your market, write and publish posts, manage ads and emails. You approve before anything goes live.</p></details>
@@ -635,6 +664,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 </main>
 
 <p id="pill-text" title="Close" hidden>Use Loraloop in</p>
+<p id="pill-copy" title="Copied" hidden>Copy</p>
 <!--site-footer-->
 
 <script>
@@ -705,13 +735,23 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   // The demo's one action: approving moves the three posts from waiting to scheduled, and back.
   $('approve').addEventListener('click',function(){
     var done=$('cal').classList.toggle('done'),s=$('state');
-    document.querySelector('#try .chat').hidden=done;
-    document.querySelector('#try .week').hidden=!done;
     goal(done?'demo_approve':'demo_reset');
     s.textContent=done?'Scheduled':'Waiting for you';s.classList.toggle('wait',!done);
     $('hint').textContent=done?'Done. All three are scheduled.':'Nothing goes out until you do.';
     this.textContent=done?'Start again':'Approve all three';this.classList.toggle('pri',!done);
   });
+
+  // The receipt keeps printing: one lookup in at the bottom, one out at the top. The total adds up the four rows on show.
+  var LOOKUPS=[["Competitor ads", "Meta", "/home-2/logos/meta-ads.svg", 1], ["Video comments", "TikTok", "/home-2/logos/tiktok.svg", 1], ["Keyword volume", "Google", "/home-2/logos/google.svg", 1], ["Failed lookup", "Reddit", "/home-2/logos/reddit.svg", 0], ["Customer reviews", "App Store", "/home-2/logos/app-store.svg", 1], ["Backlinks", "Moz", "/home-2/logos/moz.svg", 1], ["Brand mentions", "Reddit", "/home-2/logos/reddit.svg", 1]],tape=$('tape'),next=4;
+  function print(){
+    var c=LOOKUPS[next%LOOKUPS.length],li=document.createElement('li'),sum=0;
+    next++;for(var k=1;k<5;k++)sum+=LOOKUPS[(next-k)%LOOKUPS.length][3];
+    li.innerHTML='<b>'+c[0]+'</b><img src="'+c[2]+'" alt=""><span>'+c[1]+'</span><em>'+(c[3]?c[3]+' credit':'free')+'</em>';
+    tape.appendChild(li);tape.style.transform='translateY(-40px)';
+    $('sofar').textContent=sum+' credits';
+    setTimeout(function(){tape.style.transition='none';tape.firstElementChild.remove();tape.style.transform='';tape.offsetHeight;tape.style.transition=''},600);
+  }
+  if(!still)setInterval(function(){if(!document.hidden)print()},1800);
 
   // The line is the same for every tool. Picking one changes what happens after it is pasted.
   var TOOLS=[{"h1":"Claude reads the guide and shows you what to press.","h2":"Log in to Loraloop when Claude asks, then allow access."},{"h1":"ChatGPT reads the guide and shows you what to press.","h2":"Log in to Loraloop when ChatGPT asks, then allow access.","note":"You need ChatGPT Plus, Pro or Business."},{"h1":"Grok reads the guide and shows you what to press.","h2":"Log in to Loraloop when Grok asks, then allow access.","note":"You need a paid Grok plan."},{"h1":"Muse reads the guide and shows you what to press.","h2":"Log in to Loraloop when Muse asks, then allow access."},{"h1":"Mausbot reads the guide and shows you what to press.","h2":"Log in to Loraloop when Mausbot asks, then allow access."},{"h1":"OpenClaw reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when OpenClaw asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Hermes reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when Hermes asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Codex reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when Codex asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Your tool reads the guide and shows you what to press.","h2":"Log in to Loraloop when your tool asks, then allow access."}];

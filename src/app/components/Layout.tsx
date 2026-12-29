@@ -6,7 +6,7 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 import LaunchBanner from "./LaunchBanner";
 import { useAnalyticsPageviews } from "../hooks/useAnalyticsPageviews";
-import { mountAiPill } from "../../lib/aiPill";
+import { mountAiPill, USE_APPS } from "../../lib/aiPill";
 import { translate } from "../../i18n/site/text";
 
 export default function Layout() {
@@ -24,8 +24,9 @@ export default function Layout() {
       place: "site",
       label: translate("Use Loraloop in"),
       close: translate("Close"),
-      question: translate("set up Loraloop - https://loraloop.com/llms.txt"),
-      apps: ["Claude", "ChatGPT"],
+      question: translate("Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything."),
+      apps: USE_APPS,
+      copy: { label: translate("Copy"), done: translate("Copied") },
     });
   }, [location.pathname]);
 

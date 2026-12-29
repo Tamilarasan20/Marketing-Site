@@ -1,28 +1,15 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, Check, ChevronDown, Link as LinkIcon, X } from "lucide-react";
-import imgLogos from "../../imports/BlogL2-1/808cf4a87ce2d856a11af393004688f1a9052950.png";
-import imgLogos1 from "../../imports/BlogL2-1/6f9e851061034196060606283f0f5c6f664e7d42.png";
-import imgLogos2 from "../../imports/BlogL2-1/72ee0c7d47bda910cca59fa484d03b9bb78885a3.png";
-import imgLogos3 from "../../imports/BlogL2-1/d1c6a905b8b39c18046fbb8588b05eca44cfbfd5.png";
-import imgLogos4 from "../../imports/BlogL2-1/c19b58cb0cef79f0c6f9f6c2d6119a3abcab1737.png";
 import { getBlogSummary, getRelatedPosts, type BlogSummary } from "../data/blogList";
 import type { BlogPost, ContentSection } from "../data/blogData";
 import { getAuthor } from "../data/authors";
-import { blogOffer, type TopicOffer } from "../data/offers";
+import { blogOffer, SETUP_PROMPT, type TopicOffer } from "../data/offers";
 import { getToolBySlug } from "../data/toolsData";
 import { BlogThumbnail } from "../components/BlogThumbnail";
 import { NextStep } from "../components/NextStep";
 import { SIGNUP_URL } from "../components/site/ui";
-import { isLateInArticle, mountAiPill } from "../../lib/aiPill";
-
-const ASK_AI: { name: string; icon: string; url: (prompt: string) => string }[] = [
-  { name: "ChatGPT", icon: imgLogos, url: (q) => `https://chatgpt.com/?q=${q}` },
-  { name: "Claude", icon: imgLogos2, url: (q) => `https://claude.ai/new?q=${q}` },
-  { name: "Perplexity", icon: imgLogos1, url: (q) => `https://www.perplexity.ai/search?q=${q}` },
-  { name: "Grok", icon: imgLogos3, url: (q) => `https://grok.com/?q=${q}` },
-  { name: "Gemini", icon: imgLogos4, url: (q) => `https://gemini.google.com/app?q=${q}` },
-];
+import { isLateInArticle, mountAiPill, mountCopyMenu } from "../../lib/aiPill";
 
 const SHARE: { name: string; path: string; url: (page: string, title: string) => string }[] = [
   {
@@ -288,6 +275,7 @@ function Article({ post }: { post: BlogPost }) {
   const contents = getContents(post.content);
   const active = useActiveSection(contents);
   const sideNav = useRef<HTMLElement>(null);
+  const copyMenu = useRef<HTMLDivElement>(null);
   const relatedTools = (post.relatedTools ?? []).flatMap((slug) => getToolBySlug(slug) ?? []);
   const page = encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin + window.location.pathname);
 
@@ -304,17 +292,23 @@ function Article({ post }: { post: BlogPost }) {
     const read = () => setLate(isLateInArticle());
     read();
     window.addEventListener("scroll", read, { passive: true });
+    const question = `Read this article and summarize it for me: https://loraloop.com/blog/${post.slug}`;
+    const article = { markdownUrl: `/blog/${post.slug}.md`, link: `https://loraloop.com/blog/${post.slug}`, setup: SETUP_PROMPT };
+    const removeMenu = mountCopyMenu(copyMenu.current!, { question, apps: ["Claude", "ChatGPT", "Perplexity"], article });
     const removePill = mountAiPill({
       place: "blog",
       label: "Read it in",
       close: "Close",
-      question: `Read this article and summarize it for me: https://loraloop.com/blog/${post.slug}`,
+      question,
       apps: ["ChatGPT", "Claude", "Grok", "Muse", "Manus", "Kimi"],
-      hidden: () => window.innerWidth < 1024 && isLateInArticle(),
+      article,
+      // Wide screens have the "Copy for AI" button beside the article.
+      hidden: () => window.innerWidth >= 1024 || isLateInArticle(),
     });
     return () => {
       window.removeEventListener("scroll", read);
       removePill();
+      removeMenu();
     };
   }, [post.slug]);
 
@@ -380,7 +374,7 @@ function Article({ post }: { post: BlogPost }) {
         <div className="grid gap-8 pt-7 md:pt-10 lg:grid-cols-[192px_minmax(0,1fr)_212px] lg:gap-10 xl:gap-16">
           {/* Who wrote it, sharing, and the AI apps */}
           <div>
-            <div className="flex flex-col gap-5 lg:sticky lg:top-28 lg:gap-6">
+            <div className="flex flex-col gap-5 lg:sticky lg:top-28 lg:z-20 lg:gap-6">
               <Link to={`/authors/${author.slug}`} rel="author" className="group flex items-center gap-3">
                 <img src={author.image ?? "/logo.svg"} alt="" width={44} height={44} className="size-11 shrink-0 rounded-full border border-[#e5e5e5] bg-white object-cover" />
                 <span className={`${BODY} text-sm leading-[1.5]`}>
@@ -392,13 +386,7 @@ function Article({ post }: { post: BlogPost }) {
               {/* Phones and tablets have the pill for this */}
               <div className="max-lg:hidden">
                 <p className={LABEL}>Ask AI about it</p>
-                <div className="mt-3 flex gap-2">
-                  {ASK_AI.map((ai) => (
-                    <a key={ai.name} href={ai.url(encodeURIComponent("Summarize this article for me: ") + page)} target="_blank" rel="noopener noreferrer" aria-label={`Summarize with ${ai.name}`} title={`Summarize with ${ai.name}`} className={ROUND}>
-                      <img src={ai.icon} alt="" loading="lazy" decoding="async" className="h-4 w-4" />
-                    </a>
-                  ))}
-                </div>
+                <div ref={copyMenu} className="mt-3 h-9" />
               </div>
             </div>
           </div>

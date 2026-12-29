@@ -5,7 +5,7 @@ import type { PageMeta } from './pageMeta';
  * crawlers read) and llms.txt all use the texts here. English only.
  */
 export const MCP_URL = 'https://mcp.loraloop.com/api/mcp';
-export const SETUP_LINE = 'set up Loraloop - https://loraloop.com/llms.txt';
+export const SETUP_LINE = 'Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.';
 export const CLAUDE_ADD_URL = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loraloop&connectorUrl=${encodeURIComponent(MCP_URL)}`;
 
 export interface Faq {
