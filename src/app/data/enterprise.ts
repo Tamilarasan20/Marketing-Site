@@ -34,9 +34,9 @@ export type SceneId = 'brief' | 'ads' | 'plan' | 'social' | 'search' | 'rivals';
 /** The words beside each moving picture (EnterpriseScenes.tsx). */
 export const SCENES: { id: SceneId; title: string; text: string }[] = [
   { id: 'brief', title: 'Start the day with one short list.', text: 'Each brand gets a morning brief: what changed, what Loraloop did and what needs a person.' },
-  { id: 'ads', title: 'Wasted ad spend stops early.', text: 'Loraloop checks Meta, Google, TikTok and LinkedIn ads every day. It pauses and lowers on its own, and asks before it spends more.' },
+  { id: 'ads', title: 'Wasted ad spend stops early.', text: 'Loraloop checks Meta, Google and TikTok ads every day. It pauses and lowers on its own, and asks before it spends more.' },
   { id: 'plan', title: 'One plan, built from your numbers.', text: 'It reads your accounts, splits the budget and ranks what to do first, from ads to email.' },
-  { id: 'social', title: 'A week of posts, in each brand’s voice.', text: 'Planned, written and scheduled for 19 channels. New AI pictures wait for your OK.' },
+  { id: 'social', title: 'A week of posts, in each brand’s voice.', text: 'Planned, written and scheduled for 14 social channels. New AI pictures wait for your OK.' },
   { id: 'search', title: 'Found on Google and in AI answers.', text: 'It finds what buyers ask, writes the page and tracks which brands AI apps name. That is SEO, AEO and GEO in one job.' },
   { id: 'rivals', title: 'See what competitors launch, that same week.', text: 'New products, offers and ads from the brands you track, with an answer drafted for you.' },
 ];
@@ -82,7 +82,7 @@ export const ENTERPRISE_FAQ: { q: string; a: string }[] = [
   { q: 'What is an enterprise AI marketing platform?', a: 'Software that runs marketing work for many brands or teams, with roles, spend limits and a record of every change. Loraloop does this for ads, social, GEO, AEO, SEO and email.' },
   { q: 'Can it spend money without approval?', a: 'It cannot add ad spend without approval. A higher budget or bid, a new keyword, a boosted post and a paused campaign going live again all wait for a person. It may pause ads or lower spend on its own.' },
   { q: 'What if something goes wrong?', a: 'An emergency stop holds all agents in a workspace. The log shows every change with who asked for it, so your team can see what to reverse.' },
-  { q: 'Do we keep our own ad accounts?', a: 'Yes. Loraloop works inside your Meta, Google, TikTok, LinkedIn and Klaviyo accounts. The accounts, history and billing stay yours.' },
+  { q: 'Do we keep our own ad accounts?', a: 'Yes. Loraloop works inside your Meta, Google, TikTok and Klaviyo accounts. The accounts, history and billing stay yours.' },
   { q: 'Can our team use it from Claude or ChatGPT?', a: 'Yes. Each person signs in with their own Loraloop account and reaches only the brands they are allowed to open.' },
   { q: 'How does Enterprise pricing work?', a: 'The price is custom and billed annually. It depends on your brands and how much AI work you need. Book a demo and we will send you a quote.' },
 ];

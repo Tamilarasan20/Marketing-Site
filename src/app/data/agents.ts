@@ -253,7 +253,7 @@ const sophie: Agent = {
     tagline: "AI SEO & GEO Strategist",
     subhead:
       "Sophie ranks your site on Google and AI search engines like ChatGPT and Perplexity. Keyword research, content, and technical SEO — on autopilot. You review. She grows.",
-    trust: "Plans from $39/mo · Ranks on Google + AI search · You approve every article",
+    trust: "From $99/mo on Pro · Ranks on Google + AI search · You approve every article",
   },
   compareHeading: "The old way vs. the Sophie way",
   oldWayHeadline: "Manual SEO, no GEO strategy, invisible to AI search.",
@@ -539,7 +539,7 @@ const sam: Agent = {
     tagline: "AI Ads Manager",
     subhead:
       "Sam plans, builds, and optimizes your paid campaigns across Meta and Google. Sam writes the copy, generates the creative, watches spend daily, and shifts budget to what's working. You approve. Sam launches.",
-    trust: "From $99/mo on Pro · Meta + Google · You approve every campaign",
+    trust: "From $39/mo · Meta + Google · You approve every campaign",
   },
   compareHeading: "The old way vs. the Sam way",
   oldWayHeadline: "Boosting posts and hoping something sticks.",

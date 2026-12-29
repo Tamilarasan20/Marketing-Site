@@ -54,7 +54,7 @@ export const META_AUDIT_OUTPUT = [
 ];
 
 export const META_AUDIT_FAQ = [
-  { q: 'What does the Meta ads audit cost?', a: 'It is included in the Pro plan, from $99 a month, and in Scale. Plans are billed monthly or yearly and you can cancel anytime.' },
+  { q: 'What does the Meta ads audit cost?', a: 'It is included in every plan, from $39 a month. Plans are billed monthly or yearly and you can cancel anytime.' },
   { q: 'Will the audit change anything in my ad account?', a: 'No. The audit only reads your account data. Fixes are proposed separately, and nothing is changed until you approve it.' },
   { q: 'What do I need to run it?', a: 'A Meta ad account with some spend in the last 30 days and access to connect it. Accounts with very little spend may get fewer scored checks, and the report says which ones.' },
   { q: 'How long does the audit take?', a: 'It starts as soon as your account is connected and you send the request. Larger accounts with many campaigns take longer than small ones.' },
