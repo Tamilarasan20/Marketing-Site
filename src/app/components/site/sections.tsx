@@ -4,56 +4,13 @@ import { Button, Heading, Kicker, Section, SIGNUP_URL, Tile } from "./ui";
 import { ApprovalView } from "./views";
 import { HOME_GUARDRAILS } from "../../data/homeContent";
 import { cn } from "../ui/utils";
-import { localHref } from "../../../i18n/site/languages";
-import { language } from "../../../i18n/site/text";
-
-/** Website field that starts the trial with the site prefilled (same contract as the old hero form). */
-export function StartForm({ location, dark = false }: { location: string; dark?: boolean }) {
-  const [site, setSite] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const valid = /^(https?:\/\/)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(\/[^\s]*)?$/i.test(site.trim());
+/** General signup stays plan-neutral. Only the pricing screen initiates checkout. */
+export function SignupActions({ location, pricing = "/pricing" }: { location: string; pricing?: string }) {
   return (
-    <form
-      noValidate
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!valid) return setError("Enter your website, like yourbrand.com");
-        window.location.href = localHref(`${SIGNUP_URL}?website=${encodeURIComponent(site.trim())}`, language);
-      }}
-      className="flex w-full max-w-[480px] flex-col gap-2"
-    >
-      <div className={cn("flex items-center gap-1.5 rounded-full border p-1.5 pl-5 shadow-[0_6px_24px_-12px_rgba(17,17,16,0.18)] transition-colors", dark ? "border-white/15 bg-white/5 focus-within:border-white/40" : "border-[var(--lx-line)] bg-white focus-within:border-[var(--lx-blue)]")}>
-        <label htmlFor={`site-${location}`} className="sr-only">Your website</label>
-        <input
-          id={`site-${location}`}
-          type="text"
-          inputMode="url"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          placeholder="yourbrand.com"
-          value={site}
-          aria-invalid={!!error}
-          aria-describedby={`site-${location}-msg`}
-          onChange={(e) => {
-            setSite(e.target.value);
-            if (error) setError(null);
-          }}
-          className={cn("min-w-0 flex-1 bg-transparent text-[15px] outline-none", dark ? "text-white placeholder:text-white/40" : "text-[var(--lx-ink)] placeholder:text-[var(--lx-mute)]")}
-        />
-        <button
-          type="submit"
-          data-ml-goal="signup_click"
-          data-ml-goal-location={location}
-          className="h-10 shrink-0 rounded-full bg-[var(--lx-btn)] px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-[var(--lx-btn-ink)]"
-        >
-          Get started
-        </button>
-      </div>
-      <p id={`site-${location}-msg`} role="alert" className={cn("text-[13px]", error ? "text-[#d92d20]" : dark ? "text-white/50" : "text-[var(--lx-mute)]")}>
-        {error ?? "4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more"}
-      </p>
-    </form>
+    <div className="mb-4 flex flex-wrap gap-3">
+      <Button href={SIGNUP_URL} arrow data-ml-goal="signup_click" data-ml-goal-location={location}>Get started</Button>
+      <Button to={pricing} variant="secondary" data-ml-goal="pricing_click" data-ml-goal-location={location}>See pricing</Button>
+    </div>
   );
 }
 

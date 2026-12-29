@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
-import { ControlsSection, CtaBand, FaqSection, StartForm } from "../components/site/sections";
+import { ControlsSection, CtaBand, FaqSection, SignupActions } from "../components/site/sections";
 import { AdsView, ApprovalView, BriefingView, EmailView, SeoView } from "../components/site/views";
 import { agentList } from "../data/agents";
 import { translate } from "../../i18n/site/text";
@@ -34,7 +34,7 @@ const NEW_WAY = [
 
 const HOW = [
   { title: "Lora plans the week", body: "She reads your goals, store, ad and analytics data, and sets the week's priorities across channels." },
-  { title: "The specialists produce the work", body: "Sam builds and tunes ads, Sophie writes for Google and AI search, Clara builds emails and flows." },
+  { title: "The specialists produce the work", body: "Sam builds and tunes ads, Sophie writes for Google and AI search, Elliot builds emails and flows." },
   { title: "You approve", body: "Everything lands in one approval queue in the app, your inbox or Slack. Nothing goes live until you say yes." },
   { title: "They learn and report", body: "Results come back in a morning briefing and a weekly report, and your edits shape the next drafts." },
 ];
@@ -42,7 +42,7 @@ const HOW = [
 const FAQ = [
   {
     q: "What are Loraloop's AI employees?",
-    a: "Four AI agents that each own a marketing job: Lora plans and reports, Sam runs Meta and Google ads, Sophie handles SEO and AI search, and Clara runs email. They share one brand knowledge base, so the work reads like one team.",
+    a: "Four AI agents that each own a marketing job: Lora plans and reports, Sam runs Meta and Google ads, Sophie handles SEO and AI search, and Elliot runs email. They share one brand knowledge base, so the work reads like one team.",
   },
   {
     q: "What if I don't have a marketing team?",
@@ -88,7 +88,7 @@ export default function Solution() {
               strategy, ads, SEO, email and social read like one team. You approve every move.
             </p>
             <div className="mt-9">
-              <StartForm location="solution_hero" />
+              <SignupActions location="solution_hero" />
             </div>
           </div>
           <div className="pb-20 md:pb-24" aria-hidden="true">

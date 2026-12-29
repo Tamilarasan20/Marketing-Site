@@ -1,3 +1,4 @@
+import { CREDIT_ROWS } from './creditCosts';
 import type { BlogPost } from './blogData';
 
 // Postiz comparison batch F (December 2, 2026): ids 222-226.
@@ -147,7 +148,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
 
       { type: 'heading', text: 'Pricing in Brief' },
       { type: 'paragraph', text: "As of December 2026, Postiz has four cloud plans: Standard at $29 a month (5 channels, one user), Team at $39 (10 channels), Pro at $49 (30 channels) and Ultimate at $99 (100 channels), with about 20% off on yearly billing and a 7-day trial. Self-hosting is free apart from your own server and AI costs." },
-      { type: 'paragraph', text: "Loraloop has paid plans only, with no free plan and no trial. Starter is $39 a month with 200 credits, social and SEO, and 3 brand workspaces. Pro starts at $99 with 700 credits and adds paid ads, email, 5 workspaces and 2 seats. Scale starts at $199 for agencies and multi-brand teams, and Enterprise is custom. Annual billing is 25% off. A generated social post uses 1 credit (3 with an image) and an SEO or GEO article uses 5. For a full cost breakdown, read our Postiz pricing vs Loraloop guide, or see the plans on the Loraloop pricing page at loraloop.com/pricing." },
+      { type: 'paragraph', text: "Loraloop has paid plans only, with no free plan and no trial. Starter is $39 a month with 200 credits, social and SEO, and 3 brand workspaces. Pro starts at $99 with 700 credits and adds paid ads, email, 5 workspaces and 2 seats. Scale starts at $199 for agencies and multi-brand teams, and Enterprise is custom. Annual billing is 25% off. A generated social post uses 1 credit (2 with an image) and an SEO or GEO article uses 2. For a full cost breakdown, read our Postiz pricing vs Loraloop guide, or see the plans on the Loraloop pricing page at loraloop.com/pricing." },
 
       { type: 'heading', text: 'Sources and How We Checked' },
       { type: 'paragraph', text: "Postiz facts were checked on December 2, 2026 against Postiz's own pages. Alternatives were chosen from the tools that Google's results and AI assistants most often suggest for this search, and are described from their own public pages in general terms. Loraloop facts come from the Loraloop pricing page." },
@@ -204,8 +205,8 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'stats', stats: [
         { value: '$39/mo', label: 'Loraloop Starter, or $29.25 a month billed yearly' },
         { value: '0 credits', label: 'To schedule or publish a post: unlimited posting' },
-        { value: '1 credit', label: 'For an AI-written social post (3 with an image)' },
-        { value: '5 credits', label: 'For a researched SEO and GEO article' },
+        { value: '1 credit', label: 'For an AI-written social post (2 with an image)' },
+        { value: '2 credits', label: 'For a researched SEO and GEO article' },
         { value: '4,000+ / 1,000+', label: 'Integrations and live data vendors, included at $39' },
         { value: '25% off', label: 'Annual billing on every plan' },
       ]},
@@ -234,7 +235,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         ['Scale', 'from $199', '$149.25 ($1,791 a year)', '2,000', '5', 'Unlimited', 'A workspace per client, all-client ads view, scheduled client reports, priority support'],
         ['Enterprise', 'Custom', 'Custom', 'Custom', 'Unlimited', 'Unlimited', 'Custom integrations, success manager, approval rules per brand'],
       ]},
-      { type: 'paragraph', text: "Pro and Scale have larger credit tiers (for example, Pro with 900 or 1,100 credits) and extra seats at $39 a month each, which also add 200 credits. You can see every tier on the Loraloop pricing page at loraloop.com/pricing." },
+      { type: 'paragraph', text: "Pro and Scale have larger credit tiers (for example, Pro with 900 or 1,100 credits) and extra seats at $39 a month each, which also add 200 credits. The pricing page shows starting tiers. Larger credit packs are available in the app." },
 
       { type: 'heading', text: 'Plan by Plan: Loraloop vs Postiz' },
       { type: 'paragraph', text: "Lining up the entry plans shows how differently the two products are shaped." },
@@ -273,24 +274,17 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'subheading', text: 'Scenario 1: a solo founder who writes their own posts' },
       { type: 'paragraph', text: "Five social channels and about 30 posts a month. Postiz Standard is $29 a month, but the founder plans and writes every post, and Standard has no AI image generation. Loraloop Starter is $39 a month: Lora plans the month, writes the posts in the founder's voice, makes the images and publishes them, with unlimited scheduled posts and Sophie writing SEO articles on top. For $10 more, the founder gets their evenings back. Better value: Loraloop." },
       { type: 'subheading', text: 'Scenario 2: a growing brand with no marketer' },
-      { type: 'paragraph', text: "Six channels, a product launch every month, and a goal of growing search traffic and email revenue. With Postiz Team at $39 a month, publishing is covered, but planning, SEO articles, email campaigns and ads still need a freelancer, an agency or the founder's evenings. With Loraloop Pro from $99 a month, 700 credits could cover, for example, 60 social posts with images (180 credits), 12 SEO and GEO articles (60), 8 email campaigns (24) and 20 generated ads with creative, copy and campaign draft (200), with about 236 credits left for chat tasks and extra images. Better value: Loraloop, unless someone on the team already does that work." },
+      { type: 'paragraph', text: "Six channels, a product launch every month, and a goal of growing search traffic and email revenue. With Postiz Team at $39 a month, publishing is covered, but planning, SEO articles, email campaigns and ads still need a freelancer, an agency or the founder's evenings. With Loraloop Pro from $99 a month, 700 credits could cover, for example, 60 social posts with images (120 credits), 12 SEO and GEO articles (24), 8 email campaigns (24) and 20 generated ads with creative, copy and campaign draft (40), with about 492 credits left for chat tasks and extra images. Better value: Loraloop, unless someone on the team already does that work." },
       { type: 'subheading', text: 'Scenario 3: an agency with 10 clients' },
       { type: 'paragraph', text: "Ten clients with about five channels each is 50 channels, which puts Postiz on Ultimate at $99 a month (Pro covers 30). That covers publishing only. Loraloop Scale from $199 a month gives unlimited brands, a workspace per client, 5 seats and scheduled client reports, plus 2,000 credits of planning and writing across social, SEO, email and ads. Better value: Loraloop, because the agents draft the work that would otherwise need staff, and every client can buy SEO, email and ads as well as social. Our Postiz vs Loraloop for agencies guide covers this in depth." },
 
       { type: 'heading', text: 'How Loraloop Credits Work' },
       { type: 'paragraph', text: "Loraloop plans include a monthly pool of credits shared across all agents. You spend them on finished work, not on seats or channels." },
       { type: 'table', headers: ['Action', 'Credits'], rows: [
-        ['Social post', '1'],
-        ['Chat message or task', '1 to 4'],
-        ['Image or blog article', '2'],
-        ['HD image, ad creative or email campaign', '3'],
-        ['SEO or GEO article (research, brief and draft)', '5'],
-        ['TikTok slideshow', '9'],
-        ['Generated ad (creative, copy and campaign draft)', '10'],
-        ['Video up to 6 seconds', '50'],
-        ['Video up to 10 seconds', '80'],
+        ...CREDIT_ROWS.map(({ label, cost }) => [label, cost]),
+        ['Chat and tasks', 'Varies by usage'],
       ]},
-      { type: 'paragraph', text: "On Starter, 200 credits could cover 30 social posts with images (90 credits), 10 SEO articles (50) and about 60 credits of chat and planning. Video uses credits fastest, so teams that want a lot of AI video should plan for a larger tier." },
+      { type: 'paragraph', text: "On Starter, 200 credits could cover 30 social posts with images (60 credits), 10 SEO articles (20) and about 120 credits of chat and planning. Video uses credits fastest, so teams that want a lot of AI video should plan for a larger tier." },
 
       { type: 'heading', text: 'Sources and How We Checked' },
       { type: 'paragraph', text: "All prices were checked on December 2, 2026. Postiz changes plans from time to time, so confirm on its pricing page before you buy." },
@@ -310,7 +304,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         { q: 'How much does Loraloop cost?', a: "Loraloop has paid plans only: Starter at $39 a month (200 credits), Pro from $99 (700 credits), Scale from $199 (2,000 credits) and custom Enterprise plans. Annual billing is 25% off. There is no free plan or trial, and you can cancel anytime." },
         { q: 'Is Postiz free?', a: "The open-source version is free to self-host. You still pay for a server, any AI provider keys, and the time to set up developer apps and keep it updated. The hosted cloud version is paid, with a 7-day trial." },
         { q: 'Is Loraloop worth more than Postiz?', a: "For most teams, yes. Postiz charges you for a place to publish. Loraloop's agents plan, write and publish across social and SEO from $39 a month, and add email and ads on Pro, which is work you would otherwise pay a freelancer, an agency or a staff member to do." },
-        { q: 'Does Loraloop have unlimited posts?', a: "Yes. Scheduling and publishing never use credits in Loraloop, so posting is unlimited on every plan. Credits are spent only when the AI writes or creates media: 1 credit for a social post, 3 with an image, 5 for an SEO article." },
+        { q: 'Does Loraloop have unlimited posts?', a: "Yes. Scheduling and publishing never use credits in Loraloop, so posting is unlimited on every plan. Credits are spent only when the AI writes or creates media: 1 credit for a social post, 2 with an image, 2 for an SEO article." },
         { q: 'Which is cheaper for an agency?', a: "Loraloop, once you count the work. Postiz Ultimate at $99 a month covers publishing, but the agency still writes every post, builds every report and runs SEO, email and ads in other tools. Loraloop Scale, from $199 a month, drafts all of that for unlimited client brands and sends scheduled client reports." },
       ]},
       { type: 'cta', text: "Get AI agents that plan, write and publish for $39 a month, with unlimited scheduled posts and live data from 1,000+ vendors. 25% off annual." },

@@ -1,122 +1,74 @@
 import { useEffect, useState } from "react";
 import { Check, ChevronDown, Sparkles, Tag, Users } from "lucide-react";
-import { CREDIT_ROWS } from "../data/creditCosts";
+import { actionCosts, CREDIT_ROWS, CREDIT_FOOTNOTES } from "../data/creditCosts";
 import BookDemoModal from "./BookDemoModal";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-type BillingPeriod = "monthly" | "annual";
-
-interface Tier {
-  /** Monthly AI credits. */
-  credits: number;
-  /** USD: monthly = per month; annual = per year (25% off: 12 × monthly × 0.75). */
-  prices: { monthly: number; annual: number };
-}
-
-/** Extra team seats on Pro and Scale, as Enrich Labs: +200 credits a seat. */
-interface SeatAddon {
-  creditsPerSeat: number;
-  max: number;
-  prices: { monthly: number; annual: number };
-}
-
-interface FeatureGroup {
-  title: string;
-  items: string[];
-  /** Named agents shown as pills above the items (Enterprise). */
-  chips?: { name: string; role: string }[];
-}
-
-interface Plan {
-  /** App plan key (Pro is GROWTH in the app). */
-  id: "STARTER" | "GROWTH" | "SCALE";
-  name: string;
-  badge?: string;
-  description: string;
-  /** Seats · brands line under the price. */
-  meta: string;
-  highlighted?: boolean;
-  seatAddon?: SeatAddon;
-  tiers: Tier[];
-  featuresIntro: string;
-  /** The 4-5 lines a card shows; "See all features" opens `features`. */
-  highlights: string[];
-  features: FeatureGroup[];
-}
+import { PLANS, checkoutLink, type BillingPeriod, type FeatureGroup } from "../data/pricingPlans";
 
 const fmtNum = (n: number) => n.toLocaleString("en-US");
 
-const SEAT_ADDON: SeatAddon = { creditsPerSeat: 200, max: 10, prices: { monthly: 39, annual: 351 } };
-
-// ─── Plan data — mirrors apps/web/src/features/billing/lib/plans.ts in Loraloop-Main-App ───
-// Starter is social, content and SEO/GEO only; paid ads and email marketing start on Pro.
-const PLANS: Plan[] = [
-  {
-    id: "STARTER",
-    name: "Starter",
-    badge: "Essentials",
-    description: "For founders, creators and local businesses.",
-    meta: "1 seat · 3 brands",
-    tiers: [
-      { credits: 200, prices: { monthly: 39, annual: 351 } },
-      { credits: 300, prices: { monthly: 59, annual: 531 } },
-      { credits: 400, prices: { monthly: 79, annual: 711 } },
-    ],
-    featuresIntro: "Key features",
-    highlights: ["SEO articles you approve", "19 channels, one calendar", "AI videos & TikTok slideshows", "Daily briefing from Lora", "Claude & ChatGPT (MCP)"],
-    features: [
-      { title: "SEO & GEO", items: ["SEO articles you approve", "Optimized for AI answers"] },
-      { title: "Strategy & insights", items: ["Plan built on your data", "Learns from every result", "Daily briefing from Lora", "Performance dashboard"] },
-      { title: "Social & content", items: ["19 channels, one calendar", "Brand knowledge base", "AI videos & TikTok slideshows", "Ad & post inspiration"] },
-      { title: "Integrations", items: ["Claude & ChatGPT (MCP)", "Shopify & Google Analytics"] },
-    ],
-  },
-  {
-    id: "GROWTH",
-    name: "Pro",
-    description: "For DTC brands, growth leads and lean marketing teams.",
-    meta: "2 seats · 5 brands",
-    highlighted: true,
-    seatAddon: SEAT_ADDON,
-    tiers: [
-      { credits: 700,  prices: { monthly: 99,  annual: 891 } },
-      { credits: 900,  prices: { monthly: 129, annual: 1161 } },
-      { credits: 1100, prices: { monthly: 159, annual: 1431 } },
-    ],
-    featuresIntro: "Everything in Starter",
-    highlights: ["Google, Meta, TikTok, LinkedIn ads", "Mailchimp & Klaviyo", "Competitor ad tracking", "Product video ads", "Team seats & roles"],
-    features: [
-      { title: "Paid ads", items: ["Google, Meta, TikTok, LinkedIn", "Spend caps & tired-ad alerts", "Live only after you approve"] },
-      { title: "Email marketing", items: ["Mailchimp & Klaviyo", "Campaigns in your brand voice"] },
-      { title: "Advanced SEO", items: ["Technical site checks", "WordPress & Webflow"] },
-      { title: "Market intelligence", items: ["Competitor ad tracking", "Daily ads report"] },
-      { title: "Quality checks", items: ["Brand check on every ad", "Scheduled campaign reviews"] },
-      { title: "Team", items: ["Team seats & roles", "Slack, Teams & Discord updates"] },
-      { title: "Video studio", items: ["Product video ads", "AI presenter ads"] },
-    ],
-  },
-  {
-    id: "SCALE",
-    name: "Scale",
-    badge: "Multi-brand",
-    description: "For agencies and teams running many brands.",
-    meta: "5 seats · unlimited brands",
-    seatAddon: SEAT_ADDON,
-    tiers: [
-      { credits: 2000, prices: { monthly: 199, annual: 1791 } },
-      { credits: 3000, prices: { monthly: 299, annual: 2691 } },
-      { credits: 4000, prices: { monthly: 399, annual: 3591 } },
-    ],
-    featuresIntro: "Everything in Pro",
-    highlights: ["Unlimited brands", "A workspace per client", "Scheduled client reports", "Priority support"],
-    features: [
-      { title: "For agencies", items: ["Unlimited brands", "A workspace per client", "All-client ads view"] },
-      { title: "Client reporting", items: ["Scheduled client reports", "Sent straight to clients"] },
-      { title: "More room to grow", items: ["More credits, top-ups anytime"] },
-      { title: "Support", items: ["Priority support"] },
-    ],
-  },
+const monthlyWork = [
+  { cost: actionCosts.post, label: "Social posts", initial: 60 },
+  { cost: actionCosts.article, label: "Blog articles", initial: 10 },
+  { cost: actionCosts.image, label: "Standard images", initial: 20 },
+  { cost: actionCosts.seo, label: "SEO/GEO articles", initial: 4 },
+  { cost: actionCosts.fast, label: "Fast video (8s)", initial: 2 },
+  { cost: actionCosts.slides, label: "TikTok slideshows", initial: 4 },
+  { cost: actionCosts.email, label: "Email campaigns", initial: 4, pro: true },
+  { cost: actionCosts.ad, label: "Generated ads", initial: 12, pro: true },
 ];
+
+function CreditPlanner() {
+  const [plan, setPlan] = useState(() => PLANS.find(p => p.name.toLowerCase() === globalThis.location?.hash.slice(1)) ?? PLANS[0]);
+  const [counts, setCounts] = useState(monthlyWork.map(item => String(item.initial)));
+  const [edited, setEdited] = useState(false);
+  const available = plan.tiers[0].credits;
+  const enabled = (item: typeof monthlyWork[number]) => !item.pro || plan.id !== "STARTER";
+  const total = monthlyWork.reduce((sum, item, i) =>
+    sum + (enabled(item) ? Number(counts[i]) * item.cost.creditsEach : 0), 0);
+  return (
+    <div id="credits" className="rounded-3xl border border-white/15 bg-white/[0.035] p-5 sm:p-8 text-white">
+      <h3 className="text-2xl font-medium">Estimate monthly credits</h3>
+      <div className="my-5 flex flex-wrap gap-2">
+        {PLANS.map(option => (
+          <button type="button" key={option.id} aria-pressed={plan === option}
+            className="rounded-full border border-white/20 px-4 py-3"
+            style={plan === option ? { background: "#ffffff", color: "#0b0b0b" } : undefined}
+            onClick={() => {
+              setPlan(option);
+              window.minilytics?.("goal", "credit_plan_select", { plan: option.id });
+            }}>{option.name} · {fmtNum(option.tiers[0].credits)}</button>
+        ))}
+      </div>
+      <div className="grid gap-x-10 sm:grid-cols-2">
+        {monthlyWork.map((item, i) => (
+          <label key={item.cost.label} className="flex items-center justify-between gap-3 border-t border-white/10 py-3">
+            <span>{item.label} {!enabled(item) && <small>Pro+</small>}</span>
+            <input type="number" min="0" max="9999" step="1" inputMode="numeric"
+              disabled={!enabled(item)} value={enabled(item) ? counts[i] : "0"}
+              className="w-24 rounded-lg border border-white/25 bg-transparent p-2 text-right disabled:opacity-40"
+              onChange={event => {
+                const raw = event.currentTarget.value;
+                const value = raw === "" ? "" : String(Math.min(9999, Math.max(0, Math.floor(Number(raw)))));
+                setCounts(current => current.map((n, j) => i === j ? value : n));
+                if (!edited) window.minilytics?.("goal", "credit_estimate_edit", { plan: plan.id });
+                setEdited(true);
+              }} />
+          </label>
+        ))}
+      </div>
+      <div aria-live="polite" className="mt-5 flex flex-wrap justify-between gap-3 text-lg tabular-nums">
+        <span>{fmtNum(total)} / {fmtNum(available)} <span>credits</span></span>
+        <span className={total > available ? "text-amber-300" : "text-white/80"}>
+          {total > available ? <span>Over budget</span> : <span>Credits left</span>} · {fmtNum(Math.abs(available - total))}
+        </span>
+      </div>
+      <p className="mt-3 text-sm text-white/70">Estimate only. Count images separately for posts. Chat, other tasks and ad spend are extra.</p>
+      <a href={`#${plan.name.toLowerCase()}`} data-ml-goal="review_plan" data-ml-goal-plan={plan.id} data-ml-goal-location="credit_planner"
+        style={{ background: "#ffffff", color: "#0b0b0b" }} className="mt-5 inline-flex rounded-full px-5 py-3 font-medium">Review {plan.name}</a>
+    </div>
+  );
+}
 
 const ENTERPRISE_FEATURES: FeatureGroup[] = [
   {
@@ -143,9 +95,9 @@ const BILLING_OPTS: { id: BillingPeriod; label: string; badge?: string }[] = [
 
 const formatUsd = (n: number) => `$${n % 1 !== 0 ? n.toFixed(2) : fmtNum(n)}`;
 
-const APP_URL = "https://app.loraloop.com";
-// Plans are picked in the app.
-const TRIAL_URL = `${APP_URL}/signup`;
+
+
+
 
 // Black Friday 2026 - mirrors BLACK_FRIDAY_PROMO in the app's billing service:
 // 20% off the first month of a monthly plan, applied automatically at checkout.
@@ -332,12 +284,10 @@ export default function PricingSection({
             Pricing for every stage of{" "}
             <span className="relative inline-block">growth<Scribble className="-bottom-0.5 h-[12px]" /></span>
           </Heading>
-          <p className="max-w-[560px] text-[15px] sm:text-[16px] text-white/50 leading-relaxed">
-            Your AI marketing team for ads, social and SEO. Pick the plan that fits your stage.
+          <p className="max-w-[560px] text-[15px] sm:text-[16px] text-white/75 leading-relaxed">
+            Choose a plan to continue to checkout after sign-in. Ads and email start on Pro.
           </p>
-          <p className="max-w-[640px] text-[13px] text-white/40 leading-relaxed">
-            4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more
-          </p>
+          {showCreditUsage && <a href="#credits" className="py-2 text-white underline underline-offset-4">Estimate monthly credits</a>}
         </div>
 
         {/* Black Friday - countdown + how it applies */}
@@ -362,13 +312,13 @@ export default function PricingSection({
             {BILLING_OPTS.map((opt) => {
               const active = period === opt.id;
               return (
-                <button key={opt.id} type="button" onClick={() => setPeriod(opt.id)} style={medium}
-                  className={`flex items-center gap-2 h-[41px] px-4 rounded-[10px] text-[15px] transition-all whitespace-nowrap ${
+                <button key={opt.id} type="button" aria-pressed={active} onClick={() => setPeriod(opt.id)} style={medium}
+                  className={`flex items-center gap-2 min-h-[44px] px-2 sm:px-4 rounded-[10px] text-[15px] transition-all whitespace-nowrap ${
                     active ? "bg-white text-[#08090A]" : "text-white/70 hover:text-white"
                   }`}>
                   {opt.label}
                   {opt.badge && (
-                    <span className="text-[12px] rounded-full px-[7px] py-[2px] text-[#CFE0FF]" style={{ background: "rgba(110,155,255,0.18)" }}>
+                    <span className="text-[12px] rounded-full px-[7px] py-[2px] text-[#CFE0FF]" style={{ background: "rgba(110,155,255,0.18)", color: active ? "#163c79" : "#cfe0ff" }}>
                       {opt.badge}
                     </span>
                   )}
@@ -389,11 +339,11 @@ export default function PricingSection({
             // Annual shows its monthly equivalent; the yearly charge goes underneath.
             const price = period === "annual" ? annual / 12 : monthly;
             const rec = !!plan.highlighted;
-            const label = rec ? "Most popular" : plan.badge;
+            const label = rec ? "Ads and email" : plan.badge;
             const tag = period === "annual" ? "Save 25%" : promoActive ? "20% off" : undefined;
 
             return (
-              <div key={plan.id}
+              <div key={plan.id} id={plan.name.toLowerCase()}
                 className={`relative flex flex-col gap-6 rounded-[20px] p-5 pt-11 md:p-6 border ${rec ? "order-first md:order-none border-[rgba(110,155,255,0.16)]" : "border-transparent"}`}
                 style={{ background: rec ? REC_BG : CARD_BG }}>
                 <NotchBadge label={label} tag={tag} />
@@ -427,12 +377,12 @@ export default function PricingSection({
                   {period === "annual" && <p className="text-[13px] text-[#848484] leading-[18px] mt-1">Billed {formatUsd(annual)} yearly</p>}
                 </div>
 
-                {/* 3. CTA - plans are picked in the app */}
-                <a data-ml-goal="choose_plan" data-ml-goal-plan={plan.id} href={TRIAL_URL} style={medium}
-                  className={`w-full h-[40px] inline-flex items-center justify-center rounded-[12px] text-[15px] transition-colors ${
+                {/* 3. Carry the selected plan and period through authentication */}
+                <a data-ml-goal="choose_plan" data-ml-goal-plan={plan.id} data-ml-goal-period={period} href={checkoutLink(plan, period)} style={medium}
+                  className={`w-full min-h-[46px] inline-flex items-center justify-center rounded-[12px] text-[15px] transition-colors ${
                     rec ? "bg-white text-black hover:bg-white/90" : "bg-[#212121] text-white hover:bg-[#2b2b2b]"
                   }`}>
-                  Get started
+                  Choose {plan.name}
                 </a>
 
                 {/* 4. Usage */}
@@ -468,7 +418,7 @@ export default function PricingSection({
             </div>
             <button type="button" data-ml-goal="book_demo" data-ml-goal-location="pricing_enterprise" style={medium}
               onClick={() => setDemoOpen(true)}
-              className="w-full h-[40px] inline-flex items-center justify-center rounded-[12px] text-[15px] bg-[#212121] text-white hover:bg-[#2b2b2b] transition-colors">
+              className="w-full min-h-[46px] inline-flex items-center justify-center rounded-[12px] text-[15px] bg-[#212121] text-white hover:bg-[#2b2b2b] transition-colors">
               Book a demo
             </button>
             <div className="pt-6 border-t border-white/[0.06] flex flex-col gap-4 xl:min-h-[110px]">
@@ -493,14 +443,16 @@ export default function PricingSection({
                 Every task your AI team runs costs credits. Plan credits refresh every month, and you can top up anytime.
               </p>
             </div>
+            <CreditPlanner />
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 border-b border-white/[0.08]">
               {CREDIT_ROWS.map((row) => (
-                <div key={row.cost} className="flex items-center justify-between gap-6 py-3.5 border-t border-white/[0.08]">
+                <div key={row.label} className="flex items-center justify-between gap-6 py-3.5 border-t border-white/[0.08]">
                   <span className="text-[14px] sm:text-[15px] text-white leading-[22px]">{row.label}</span>
                   <span className="shrink-0 text-[14px] sm:text-[15px] text-white/50 tabular-nums">{row.cost} {row.cost === "1" ? "credit" : "credits"}</span>
                 </div>
               ))}
             </div>
+            {CREDIT_FOOTNOTES.map(note => <p className="text-sm text-white/70" key={note}>{note}</p>)}
           </div>
         )}
       </div>

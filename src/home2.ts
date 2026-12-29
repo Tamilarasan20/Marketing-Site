@@ -1,3 +1,4 @@
+import './lib/buyerJourney';
 // Tracking and the floating pill for the standalone Home 2 page (home-2/index.html). Google and Minilytics tags
 // are in its <head>.
 // Loaded when the browser is idle so it never delays the page.
@@ -10,14 +11,14 @@ const start = () => {
   void import('./lib/aiPill').then(({ mountAiPill }) => {
     // The page's HTML has the texts, so they are in its language.
     const text = document.getElementById('pill-text')!;
-    const card = document.getElementById('give')!;
+    const card = document.getElementById('try')!;
     mountAiPill({
       place: 'home',
       label: text.textContent!,
       close: text.title,
       question: document.getElementById('setup')!.textContent!,
       apps: ['Claude', 'ChatGPT'],
-      // "Give this to your AI" at the top says the same.
+      // Keep the pill out of the interactive preview.
       hidden: () => card.getBoundingClientRect().bottom > 0,
     });
   });

@@ -3,7 +3,7 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import homeConfig from './home.config.json'
-import { readFileSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import { footerHtml, productsHtml, resourcesHtml, solutionsHtml } from './src/app/data/siteLinks'
 import { ENGLISH, languageOf } from './src/i18n/site/languages'
 import { darkColors, themeScript } from './dark-theme'
@@ -16,6 +16,19 @@ const home2: Plugin = {
   transformIndexHtml: {
     order: 'pre',
     handler: (html) => html.replace('<!--site-footer-->', footerHtml).replace('<!--site-products-->', productsHtml).replace('<!--site-solutions-->', solutionsHtml).replace('<!--site-resources-->', resourcesHtml),
+  },
+  // Preview must serve the prerendered route before Vite falls back to the standalone homepage.
+  configurePreviewServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [route, query] = (req.url || '').split('?')
+      if (/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(route)) {
+        const html = route + '/index.html'
+        if (existsSync(path.join(server.config.root, server.config.build.outDir, html))) {
+          req.url = html + (query ? '?' + query : '')
+        }
+      }
+      next()
+    })
   },
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {

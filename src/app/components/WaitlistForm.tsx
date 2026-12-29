@@ -112,8 +112,6 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
 
   if (variant === 'inline-light') {
     // Light home hero: one pill with the input and an embedded dark-green button.
-    // The button label is deliberately not "Get Started" — Layout hijacks that
-    // exact text and would drop the ?website= param this form adds.
     return (
       <form id="waitlist-form" onSubmit={handleSubmit} noValidate className="w-full max-w-[520px] flex flex-col items-center gap-3">
         <div className="flex w-full items-center gap-2 rounded-[20px] border border-[#ddd6ce] bg-white p-1.5 pl-5 shadow-[0_1px_2px_rgba(44,44,44,0.04)] transition-colors focus-within:border-[#094413]">

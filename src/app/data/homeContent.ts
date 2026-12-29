@@ -55,7 +55,7 @@ export const HOME_DEFINITION = {
     'Lora, marketing lead: plans the week, coordinates the team and sends the daily briefing.',
     "Sam, ads manager: builds and tests Meta and Google ad creative, watches competitors' ads and proposes budget changes.",
     'Sophie, SEO and GEO strategist: picks keywords from real search volume and ranking data and writes articles that rank on Google and get cited by AI search.',
-    'Clara, email marketer: writes Klaviyo and Mailchimp campaigns and flows.',
+    'Elliot, email marketer: writes Klaviyo and Mailchimp campaigns and flows.',
   ],
   data:
     'Every decision starts from real data: your own Shopify, ad, email and analytics accounts, plus live market data on keyword volume and difficulty, Google rankings, AI Overview citations, backlinks, competitor ads, public social posts, reviews and company signals.',

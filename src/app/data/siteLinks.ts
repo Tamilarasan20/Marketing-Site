@@ -24,7 +24,7 @@ export const PRODUCTS: Product[] = [
 export const SPECIALISTS: Product[] = [
   { label: 'Sam', note: 'Ads', to: '/ai-ads-manager', img: '/agents/sam.webp' },
   { label: 'Sophie', note: 'SEO and AI answers', to: '/ai-seo-geo-strategist', img: '/agents/sophie.webp' },
-  { label: 'Clara', note: 'Email', to: '/ai-email-marketer', img: '/agents/clara.webp' },
+  { label: 'Elliot', note: 'Email', to: '/ai-email-marketer', img: '/agents/clara.webp' },
 ];
 
 /** "Connect your AI" in the Resources menu: every integration, then a page for each AI app. */
@@ -53,7 +53,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
       ...PRODUCTS.map(({ label, to }) => ({ label, to })),
       { label: 'Sam, ads', to: '/ai-ads-manager' },
       { label: 'Sophie, SEO and AI answers', to: '/ai-seo-geo-strategist' },
-      { label: 'Clara, email', to: '/ai-email-marketer' },
+      { label: 'Elliot, email', to: '/ai-email-marketer' },
       { label: 'Pricing', to: '/pricing' },
       { label: 'Enterprise', to: '/enterprise' },
     ],
@@ -63,6 +63,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
     heading: 'Resources',
     links: [
       { label: 'Integrations', to: '/integrations' },
+      { label: 'Shopify and your AI', to: '/integrations/shopify' },
       { label: 'WooCommerce and your AI', to: '/integrations/woocommerce' },
       { label: 'Blog', to: '/blog' },
       { label: 'Free tools', to: '/tools' },

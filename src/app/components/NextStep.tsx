@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { setupLine, toolOffer, type TopicOffer } from "../data/offers";
+import { offerPricing, setupLine, toolOffer, type TopicOffer } from "../data/offers";
 import { SIGNUP_URL } from "./site/ui";
 
 /** Copies `text`. Where the browser blocks copying, `blocked` selects the text so people can copy it themselves. */
@@ -61,7 +61,8 @@ export function NextStep({ offer, place, text }: { offer: TopicOffer; place: str
           className="inline-flex h-12 items-center justify-center rounded-full bg-[#111111] px-6 font-['Satoshi',sans-serif] text-[15px] font-bold text-white transition-colors hover:bg-[#333333] max-sm:w-full">
           Start with Loraloop
         </a>
-        <span className="text-sm leading-[1.5] text-[#525252]">{offer.price}</span>
+        <Link to={offerPricing(offer)} data-ml-goal="offer_pricing" data-ml-goal-location={place} data-ml-goal-topic={offer.topic}
+          className="text-sm leading-[1.5] text-[#525252] underline underline-offset-4">{offer.price}</Link>
       </div>
       {offer.more && (
         <Link to={offer.more.to} data-ml-goal="offer_more" data-ml-goal-location={place} data-ml-goal-topic={offer.topic}

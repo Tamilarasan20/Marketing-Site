@@ -19,7 +19,7 @@ export default function Layout() {
 
   // Blog articles bring their own pill (BlogDetail.tsx). The audit form, the connect pages and the legal pages have none.
   useEffect(() => {
-    if (/^\/(blog\/.|free-meta-ads-audit|integrations|enterprise|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
+    if (/^\/(blog\/.|for-agencies|for-media-buyers|pricing|free-meta-ads-audit|integrations|enterprise|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
     return mountAiPill({
       place: "site",
       label: translate("Use Loraloop in"),
@@ -28,44 +28,6 @@ export default function Layout() {
       apps: ["Claude", "ChatGPT"],
     });
   }, [location.pathname]);
-
-  useEffect(() => {
-    // Minilytics goal for the text-matched sign-up buttons below. Elements
-    // tagged with data-ml-goal are already counted by the tracker itself.
-    const signupGoal = (el: HTMLElement) => {
-      if (el.closest("[data-ml-goal]")) return;
-      window.minilytics?.("goal", "signup_click", { location: "text_match" });
-    };
-    const handleClick = (e: MouseEvent) => {
-      let current = e.target as HTMLElement | null;
-      while (current && current !== document.body) {
-        const text = current.textContent?.trim();
-        if (text === "Get Start" || text === "Get Started" || text === "Join Waitlist") {
-          signupGoal(current);
-          e.preventDefault();
-          e.stopPropagation();
-          window.location.href = "https://app.loraloop.com/signup";
-          return;
-        }
-        if (text === "Login" || text === "Log in" || text === "Log In" || text === "Sign in" || text === "Sign In" || text === "Signin") {
-          e.preventDefault();
-          e.stopPropagation();
-          window.location.href = "https://app.loraloop.com/signin";
-          return;
-        }
-        if (text === "Sign up" || text === "Sign Up" || text === "Signup") {
-          signupGoal(current);
-          e.preventDefault();
-          e.stopPropagation();
-          window.location.href = "https://app.loraloop.com/signup";
-          return;
-        }
-        current = current.parentElement;
-      }
-    };
-    document.addEventListener("click", handleClick, true);
-    return () => document.removeEventListener("click", handleClick, true);
-  }, []);
 
   return (
     <div className="min-h-screen bg-white flex flex-col">

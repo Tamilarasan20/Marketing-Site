@@ -1,8 +1,9 @@
+import { BuyerActions, BuyerClose, ClientPreview } from "../components/site/BuyerOffer";
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
 import { AdsView, ApprovalView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "../components/site/views";
-import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "../components/site/sections";
+import { ControlsSection, CtaBand, FaqSection, StackMarquee, SignupActions } from "../components/site/sections";
 import { ShopExamples } from "../components/site/ShopExamples";
 import { SHARED_FAQ, segmentBySlug, segments } from "../data/segments";
 import { segmentExtras, type Tone } from "../data/segmentExtras";
@@ -44,13 +45,28 @@ export default function SegmentPage() {
     if (s) document.title = `${translate(s.title)} | Loraloop`;
   }, [s]);
   if (!s) return <NotFound />;
+  const buyer = s.slug === "/for-agencies" ? "agency" : s.slug === "/for-media-buyers" ? "performance" : null;
   const x = segmentExtras[s.slug];
   const location = s.slug.replace("/for-", "") ;
   const [viewA, viewB] = HERO_VIEWS[s.slug] ?? [<BriefingView key="a" />, <ApprovalView key="b" />];
 
   return (
-    <div className="lx">
-      {/* Hero */}
+    <div className={buyer ? "lx lx-green" : "lx"}>
+      {buyer ? (
+        <section aria-labelledby="seg-hero">
+          <Container>
+            <div className="buyer-hero">
+              <div>
+                <Kicker>{s.kicker}</Kicker>
+                <Heading id="seg-hero" as="h1" display className="mt-5" lead={s.h1Lead} rest={s.h1Rest} />
+                <p className="lx-lead mt-5">{s.lead}</p>
+                <BuyerActions buyer={buyer} />
+              </div>
+              <ClientPreview key={buyer} segment={s} buyer={buyer} />
+            </div>
+          </Container>
+        </section>
+      ) : (
       <section aria-labelledby="seg-hero" className="relative overflow-hidden pt-16">
         <Container className="relative">
           <div className="pb-14 pt-20 md:pb-20 md:pt-28">
@@ -60,9 +76,12 @@ export default function SegmentPage() {
             </h1>
             <p className="lx-lead mt-6 max-w-[640px]">{s.lead}</p>
             <div className="mt-9">
-              <StartForm location={`${location}_hero`} />
+              <SignupActions location={`${location}_hero`} />
             </div>
             <p className="mt-1 text-[13.5px] text-[var(--lx-slate)]">{x.trust}</p>
+            {s.slug === "/for-ecommerce" && (
+              <Link className="mt-4 inline-block underline underline-offset-4" to="/pricing#pro">Pro · Ads and email from $99/month</Link>
+            )}
           </div>
           <div className="pb-20 md:pb-24" aria-hidden="true">
             <div className="grid gap-4 rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-4 shadow-[0_40px_80px_-40px_rgba(17,17,16,0.25)] md:grid-cols-2 md:items-start md:p-10">
@@ -72,9 +91,10 @@ export default function SegmentPage() {
           </div>
         </Container>
       </section>
+      )}
 
       {/* Answer block for AI search */}
-      <Section tone="mist" aria-labelledby="seg-answer">
+      {!buyer && <Section tone="mist" aria-labelledby="seg-answer">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <Kicker>The short answer</Kicker>
@@ -82,12 +102,12 @@ export default function SegmentPage() {
           </div>
           <blockquote className="rounded-[20px] bg-[var(--lx-mist)] p-6 text-[19px] leading-[1.65] md:p-8">{s.answer}</blockquote>
         </div>
-      </Section>
+      </Section>}
 
       {s.slug === "/for-ecommerce" && <ShopExamples />}
 
       {/* Why it is hard today */}
-      <Section aria-labelledby="seg-why">
+      {!buyer && <Section aria-labelledby="seg-why">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <Kicker>Why teams choose Loraloop</Kicker>
@@ -103,7 +123,7 @@ export default function SegmentPage() {
             ))}
           </ul>
         </div>
-      </Section>
+      </Section>}
 
       {/* Jobs */}
       <Section aria-labelledby="seg-jobs">
@@ -242,7 +262,7 @@ export default function SegmentPage() {
         </ul>
       </Section>
 
-      <CtaBand lead={x.ctaQuestion} rest="Plans start at $39 a month." location={`${location}_final_cta`} />
+      {buyer ? <BuyerClose buyer={buyer} /> : <CtaBand lead={x.ctaQuestion} rest={s.slug === "/for-ecommerce" ? "Pro from $99/month" : "Plans start at $39 a month."} location={`${location}_final_cta`} />}
     </div>
   );
 }

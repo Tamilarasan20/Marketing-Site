@@ -280,13 +280,13 @@ export function SeoView() {
 export function EmailView() {
   const node = "rounded-[8px] border border-[var(--lx-line)] bg-white px-2.5 py-1.5 shadow-sm";
   return (
-    <AppWindow title="Clara · Klaviyo" bodyClass="bg-[radial-gradient(#e3e8ef_1px,transparent_1px)] [background-size:12px_12px]">
+    <AppWindow title="Elliot · Klaviyo" bodyClass="bg-[radial-gradient(#e3e8ef_1px,transparent_1px)] [background-size:12px_12px]">
       <div className="flex items-center justify-between"><span className="font-medium">Abandoned cart flow</span><span className="flex items-center gap-1.5 text-[10.5px] text-[var(--lx-green)]"><Toggle on />Live</span></div>
       <div className="mt-3 flex flex-col items-center gap-1.5">
         <div className={cn(node, "lx-r")} style={at(0)}><p className={cap}>Trigger</p><p className="flex items-center gap-1"><Zap className="size-3 text-[var(--lx-amber)]" />Added to cart, no checkout</p></div>
         <span className="lx-r flex items-center gap-1 text-[10.5px] text-[var(--lx-mute)]" style={at(1)}><Clock3 className="size-3" />Wait 1 hour</span>
         <div className={cn(node, "lx-r flex items-center gap-2")} style={at(2)}>
-          <span><p className={cap}>Email 1</p><p className="font-medium">You left something behind</p><p className="text-[10px] text-[var(--lx-mute)]">Copy and template by Clara</p></span>
+          <span><p className={cap}>Email 1</p><p className="font-medium">You left something behind</p><p className="text-[10px] text-[var(--lx-mute)]">Copy and template by Elliot</p></span>
           <span className="h-8 w-9 rounded-[4px] bg-[linear-gradient(160deg,#c89a6b,#7a4b2a)]" />
         </div>
         <span className="lx-r rounded-full border border-[var(--lx-line)] bg-white px-2 py-0.5 text-[10.5px]" style={at(3)}>Opened email 1?</span>
@@ -364,7 +364,7 @@ export function SocialView() {
 export function ApprovalView() {
   const items = [
     { t: "Meta budget: Prospecting UGC $150 → $190/day", who: "Sam", why: "CPA down 18% in 7 days", tag: <Tick from={<Chip tone="amber">Needs OK</Chip>} to={<Chip tone="green">✓ Approved</Chip>} /> },
-    { t: "Klaviyo: post-purchase email 1 of 3", who: "Clara", why: "On brand · 94 / 100", tag: <Chip tone="amber">Needs OK</Chip> },
+    { t: "Klaviyo: post-purchase email 1 of 3", who: "Elliot", why: "On brand · 94 / 100", tag: <Chip tone="amber">Needs OK</Chip> },
     { t: "Article: Meta ads after Cyber Monday", who: "Sophie", why: "Published to WordPress", tag: <Chip tone="green">Approved</Chip> },
   ];
   return (

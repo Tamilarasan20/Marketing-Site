@@ -36,6 +36,7 @@ export const AGENT_THEME = THEME;
 
 // ── Types ────────────────────────────────────────────────────────────────────
 export interface AgentStat {
+  source?: string;
   value: string;
   label: string;
 }
@@ -53,6 +54,7 @@ export interface AgentStep {
   desc: string;
 }
 export interface AgentTestimonial {
+  source?: string;
   quote: string;
   name: string;
   title: string;
@@ -374,22 +376,22 @@ const sophie: Agent = {
 // ── Clara — Email Marketer (inbox workflow) ──────────────────────────────────
 const clara: Agent = {
   key: "clara",
-  name: "Clara",
+  name: "Elliot",
   role: "Email Marketer",
   emoji: "📧",
   slug: "/ai-email-marketer",
   ...THEME,
-  metaTitle: "Clara — The AI Email Marketer You Run From Your Inbox | Loraloop",
+  metaTitle: "Elliot — The AI Email Marketer You Run From Your Inbox | Loraloop",
   metaDescription:
-    "Send Clara a one-line brief and she analyzes, designs, and schedules the campaign inside your Klaviyo or Mailchimp. You approve. She sends.",
+    "Send Elliot a one-line brief and he analyzes, designs, and schedules the campaign inside your Klaviyo or Mailchimp. You approve. He sends.",
   hero: {
     badge: "Email Marketer",
     tagline: "AI Email Marketer",
     subhead:
-      "Clara is the email marketer you manage from your inbox. Send a one-line brief, and she analyzes, designs, and schedules the campaign inside your Klaviyo or Mailchimp. You approve. She sends.",
+      "Elliot is the email marketer you manage from your inbox. Send a one-line brief, and he analyzes, designs, and schedules the campaign inside your Klaviyo or Mailchimp. You approve. He sends.",
     trust: "From $99/mo on Pro · Works with your ESP · Approve before every send",
   },
-  compareHeading: "The old way vs. the Clara way",
+  compareHeading: "The old way vs. the Elliot way",
   oldWayHeadline: "Manual campaigns, missed opportunities, hours wasted on repetitive work.",
   newWayHeadline: "Automated campaigns running 24/7 — your revenue engine on autopilot.",
   oldWay: [
@@ -413,51 +415,51 @@ const clara: Agent = {
   stepsHeading: "I work where you already work — your inbox.",
   steps: [
     {
-      title: "Email her.",
-      desc: "Clara walks you through connecting your Klaviyo or Mailchimp and learning your brand — in minutes.",
+      title: "Email him.",
+      desc: "Elliot walks you through connecting your Klaviyo or Mailchimp and learning your brand — in minutes.",
     },
     {
-      title: "Tell her what you need.",
-      desc: "A one-line brief, a vague idea, or “I don't know what to send this week.” She works with all of it.",
+      title: "Tell him what you need.",
+      desc: "A one-line brief, a vague idea, or “I don't know what to send this week.” He works with all of it.",
     },
     {
-      title: "Approve, and she'll send.",
-      desc: "Clara builds the campaign and sends you a preview. Reply “approve” and it goes out. Want something changed? Tell her.",
+      title: "Approve, and he'll send.",
+      desc: "Elliot builds the campaign and sends you a preview. Reply “approve” and it goes out. Want something changed? Tell him.",
     },
   ],
   featuresHeading: "I handle strategy, creation, and execution. You just approve.",
   featuresSub:
-    "Clara doesn't hand you suggestions or templates. She builds finished campaigns inside your platform, ready to send.",
+    "Elliot doesn't hand you suggestions or templates. He builds finished campaigns inside your platform, ready to send.",
   features: [
     {
       icon: Lightbulb,
       title: "Your creative partner when you're stuck",
-      desc: "Don't know what to send? Ask Clara for ideas and she comes back with ready-to-use campaign concepts based on your products, calendar, and what's been working.",
+      desc: "Don't know what to send? Ask Elliot for ideas and he comes back with ready-to-use campaign concepts based on your products, calendar, and what's been working.",
     },
     {
       icon: CalendarClock,
       title: "5 campaigns a week, fully done",
-      desc: "Written, designed, on-brand, mobile-optimized, scheduled. Promotions, launches, seasonal sends, win-backs — you describe it in a sentence, she builds it.",
+      desc: "Written, designed, on-brand, mobile-optimized, scheduled. Promotions, launches, seasonal sends, win-backs — you describe it in a sentence, he builds it.",
     },
     {
       icon: BarChart2,
       title: "Performance that improves every week",
-      desc: "Clara monitors opens, clicks, and conversions across every send, with weekly check-ins on what's working and what she's adjusting. No dashboards to read.",
+      desc: "Elliot monitors opens, clicks, and conversions across every send, with weekly check-ins on what's working and what he's adjusting. No dashboards to read.",
     },
     {
       icon: Bell,
       title: "Catches what you'd miss",
-      desc: "Haven't emailed in 12 days? Clara notices before you do — she drafts a campaign and pings you. Revenue gaps don't stay gaps for long.",
+      desc: "Haven't emailed in 12 days? Elliot notices before you do — he drafts a campaign and pings you. Revenue gaps don't stay gaps for long.",
     },
     {
       icon: Zap,
       title: "Connects in seconds",
-      desc: "Klaviyo, Mailchimp, and more. One-click integration, zero migration — she plugs into your existing setup and starts working immediately.",
+      desc: "Klaviyo, Mailchimp, and more. One-click integration, zero migration — he plugs into your existing setup and starts working immediately.",
     },
     {
       icon: Sparkles,
       title: "Agency-quality design, no agency",
-      desc: "Custom images, your brand colors and voice, mobile-optimized layouts. Every campaign she sends looks like a professional designed it.",
+      desc: "Custom images, your brand colors and voice, mobile-optimized layouts. Every campaign he sends looks like a professional designed it.",
     },
   ],
   cadence: [
@@ -494,31 +496,31 @@ const clara: Agent = {
   faqs: [
     {
       q: "How does the inbox workflow actually work?",
-      a: "Send Clara a brief like “send my top 10 bestsellers to engaged customers, Valentine's angle, 15% off.” She builds the campaign in your Klaviyo or Mailchimp — subject line, copy, product images, segment, schedule. You get a preview, reply “approve,” and it sends. Want changes? Just tell her.",
+      a: "Send Elliot a brief like “send my top 10 bestsellers to engaged customers, Valentine's angle, 15% off.” He builds the campaign in your Klaviyo or Mailchimp — subject line, copy, product images, segment, schedule. You get a preview, reply “approve,” and it sends. Want changes? Just tell him.",
     },
     {
       q: "What if I don't know what campaign to send?",
-      a: "Just ask. Clara suggests 2–3 ready-to-use campaign ideas based on your product catalog, upcoming calendar dates, and what's performed well before. No brainstorming required — you pick one, she builds it.",
+      a: "Just ask. Elliot suggests 2–3 ready-to-use campaign ideas based on your product catalog, upcoming calendar dates, and what's performed well before. No brainstorming required — you pick one, he builds it.",
     },
     {
       q: "Do you actually build campaigns inside my platform?",
-      a: "Yes. Clara creates the campaign directly in your Klaviyo or Mailchimp account — not a separate tool you export from. You can log in anytime and see exactly what she built. Your platform, your data, your control.",
+      a: "Yes. Elliot creates the campaign directly in your Klaviyo or Mailchimp account — not a separate tool you export from. You can log in anytime and see exactly what he built. Your platform, your data, your control.",
     },
     {
       q: "How do you match my brand voice and design?",
-      a: "During setup, Clara learns your brand by reviewing past campaigns, your website, and any guidelines you share. Then she applies your colors, fonts, logo, and writing style to every campaign. If something feels off, tell her and she'll adjust.",
+      a: "During setup, Elliot learns your brand by reviewing past campaigns, your website, and any guidelines you share. Then he applies your colors, fonts, logo, and writing style to every campaign. If something feels off, tell him and he'll adjust.",
     },
     {
       q: "What happens if I go quiet for a while?",
-      a: "She notices. If it's been 12+ days since your last send, Clara pings you with a draft campaign ready to go. You don't have to remember to email — staying consistent is part of what she handles.",
+      a: "He notices. If it's been 12+ days since your last send, Elliot pings you with a draft campaign ready to go. You don't have to remember to email — staying consistent is part of what he handles.",
     },
     {
       q: "How can I try it out?",
-      a: "Click “Get started” anywhere on this page. Clara walks you through connecting your Klaviyo or Mailchimp (about 2 minutes), learns your brand, and you can send your first brief right away.",
+      a: "Click “Get started” anywhere on this page. Elliot walks you through connecting your Klaviyo or Mailchimp (about 2 minutes), learns your brand, and you can send your first brief right away.",
     },
   ],
   ctaSubhead:
-    "Brief her once from your inbox. Clara handles the campaigns while you focus on the business.",
+    "Brief him once from your inbox. Elliot handles the campaigns while you focus on the business.",
 };
 
 // ── Sam — Ads Manager ──────────────────────────────────────────────────────

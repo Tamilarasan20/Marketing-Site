@@ -100,6 +100,13 @@ const OFFERS = {
 export type Topic = keyof typeof OFFERS;
 export type TopicOffer = Offer & { topic: Topic };
 
+export function offerPricing(offer: Offer) {
+  if (offer.price === SCALE) return '/pricing#scale';
+  if (offer.price === PRO) return '/pricing#pro';
+  if (offer.price === STARTER) return '/pricing#starter';
+  return '/pricing';
+}
+
 /** First match wins, so the narrow topics come before the wide ones. */
 const BY_SLUG: [RegExp, Topic][] = [
   [/client-report|post-mortem/, 'client_reports'],
