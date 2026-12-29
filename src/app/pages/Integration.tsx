@@ -1,3 +1,4 @@
+import { BuyerActions, BuyerClose } from "../components/site/BuyerOffer";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Check, Copy as CopyIcon } from "lucide-react";
@@ -46,15 +47,32 @@ export default function Integration() {
     if (p) document.title = `${p.title} | Loraloop`;
   }, [p]);
   if (!p) return <NotFound />;
+  const store = p.slug === "shopify" || p.slug === "woocommerce" ? p.slug : null;
   const place = `integration_${p.slug}`;
   // A store page has no chat app of its own, so its example runs in Claude.
   const app = p.store ? integrationBySlug("claude")! : p;
+  const steps = (
+      <Section aria-labelledby="ig-steps" id="steps">
+        <Heading id="ig-steps" className="max-w-[820px]" lead={p.stepsLead} rest={p.stepsRest} />
+        <ol className="ig-steps">
+          {p.steps.map((s, i) => (
+            <li key={s.title}>
+              <span className="lx-mono">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              {s.copy && <Copy text={s.copy} label={s.title} />}
+            </li>
+          ))}
+        </ol>
+        {p.stepsNote && <p className="ig-tip">{p.stepsNote}</p>}
+      </Section>
+  );
 
   return (
     <div className="lx lx-green" key={p.slug}>
       <section aria-labelledby="ig-hero" className="pt-20 md:pt-28">
         <Container>
-          <div className="ig-hero">
+          <div className={store ? "ig-hero buyer-store" : "ig-hero"}>
             <div className="min-w-0">
               <nav aria-label="Breadcrumb" className="ig-crumb"><Link to="/integrations">Integrations</Link><span aria-hidden="true">/</span>{p.name}</nav>
               <div className="ig-pair" aria-hidden="true">
@@ -64,24 +82,30 @@ export default function Integration() {
               </div>
               <Heading as="h1" id="ig-hero" display className="mt-6" lead={p.h1Lead} rest={p.h1Rest} />
               <p className="lx-lead mt-5 max-w-[540px]">{p.answer}</p>
-              <div className="ig-paste">
-                <h2>{p.copy.title}</h2>
-                <Copy text={p.copy.text} label="the text to paste" />
-                <p>{p.copy.then}</p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Button href={SIGNUP_URL} arrow data-ml-goal="signup_click" data-ml-goal-location={`${place}_hero`}>Get started</Button>
-                {p.add && <Button href={p.add.href} variant="secondary" target="_blank" rel="noopener noreferrer" data-ml-goal="connect_click" data-ml-goal-location={place}>{p.add.label}</Button>}
-              </div>
-              <p className="mt-3 text-[14px] text-[var(--lx-slate)]">Needs a Loraloop account. Plans start at $39 a month.</p>
+              {store ? <BuyerActions buyer={store} /> : (
+                <>
+                  <div className="ig-paste">
+                    <h2>{p.copy.title}</h2>
+                    <Copy text={p.copy.text} label="the text to paste" />
+                    <p>{p.copy.then}</p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <Button href={SIGNUP_URL} arrow data-ml-goal="signup_click" data-ml-goal-location={`${place}_hero`}>Get started</Button>
+                    {p.add && <Button href={p.add.href} variant="secondary" target="_blank" rel="noopener noreferrer" data-ml-goal="connect_click" data-ml-goal-location={place}>{p.add.label}</Button>}
+                  </div>
+                  <p className="mt-3 text-[14px] text-[var(--lx-slate)]">Needs a Loraloop account. Plans start at $39 a month.</p>
+                </>
+              )}
             </div>
             <div className="min-w-0">
-              <AiChat name={app.name} logo={app.logo} chats={p.chats} />
+              <AiChat audience={store ?? undefined} name={app.name} logo={app.logo} chats={p.chats} />
               <p className="ig-note">Example data. Press the button to see what happens next.</p>
             </div>
           </div>
         </Container>
       </section>
+
+      {store && steps}
 
       {p.slug === "shopify" && <ShopExamples />}
 
@@ -99,20 +123,7 @@ export default function Integration() {
         <ul className="ig-prompts">{p.prompts.map((x) => <PromptCard key={x.job} {...x} />)}</ul>
       </Section>
 
-      <Section aria-labelledby="ig-steps" id="steps">
-        <Heading id="ig-steps" className="max-w-[820px]" lead={p.stepsLead} rest={p.stepsRest} />
-        <ol className="ig-steps">
-          {p.steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="lx-mono">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              {s.copy && <Copy text={s.copy} label={s.title} />}
-            </li>
-          ))}
-        </ol>
-        {p.stepsNote && <p className="ig-tip">{p.stepsNote}</p>}
-      </Section>
+      {!store && steps}
 
       <Section tone="mist" aria-labelledby="ig-control">
         <div className={p.video ? "ig-split" : undefined}>
@@ -153,7 +164,7 @@ export default function Integration() {
         </ul>
       </Section>
 
-      <CtaBand lead="Connect it once." rest="Ask for anything after." location={`${place}_cta`} />
+      {store ? <BuyerClose buyer={store} /> : <CtaBand lead="Connect it once." rest="Ask for anything after." location={`${place}_cta`} />}
     </div>
   );
 }

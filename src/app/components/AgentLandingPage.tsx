@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { type Agent, agentList } from "../data/agents";
 import { Container, Heading, Kicker, Section, Tile } from "./site/ui";
-import { ControlsSection, CtaBand, FaqSection, StartForm } from "./site/sections";
+import { ControlsSection, CtaBand, FaqSection, SignupActions } from "./site/sections";
 import { AdsView, ApprovalView, BriefingView, EmailView, GradesView, QueueView, SeoView, StrategyView } from "./site/views";
 import { LoopVideo } from "./site/LoopVideo";
 import { translate } from "../../i18n/site/text";
@@ -13,7 +13,7 @@ const VIDEO_LABELS: Record<string, string> = {
   lora: "Short demo: Lora lays out a gift-season plan week by week, then waits for the owner to approve it. Example data.",
   sam: "Short demo: Sam spots a tired ad, drafts two new cuts on the same budget, then waits for the owner to approve the launch. Example data.",
   sophie: "Short demo: Sophie checks which AI assistants name the brand, drafts FAQ answers, then waits for the owner to approve publishing. Example data.",
-  clara: "Short demo: Clara builds a win-back email series for lapsed subscribers, then waits for the owner to approve sending. Example data.",
+  clara: "Short demo: Elliot builds a win-back email series for lapsed subscribers, then waits for the owner to approve sending. Example data.",
 };
 
 /** The two product views under each agent's hero, picked for what that agent produces. */
@@ -25,8 +25,8 @@ const HERO_VIEWS: Record<string, [ReactNode, ReactNode]> = {
 };
 
 /**
- * Agent landing page (Lora, Sam, Sophie, Clara) in the home page's design system:
- * `.lx` ground, two-tone headlines, mono kickers, warm tiles, the site's StartForm,
+ * Agent landing page (Lora, Sam, Sophie, Elliot) in the home page's design system:
+ * `.lx` ground, two-tone headlines, mono kickers, warm tiles, the site's SignupActions,
  * guardrails, FAQ and closing CTA. Content comes from data/agents.ts.
  */
 export default function AgentLandingPage({ agent }: { agent: Agent }) {
@@ -44,6 +44,10 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
   }, [agent]);
 
   const id = agent.key;
+  const pro = id === "sam" || id === "clara";
+  // Show performance claims and quotes only when the supporting reference is recorded.
+  const stats = agent.stats.filter(stat => stat.source);
+  const testimonials = agent.testimonials.filter(quote => quote.source);
   const [viewA, viewB] = HERO_VIEWS[agent.key] ?? [<BriefingView key="a" />, <ApprovalView key="b" />];
 
   return (
@@ -58,7 +62,7 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
             </h1>
             <p className="lx-lead mt-6 max-w-[640px]">{agent.hero.subhead}</p>
             <div className="mt-9">
-              <StartForm location={`agent_${id}_hero`} />
+              <SignupActions pricing={pro ? "/pricing#pro" : "/pricing#starter"} location={`agent_${id}_hero`} />
             </div>
             <p className="mt-1 text-[13.5px] text-[var(--lx-slate)]">{agent.hero.trust}</p>
           </div>
@@ -108,9 +112,9 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
             </ul>
           </div>
         </div>
-        {agent.stats.length > 0 && (
+        {stats.length > 0 && (
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-            {agent.stats.map((s) => (
+            {stats.map((s) => (
               <li key={s.label}>
                 <Tile className="h-full p-6 md:p-8">
                   <p className="text-[clamp(2.2rem,4vw,3.2rem)] font-light leading-none tracking-[-0.03em]">{s.value}</p>
@@ -227,12 +231,12 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
       )}
 
       {/* What clients say */}
-      {agent.testimonials.length > 0 && (
+      {testimonials.length > 0 && (
         <Section aria-labelledby={`${id}-quotes`}>
           <Kicker>Customers</Kicker>
           <Heading id={`${id}-quotes`} className="mt-4" lead="What clients say" rest={`about ${agent.name}.`} />
           <ul className="mt-12 grid gap-4 md:grid-cols-2">
-            {agent.testimonials.map((t) => (
+            {testimonials.map((t) => (
               <li key={t.name}>
                 <Tile className="flex h-full flex-col p-6 md:p-8">
                   <blockquote className="flex-1 text-[18px] leading-[1.6]">&ldquo;{t.quote}&rdquo;</blockquote>
@@ -280,7 +284,7 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
         </ul>
       </Section>
 
-      <CtaBand lead={`Ready to work with ${agent.name}?`} rest="Plans start at $39 a month." location={`agent_${id}_final_cta`} />
+      <CtaBand lead={`Ready to work with ${agent.name}?`} rest={pro ? "Pro from $99/month" : "Plans start at $39 a month."} location={`agent_${id}_final_cta`} />
     </div>
   );
 }

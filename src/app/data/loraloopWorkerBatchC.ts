@@ -335,7 +335,7 @@ export const loraloopWorkerBatchC: BlogPost[] = [
       { type: 'paragraph', text: "If the human option costs three times as much and would produce better work, but you know from experience that it will not happen consistently, the AI option wins on outcome, not just on price." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop sits in the AI marketing employee column. Starter is $39 a month with 200 AI credits, which covers roughly 66 social posts with images at 3 credits each or 40 SEO articles at 5 credits. Pro starts at $99 a month with 700 credits and 5 workspaces and adds paid ads (roughly 70 generated ads at 10 credits each), and Enterprise is custom. Annual billing gives two months free. Sam runs Meta and Google ads, Sophie writes SEO and GEO articles, Lora sends the daily briefing, and nothing publishes or spends without your approval. Price it against your own output list before deciding." },
+      { type: 'paragraph', text: "Loraloop sits in the AI marketing employee column. Starter is $39 a month with 200 AI credits, with an estimated 2 credits for a social post with a standard image or an SEO article. Pro starts at $99 a month with 700 credits and 5 workspaces and adds paid ads, and Enterprise is custom. Annual billing saves 25%. Sam runs Meta and Google ads, Sophie writes SEO and GEO articles, Lora sends the daily briefing, and nothing publishes or spends without your approval. Price it against your own output list before deciding." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1014,7 +1014,7 @@ export const loraloopWorkerBatchC: BlogPost[] = [
       { type: 'paragraph', text: "In each case the AI manager still does the planning, drafting and scheduling. You add a human for the specific job it cannot do, rather than reverting to doing everything yourself." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop\'s social capability works the way this article describes: a content calendar, platform-specific captions written from your Brand DNA knowledge base, image generation when you do not have a photo, and scheduling and publishing to your connected social accounts, with every post waiting in an approval queue until you sign off. A social post with an image costs 3 credits, so the 200 credits on the $39 Starter plan cover roughly 66 posts a month, a full month of posting for most small businesses. Social sits alongside Sophie\'s SEO articles and Sam\'s ads, so an article or an ad angle can be repurposed into posts, and Lora includes social performance in the daily briefing. Plans start at $39 a month." },
+      { type: 'paragraph', text: "Loraloop\'s social capability works the way this article describes: a content calendar, platform-specific captions written from your Brand DNA knowledge base, image generation when you do not have a photo, and scheduling and publishing to your connected social accounts, with every post waiting in an approval queue until you sign off. A social post with a standard image uses about 2 credits. A month of 30 such posts would use 60 of the 200 Starter credits. Social sits alongside Sophie\'s SEO articles and Sam\'s ads, so an article or an ad angle can be repurposed into posts, and Lora includes social performance in the daily briefing. Plans start at $39 a month." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [

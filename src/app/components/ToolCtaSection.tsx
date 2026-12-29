@@ -11,7 +11,6 @@ export default function ToolCtaSection() {
         Loraloop plans, makes, schedules and publishes your marketing in your brand voice. You approve everything first. Plans from $39 a month.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        {/* Not "Get Started": Layout.tsx takes over every button with exactly that name. */}
         <a
           href={SIGNUP_URL}
           data-ml-goal="signup_click"

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button, Container, Heading, Kicker, Section, SWIPE_ROW, Tile } from "./ui";
 import { AdsView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "./views";
-import { ControlsSection, CtaBand, FaqSection, StackMarquee, StartForm } from "./sections";
+import { ControlsSection, CtaBand, FaqSection, StackMarquee, SignupActions } from "./sections";
 import { LoopVideo } from "./LoopVideo";
 import { CARD_VIDEO, LoraShowcase } from "./LoraShowcase";
 import { HOME_VIDEO } from "../../data/homeVideo";
@@ -114,7 +114,7 @@ function Hero() {
           </h1>
           <p className="lx-lead mt-6 max-w-[620px]">{lead}</p>
           <div className="mt-9">
-            <StartForm location={`${id}_hero`} />
+            <SignupActions location={`${id}_hero`} />
           </div>
           <AskAi />
         </div>

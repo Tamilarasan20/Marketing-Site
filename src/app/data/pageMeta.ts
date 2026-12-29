@@ -44,7 +44,7 @@ const AGENT_LINKS = [
   { href: '/ai-marketing-lead', label: 'Lora, AI Marketing Lead' },
   { href: '/ai-ads-manager', label: 'Sam, AI Ads Manager' },
   { href: '/ai-seo-geo-strategist', label: 'Sophie, AI SEO and GEO Strategist' },
-  { href: '/ai-email-marketer', label: 'Clara, AI Email Marketer' },
+  { href: '/ai-email-marketer', label: 'Elliot, AI Email Marketer' },
 ];
 
 const SEGMENT_META: PageMeta[] = segments.map((seg) => ({
@@ -152,10 +152,10 @@ export const pageMeta: PageMeta[] = [
   },
   {
     path: '/ai-email-marketer',
-    title: 'Clara, the AI Email Marketer for Klaviyo',
-    description: 'Clara writes Klaviyo and Mailchimp campaigns and flows in your brand voice. Email her what you need, approve the draft and she sends it.',
-    h1: "Hi, I'm Clara, your AI Email Marketer.",
-    summary: 'Clara writes campaigns and automated flows for Klaviyo and Mailchimp in your brand voice. Tell her what you need, review the draft, and she sends it after your approval.',
+    title: 'Elliot, the AI Email Marketer for Klaviyo',
+    description: 'Elliot writes Klaviyo and Mailchimp campaigns and flows in your brand voice. Email him what you need, approve the draft and he sends it.',
+    h1: "Hi, I'm Elliot, your AI Email Marketer.",
+    summary: 'Elliot writes campaigns and automated flows for Klaviyo and Mailchimp in your brand voice. Tell him what you need, review the draft, and he sends it after your approval.',
     links: [{ href: '/blog/after-black-friday-retention-plan-shopify', label: 'After Black Friday: a 30-day retention plan' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-email-marketer')],
   },
   {

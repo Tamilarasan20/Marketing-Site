@@ -1,0 +1,32 @@
+.buyer-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,72px);padding:clamp(112px,10vw,148px) 0 64px}
+.lx .buyer-hero .lx-display,.lx .buyer-store .lx-display{font-size:clamp(38px,4.2vw,58px);overflow-wrap:anywhere}
+.buyer-actions{margin-top:24px}
+.buyer-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:16px}
+.buyer-price a,.buyer-tools span,.buyer-report h3,.buyer-trust{display:flex;align-items:center;gap:6px}
+.buyer-price a{font-weight:550;text-decoration:underline;text-underline-offset:4px}
+.buyer-price span,.buyer-trust,.buyer-preview p,.buyer-tools small{color:var(--lx-slate);font-size:14px;line-height:1.5}
+.buyer-trust{margin-top:14px;align-items:flex-start}
+.buyer-trust svg,.buyer-report svg{color:var(--lx-green);flex:none;margin-top:2px}
+.buyer-preview{border:1px solid var(--lx-line);border-radius:24px;background:var(--lx-ground);box-shadow:0 35px 65px -44px #0006;padding:clamp(16px,2vw,28px)}
+.buyer-tools,.buyer-report dl div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.buyer-tools span{font-size:18px;font-weight:550}
+.buyer-tabs{display:flex;flex-wrap:wrap;margin:22px 0 16px;gap:5px}
+.buyer-tabs button{padding:9px 13px;min-height:44px;border-radius:24px;color:var(--lx-slate);font-size:14px;cursor:pointer}
+.buyer-tabs button:hover{background:var(--lx-mist)}
+.buyer-tabs button[aria-pressed=true]{background:var(--lx-ink);color:var(--lx-ground)}
+.buyer-report{border-radius:16px;padding:20px;background:var(--lx-mist)}
+.buyer-report h3{gap:10px;font-size:18px;font-weight:500;margin-bottom:16px}
+.buyer-report dl div{border-top:1px solid var(--lx-line);padding:12px 0;font-size:15px}
+.buyer-report dd{font-weight:550;text-align:right;font-variant-numeric:tabular-nums}
+.buyer-report dd:is([data-tone=up],[data-tone=ok]){color:var(--lx-green)}
+.buyer-report dd:is([data-tone=warn],[data-tone=down]){color:var(--lx-amber)}
+.buyer-preview p{margin-top:18px;min-height:4.5em}
+.buyer-close{text-align:center;background:var(--lx-mist);padding:72px 0 112px}
+.buyer-close :is(.buyer-price,.buyer-actions>div,.buyer-trust){justify-content:center}
+.buyer-store .ig-tabs{flex-wrap:wrap}
+.buyer-store .ig-tabs button{min-height:44px}
+.buyer-store .ig-pair{margin-top:14px}
+.buyer-store .ig-pair span{width:44px;height:44px}
+#steps{scroll-margin-top:86px}
+@media(max-width:960px){.buyer-hero{grid-template-columns:minmax(0,1fr);padding:108px 0 40px}.buyer-preview{max-width:600px}}
+@media(max-width:560px){.buyer-actions>div>a{width:100%;height:auto;min-height:46px;white-space:normal;text-align:center}.buyer-tabs button{padding-inline:9px}.buyer-report{padding:14px}.buyer-price{display:grid}.buyer-close .buyer-price a{justify-content:center}}

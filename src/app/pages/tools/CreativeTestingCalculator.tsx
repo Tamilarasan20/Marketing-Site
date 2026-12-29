@@ -1,3 +1,4 @@
+import { actionCosts } from '../../data/creditCosts';
 import { useState } from 'react';
 import CalculatorLayout, { Field, Stat, fmtMoney, num, type Band } from '../../components/CalculatorLayout';
 
@@ -57,7 +58,7 @@ export default function CreativeTestingCalculator() {
           <div className="bg-gray-900 text-white rounded-2xl p-6">
             <div className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Recommendation</div>
             <p className="text-sm leading-relaxed">{advice}</p>
-            {Number.isFinite(monthlyVariants) && <p className="text-xs text-gray-400 mt-3">That is roughly {monthlyVariants} validated creatives a month. On Loraloop, a generated ad with creative, copy and campaign draft costs 10 credits, so the Pro plan (700 credits) covers about 70 a month.</p>}
+            {Number.isFinite(monthlyVariants) && <p className="text-xs text-gray-400 mt-3">Testing {monthlyVariants} creatives a month would use about {monthlyVariants * actionCosts.ad.creditsEach} credits for generated ads. Ad spend and other tasks are separate. <a className="underline" href="/pricing#pro">Review Pro pricing</a></p>}
           </div>
         </div>
       </div>
