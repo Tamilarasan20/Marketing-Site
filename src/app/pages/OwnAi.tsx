@@ -15,7 +15,7 @@ function ModelMenu() {
   const [ai, setAi] = useState<(typeof choices)[number]>(AI_ACCOUNTS[0]!);
   const [model, setModel] = useState(ai.models[0]!);
   const own = AI_ACCOUNTS.find((a) => a.name === ai.name) ?? null;
-  const logo = (a: { logo: string }) => (a.logo === "loraloop" ? "/favicon.svg" : `/home-2/logos/${a.logo}`);
+  const logo = (a: { logo: string }) => (a.logo === "loraloop" ? "/loraloop-icon.svg" : `/home-2/logos/${a.logo}`);
   return (
     <>
       <p className="ow-head">
