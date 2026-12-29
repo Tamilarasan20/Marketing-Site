@@ -123,7 +123,7 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Can Loraloop change budgets on its own?', a: 'Only if you allow it. The default is that every budget change waits for approval. You can let small changes run inside spend caps you set, and every change records the before-state so it can be undone.' },
       { q: 'Can I approve changes from Slack?', a: 'Yes. Ad change proposals and alerts can go to Slack, where you approve or reject them.' },
-      { q: 'I am a founder without a media buyer. Is this for me?', a: 'Yes, if you already have a product that sells. Connect your store and ad accounts, and Loraloop checks them daily, drafts new ads and proposes budget changes for you to approve. Plans with ads start at $39 a month.' },
+      { q: 'I am a founder without a media buyer. Is this for me?', a: 'Yes, if you already have a product that sells. Connect your store and ad accounts, and Loraloop checks them daily, drafts new ads and proposes budget changes for you to approve. Plans with ads start at $99 a month.' },
       { q: 'Does it make new ad creative?', a: 'Yes. It drafts hooks, copy and image variations from your brand knowledge, your winning ads and competitor angles, and turns raw footage into video ads. You review everything before launch.' },
     ],
     ctaLead: 'Spend less time in Ads Manager,',
@@ -283,7 +283,7 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Does Loraloop write content that ranks?', a: 'It starts from real search data: volume, difficulty and what already ranks. Articles are structured for Google and for AI answers, and nothing publishes until someone on your team approves it.' },
       { q: 'Does it cover AEO and GEO as well as SEO?', a: 'Yes. Articles are written to rank on Google and to be quoted in AI answers from ChatGPT, Claude, Perplexity and Google, with clear definitions, comparisons and direct answers.' },
-      { q: 'Is it a fit for an early-stage startup?', a: 'Yes. A founder or first marketer can start with social and ads from $39 a month, then move to the $99 plan when SEO and email matter.' },
+      { q: 'Is it a fit for an early-stage startup?', a: 'Yes. A founder or first marketer can start with social and email from $39 a month, then move to the $99 plan when ads and SEO matter.' },
       { q: 'Can it post on LinkedIn for our founder?', a: 'Yes. It drafts posts in the founder\'s voice from your brand knowledge base and schedules them after approval.' },
       { q: 'Can it track competitors?', a: 'Yes. It watches competitor ads each week and uses market data to show the keywords and backlinks they win.' },
     ],

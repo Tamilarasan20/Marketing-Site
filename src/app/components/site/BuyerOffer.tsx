@@ -38,9 +38,8 @@ export type Buyer = keyof typeof offers;
 export function BuyerActions({ buyer, closing = false }: { buyer: Buyer; closing?: boolean }) {
   const offer = offers[buyer];
   const agency = buyer === "agency";
-  // Ads are on every plan, so people who only run ads start on Starter; stores also need email and search.
+  // Ads and SEO start on Pro, so stores and media buyers both see Pro.
   const { plan, price, size } = agency ? { plan: "scale", price: "Scale from $199/month", size: "5 seats · Unlimited brands · 2,000 credits" }
-    : buyer === "performance" ? { plan: "starter", price: "Starter from $39/month", size: "1 seat · 3 brands · 200 credits" }
     : { plan: "pro", price: "Pro from $99/month", size: "2 seats · 5 brands · 700 credits" };
   const place = buyer + (closing ? "_closing" : "_hero");
   return (

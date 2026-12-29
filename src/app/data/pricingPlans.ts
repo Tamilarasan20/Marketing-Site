@@ -20,8 +20,8 @@ interface FeatureGroup {
   features: string[];
   /** Files in /home-2/logos of the tools this group names. */
   logos?: string[];
-  /** How many more it covers than the logos show. Social: the app's Social page lists 14 (checked 2026-12-29). */
-  more?: number;
+  /** How many apps connect in all, shown after the logos. Social: 55+ connect; posts publish to the 14 on the app's Social page (checked 2026-12-29), so never write "post to 55+". */
+  total?: string;
   /** What the customer has to connect first. */
   note?: string;
 }
@@ -40,7 +40,7 @@ export interface Plan {
   featuresIntro: string;
   /** Always open on the card. Only what this plan adds to the one before it; COMPARE has every line. */
   groups: FeatureGroup[];
-  /** Faces on the card (files in /agents) and what they say. Sophie (SEO) and Elliot (email) start on Pro. */
+  /** Faces on the card (files in /agents) and what they say. Sam (ads) and Sophie (SEO) start on Pro. */
   team: { faces: string[]; label: string };
 }
 
@@ -52,15 +52,15 @@ export const FULL_TEAM = ["lora", "sophie", "sam", "clara"];
 const SEARCH_CONSOLE_NOTE = "Page improvements, weekly checks and keyword gaps need Google Search Console.";
 
 // ─── Plan data — mirrors apps/web/src/features/billing/lib/plans.ts in Loraloop-Main-App ───
-// Starter is social, paid ads and market research; SEO, AI search and email start on Pro.
+// Starter is social, email and market research; paid ads, SEO and AI search start on Pro.
 export const PLANS: Plan[] = [
   {
     id: "STARTER",
     name: "Starter",
     badge: "Essentials",
-    description: "For stores and small brands growing through ads and social.",
+    description: "For stores and small brands growing through social and email.",
     meta: "1 seat · 3 brands",
-    team: { faces: ["lora", "sam"], label: "Lora and Sam" },
+    team: { faces: ["lora", "clara"], label: "Lora and Elliot" },
     tiers: [
       { credits: 200, prices: { monthly: 39, annual: 351 } },
       { credits: 300, prices: { monthly: 59, annual: 531 } },
@@ -68,24 +68,18 @@ export const PLANS: Plan[] = [
     ],
     featuresIntro: "Key features",
     groups: [
-      { title: "Social & content", logos: ["instagram.svg", "facebook.svg", "tiktok.svg", "youtube.svg", "linkedin.svg", "x.svg"], more: 8, features: [
-        "Posts for 14 social channels, one calendar",
+      { title: "Social & content", logos: ["instagram.svg", "facebook.svg", "tiktok.svg", "youtube.svg", "linkedin.svg", "x.svg"], total: "55+", features: [
+        "Connect 55+ social apps",
+        "Unlimited scheduled posts, one calendar",
         "Every Friday, a post plan for you to approve",
         "Images, carousels and TikTok slideshows",
         "AI videos up to 30 seconds",
         "Comment inbox with AI reply drafts",
       ] },
-      { title: "Paid ads", logos: ["google-ads.svg", "meta-ads.svg", "tiktok-ads.svg"], features: [
-        "Google, Meta and TikTok ads",
-        "Shopping and Performance Max campaigns",
-        "Lookalike and customer list audiences",
-        "Product videos and AI presenter ads",
-      ] },
-      { title: "Ad spend control", features: [
-        "Ads go live only after you approve",
-        "Audit that finds wasted ad spend",
-        "Budget adjusted nightly across Google, Meta and TikTok",
-        "Spend caps and tired-ad alerts",
+      { title: "Email marketing", logos: ["mailchimp.png", "klaviyo.svg"], features: [
+        "Campaigns and flows in your brand voice",
+        "Welcome, abandoned cart and win-back email templates",
+        "Sent through Mailchimp or Klaviyo",
       ] },
       { title: "Market research", features: [
         "Competitor ad tracking",
@@ -107,9 +101,9 @@ export const PLANS: Plan[] = [
   {
     id: "GROWTH",
     name: "Pro",
-    description: "For stores and marketers adding search, AI answers and email.",
+    description: "For stores and marketers adding paid ads, SEO and AI answers.",
     meta: "2 seats · 5 brands",
-    team: { faces: FULL_TEAM, label: "Sophie and Elliot join" },
+    team: { faces: FULL_TEAM, label: "Sam and Sophie join" },
     highlighted: true,
     seatAddon: SEAT_ADDON,
     tiers: [
@@ -119,18 +113,25 @@ export const PLANS: Plan[] = [
     ],
     featuresIntro: "Everything in Starter, plus",
     groups: [
-      { title: "SEO & AI search", logos: ["google.svg", "search-console.svg", "wordpress.png", "web.svg"], note: SEARCH_CONSOLE_NOTE, features: [
+      { title: "Paid ads", logos: ["google-ads.svg", "meta-ads.svg", "tiktok-ads.svg"], features: [
+        "Google, Meta and TikTok ads",
+        "Shopping and Performance Max campaigns",
+        "Lookalike and customer list audiences",
+        "Product videos and AI presenter ads",
+      ] },
+      { title: "Ad spend control", features: [
+        "Ads go live only after you approve",
+        "Audit that finds wasted ad spend",
+        "Budget adjusted nightly across Google, Meta and TikTok",
+        "Spend caps and tired-ad alerts",
+      ] },
+      { title: "AEO, SEO", logos: ["google.svg", "search-console.svg", "wordpress.png", "web.svg"], note: SEARCH_CONSOLE_NOTE, features: [
         "Articles written for Google and AI answers",
         "See how AI answers describe your brand",
         "Page improvements drafted every day",
         "Weekly checks for indexing, speed and crawl errors",
         "Weekly competitor keyword gap reports",
         "Publish to WordPress and Webflow",
-      ] },
-      { title: "Email marketing", logos: ["mailchimp.png", "klaviyo.svg"], features: [
-        "Campaigns and flows in your brand voice",
-        "Welcome, abandoned cart and win-back email templates",
-        "Sent through Mailchimp or Klaviyo",
       ] },
       { title: "Team & reports", features: [
         "Team roles and scheduled reports",
@@ -199,25 +200,18 @@ export const COMPARE: { title: string; note?: string; rows: CompareRow[] }[] = [
     { label: "Extra brand", cells: [ADDON, ADDON, "Included", "Included"] },
   ] },
   { title: "Social & content", rows: [
-    { label: "Posts for 14 social channels, one calendar", cells: ALL },
+    { label: "Connect 55+ social apps", cells: ALL },
+    { label: "Unlimited scheduled posts, one calendar", cells: ALL },
     { label: "Every Friday, a post plan for you to approve", cells: ALL },
     { label: "Images, carousels and TikTok slideshows", cells: ALL },
     { label: "AI videos up to 30 seconds", cells: ALL },
     { label: "Comment inbox with AI reply drafts", cells: ALL },
     { label: "One post adapted for every channel", cells: ALL },
   ] },
-  { title: "Paid ads", rows: [
-    { label: "Google, Meta and TikTok ads", cells: ALL },
-    { label: "Shopping and Performance Max campaigns", cells: ALL },
-    { label: "Lookalike and customer list audiences", cells: ALL },
-    { label: "Ready-to-launch ad creatives", cells: ALL },
-    { label: "Product videos and AI presenter ads", cells: ALL },
-    { label: "Ads go live only after you approve", cells: ALL },
-    { label: "Audit that finds wasted ad spend", cells: ALL },
-    { label: "Budget adjusted nightly across Google, Meta and TikTok", cells: ALL },
-    { label: "Spend caps and tired-ad alerts", cells: ALL },
-    { label: "A/B tests and automatic pausing", cells: ALL },
-    { label: "Daily ads report", cells: ALL },
+  { title: "Email marketing", rows: [
+    { label: "Campaigns and flows in your brand voice", cells: ALL },
+    { label: "Welcome, abandoned cart and win-back email templates", cells: ALL },
+    { label: "Sent through Mailchimp or Klaviyo", cells: ALL },
   ] },
   { title: "Market research", rows: [
     { label: "Competitor ad tracking", cells: ALL },
@@ -225,18 +219,26 @@ export const COMPARE: { title: string; note?: string; rows: CompareRow[] }[] = [
     { label: "Customer reviews and social trends", cells: ALL },
     { label: "Sites cited in Google AI Overviews", cells: ALL },
   ] },
-  { title: "SEO & AI search", note: SEARCH_CONSOLE_NOTE, rows: [
+  { title: "Paid ads", rows: [
+    { label: "Google, Meta and TikTok ads", cells: FROM_PRO },
+    { label: "Shopping and Performance Max campaigns", cells: FROM_PRO },
+    { label: "Lookalike and customer list audiences", cells: FROM_PRO },
+    { label: "Ready-to-launch ad creatives", cells: FROM_PRO },
+    { label: "Product videos and AI presenter ads", cells: FROM_PRO },
+    { label: "Ads go live only after you approve", cells: FROM_PRO },
+    { label: "Audit that finds wasted ad spend", cells: FROM_PRO },
+    { label: "Budget adjusted nightly across Google, Meta and TikTok", cells: FROM_PRO },
+    { label: "Spend caps and tired-ad alerts", cells: FROM_PRO },
+    { label: "A/B tests and automatic pausing", cells: FROM_PRO },
+    { label: "Daily ads report", cells: FROM_PRO },
+  ] },
+  { title: "AEO, SEO", note: SEARCH_CONSOLE_NOTE, rows: [
     { label: "Articles written for Google and AI answers", cells: FROM_PRO },
     { label: "See how AI answers describe your brand", cells: FROM_PRO },
     { label: "Page improvements drafted", cells: [false, "Daily", "Daily", "Every few hours"] },
     { label: "Weekly checks for indexing, speed and crawl errors", cells: FROM_PRO },
     { label: "Weekly competitor keyword gap reports", cells: FROM_PRO },
     { label: "Publish to WordPress and Webflow", cells: FROM_PRO },
-  ] },
-  { title: "Email marketing", rows: [
-    { label: "Campaigns and flows in your brand voice", cells: FROM_PRO },
-    { label: "Welcome, abandoned cart and win-back email templates", cells: FROM_PRO },
-    { label: "Sent through Mailchimp or Klaviyo", cells: FROM_PRO },
   ] },
   { title: "Strategy & reports", rows: [
     { label: "Marketing plan built on your data", cells: ALL },
@@ -269,7 +271,7 @@ export const COMPARE: { title: string; note?: string; rows: CompareRow[] }[] = [
 export const PRICING_H1 = "Grow your brand across search, social and ads.";
 
 export const PRICING_FAQ = [
-  { q: "Which plan should I start with?", a: "Starter covers social posts, paid ads and market research. Choose Pro if you also want SEO, AI search and email. Choose Scale if you manage many brands or clients." },
+  { q: "Which plan should I start with?", a: "Starter covers social posts, email marketing and market research. Choose Pro if you also want paid ads, SEO and AI search. Choose Scale if you manage many brands or clients." },
   { q: "Do ads go live on their own?", a: "No. Ads go live only after you approve them, and you set the spend caps." },
   { q: "Can I add seats or brands later?", a: "Yes. An extra seat is $39 a month on Pro and Scale. An extra brand is $39 a month on Starter and Pro. Each one adds 200 AI credits a month." },
   { q: "How much do I save with annual billing?", a: "25% compared with paying monthly. A year of Starter is $351, Pro is $891 and Scale is $1,791, paid up front." },

@@ -89,9 +89,9 @@ export default function Compare() {
         )}
 
         <div className="bg-gradient-to-br from-[#1877f2] to-[#0d5ed9] rounded-3xl p-8 md:p-10 mt-12 text-white">
-          <p className="font-['Satoshi',sans-serif] font-bold text-xl md:text-2xl mb-6">Review Meta ads before launch. Every plan includes paid ads, from $39 a month.</p>
+          <p className="font-['Satoshi',sans-serif] font-bold text-xl md:text-2xl mb-6">Review Meta ads before launch. Paid ads start on Pro at $99 a month.</p>
           <a href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="compare_cta" className="inline-block bg-white text-[#1877f2] font-['Satoshi',sans-serif] font-bold px-8 py-4 rounded-full hover:bg-blue-50 transition-colors">Get started →</a>
-          <Link to="/pricing" className="inline-block px-5 py-3 underline underline-offset-4">See pricing</Link>
+          <Link to="/pricing#pro" className="inline-block px-5 py-3 underline underline-offset-4">See Pro pricing</Link>
         </div>
       </article>
     </div>

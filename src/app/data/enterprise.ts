@@ -36,7 +36,7 @@ export const SCENES: { id: SceneId; title: string; text: string }[] = [
   { id: 'brief', title: 'Start the day with one short list.', text: 'Each brand gets a morning brief: what changed, what Loraloop did and what needs a person.' },
   { id: 'ads', title: 'Wasted ad spend stops early.', text: 'Loraloop checks Meta, Google and TikTok ads every day. It pauses and lowers on its own, and asks before it spends more.' },
   { id: 'plan', title: 'One plan, built from your numbers.', text: 'It reads your accounts, splits the budget and ranks what to do first, from ads to email.' },
-  { id: 'social', title: 'A week of posts, in each brand’s voice.', text: 'Planned, written and scheduled for 14 social channels. New AI pictures wait for your OK.' },
+  { id: 'social', title: 'A week of posts, in each brand’s voice.', text: 'Connect 55+ social apps. Posts are planned, written and scheduled in one calendar. New AI pictures wait for your OK.' },
   { id: 'search', title: 'Found on Google and in AI answers.', text: 'It finds what buyers ask, writes the page and tracks which brands AI apps name. That is SEO, AEO and GEO in one job.' },
   { id: 'rivals', title: 'See what competitors launch, that same week.', text: 'New products, offers and ads from the brands you track, with an answer drafted for you.' },
 ];
