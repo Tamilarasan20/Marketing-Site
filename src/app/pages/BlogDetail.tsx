@@ -1,12 +1,12 @@
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router";
-import { ChevronRight, Link as LinkIcon, Clock, Check, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, Link as LinkIcon, X } from "lucide-react";
 import imgLogos from "../../imports/BlogL2-1/808cf4a87ce2d856a11af393004688f1a9052950.png";
 import imgLogos1 from "../../imports/BlogL2-1/6f9e851061034196060606283f0f5c6f664e7d42.png";
 import imgLogos2 from "../../imports/BlogL2-1/72ee0c7d47bda910cca59fa484d03b9bb78885a3.png";
 import imgLogos3 from "../../imports/BlogL2-1/d1c6a905b8b39c18046fbb8588b05eca44cfbfd5.png";
 import imgLogos4 from "../../imports/BlogL2-1/c19b58cb0cef79f0c6f9f6c2d6119a3abcab1737.png";
-import { getBlogSummary, getRelatedPosts } from "../data/blogList";
+import { getBlogSummary, getRelatedPosts, type BlogSummary } from "../data/blogList";
 import type { BlogPost, ContentSection } from "../data/blogData";
 import { getAuthor } from "../data/authors";
 import { blogOffer, type TopicOffer } from "../data/offers";
@@ -15,25 +15,39 @@ import { BlogThumbnail } from "../components/BlogThumbnail";
 import { NextStep } from "../components/NextStep";
 import { SIGNUP_URL } from "../components/site/ui";
 
-const aiTools = [
-  { name: "ChatGPT", icon: imgLogos },
-  { name: "Perplexity", icon: imgLogos1 },
-  { name: "Claude", icon: imgLogos2 },
-  { name: "Grok", icon: imgLogos3 },
-  { name: "Google AI", icon: imgLogos4 },
+const ASK_AI: { name: string; icon: string; url: (prompt: string) => string }[] = [
+  { name: "ChatGPT", icon: imgLogos, url: (q) => `https://chatgpt.com/?q=${q}` },
+  { name: "Claude", icon: imgLogos2, url: (q) => `https://claude.ai/new?q=${q}` },
+  { name: "Perplexity", icon: imgLogos1, url: (q) => `https://www.perplexity.ai/search?q=${q}` },
+  { name: "Grok", icon: imgLogos3, url: (q) => `https://x.com/i/grok?text=${q}` },
+  { name: "Gemini", icon: imgLogos4, url: (q) => `https://gemini.google.com/app?q=${q}` },
 ];
 
-function getSummarizeUrl(llm: string, pageUrl: string): string {
-  const prompt = encodeURIComponent(`Summarize this article for me: ${pageUrl}`);
-  const urls: Record<string, string> = {
-    "ChatGPT": `https://chatgpt.com/?q=${prompt}`,
-    "Perplexity": `https://www.perplexity.ai/search?q=${prompt}`,
-    "Claude": `https://claude.ai/new?q=${prompt}`,
-    "Grok": `https://x.com/i/grok?text=${prompt}`,
-    "Google AI": `https://gemini.google.com/app?q=${prompt}`,
-  };
-  return urls[llm] ?? `https://www.perplexity.ai/search?q=${prompt}`;
-}
+const SHARE: { name: string; path: string; url: (page: string, title: string) => string }[] = [
+  {
+    name: "LinkedIn",
+    path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452z",
+    url: (page) => `https://www.linkedin.com/sharing/share-offsite/?url=${page}`,
+  },
+  {
+    name: "X",
+    path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
+    url: (page, title) => `https://x.com/intent/tweet?url=${page}&text=${title}`,
+  },
+  {
+    name: "Facebook",
+    path: "M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.174 2.097 15.943 2 14.643 2 11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z",
+    url: (page) => `https://www.facebook.com/sharer/sharer.php?u=${page}`,
+  },
+];
+
+const BODY = "font-['General_Sans',sans-serif]";
+const HEAD = "font-['Satoshi',sans-serif]";
+const MONO = "font-['Geist_Mono',ui-monospace,monospace]";
+const LABEL = `${MONO} text-xs uppercase leading-[18px] tracking-[0.05em] text-[#737373]`;
+const TEXT = `${BODY} text-[17px] leading-[1.75] text-[#404040]`;
+const ROUND = "flex size-10 items-center justify-center rounded-full bg-[#f5f5f5] text-[#525252] transition-colors hover:bg-[#e5e5e5] hover:text-[#111111] lg:size-8";
+const SOURCE_LINK = "underline decoration-[#a3a3a3] underline-offset-4 transition-colors hover:text-[#111111]";
 
 const FAQ_ID = "faq";
 
@@ -41,8 +55,10 @@ function headingId(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-/** "In this article", from the headings on the page, so every entry has a place to go. */
-function getContents(content: ContentSection[]): { id: string; label: string }[] {
+interface Entry { id: string; label: string }
+
+/** "On this page", from the headings on the page, so every entry has a place to go. */
+function getContents(content: ContentSection[]): Entry[] {
   return content.flatMap((section, i) => {
     if (section.type === "heading") return [{ id: headingId(section.text), label: section.text }];
     if (section.type === "faq" && content[i - 1]?.type !== "heading") return [{ id: FAQ_ID, label: "Frequently asked questions" }];
@@ -59,48 +75,54 @@ function goToSection(e: MouseEvent, id: string) {
   window.history.replaceState(window.history.state, "", `#${id}`);
 }
 
+/** The section being read: the last heading that has passed under the header. */
+function useActiveSection(contents: Entry[]): string | undefined {
+  const [active, setActive] = useState(contents[0]?.id);
+  const ids = contents.map((c) => c.id).join(" ");
+  useEffect(() => {
+    const headings = ids.split(" ").flatMap((id) => document.getElementById(id) ?? []);
+    const read = () => setActive((headings.filter((el) => el.getBoundingClientRect().top < 180).pop() ?? headings[0])?.id);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, [ids]);
+  return active;
+}
+
 // Added to the page's scroll padding, which already clears the header.
 const BELOW_BANNER = { scrollMarginTop: "var(--launch-banner-h, 0px)" };
 
-const ICON_SIZE = 30;
-
-function isMobile() {
-  if (typeof window === "undefined") return false;
-  return "ontouchstart" in window || navigator.maxTouchPoints > 0;
-}
-
-function buildShareUrl(platform: "facebook" | "linkedin" | "x", url: string, title: string) {
-  const u = encodeURIComponent(url);
-  const t = encodeURIComponent(title);
-  if (platform === "facebook") return `https://www.facebook.com/sharer/sharer.php?u=${u}`;
-  if (platform === "linkedin") return `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-  return `https://x.com/intent/tweet?url=${u}&text=${t}`;
-}
-
-function FacebookIcon({ size }: { size: number }) {
+function Figure({ caption, children }: { caption?: ReactNode; children: ReactNode }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="30" height="30" rx="8" fill="#1877F2" />
-      <path d="M20.5 15H17V12.5C17 11.672 17.672 11 18.5 11H20V8H18.5C16.015 8 14 10.015 14 12.5V15H12V18H14V26H17V18H19.5L20.5 15Z" fill="white" />
-    </svg>
+    <figure className="my-8">
+      <div className="overflow-hidden rounded-2xl bg-[#f5f5f5]">{children}</div>
+      {caption && <figcaption className={`${BODY} mt-3 text-sm leading-[1.6] text-[#737373]`}>{caption}</figcaption>}
+    </figure>
   );
 }
 
-function LinkedInIcon({ size }: { size: number }) {
+function Table({ headers, rows, cell }: { headers: string[]; rows: string[][]; cell?: (text: string, column: number) => ReactNode }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="30" height="30" rx="8" fill="#0A66C2" />
-      <path d="M9 12H12V21H9V12ZM10.5 10.8C9.5 10.8 9 10.1 9 9.4C9 8.7 9.6 8 10.6 8C11.6 8 12 8.7 12 9.4C12 10.1 11.5 10.8 10.5 10.8ZM21 21H18V16.2C18 15 17.5 14.2 16.4 14.2C15.6 14.2 15.1 14.7 14.9 15.2C14.8 15.4 14.8 15.7 14.8 16V21H11.8V12H14.7V13.4C15.1 12.8 15.9 12 17.3 12C19 12 21 13 21 16V21Z" fill="white" />
-    </svg>
-  );
-}
-
-function XIcon({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="30" height="30" rx="8" fill="#000000" />
-      <path d="M17.27 13.85L22.6 8H21.3L16.7 13.04L13.07 8H8.5L14.1 16.22L8.5 22.4H9.8L14.67 17.07L18.53 22.4H23.1L17.27 13.85ZM15.3 16.3L14.73 15.5L10.27 8.9H12.43L15.8 13.8L16.37 14.6L21.3 21.55H19.14L15.3 16.3Z" fill="white" />
-    </svg>
+    <div className="my-7 overflow-x-auto max-sm:-mx-4 max-sm:px-4">
+      <table className={`${BODY} w-full min-w-[540px] border-collapse text-left text-[15px] leading-[1.6]`}>
+        <thead>
+          <tr className="border-b border-[#d4d4d4]">
+            {headers.map((h, i) => (
+              <th key={i} scope="col" className="py-3 pr-5 align-top font-semibold text-[#111111] last:pr-0">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, r) => (
+            <tr key={r} className="border-b border-[#ebebeb]">
+              {row.map((text, c) => (
+                <td key={c} className={`py-3 pr-5 align-top last:pr-0 ${c === 0 ? "font-medium text-[#111111]" : "text-[#525252]"}`}>{cell ? cell(text, c) : text}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -108,234 +130,131 @@ function renderSection(section: ContentSection, index: number, offer: TopicOffer
   switch (section.type) {
     case "heading":
       return (
-        <h2 key={index} id={headingId(section.text)} style={BELOW_BANNER} className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#0f172a] text-3xl md:text-[32px] mt-14 mb-4 tracking-[-0.5px]">
+        <h2 key={index} id={headingId(section.text)} style={BELOW_BANNER} className={`${HEAD} mb-5 mt-14 text-2xl font-bold leading-[1.3] tracking-[-0.01em] text-[#111111] md:text-[28px]`}>
           {section.text}
         </h2>
       );
     case "subheading":
-      return (
-        <h3 key={index} className="font-['Satoshi',sans-serif] font-bold leading-snug text-[#1e293b] text-2xl mt-8 mb-3">
-          {section.text}
-        </h3>
-      );
+      return <h3 key={index} className={`${HEAD} mb-3 mt-9 text-xl font-bold leading-[1.4] tracking-[-0.01em] text-[#111111]`}>{section.text}</h3>;
     case "paragraph":
-      return (
-        <p key={index} className="font-['General_Sans',sans-serif] font-medium text-[#374151] text-lg md:text-[19px] leading-[1.85] tracking-[0.01em]">
-          {section.text}
-        </p>
-      );
+      return <p key={index} className={`${TEXT} my-5`}>{section.text}</p>;
     case "callout":
       return (
-        <div key={index} className="border-l-[5px] border-[#1877f2] bg-gradient-to-r from-[#eff6ff] to-[#f8faff] rounded-r-2xl px-6 py-5 my-2">
-          <p className="font-['Satoshi',sans-serif] font-bold text-[#1e40af] text-lg md:text-xl leading-[1.7]">{section.text}</p>
+        <div key={index} className="my-7 rounded-2xl border border-[#e5e5e5] bg-[#fafafa] px-5 py-5 sm:px-6">
+          <p className={`${BODY} text-[17px] font-medium leading-[1.7] text-[#111111]`}>{section.text}</p>
         </div>
       );
     case "list":
+    case "numbered-list": {
+      const List = section.type === "list" ? "ul" : "ol";
       return (
-        <ul key={index} className="space-y-3 font-['General_Sans',sans-serif] font-medium text-[#374151] text-lg md:text-[19px]">
-          {section.items.map((item, i) => (
-            <li key={i} className="flex gap-3 items-start leading-[1.8]">
-              <span className="mt-[6px] w-2 h-2 rounded-full bg-[#1877f2] shrink-0" />
-              <span>{item}</span>
+        <List key={index} className={`${TEXT} my-5 space-y-2 pl-6 marker:text-[#a3a3a3] ${section.type === "list" ? "list-disc" : "list-decimal"}`}>
+          {section.items.map((item, i) => <li key={i} className="pl-1">{item}</li>)}
+        </List>
+      );
+    }
+    case "sources":
+      return (
+        <ul key={index} className={`${BODY} my-5 space-y-2.5 text-[15px] leading-[1.6] text-[#525252]`}>
+          {section.items.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>{s.title}</a>
             </li>
           ))}
         </ul>
       );
-    case "numbered-list":
-      return (
-        <ol key={index} className="space-y-3 font-['General_Sans',sans-serif] font-medium text-[#374151] text-lg md:text-[19px]">
-          {section.items.map((item, i) => (
-            <li key={i} className="flex gap-4 items-start leading-[1.8]">
-              <span className="shrink-0 w-7 h-7 rounded-full bg-[#eef4ff] text-[#1877f2] font-['Satoshi',sans-serif] font-bold text-sm flex items-center justify-center mt-0.5">{i + 1}</span>
-              <span className="pt-0.5">{item}</span>
-            </li>
-          ))}
-        </ol>
-      );
     case "faq":
       return (
-        <div key={index} id={FAQ_ID} style={BELOW_BANNER} className="flex flex-col gap-4 mt-4">
+        <div key={index} id={FAQ_ID} style={BELOW_BANNER} className="my-5 border-t border-[#e5e5e5]">
           {section.items.map((item, i) => (
-            <details key={i} className="border border-[#e2e8f0] rounded-2xl overflow-hidden group">
-              <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none bg-[#f8fafc] hover:bg-[#f0f7ff] transition-colors">
-                <p className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-base md:text-lg">{item.q}</p>
-                <span className="text-[#1877f2] text-xl font-bold shrink-0 group-open:rotate-45 transition-transform duration-200">+</span>
+            <details key={i} className="group border-b border-[#e5e5e5]">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                <h3 className={`${BODY} text-[17px] font-medium leading-[1.5] tracking-normal text-[#111111]`}>{item.q}</h3>
+                <ChevronDown size={18} aria-hidden="true" className="mt-1 shrink-0 text-[#737373] transition-transform group-open:rotate-180" />
               </summary>
-              <div className="px-6 py-5 border-t border-[#e2e8f0]">
-                <p className="font-['General_Sans',sans-serif] font-medium text-[#475569] text-base md:text-lg leading-[1.8]">{item.a}</p>
-              </div>
+              <p className={`${BODY} pb-5 pr-8 text-base leading-[1.7] text-[#525252]`}>{item.a}</p>
             </details>
           ))}
         </div>
       );
     case "cta":
       return (
-        <div key={index} className="mt-8">
+        <div key={index} className="mt-12">
           <NextStep offer={offer} place="blog_article" text={section.text} />
         </div>
       );
     case "video":
       return (
-        <figure key={index} className="my-4 flex flex-col gap-3">
-          <div className="rounded-2xl overflow-hidden border border-[#e2e8f0] bg-[#0f172a] shadow-sm">
-            <video
-              src={section.src}
-              poster={section.poster}
-              title={section.title}
-              controls
-              playsInline
-              muted
-              preload="none"
-              className="w-full h-auto block aspect-video"
-            />
-          </div>
-          <figcaption className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm leading-[1.6]">
-            {section.captionLink ? (
-              <a href={section.captionLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1877f2] underline underline-offset-2">
-                {section.caption}
-              </a>
-            ) : (
-              section.caption
-            )}
-          </figcaption>
-        </figure>
+        <Figure key={index} caption={section.captionLink ? <a href={section.captionLink} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>{section.caption}</a> : section.caption}>
+          <video src={section.src} poster={section.poster} title={section.title} controls playsInline muted preload="none" className="block aspect-video h-auto w-full" />
+        </Figure>
       );
     case "image":
       return (
-        <figure key={index} className="my-4 flex flex-col gap-3">
-          <div className="rounded-2xl overflow-hidden border border-[#e2e8f0] bg-[#f8fafc]">
-            <img
-              src={section.src}
-              alt={section.alt}
-              width={section.width ?? 1200}
-              height={section.height ?? 800}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-auto block object-cover aspect-[3/2]"
-            />
-          </div>
-          {section.caption && (
-            <figcaption className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm leading-[1.6]">
-              {section.captionLink ? (
-                <a href={section.captionLink} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-[#1877f2] underline underline-offset-2">
-                  {section.caption}
-                </a>
-              ) : (
-                section.caption
-              )}
-            </figcaption>
-          )}
-        </figure>
+        <Figure key={index} caption={section.captionLink ? <a href={section.captionLink} target="_blank" rel="noopener noreferrer nofollow" className={SOURCE_LINK}>{section.caption}</a> : section.caption}>
+          <img src={section.src} alt={section.alt} width={section.width ?? 1200} height={section.height ?? 800} loading="lazy" decoding="async"
+            referrerPolicy="no-referrer-when-downgrade" className="block aspect-[3/2] h-auto w-full object-cover" />
+        </Figure>
       );
     case "youtube":
       return (
-        <figure key={index} className="my-4 flex flex-col gap-3">
-          <div className="rounded-2xl overflow-hidden border border-[#e2e8f0] bg-[#0f172a] shadow-sm aspect-video">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${section.videoId}`}
-              title={section.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              className="w-full h-full block"
-            />
-          </div>
-          <figcaption className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm leading-[1.6]">
-            <a href={`https://www.youtube.com/watch?v=${section.videoId}`} target="_blank" rel="noopener noreferrer" className="hover:text-[#1877f2] underline underline-offset-2">
-              {section.caption ?? `Video: ${section.title} (YouTube)`}
-            </a>
-          </figcaption>
-        </figure>
+        <Figure key={index} caption={(
+          <a href={`https://www.youtube.com/watch?v=${section.videoId}`} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>
+            {section.caption ?? `Video: ${section.title} (YouTube)`}
+          </a>
+        )}>
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${section.videoId}`}
+            title={section.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="block aspect-video w-full"
+          />
+        </Figure>
       );
     case "table":
+      return <Table key={index} headers={section.headers} rows={section.rows} />;
+    case "checklist":
       return (
-        <div key={index} className="my-2 overflow-x-auto rounded-2xl border border-[#e2e8f0]">
-          <table className="w-full min-w-[560px] border-collapse text-left font-['General_Sans',sans-serif]">
-            <thead className="bg-[#f8fafc]">
-              <tr>
-                {section.headers.map((h, i) => (
-                  <th key={i} className="px-4 py-3 font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-sm border-b border-[#e2e8f0] align-top">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.rows.map((row, r) => (
-                <tr key={r} className="border-b border-[#f1f5f9] last:border-b-0">
-                  {row.map((cell, c) => (
-                    <td key={c} className="px-4 py-3 font-medium text-[#374151] text-[15px] leading-[1.6] align-top">{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table key={index} headers={section.headers} rows={section.rows} cell={(text, c) => {
+          const answer = c > 0 ? text.toLowerCase() : "";
+          if (answer === "yes") return <span className="inline-flex items-center gap-1.5 font-medium text-[#111111]"><Check className="size-4 text-[#059669]" aria-hidden="true" />Yes</span>;
+          if (answer === "no") return <span className="inline-flex items-center gap-1.5 text-[#737373]"><X className="size-4" aria-hidden="true" />No</span>;
+          return text;
+        }} />
       );
     case "stats":
       return (
-        <dl key={index} className="my-2 grid grid-cols-2 md:grid-cols-3 gap-3">
+        <dl key={index} className="my-7 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-[#e5e5e5] py-6 md:grid-cols-3">
           {section.stats.map((s, i) => (
-            <div key={i} className={`flex flex-col-reverse rounded-2xl border p-4 ${i === 0 ? "border-[#1877f2] bg-[#eff6ff]" : "border-[#e2e8f0] bg-[#f8fafc]"}`}>
-              <dt className="mt-1 font-['General_Sans',sans-serif] font-medium text-[#374151] text-sm leading-[1.5]">{s.label}</dt>
-              <dd className="font-['Satoshi',sans-serif] font-bold text-[#1877f2] text-2xl leading-tight">{s.value}</dd>
+            <div key={i} className="flex flex-col-reverse justify-end">
+              <dt className={`${BODY} mt-1 text-sm leading-[1.5] text-[#525252]`}>{s.label}</dt>
+              <dd className={`${HEAD} text-2xl font-bold leading-tight text-[#111111]`}>{s.value}</dd>
             </div>
           ))}
         </dl>
       );
-    case "checklist":
-      return (
-        <div key={index} className="my-2 overflow-x-auto rounded-2xl border border-[#e2e8f0]">
-          <table className="w-full min-w-[480px] border-collapse text-left font-['General_Sans',sans-serif]">
-            <thead className="bg-[#f8fafc]">
-              <tr>
-                {section.headers.map((h, i) => (
-                  <th key={i} className={`px-4 py-3 font-['Satoshi',sans-serif] font-bold text-sm border-b border-[#e2e8f0] align-top ${i === 1 ? "text-[#1877f2]" : "text-[#0f172a]"}`}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.rows.map((row, r) => (
-                <tr key={r} className="border-b border-[#f1f5f9] last:border-b-0">
-                  {row.map((cell, c) => {
-                    const v = cell.toLowerCase();
-                    return (
-                      <td key={c} className={`px-4 py-3 text-[15px] leading-[1.6] align-top ${c === 0 ? "font-medium text-[#0f172a]" : "text-[#374151]"} ${c === 1 ? "bg-[#f5f9ff]" : ""}`}>
-                        {c > 0 && v === "yes" ? (
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#059669]"><Check className="w-4 h-4" aria-hidden="true" />Yes</span>
-                        ) : c > 0 && v === "no" ? (
-                          <span className="inline-flex items-center gap-1.5 font-medium text-[#94a3b8]"><X className="w-4 h-4" aria-hidden="true" />No</span>
-                        ) : (
-                          cell
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
     case "bars": {
       const max = Math.max(...section.bars.map((b) => b.value), 1);
       return (
-        <figure key={index} className="my-2 rounded-2xl border border-[#e2e8f0] p-5">
-          <figcaption className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-base mb-4">{section.title}</figcaption>
-          <div className="flex flex-col gap-3">
+        <figure key={index} className="my-7 rounded-2xl border border-[#e5e5e5] p-5">
+          <figcaption className={`${HEAD} mb-4 text-base font-bold text-[#111111]`}>{section.title}</figcaption>
+          <div className={`${BODY} flex flex-col gap-3 text-sm`}>
             {section.bars.map((b, i) => (
               <div key={i}>
-                <div className="flex items-baseline justify-between gap-3 mb-1 font-['General_Sans',sans-serif] text-sm">
-                  <span className={b.highlight ? "font-semibold text-[#0f172a]" : "font-medium text-[#374151]"}>{b.label}</span>
-                  <span className={b.highlight ? "font-bold text-[#1877f2]" : "font-medium text-[#64748b]"}>{b.display}</span>
+                <div className={`mb-1 flex items-baseline justify-between gap-3 ${b.highlight ? "font-semibold text-[#111111]" : "text-[#525252]"}`}>
+                  <span>{b.label}</span>
+                  <span>{b.display}</span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#f1f5f9]">
-                  <div className={`h-2.5 rounded-full ${b.highlight ? "bg-[#1877f2]" : "bg-[#cbd5e1]"}`} style={{ width: `${Math.max(4, (b.value / max) * 100)}%` }} />
+                <div className="h-2 rounded-full bg-[#f0f0f0]">
+                  <div className={`h-2 rounded-full ${b.highlight ? "bg-[var(--solid,#111111)]" : "bg-[#a3a3a3]"}`} style={{ width: `${Math.max(4, (b.value / max) * 100)}%` }} />
                 </div>
               </div>
             ))}
           </div>
-          {section.note && <p className="mt-4 font-['General_Sans',sans-serif] text-[#64748b] text-xs leading-[1.6]">{section.note}</p>}
+          {section.note && <p className={`${BODY} mt-4 text-xs leading-[1.6] text-[#737373]`}>{section.note}</p>}
         </figure>
       );
     }
@@ -344,249 +263,206 @@ function renderSection(section: ContentSection, index: number, offer: TopicOffer
   }
 }
 
-export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
-  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
-  const [copied, setCopied] = useState(false);
-
-  function handleShare(platform: "facebook" | "linkedin" | "x" | "copy") {
-    if (platform === "copy") {
-      // Last icon: native share sheet on mobile, copy URL on desktop
-      if (isMobile() && navigator.share) {
-        navigator.share({ title: post?.title ?? "Loraloop Blog", url: currentUrl }).catch(() => {});
-      } else {
-        navigator.clipboard?.writeText(currentUrl);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    } else {
-      // FB / LinkedIn / X: always open the platform share URL
-      window.open(buildShareUrl(platform, currentUrl, post?.title ?? ""), "_blank", "noopener,noreferrer");
-    }
-  }
-
-  if (!post) {
-    return (
-      <div className="bg-white pt-32 pb-20 px-4 sm:px-6 md:px-20 text-center">
-        <h1 className="font-['Satoshi',sans-serif] font-bold text-4xl text-[#1f2937]">Blog post not found</h1>
-        <Link to="/blog" className="text-[#1877f2] hover:underline mt-4 inline-block text-xl">← Back to Blog</Link>
+function ArticleCard({ article }: { article: BlogSummary }) {
+  return (
+    <Link to={`/blog/${article.slug}`} className="group flex gap-4 sm:flex-col">
+      <div className="aspect-[4/3] w-[116px] shrink-0 self-start overflow-hidden rounded-xl sm:aspect-[16/9] sm:w-full sm:rounded-2xl">
+        <BlogThumbnail src={article.hero?.card} alt={article.hero?.alt} category={article.category} />
       </div>
-    );
-  }
+      <div className="min-w-0">
+        <h3 className={`${BODY} line-clamp-3 text-base font-medium leading-[1.4] tracking-[-0.01em] text-[#111111] underline-offset-4 group-hover:underline sm:text-lg`}>{article.title}</h3>
+        <p className={`${BODY} mt-2 line-clamp-2 text-sm leading-[1.55] text-[#737373] max-sm:hidden`}>{article.description}</p>
+        <p className={`${BODY} mt-2 text-sm text-[#737373]`}>{article.date}</p>
+      </div>
+    </Link>
+  );
+}
 
+function Article({ post }: { post: BlogPost }) {
+  const [copied, setCopied] = useState(false);
   const { hero, readTime } = getBlogSummary(post.slug)!;
   const author = getAuthor(post.author);
-  // Hand-picked related posts (relatedSlugs) first, then same-category posts: real internal links.
-  const relatedReading = getRelatedPosts(post, 4);
-  const displayRelated = relatedReading.slice(0, 3);
-  const relatedTools = (post.relatedTools ?? []).map((slug) => getToolBySlug(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
-  const contents = getContents(post.content);
   const offer = blogOffer(post.slug);
+  const contents = getContents(post.content);
+  const active = useActiveSection(contents);
+  const sideNav = useRef<HTMLElement>(null);
+  const relatedTools = (post.relatedTools ?? []).flatMap((slug) => getToolBySlug(slug) ?? []);
+  const page = encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin + window.location.pathname);
+
+  // A long list scrolls by itself, so the section being read stays in view.
+  useEffect(() => {
+    const nav = sideNav.current;
+    const link = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (nav && link) nav.scrollTop = link.offsetTop - nav.clientHeight / 2;
+  }, [active]);
+
+  useEffect(() => { document.title = `${post.seoTitle || post.title} | Loraloop`; }, [post]);
+
+  function copyLink() {
+    navigator.clipboard?.writeText(decodeURIComponent(page));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  const contentsList = (
+    <ul className="border-l border-[#e5e5e5]">
+      {contents.map(({ id, label }) => (
+        <li key={id}>
+          <a href={`#${id}`} onClick={(e) => goToSection(e, id)} aria-current={id === active ? "location" : undefined}
+            className={`${BODY} -ml-px block border-l py-1.5 pl-4 text-sm leading-[1.5] transition-colors ${id === active ? "border-[#111111] text-[#111111]" : "border-transparent text-[#737373] hover:text-[#111111]"}`}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const share = (
+    <div className="flex items-center justify-between gap-3 lg:block">
+      <p className={LABEL}>Share this article</p>
+      <div className="flex gap-2 lg:mt-3">
+        {SHARE.map((s) => (
+          <a key={s.name} href={s.url(page, encodeURIComponent(post.title))} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${s.name}`} title={`Share on ${s.name}`} className={ROUND}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-3.5"><path d={s.path} /></svg>
+          </a>
+        ))}
+        <button type="button" onClick={copyLink} aria-label={copied ? "Link copied" : "Copy link"} title={copied ? "Link copied" : "Copy link"} className={ROUND}>
+          {copied ? <Check size={14} aria-hidden="true" /> : <LinkIcon size={14} aria-hidden="true" />}
+        </button>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="bg-white">
-      <div className="pt-20 md:pt-28 pb-10">
+    <div className="bg-white pb-10 pt-24 md:pt-36">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        <header className="border-b border-[#e5e5e5] pb-8 md:pb-11">
+          <Link to="/blog" className={`${BODY} group inline-flex items-center gap-2.5 py-1 text-base text-[#525252] transition-colors hover:text-[#111111]`}>
+            <span className="flex size-5 items-center justify-center rounded-full bg-[var(--solid,#111111)] text-[var(--on-solid,#ffffff)]"><ArrowLeft size={12} strokeWidth={2.5} aria-hidden="true" /></span>
+            All articles
+          </Link>
+          <p className={`${LABEL} mt-7 flex flex-wrap gap-x-2.5 gap-y-1 md:mt-10`}>
+            <span className="text-[#111111]">{post.category}</span>
+            <span aria-hidden="true" className="text-[#a3a3a3]">/</span>
+            <span>{post.date}</span>
+            {post.updated && post.updated !== post.date && (
+              <>
+                <span aria-hidden="true" className="text-[#a3a3a3]">/</span>
+                <span>Updated {post.updated}</span>
+              </>
+            )}
+          </p>
+          <h1 className={`${HEAD} mt-4 max-w-[860px] text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-[#111111] md:text-[44px]`}>{post.title}</h1>
+          <p className={`${BODY} mt-4 max-w-[720px] text-[17px] leading-[1.6] text-[#525252] md:text-lg`}>{post.description}</p>
+          <p className={`${LABEL} mt-5`}>{readTime} minutes read</p>
+        </header>
 
-        {/* Header */}
-        <div className="px-4 sm:px-6 md:px-20 py-10 md:py-14 border-b border-[#f1f5f9]">
-          <div className="max-w-[1280px] mx-auto">
-            <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
-              <div className="flex-1 flex flex-col gap-6">
-                {/* Breadcrumb */}
-                <div className="flex gap-2 items-center">
-                  <Link to="/blog" className="font-['General_Sans',sans-serif] font-medium text-sm text-[#64748b] hover:text-[#1877f2] transition-colors">Blog</Link>
-                  <ChevronRight size={14} className="text-[#cbd5e1]" />
-                  <span className="font-['General_Sans',sans-serif] font-medium text-sm text-[#1877f2] bg-[#eff6ff] px-2.5 py-0.5 rounded-full">{post.category}</span>
+        <div className="grid gap-8 pt-7 md:pt-10 lg:grid-cols-[192px_minmax(0,1fr)_212px] lg:gap-10 xl:gap-16">
+          {/* Who wrote it, sharing, and the AI apps */}
+          <div>
+            <div className="flex flex-col gap-5 lg:sticky lg:top-28 lg:gap-6">
+              <Link to={`/authors/${author.slug}`} rel="author" className="group flex items-center gap-3">
+                <img src={author.image ?? "/logo.svg"} alt="" width={44} height={44} className="size-11 shrink-0 rounded-full border border-[#e5e5e5] bg-white object-cover" />
+                <span className={`${BODY} text-sm leading-[1.5]`}>
+                  <span className="block font-medium text-[#111111] underline-offset-4 group-hover:underline">{author.name}</span>
+                  <span className="block text-[#737373]">{author.type === "Person" ? author.role : "Marketing team"}</span>
+                </span>
+              </Link>
+              <div className="max-lg:hidden">{share}</div>
+              <div className="flex items-center justify-between gap-3 lg:block">
+                <p className={LABEL}>Ask AI<span className="max-lg:hidden"> about it</span></p>
+                <div className="flex gap-2 lg:mt-3">
+                  {ASK_AI.map((ai) => (
+                    <a key={ai.name} href={ai.url(encodeURIComponent("Summarize this article for me: ") + page)} target="_blank" rel="noopener noreferrer" aria-label={`Summarize with ${ai.name}`} title={`Summarize with ${ai.name}`} className={ROUND}>
+                      <img src={ai.icon} alt="" loading="lazy" decoding="async" className="h-4 w-4" />
+                    </a>
+                  ))}
                 </div>
-
-                {/* Title */}
-                <h1 className="font-['Satoshi',sans-serif] font-bold leading-[1.12] text-[#0f172a] text-4xl md:text-5xl tracking-[-1.5px]">
-                  {post.title}
-                </h1>
-
-                {/* Description */}
-                <p className="font-['General_Sans',sans-serif] font-medium text-[#475569] text-lg md:text-xl leading-[1.7]">
-                  {post.description}
-                </p>
-
-                {/* Meta row */}
-                <div className="flex flex-wrap gap-4 items-center">
-                  <span className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm">{post.date}</span>
-                  {post.updated && post.updated !== post.date && (
-                    <span className="font-['General_Sans',sans-serif] font-medium text-[#059669] text-sm">Updated {post.updated}</span>
-                  )}
-                  <span className="w-1 h-1 rounded-full bg-[#cbd5e1]" />
-                  <span className="flex items-center gap-1.5 font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm">
-                    <Clock size={13} />
-                    {readTime} min read
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-[#cbd5e1]" />
-                  <Link to={`/authors/${author.slug}`} rel="author" className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm hover:text-[#1877f2]">{author.name}</Link>
-                </div>
-
-                {/* Summarise */}
-                <div className="flex flex-col gap-2.5">
-                  <p className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-sm uppercase tracking-wider">Summarise with AI</p>
-                  <div className="flex flex-wrap gap-2">
-                    {aiTools.map((ai) => (
-                      <a key={ai.name} href={getSummarizeUrl(ai.name, currentUrl)} target="_blank" rel="noopener noreferrer"
-                        className="bg-white flex gap-2 items-center px-4 py-2 rounded-xl border border-[#e2e8f0] shadow-sm hover:border-[#1877f2] hover:bg-[#f8faff] transition-all">
-                        <img loading="lazy" decoding="async" src={ai.icon} alt={ai.name} className="w-4 h-4" />
-                        <span className="font-['General_Sans',sans-serif] font-medium text-[#334155] text-sm">{ai.name}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Share */}
-                <div className="flex gap-3 items-center flex-wrap">
-                  <p className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm">Share:</p>
-                  <button onClick={() => handleShare("facebook")} title="Share on Facebook" className="rounded-xl hover:opacity-80 active:scale-95 transition-all">
-                    <FacebookIcon size={ICON_SIZE} />
-                  </button>
-                  <button onClick={() => handleShare("linkedin")} title="Share on LinkedIn" className="rounded-xl hover:opacity-80 active:scale-95 transition-all">
-                    <LinkedInIcon size={ICON_SIZE} />
-                  </button>
-                  <button onClick={() => handleShare("x")} title="Share on X" className="rounded-xl hover:opacity-80 active:scale-95 transition-all">
-                    <XIcon size={ICON_SIZE} />
-                  </button>
-                  <button onClick={() => handleShare("copy")} title={copied ? "Copied!" : "Copy link"}
-                    className={`w-[30px] h-[30px] rounded-xl flex items-center justify-center transition-all active:scale-95 ${copied ? "bg-green-500 text-white" : "bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2e8f0]"}`}>
-                    {copied ? <Check size={16} /> : <LinkIcon size={16} />}
-                  </button>
-                  {copied && <span className="text-sm text-green-600 font-['General_Sans',sans-serif] font-medium">Copied!</span>}
-                </div>
-              </div>
-
-              {/* Thumbnail */}
-              <div className="w-full lg:w-[460px] h-[260px] sm:h-[320px] md:h-[380px] rounded-3xl overflow-hidden shrink-0">
-                <BlogThumbnail src={hero?.src} alt={hero?.alt} category={post.category} />
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Content + Sidebar */}
-        <div className="px-4 sm:px-6 md:px-20 py-12">
-          <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row gap-14 items-start">
+          {/* The article */}
+          <div className="min-w-0">
+            {hero && <img src={hero.src} alt={hero.alt} fetchPriority="high" decoding="async" className="mb-8 block aspect-[16/9] w-full rounded-[20px] bg-[#f5f5f5] object-cover md:rounded-3xl" />}
 
-            {/* Article body — max width for readability */}
-            <div className="flex-1 min-w-0 w-full lg:w-auto">
-              <div className="max-w-[740px] flex flex-col gap-6">
-                {post.content.map((section, index) => renderSection(section, index, offer))}
+            {/* Phones and tablets: beside the article there is no room for it */}
+            <details className="group mb-6 rounded-2xl border border-[#e5e5e5] lg:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 [&::-webkit-details-marker]:hidden">
+                <span className={LABEL}>On this page</span>
+                <ChevronDown size={18} aria-hidden="true" className="text-[#737373] transition-transform group-open:rotate-180" />
+              </summary>
+              <nav aria-label="On this page" className="px-4 pb-4">{contentsList}</nav>
+            </details>
 
-                {!post.content.some((s) => s.type === "cta") && <NextStep offer={offer} place="blog_article" />}
+            <article className="[&>:first-child]:mt-0">
+              {post.content.map((section, index) => renderSection(section, index, offer))}
+              {!post.content.some((s) => s.type === "cta") && <div className="mt-12"><NextStep offer={offer} place="blog_article" /></div>}
+            </article>
 
-                {/* Internal links: related reading + paired free tools */}
-                {(relatedReading.length > 0 || relatedTools.length > 0) && (
-                  <aside className="mt-6 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-6 flex flex-col gap-5" aria-label="Related reading">
-                    {relatedReading.length > 0 && (
-                      <div>
-                        <h2 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-lg mb-3">Related reading</h2>
-                        <ul className="flex flex-col gap-2">
-                          {relatedReading.map((p) => (
-                            <li key={p.slug}>
-                              <Link to={`/blog/${p.slug}`} className="font-['General_Sans',sans-serif] font-medium text-[#1877f2] hover:underline text-base leading-[1.6]">{p.title}</Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {relatedTools.length > 0 && (
-                      <div>
-                        <h2 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-lg mb-3">Free tools for this topic</h2>
-                        <div className="flex flex-wrap gap-2">
-                          {relatedTools.map((t) => (
-                            <Link key={t.slug} to={`/tools/${t.slug}`} className="inline-flex items-center gap-2 bg-white border border-[#e2e8f0] hover:border-[#1877f2] rounded-full px-4 py-2 text-sm font-['General_Sans',sans-serif] font-medium text-[#334155]">
-                              <span>{t.icon}</span>{t.name}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </aside>
-                )}
+            <div className="mt-8 lg:hidden">{share}</div>
+
+            {relatedTools.length > 0 && (
+              <section aria-labelledby="free-tools" className="mt-14">
+                <h2 id="free-tools" className={`${HEAD} text-2xl font-bold tracking-[-0.01em] text-[#111111]`}>Free tools for this topic</h2>
+                <ul className="mt-5 border-t border-[#e5e5e5]">
+                  {relatedTools.map((t) => (
+                    <li key={t.slug} className="border-b border-[#e5e5e5]">
+                      <Link to={`/tools/${t.slug}`} className={`${BODY} group block py-4`}>
+                        <span className="block text-base font-medium text-[#111111] underline-offset-4 group-hover:underline">{t.name}</span>
+                        <span className="mt-0.5 block text-sm leading-[1.55] text-[#737373]">{t.description}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section aria-labelledby="more-articles" className="mt-14">
+              <h2 id="more-articles" className={`${HEAD} text-2xl font-bold tracking-[-0.01em] text-[#111111]`}>More articles to read</h2>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10">
+                {getRelatedPosts(post, 4).map((article) => <ArticleCard key={article.id} article={article} />)}
               </div>
-            </div>
+            </section>
+          </div>
 
-            {/* Sidebar */}
-            <div className="w-full lg:w-[280px] flex flex-col gap-6 lg:sticky lg:top-24 shrink-0">
-              {/* Beside the article on wide screens. Below it, on a phone, a list of contents is no help. */}
-              <div className="max-lg:hidden bg-[#f8fafc] border border-[#e2e8f0] rounded-3xl p-6">
-                <h3 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-base mb-4">In this article</h3>
-                <div className="h-px bg-[#e2e8f0] mb-4" />
-                <div className="flex flex-col gap-1">
-                  {contents.map((item, i) => (
-                      <a key={item.id} href={`#${item.id}`} onClick={(e) => goToSection(e, item.id)} className="font-['General_Sans',sans-serif] font-medium text-[#1877f2] text-sm leading-[1.6] py-1 px-2 rounded-lg hover:bg-[#eff6ff] transition-colors block">
-                        {i + 1}. {item.label}
-                      </a>
-                    ))}
-                </div>
-              </div>
-
-              {/* Read time */}
-              <div className="max-lg:hidden bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl px-5 py-4 flex items-center gap-3">
-                <Clock size={16} className="text-[#64748b] shrink-0" />
-                <span className="font-['General_Sans',sans-serif] font-medium text-[#475569] text-sm">{readTime} min read</span>
-              </div>
-
-              {/* CTA card */}
-              <div className="max-lg:hidden rounded-3xl border border-[#e5e5e5] bg-[#fafafa] p-6">
-                <p className="font-['Satoshi',sans-serif] font-bold text-[#111111] text-lg leading-[1.35]">{offer.title}</p>
-                <p className="mt-2 text-[#525252] text-sm leading-[1.55]">{offer.price}</p>
+          {/* Beside the article on wide screens */}
+          <div className="max-lg:hidden">
+            <div className="sticky top-28 flex max-h-[calc(100dvh-8.5rem)] flex-col">
+              <p className={`${LABEL} mb-3`}>On this page</p>
+              <nav ref={sideNav} aria-label="On this page" className="relative min-h-0 overflow-y-auto [scrollbar-width:thin]">{contentsList}</nav>
+              <div className="mt-7 shrink-0">
+                <p className={`${BODY} text-[15px] font-medium leading-[1.45] text-[#111111]`}>{offer.title}</p>
                 <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_sidebar" data-ml-goal-topic={offer.topic}
-                  className="mt-4 flex h-11 items-center justify-center rounded-full bg-[#111111] font-['Satoshi',sans-serif] font-bold text-white text-sm hover:bg-[#333333] transition-colors">
+                  className={`${BODY} mt-4 flex h-11 items-center justify-center rounded-full bg-[#111111] text-sm font-semibold text-white transition-colors hover:bg-[#333333]`}>
                   Start with Loraloop
                 </a>
+                <Link to="/pricing" className={`${BODY} mt-2 flex h-11 items-center justify-center rounded-full bg-[#f5f5f5] text-sm font-medium text-[#111111] transition-colors hover:bg-[#e5e5e5]`}>See pricing</Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Related articles */}
-        <div className="px-4 sm:px-6 md:px-20 py-10 border-t border-[#f1f5f9]">
-          <div className="max-w-[1280px] mx-auto flex flex-col gap-8">
-            <div className="flex items-center justify-between">
-              <h2 className="font-['Satoshi',sans-serif] font-bold text-[#0f172a] text-2xl md:text-3xl">Keep reading</h2>
-              <Link to="/blog" className="bg-[#1877f2] flex gap-2 h-10 items-center justify-center px-5 rounded-full hover:bg-[#1565d8] transition-colors">
-                <span className="font-['Satoshi',sans-serif] font-bold text-sm text-white">View All</span>
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-              {displayRelated.map((article) => {
-                const { hero: relHero, readTime: rt } = article;
-                return (
-                  <Link key={article.id} to={`/blog/${article.slug}`} className="group flex flex-col max-sm:flex-row sm:gap-4 rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-md transition-all duration-200 overflow-hidden">
-                    <div className="h-[180px] max-sm:h-auto max-sm:w-[112px] max-sm:shrink-0 overflow-hidden">
-                      <div className="w-full h-full group-hover:scale-105 transition-transform duration-300">
-                        <BlogThumbnail src={relHero?.card} alt={relHero?.alt} category={article.category} />
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-2 p-3.5 sm:px-5 sm:pt-0 sm:pb-5 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-['Satoshi',sans-serif] font-bold text-[#1877f2] bg-[#eff6ff] px-2.5 py-0.5 rounded-full">{article.category}</span>
-                        <span className="flex items-center gap-1 text-xs text-[#94a3b8] font-['General_Sans',sans-serif] font-medium"><Clock size={11} />{rt} min</span>
-                      </div>
-                      <h3 className="font-['Satoshi',sans-serif] font-bold leading-[1.35] text-[#0f172a] text-lg group-hover:text-[#1877f2] transition-colors line-clamp-2">{article.title}</h3>
-                      <p className="font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm">{article.date}</p>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Stays in view while reading and stops above the footer. Sticky, because the page-enter animation
-            on a parent stops position: fixed from following the screen. */}
-        <div className="sticky bottom-4 mx-3 mt-10 md:mx-auto md:w-max z-40 backdrop-blur-[10px] bg-[rgba(0,0,0,0.88)] rounded-2xl md:rounded-full shadow-xl pl-5 pr-2.5 py-2.5 flex items-center justify-between gap-5">
-          <p className="font-['General_Sans',sans-serif] font-medium text-white text-sm md:text-[15px] leading-[1.35]">{offer.title}</p>
+        {/* Phones and tablets: stays in view while reading and stops above the footer. Sticky, because the
+            page-enter animation on a parent stops position: fixed from following the screen. */}
+        <div className="sticky bottom-4 z-40 mt-10 flex items-center justify-between gap-5 rounded-2xl bg-[rgba(0,0,0,0.88)] py-2.5 pl-5 pr-2.5 shadow-xl backdrop-blur-[10px] md:mx-auto md:w-max md:rounded-full lg:hidden">
+          <p className={`${BODY} text-sm font-medium leading-[1.35] text-white md:text-[15px]`}>{offer.title}</p>
           <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_bar" data-ml-goal-topic={offer.topic}
-            className="shrink-0 inline-flex h-11 items-center rounded-full bg-white px-5 font-['Satoshi',sans-serif] font-bold text-black text-sm whitespace-nowrap hover:bg-[#e5e5e5] transition-colors">
+            className={`${HEAD} inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-white px-5 text-sm font-bold text-black transition-colors hover:bg-[#e5e5e5]`}>
             Start now
           </a>
         </div>
-
       </div>
+    </div>
+  );
+}
+
+export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
+  if (post) return <Article key={post.slug} post={post} />;
+  return (
+    <div className="bg-white px-4 pb-20 pt-32 text-center sm:px-6">
+      <h1 className={`${HEAD} text-4xl font-bold text-[#111111]`}>Blog post not found</h1>
+      <Link to="/blog" className={`${BODY} mt-4 inline-block text-xl text-[#111111] underline underline-offset-4`}>All articles</Link>
     </div>
   );
 }

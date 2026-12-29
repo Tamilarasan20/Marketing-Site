@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, blogOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, blogOffer, toolOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -55,7 +55,7 @@ function esc(str = '') {
 function getReadTime(content) {
   const words = content.reduce((acc, s) => {
     if ('text' in s) return acc + s.text.split(' ').length;
-    if ('items' in s && Array.isArray(s.items)) {
+    if ('items' in s && s.type !== 'sources') {
       if (typeof s.items[0] === 'string') return acc + s.items.join(' ').split(' ').length;
       return acc + s.items.reduce((n, i) => n + i.q.split(' ').length + i.a.split(' ').length, 0);
     }
@@ -73,6 +73,7 @@ function renderContentToHtml(content, offer) {
       case 'callout':      return `<blockquote><p>${esc(s.text)}</p></blockquote>`;
       case 'list':         return `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
       case 'numbered-list':return `<ol>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
+      case 'sources':      return `<ul>${s.items.map(i => `<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a></li>`).join('')}</ul>`;
       case 'faq':          return s.items.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('');
       case 'cta':          return `<aside><p><strong>${esc(offer.title)}</strong> ${esc(s.text)}</p><p><a href="${SITE}/pricing">${esc(offer.price)}</a></p><p>Use Claude or ChatGPT? Paste this line there: <code>${esc(setupLine(offer))}</code></p></aside>`;
       case 'video':        return `<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ''} controls playsinline muted preload="none"></video><figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption></figure>`;
@@ -85,6 +86,34 @@ function renderContentToHtml(content, offer) {
       default:             return '';
     }
   }).join('\n');
+}
+
+/** The same article as plain Markdown, for AI apps: /blog/<slug>.md. */
+const mdRow = (cells) => `| ${cells.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`;
+const mdTable = (headers, rows) => [headers, headers.map(() => '---'), ...rows].map(mdRow).join('\n');
+const absolute = (src) => new URL(src, SITE).href;
+function contentToMarkdown(content, offer) {
+  return content.map((s) => {
+    switch (s.type) {
+      case 'heading':       return `## ${s.text}`;
+      case 'subheading':    return `### ${s.text}`;
+      case 'paragraph':     return s.text;
+      case 'callout':       return `> ${s.text}`;
+      case 'list':          return s.items.map((i) => `- ${i}`).join('\n');
+      case 'numbered-list': return s.items.map((i, n) => `${n + 1}. ${i}`).join('\n');
+      case 'sources':       return s.items.map((i) => `- [${i.title}](${i.url})`).join('\n');
+      case 'faq':           return s.items.map((i) => `### ${i.q}\n\n${i.a}`).join('\n\n');
+      case 'cta':           return `**${offer.title}** ${s.text} [${offer.price}](${SITE}/pricing)`;
+      case 'image':         return `![${s.alt}](${absolute(s.src)})`;
+      case 'video':         return `[Video: ${s.title}](${absolute(s.src)})`;
+      case 'youtube':       return `[Video: ${s.title}](https://www.youtube.com/watch?v=${s.videoId})`;
+      case 'table':
+      case 'checklist':     return mdTable(s.headers, s.rows);
+      case 'stats':         return s.stats.map((x) => `- **${x.value}** ${x.label}`).join('\n');
+      case 'bars':          return `**${s.title}**\n\n${mdTable(['', ''], s.bars.map((b) => [b.label, b.display]))}${s.note ? `\n\n${s.note}` : ''}`;
+      default:              return '';
+    }
+  }).filter(Boolean).join('\n\n');
 }
 
 /** Loraloop SoftwareApplication with plan prices, for posts that set `softwareOffers` (compare and pricing posts). */
@@ -140,6 +169,7 @@ function videoSchemas(post) {
 
 function articleSchema(post) {
   const hero = heroImage(post);
+  const cited = post.content.flatMap((s) => (s.type === 'sources' ? s.items.map((i) => i.url) : []));
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -156,6 +186,7 @@ function articleSchema(post) {
     url: `${SITE}/blog/${post.slug}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/blog/${post.slug}` },
     articleSection: post.category,
+    ...(cited.length && { citation: cited }),
     inLanguage: 'en-US',
     isPartOf: { '@id': `${SITE}/#website` },
   };
@@ -305,7 +336,8 @@ for (const post of blogPosts) {
     ogImageWidth: hero ? String(hero.width) : OG_IMAGE_WIDTH,
     ogImageHeight: hero ? String(hero.height) : OG_IMAGE_HEIGHT,
     ogImageAlt: hero ? hero.alt : undefined,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(articleSchema(post))}</script>
+    extraHead: `<link rel="alternate" type="text/markdown" href="${SITE}${url}.md" />
+  <script type="application/ld+json">${JSON.stringify(articleSchema(post))}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbSchema(post))}</script>${faq ? `\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>` : ''}${videos.map(v => `\n  <script type="application/ld+json">${JSON.stringify(v)}</script>`).join('')}${post.softwareOffers ? `\n  <script type="application/ld+json">${JSON.stringify(softwareOffersSchema())}</script>` : ''}${itemListSchema(post) ? `\n  <script type="application/ld+json">${JSON.stringify(itemListSchema(post))}</script>` : ''}
   <meta property="article:published_time" content="${isoDate}" />
   <meta property="article:modified_time" content="${modifiedDate}" />
@@ -326,6 +358,14 @@ ${renderContentToHtml(post.content, blogOffer(post.slug))}
 </article>`,
   });
   writePage(url, html);
+  writeFileSync(join(distDir, `${url}.md`), `# ${post.title}
+
+> ${post.description}
+
+Published ${post.date}.${post.updated && post.updated !== post.date ? ` Updated ${post.updated}.` : ''} By ${author.name}. Source: ${SITE}${url}
+
+${contentToMarkdown(post.content, blogOffer(post.slug))}
+${related.length ? `\n## Related reading\n\n${related.map((r) => `- [${r.title}](${SITE}/blog/${r.slug})`).join('\n')}\n` : ''}`, 'utf8');
 }
 
 // ── 4. Blog index (crawlable list of every post, no JS required) ──────────────
@@ -418,6 +458,31 @@ for (const calc of calculators) {
 </main>`,
   });
   writePage(`/tools/${calc.slug}`, html);
+}
+
+// ── 4c-2. AI tool pages (/tools/<slug>) ───────────────────────────────────────
+// A tool needs JavaScript to run, so crawlers get what it does, how to use it and what is related.
+const aiTools = tools.filter((t) => !calculators.some((c) => c.slug === t.slug));
+for (const tool of aiTools) {
+  const offer = toolOffer(tool.slug);
+  const similar = aiTools.filter((t) => t.category === tool.category && t !== tool).slice(0, 10);
+  const description = `${tool.description}. Free AI tool from Loraloop, no sign-up needed.`;
+  const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url: `${SITE}/tools/${tool.slug}`, description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Loraloop', url: SITE } };
+  writePage(`/tools/${tool.slug}`, buildPage({
+    path: `/tools/${tool.slug}`,
+    title: `${tool.name} (Free)`,
+    description,
+    hideUntilMount: true,
+    extraHead: `<script type="application/ld+json">${JSON.stringify(app)}</script>`,
+    bodyHtml: `<main>
+  <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Free AI Tools</a> › <span>${esc(tool.name)}</span></nav>
+  <h1>${esc(tool.name)}</h1>
+  <p>${esc(description)}</p>
+  <h2>How to use it</h2><ol><li>Describe what you need: your product, your audience, the tone and any rules to follow.</li><li>Press Generate. The result appears on the page in seconds.</li><li>Copy it, edit it in your own words, or change your input and try again.</li></ol>
+  <h2>${esc(offer.title)}</h2><p>${esc(offer.body)} <a href="${SITE}/pricing">${esc(offer.price)}</a></p>
+  <h2>More free ${esc(tool.category)} tools</h2><ul>${similar.map((t) => `<li><a href="${SITE}/tools/${t.slug}">${esc(t.name)}</a>: ${esc(t.description)}</li>`).join('')}</ul>
+</main>`,
+  }));
 }
 
 // ── 4d. Author pages (/authors/<slug>) ────────────────────────────────────────
@@ -526,14 +591,15 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
     extraHead: schemas.map(ldTag).join('\n  '),
     bodyHtml: fullBody
       ? `<main>${fullBody}</main>`
-      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${linkList(m.links, lang)}${faqHtml(m.faq, lang)}</main>`,
+      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${linkList(m.path === '/tools' ? tools.map((tool) => ({ href: `/tools/${tool.slug}`, label: `${tool.name}: ${tool.description}` })) : m.links, lang)}${faqHtml(m.faq, lang)}</main>`,
   }));
 }
 
-// Home last: it replaces dist/index.html. The untouched SPA shell is kept as /_spa.html,
-// which vercel.json serves for routes that have no prerendered file, so those routes
-// don't inherit the home page's canonical link and title.
-writeFileSync(join(distDir, '_spa.html'), template, 'utf8');
+// Every page of the site has its own file. Vercel answers any other address with 404.html and status 404,
+// so search engines and AI apps don't store missing pages. It is the empty app: React shows "not found".
+writeFileSync(join(distDir, '404.html'), template.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>'), 'utf8');
+
+// Home last: it replaces dist/index.html.
 // Home demo video (public/video/home.*), described for Google video results (with key
 // moments) and for AI answer engines. Text lives in src/app/data/homeVideo.ts.
 const HOME_VIDEO = {
@@ -676,6 +742,8 @@ const latestPostDate = blogPosts.map(p => parseIsoDate(p.date)).sort().at(-1) ||
     `  <url><loc>${SITE}/compare</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
     ...comparisons.map(c => `  <url><loc>${SITE}/compare/${c.slug}</loc><lastmod>${parseIsoDate(c.updated)}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`),
     ...calculators.map(c => `  <url><loc>${SITE}/tools/${c.slug}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`),
+    // General writing and career tools stay reachable from /tools, but the sitemap is for marketing.
+    ...aiTools.filter(t => t.category !== 'Writing' && t.category !== 'Professional').map(t => `  <url><loc>${SITE}/tools/${t.slug}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`),
     ...authors.map(a => `  <url><loc>${SITE}/authors/${a.slug}</loc><lastmod>${latestPostDate}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`),
   ];
   const all = [...staticUrls, ...extraUrls, ...postUrls];
@@ -714,41 +782,21 @@ ${items}
 }
 
 {
-  // Explicitly welcome search and AI crawlers (GEO); /app is the product, not content.
+  // Search engines and AI apps may read everything except /app, which is the product. The first group already lets
+  // every crawler in, named or not (Grok, for one, visits as a normal browser). The names say it clearly.
+  const CRAWLERS = [
+    'Googlebot', 'Google-Extended', 'Bingbot', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'Amazonbot',
+    'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
+    'meta-webindexer', 'meta-externalagent', 'meta-externalfetcher', 'KimiBot', 'Kimi-SearchBot', 'Kimi-User', 'Manus-User',
+    'GrokBot', 'xAI-SearchBot', 'DeepSeekBot', 'MistralAI-User', 'CCBot', 'Bytespider',
+  ];
   const robots = `User-agent: *
 Allow: /
 Disallow: /app
-Disallow: /app/
 
-User-agent: GPTBot
+${CRAWLERS.map((name) => `User-agent: ${name}`).join('\n')}
 Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Bingbot
-Allow: /
+Disallow: /app
 
 Sitemap: ${SITE}/sitemap.xml
 `;
@@ -769,6 +817,7 @@ Sitemap: ${SITE}/sitemap.xml
 Site: ${SITE}
 Pricing: ${SITE}/pricing (Starter from $39/mo for social and search, Pro from $99/mo with ads and email, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
 Blog index: ${SITE}/blog
+Articles as plain Markdown: add .md to an article's address, for example ${SITE}/blog/${blogPosts.at(-1).slug}.md
 RSS: ${SITE}/rss.xml
 Sitemap: ${SITE}/sitemap.xml
 MCP server: ${MCP_URL}

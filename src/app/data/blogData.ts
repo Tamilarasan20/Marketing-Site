@@ -7,6 +7,8 @@ export type ContentSection =
   | { type: 'callout'; text: string }
   | { type: 'faq'; items: { q: string; a: string }[] }
   | { type: 'cta'; text: string }
+  /** Outside pages the post relies on, as real links that readers, search engines and AI tools can check. */
+  | { type: 'sources'; items: { title: string; url: string }[] }
   | { type: 'video'; src: string; poster?: string; caption: string; captionLink?: string; title?: string }
   /** Hot-linked photo (e.g. Pexels CDN). `alt` is required for SEO/accessibility; `caption` + `captionLink` credit the source. */
   | { type: 'image'; src: string; alt: string; caption?: string; captionLink?: string; width?: number; height?: number }

@@ -19,7 +19,7 @@ function readTime(content: ContentSection[]): number {
   let words = 0
   for (const section of content) {
     if ('text' in section) words += count(section.text)
-    else if ('items' in section) {
+    else if ('items' in section && section.type !== 'sources') {
       if (typeof section.items[0] === 'string') words += count(section.items.join(' '))
       else for (const item of section.items as { q: string; a: string }[]) words += count(item.q) + count(item.a)
     }
@@ -73,7 +73,7 @@ export function blogData(): Plugin {
     },
     // Editing an article in development reloads the page with the new text.
     handleHotUpdate({ file, server }) {
-      if (!file.startsWith(DATA) || !/blog/i.test(path.basename(file))) return
+      if (!file.startsWith(DATA) || !/blog|batch/i.test(path.basename(file))) return
       data = undefined
       for (const [id, module] of server.moduleGraph.idToModuleMap) if (id.startsWith('\0virtual:blog-')) server.moduleGraph.invalidateModule(module)
       server.ws.send({ type: 'full-reload' })
