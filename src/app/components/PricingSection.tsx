@@ -1,463 +1,320 @@
-import { useEffect, useState } from "react";
-import { Check, ChevronDown, Sparkles, Tag, Users } from "lucide-react";
-import { actionCosts, CREDIT_ROWS, CREDIT_FOOTNOTES } from "../data/creditCosts";
+import { Fragment, useState, type ReactNode } from "react";
+import { Check, Minus, Store, UserRoundPlus } from "lucide-react";
 import BookDemoModal from "./BookDemoModal";
+import { FaqSection } from "./site/sections";
+import { Button, Container, Heading, Kicker, SIGNUP_URL } from "./site/ui";
+import { cn } from "./ui/utils";
+import {
+  ADDON, COMPARE, ENTERPRISE_FEATURES, FULL_TEAM, PLANS, PRICING_FAQ, SEAT_ADDON, checkoutLink,
+  type BillingPeriod, type CompareCell, type Plan,
+} from "../data/pricingPlans";
 
-import { PLANS, checkoutLink, type BillingPeriod, type FeatureGroup } from "../data/pricingPlans";
+// The pixel font (.mi-px)
+import "../../styles/market.css";
 
 const fmtNum = (n: number) => n.toLocaleString("en-US");
-
-const monthlyWork = [
-  { cost: actionCosts.post, label: "Social posts", initial: 60 },
-  { cost: actionCosts.article, label: "Blog articles", initial: 10 },
-  { cost: actionCosts.image, label: "Standard images", initial: 20 },
-  { cost: actionCosts.seo, label: "SEO/GEO articles", initial: 4 },
-  { cost: actionCosts.fast, label: "Fast video (8s)", initial: 2 },
-  { cost: actionCosts.slides, label: "TikTok slideshows", initial: 4 },
-  { cost: actionCosts.email, label: "Email campaigns", initial: 4, pro: true },
-  { cost: actionCosts.ad, label: "Generated ads", initial: 12, pro: true },
-];
-
-function CreditPlanner() {
-  const [plan, setPlan] = useState(() => PLANS.find(p => p.name.toLowerCase() === globalThis.location?.hash.slice(1)) ?? PLANS[0]);
-  const [counts, setCounts] = useState(monthlyWork.map(item => String(item.initial)));
-  const [edited, setEdited] = useState(false);
-  const available = plan.tiers[0].credits;
-  const enabled = (item: typeof monthlyWork[number]) => !item.pro || plan.id !== "STARTER";
-  const total = monthlyWork.reduce((sum, item, i) =>
-    sum + (enabled(item) ? Number(counts[i]) * item.cost.creditsEach : 0), 0);
-  return (
-    <div id="credits" className="rounded-3xl border border-white/15 bg-white/[0.035] p-5 sm:p-8 text-white">
-      <h3 className="text-2xl font-medium">Estimate monthly credits</h3>
-      <div className="my-5 flex flex-wrap gap-2">
-        {PLANS.map(option => (
-          <button type="button" key={option.id} aria-pressed={plan === option}
-            className="rounded-full border border-white/20 px-4 py-3"
-            style={plan === option ? { background: "#ffffff", color: "#0b0b0b" } : undefined}
-            onClick={() => {
-              setPlan(option);
-              window.minilytics?.("goal", "credit_plan_select", { plan: option.id });
-            }}>{option.name} · {fmtNum(option.tiers[0].credits)}</button>
-        ))}
-      </div>
-      <div className="grid gap-x-10 sm:grid-cols-2">
-        {monthlyWork.map((item, i) => (
-          <label key={item.cost.label} className="flex items-center justify-between gap-3 border-t border-white/10 py-3">
-            <span>{item.label} {!enabled(item) && <small>Pro+</small>}</span>
-            <input type="number" min="0" max="9999" step="1" inputMode="numeric"
-              disabled={!enabled(item)} value={enabled(item) ? counts[i] : "0"}
-              className="w-24 rounded-lg border border-white/25 bg-transparent p-2 text-right disabled:opacity-40"
-              onChange={event => {
-                const raw = event.currentTarget.value;
-                const value = raw === "" ? "" : String(Math.min(9999, Math.max(0, Math.floor(Number(raw)))));
-                setCounts(current => current.map((n, j) => i === j ? value : n));
-                if (!edited) window.minilytics?.("goal", "credit_estimate_edit", { plan: plan.id });
-                setEdited(true);
-              }} />
-          </label>
-        ))}
-      </div>
-      <div aria-live="polite" className="mt-5 flex flex-wrap justify-between gap-3 text-lg tabular-nums">
-        <span>{fmtNum(total)} / {fmtNum(available)} <span>credits</span></span>
-        <span className={total > available ? "text-amber-300" : "text-white/80"}>
-          {total > available ? <span>Over budget</span> : <span>Credits left</span>} · {fmtNum(Math.abs(available - total))}
-        </span>
-      </div>
-      <p className="mt-3 text-sm text-white/70">Estimate only. Count images separately for posts. Chat, other tasks and ad spend are extra.</p>
-      <a href={`#${plan.name.toLowerCase()}`} data-ml-goal="review_plan" data-ml-goal-plan={plan.id} data-ml-goal-location="credit_planner"
-        style={{ background: "#ffffff", color: "#0b0b0b" }} className="mt-5 inline-flex rounded-full px-5 py-3 font-medium">Review {plan.name}</a>
-    </div>
-  );
-}
-
-const ENTERPRISE_FEATURES: FeatureGroup[] = [
-  {
-    title: "Your agent team",
-    chips: [
-      { name: "Lora", role: "Strategy & social" },
-      { name: "Sam", role: "Paid ads" },
-      { name: "Sophie", role: "SEO & GEO" },
-      { name: "Elliot", role: "Email" },
-    ],
-    items: ["Lora leads, specialists deliver", "Top-tier AI models"],
-  },
-  { title: "Your stack", items: ["Custom integrations & API", "Agents in your Slack or Teams"] },
-  { title: "Expert help", items: ["Brand voice tuned to you", "Your own success manager", "Hands-on onboarding"] },
-  { title: "Governance", items: ["Unlimited brands and seats", "Approval rules per brand", "Response-time SLA"] },
-];
-
-const ENTERPRISE_HIGHLIGHTS = ["Custom integrations & API", "Your own success manager", "Approval rules per brand", "Response-time SLA"];
+const formatUsd = (n: number) => `$${n % 1 !== 0 ? n.toFixed(2) : fmtNum(n)}`;
+/** What a month costs; annual shows its monthly equivalent. */
+const perMonth = (prices: { monthly: number; annual: number }, period: BillingPeriod) =>
+  formatUsd(period === "annual" ? prices.annual / 12 : prices.monthly);
 
 const BILLING_OPTS: { id: BillingPeriod; label: string; badge?: string }[] = [
   { id: "monthly", label: "Monthly" },
-  { id: "annual",  label: "Annual", badge: "Save 25%" },
+  { id: "annual", label: "Annual", badge: "Save 25%" },
 ];
 
-const formatUsd = (n: number) => `$${n % 1 !== 0 ? n.toFixed(2) : fmtNum(n)}`;
+// A grey card with a raised panel on top: the panel holds the price and the button, the card what you get.
+const CARD = "rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-1.5";
+const PANEL = "rounded-[18px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:bg-[#202020]";
+// Pro sits on the hills of the home page's closing scene, darkened so the text stays readable.
+const PRO_PANEL = {
+  backgroundImage: "linear-gradient(180deg, rgba(12,16,24,.6), rgba(12,16,24,.8) 62%), url(/home-2/hills-small.webp)",
+  backgroundSize: "auto, 250% auto",
+  backgroundPosition: "0 0, 50% 8%",
+};
+const PRO_COLUMN = "bg-[#f1f1f1] dark:bg-[#202020]";
+const BUTTON = "inline-flex min-h-12 items-center justify-center rounded-[12px] px-5 text-[15px] font-medium transition-colors";
+const INK_BUTTON = "bg-[#111] text-white hover:bg-[#333] dark:bg-[#333] dark:hover:bg-[#404040]";
+const WHITE_BUTTON = "bg-white text-black hover:bg-[#e8e8e8]";
 
+/** The green tick of the home page. */
+const Tick = ({ className }: { className?: string }) => (
+  <span aria-hidden="true" className={cn("grid size-[18px] shrink-0 place-items-center rounded-full bg-[#14a148] text-white", className)}>
+    <Check className="size-3" strokeWidth={3} />
+  </span>
+);
 
-
-
-
-// Black Friday 2026 - mirrors BLACK_FRIDAY_PROMO in the app's billing service:
-// 20% off the first month of a monthly plan, applied automatically at checkout.
-const BLACK_FRIDAY_ENDS_AT = Date.parse("2026-11-29T23:59:59Z");
-
-// ─── Design tokens: black page, #111214 cards, light serif display + General Sans ──
-const serif = { fontFamily: "Newsreader, Georgia, serif", fontWeight: 300 } as const;
-const gen = { fontFamily: "General Sans, Inter, sans-serif" } as const;
-const medium = { ...gen, fontWeight: 500 } as const;
-const CARD_BG = "#111214";
-const ACCENT = "#6E9BFF";
-const REC_BG = `radial-gradient(120% 70% at 50% 110%, rgba(70,120,230,0.22), transparent 70%), radial-gradient(80% 50% at 0% 0%, rgba(110,155,255,0.06), transparent 70%), ${CARD_BG}`;
-// Pastel "iridescent" tag used for savings.
-const IRIDESCENT = {
-  background:
-    "radial-gradient(55% 90% at 6% 8%, rgba(255,224,196,0.85), rgba(0,0,0,0) 60%)," +
-    "radial-gradient(40% 80% at 16% 100%, rgba(196,255,228,0.7), rgba(0,0,0,0) 60%)," +
-    "radial-gradient(45% 90% at 95% 20%, rgba(214,200,255,0.9), rgba(0,0,0,0) 60%)," +
-    "radial-gradient(50% 90% at 80% 100%, rgba(186,214,255,0.9), rgba(0,0,0,0) 60%), #E9ECF4",
-  color: "#16181D",
-} as const;
-
-// Blue hand-drawn underline under one headline word.
-function Scribble({ className = "" }: { className?: string }) {
+function Features({ items, className }: { items: string[]; className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 220 14" preserveAspectRatio="none" className={`absolute left-0 w-full ${className}`}>
-      <path d="M3 9.5 C 40 4, 90 3.5, 130 5.5 S 200 9, 217 6" stroke={ACCENT} strokeWidth="3.2" fill="none" strokeLinecap="round" />
-      <path d="M12 11.5 C 60 7.5, 140 7, 205 9.5" stroke={ACCENT} strokeOpacity="0.55" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-// ─── Black Friday countdown (days / hours / min / sec) ────────────────────────
-function Countdown({ endsAt }: { endsAt: number }) {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const left = Math.max(0, endsAt - (now ?? endsAt));
-  const units = [
-    { v: Math.floor(left / 86_400_000), l: "days" },
-    { v: Math.floor(left / 3_600_000) % 24, l: "hours" },
-    { v: Math.floor(left / 60_000) % 60, l: "min" },
-    { v: Math.floor(left / 1000) % 60, l: "sec" },
-  ];
-  return (
-    <div className="flex items-start gap-2">
-      {units.map((u) => (
-        <div key={u.l} className="flex flex-col items-center gap-1">
-          <div className="w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] rounded-[14px] border border-white/[0.06] flex items-center justify-center"
-            style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))" }}>
-            <span style={medium} className="text-[22px] sm:text-[26px] text-white tabular-nums">
-              {now === null ? "--" : String(u.v).padStart(2, "0")}
-            </span>
-          </div>
-          <span style={medium} className="text-[12px] text-white/60">{u.l}</span>
-        </div>
+    <ul className={cn("grid gap-3", className)}>
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-2.5 text-[15px] leading-[22px] text-[#454545] dark:text-[#c2c2c2]">
+          <Tick className="mt-0.5" />
+          {item}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
-// ─── Card badge: "Most popular [20% off]" (desktop, top right) ───────────────
-function Badge({ label, tag }: { label?: string; tag?: string }) {
-  if (!label && !tag) return null;
+function Faces({ faces, rim }: { faces: string[]; rim: string }) {
   return (
-    <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[10px] bg-white/[0.05] px-1 whitespace-nowrap" style={medium}>
-      {label && <span className="text-[13px] text-white px-1.5">{label}</span>}
-      {tag && <span className="text-[13px] rounded-[6px] px-1.5 py-0.5" style={IRIDESCENT}>{tag}</span>}
+    <span aria-hidden="true" className="flex shrink-0 -space-x-1.5">
+      {faces.map((face) => <img key={face} src={`/agents/${face}.webp`} alt="" width={32} height={32} className={cn("size-8 rounded-full ring-2", rim)} />)}
     </span>
   );
 }
 
-// Phones: the badge sits in a notch on the card's top edge.
-function NotchBadge({ label, tag }: { label?: string; tag?: string }) {
-  if (!label && !tag) return null;
+function PlanCard({ plan, period }: { plan: Plan; period: BillingPeriod }) {
+  // The website sells each plan's first credit amount; bigger ones are picked in the app.
+  const { credits, prices } = plan.tiers[0]!;
+  const pro = !!plan.highlighted;
+  const soft = pro ? "text-white/80" : "text-[var(--lx-slate)]";
   return (
-    <div className="md:hidden absolute top-0 left-1/2 -translate-x-1/2 flex items-center gap-2 px-6 py-1.5 whitespace-nowrap"
-      style={{ ...medium, background: "#1B1C20", clipPath: "polygon(0 0, 100% 0, 92% 100%, 8% 100%)" }}>
-      {label && <span className="text-[13px] text-white">{label}</span>}
-      {tag && (
-        <span className="inline-flex items-center gap-1 text-[12px] rounded-full px-2 py-0.5 text-[#CFE0FF]" style={{ background: "rgba(110,155,255,0.18)" }}>
-          <Tag className="w-3 h-3" />{tag}
-        </span>
-      )}
-    </div>
+    <article id={plan.name.toLowerCase()} className={cn(CARD, "flex scroll-mt-24 flex-col", pro && "border-[#9a9a9a] dark:border-[#7a7a7a]")}>
+      <div style={pro ? PRO_PANEL : undefined} className={cn(PANEL, "p-5 sm:p-6", pro && "text-white")}>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[22px] font-medium leading-7 tracking-[-0.02em]">{plan.name}</h2>
+          <span className={cn("whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] leading-4", pro ? "border-white/50" : "border-[var(--lx-line)] text-[var(--lx-slate)] dark:border-[#3d3d3d]")}>
+            {pro ? "Ads and email" : plan.badge}
+          </span>
+        </div>
+        <p className={cn("mt-2 text-[15px] leading-[22px] lg:min-h-11", soft)}>{plan.description}</p>
+        <p className="mt-4 flex items-center gap-2.5 text-[14px] leading-5">
+          <Faces faces={plan.team.faces} rim={pro ? "ring-[#2a3240] dark:ring-[#2a3240]" : "ring-white dark:ring-[#202020]"} />
+          {plan.team.label}
+        </p>
+        <p className="mt-4 flex items-baseline gap-1.5">
+          {period === "annual" && <s className={cn("text-[15px]", soft)}>{formatUsd(prices.monthly)}</s>}
+          <span className="text-[26px] font-medium leading-8 tracking-[-0.02em] tabular-nums">{perMonth(prices, period)}</span>
+          <span className={cn("text-[14px]", soft)}>/mo</span>
+        </p>
+        <p className={cn("mt-1 text-[14px] leading-5", soft)}>{plan.meta}</p>
+        {period === "annual" && <p className={cn("text-[14px] leading-5", soft)}>Billed {formatUsd(prices.annual)} yearly</p>}
+        {/* The chosen plan and period go through sign-in to checkout */}
+        <a data-ml-goal="choose_plan" data-ml-goal-plan={plan.id} data-ml-goal-period={period} href={checkoutLink(plan, period)}
+          className={cn(BUTTON, "mt-5 w-full", pro ? WHITE_BUTTON : INK_BUTTON)}>
+          Choose {plan.name}
+        </a>
+      </div>
+
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-6 sm:px-6">
+        <h3 className="text-[14px] leading-5 text-[var(--lx-slate)]">{plan.featuresIntro}</h3>
+        {plan.groups.map(({ title, features, logos, note }) => (
+          <section key={title} className="mt-7 first-of-type:mt-4">
+            <div className="mb-3 flex min-h-6 items-center justify-between gap-3">
+              <h4 className="text-[17px] font-semibold leading-6 tracking-[-0.01em]">{title}</h4>
+              {logos && (
+                <span aria-hidden="true" className="flex gap-1.5">
+                  {logos.map((logo) => (
+                    <span key={logo} className="grid size-6 place-items-center rounded-[7px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08)]">
+                      <img src={`/home-2/logos/${logo}`} alt="" width={16} height={16} loading="lazy" className="size-4 object-contain" />
+                    </span>
+                  ))}
+                </span>
+              )}
+            </div>
+            <Features items={features} className="gap-2.5" />
+            {note && <p className="mt-3 text-[13px] leading-[18px] text-[var(--lx-slate)]">{note}</p>}
+          </section>
+        ))}
+        <p className="mt-auto pt-7 text-[15px] leading-5"><b className="font-medium">{fmtNum(credits)}</b> <span className="text-[var(--lx-slate)]">AI credits a month</span></p>
+      </div>
+    </article>
   );
 }
 
-// The 4-5 lines a card shows; "See all features" opens the full grouped list.
-function FeatureList({ intro, highlights, groups, accent, open, onToggle }: {
-  intro?: string; highlights: string[]; groups: FeatureGroup[]; accent?: boolean; open: boolean; onToggle: () => void;
-}) {
-  const check = `w-3.5 h-3.5 mt-[4px] shrink-0 ${accent ? "text-[#6E9BFF]" : "text-white/60"}`;
+function AddOns({ period }: { period: BillingPeriod }) {
+  const tiles = [
+    { name: "Extra seat", plans: "Pro and Scale", Icon: UserRoundPlus },
+    { name: "Extra brand", plans: "Starter and Pro", Icon: Store },
+  ];
   return (
-    <>
-      {/* Phones: the whole list folds; md+: highlights always show */}
-      <div className={`${open ? "flex" : "hidden"} md:flex flex-col gap-3 pt-6 border-t border-white/[0.06]`}>
-        {intro && (
-          <div className="flex items-start gap-2.5">
-            <Check className="w-3.5 h-3.5 mt-[4px] shrink-0 text-white/40" strokeWidth={2.25} />
-            <span style={gen} className="text-[15px] leading-[21px] text-white/55">{intro}</span>
-          </div>
-        )}
-        {highlights.map((f) => (
-          <div key={f} className="flex items-start gap-2.5">
-            <Check className={check} strokeWidth={2.25} />
-            <span style={gen} className="text-[15px] leading-[21px] text-white">{f}</span>
+    <div className="mt-4 flex flex-col justify-between gap-5 rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-5 sm:p-6 md:flex-row md:items-center">
+      <div>
+        <h2 className="text-[18px] font-medium leading-6 tracking-[-0.015em]">Need more seats or brands?</h2>
+        <p className="mt-1 text-[15px] leading-[22px] text-[var(--lx-slate)]">Each one adds 200 AI credits a month.</p>
+      </div>
+      <dl className="grid grid-cols-2 gap-2">
+        {tiles.map((tile) => (
+          <div key={tile.name} className="rounded-[14px] bg-white px-4 py-3 text-[14px] leading-5 dark:bg-[#202020] md:min-w-[170px]">
+            <dt className="flex items-center justify-between gap-3">{tile.name}<tile.Icon aria-hidden="true" className="size-4 text-[var(--lx-slate)]" strokeWidth={1.75} /></dt>
+            <dd><b className="text-[16px] font-medium leading-6 tabular-nums">{perMonth(SEAT_ADDON.prices, period)}</b> <span className="text-[var(--lx-slate)]">/mo</span></dd>
+            <dd className="text-[13px] text-[var(--lx-slate)]">{tile.plans}</dd>
           </div>
         ))}
-        {open && (
-          <div className="mt-3 pt-4 border-t border-white/[0.06] flex flex-col gap-4">
-            {groups.map((group) => (
-              <div key={group.title} className="flex flex-col gap-2">
-                <p style={medium} className="text-[13px] text-white/45">{group.title}</p>
-                {group.items.map((f) => (
-                  <div key={f} className="flex items-start gap-2.5">
-                    <Check className="w-3.5 h-3.5 mt-[3px] shrink-0 text-white/40" strokeWidth={2.25} />
-                    <span style={gen} className="text-[14px] leading-[20px] text-white/80">{f}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-      <button type="button" onClick={onToggle} aria-expanded={open} style={gen}
-        className="-mt-2 md:mt-0 pt-4 border-t border-white/[0.06] md:border-0 md:pt-0 flex items-center justify-between md:justify-start md:gap-2 text-[15px] md:text-[13px] text-white/60 md:text-white/50 hover:text-white">
-        {open ? "Hide features" : "See all features"}
-        <span className="w-6 h-6 md:w-4 md:h-4 rounded-full bg-white/[0.08] md:bg-transparent flex items-center justify-center">
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
-        </span>
-      </button>
-    </>
-  );
-}
-
-// One usage line: icon, a white line, and a muted line under it.
-function UsageRow({ icon, title, sub, accent }: { icon: "credits" | "team"; title: string; sub?: string; accent?: boolean }) {
-  const Icon = icon === "credits" ? Sparkles : Users;
-  return (
-    <div className="flex items-start gap-2.5">
-      <Icon className={`w-3.5 h-3.5 mt-[3px] shrink-0 ${accent ? "text-[#6E9BFF]" : "text-white/50"}`} />
-      <div className="min-w-0">
-        <p style={gen} className="text-[15px] text-white leading-[21px]">{title}</p>
-        {sub && <p style={gen} className="text-[13px] text-[#848484] leading-[18px] mt-0.5">{sub}</p>}
-      </div>
+      </dl>
     </div>
   );
 }
 
-// ─── Main pricing section ─────────────────────────────────────────────────────
-export default function PricingSection({
-  className = "",
-  showCreditUsage = true,
-  headingLevel = "h2",
-}: {
-  className?: string;
-  /** "h1" on the /pricing page, where this title is the page's main heading. */
-  headingLevel?: "h1" | "h2";
-  /** Renders the Credit Usage breakdown below the plans. On by default so pricing
-   *  stays consistent everywhere; pass false to hide it on a given surface. */
-  showCreditUsage?: boolean;
-}) {
-  const Heading = headingLevel;
+function EnterpriseCard({ onDemo }: { onDemo: () => void }) {
+  return (
+    <article id="enterprise" className={cn(CARD, "mt-4 scroll-mt-24")}>
+      <div className={cn(PANEL, "p-5 sm:p-7")}>
+        <div className="flex flex-col justify-between gap-5 border-b border-[var(--lx-line)] pb-6 md:flex-row md:items-center">
+          <div>
+            <div className="flex items-center gap-3">
+              <h2 className="text-[22px] font-medium leading-7 tracking-[-0.02em]">Enterprise</h2>
+              <Faces faces={FULL_TEAM} rim="ring-white dark:ring-[#202020]" />
+            </div>
+            <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--lx-slate)]">For larger teams with their own tools and approval needs.</p>
+          </div>
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
+            <p className="text-[15px] leading-[22px]">Custom price, billed annually</p>
+            <button type="button" data-ml-goal="book_demo" data-ml-goal-location="pricing_enterprise" onClick={onDemo} className={cn(BUTTON, INK_BUTTON)}>
+              Book a demo
+            </button>
+          </div>
+        </div>
+        <h3 className="mb-4 mt-6 text-[15px] font-medium leading-5 tracking-[-0.01em]">Everything in Scale, plus</h3>
+        <Features items={ENTERPRISE_FEATURES} className="md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8" />
+      </div>
+    </article>
+  );
+}
+
+function Cell({ cell, period, pro }: { cell: CompareCell; period: BillingPeriod; pro: boolean }) {
+  if (cell === ADDON) return <>{perMonth(SEAT_ADDON.prices, period)}/mo</>;
+  if (typeof cell === "string") return <>{cell}</>;
+  return cell
+    ? <>{pro ? <Tick className="mx-auto" /> : <Check aria-hidden="true" className="mx-auto size-4 text-[var(--lx-slate)]" strokeWidth={2} />}<span className="sr-only">Included</span></>
+    : <><Minus aria-hidden="true" className="mx-auto size-4 text-[var(--lx-mute)] opacity-60" /><span className="sr-only">Not included</span></>;
+}
+
+/** Every plan, row by row. Phones scroll it sideways; the feature names stay in place. */
+function PlanCompare({ period, onDemo }: { period: BillingPeriod; onDemo: () => void }) {
+  const line = "border-[var(--lx-line)]";
+  const name = `sticky left-0 z-[1] border-b ${line} px-3 text-left sm:px-5 md:static`;
+  const cell = `border-b border-l ${line} px-2 text-center`;
+  const head = (title: string, price: ReactNode) => (
+    <>
+      <span className="block font-medium leading-5 sm:text-[16px]">{title}</span>
+      <span className="mt-0.5 block text-[13px] leading-5 text-[var(--lx-slate)]">{price}</span>
+    </>
+  );
+  return (
+    <section aria-labelledby="compare-heading" className="pt-20 md:pt-28">
+      <Heading id="compare-heading" lead="What you get" rest="in each plan." />
+      <div className="relative mt-8 overflow-x-auto md:overflow-visible">
+        <table className={`w-full min-w-[640px] table-fixed border-separate border-spacing-0 rounded-[18px] border ${line} text-[14px] leading-5`}>
+          <thead>
+            <tr>
+              <th scope="col" className={cn(name, "w-[148px] rounded-tl-[17px] bg-[var(--lx-mist)] py-4 sm:w-[30%] md:sticky md:top-16 md:z-10")}><span className="sr-only">Feature</span></th>
+              {PLANS.map((plan) => (
+                <th key={plan.id} scope="col" className={cn(cell, "py-4 font-normal md:sticky md:top-16 md:z-10", plan.highlighted ? PRO_COLUMN : "bg-[var(--lx-mist)]")}>
+                  {head(plan.name, <>{perMonth(plan.tiers[0]!.prices, period)}/mo</>)}
+                </th>
+              ))}
+              <th scope="col" className={cn(cell, "rounded-tr-[17px] bg-[var(--lx-mist)] py-4 font-normal md:sticky md:top-16 md:z-10")}>{head("Enterprise", "Custom")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARE.map((section) => (
+              <Fragment key={section.title}>
+                <tr>
+                  <th scope="colgroup" colSpan={5} className={`border-b ${line} bg-[var(--lx-mist)] py-3 text-left font-medium`}>
+                    <span className="sticky left-0 inline-block max-w-[min(100%,340px)] px-3 sm:max-w-none sm:px-5">
+                      {section.title}
+                      {section.note && <span className="mt-0.5 block text-[13px] font-normal leading-[18px] text-[var(--lx-slate)]">{section.note}</span>}
+                    </span>
+                  </th>
+                </tr>
+                {section.rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row" className={cn(name, "bg-[var(--lx-ground)] py-3.5 font-normal")}>{row.label}</th>
+                    {row.cells.map((c, i) => <td key={i} className={cn(cell, "py-3.5 tabular-nums", i === 1 && PRO_COLUMN)}><Cell cell={c} period={period} pro={i === 1} /></td>)}
+                  </tr>
+                ))}
+              </Fragment>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td className="sticky left-0 z-[1] rounded-bl-[17px] bg-[var(--lx-mist)] md:static" />
+              {PLANS.map((plan) => (
+                <td key={plan.id} className={cn("border-l p-2 sm:p-3", line, plan.highlighted ? PRO_COLUMN : "bg-[var(--lx-mist)]")}>
+                  <a data-ml-goal="choose_plan" data-ml-goal-plan={plan.id} data-ml-goal-period={period} data-ml-goal-location="compare_table"
+                    href={checkoutLink(plan, period)} className={cn(BUTTON, "w-full min-h-11 px-1 text-[13px] sm:px-2 sm:text-[14px]", plan.highlighted ? "bg-[#111] text-white hover:bg-[#333] dark:bg-[#f2f2f2] dark:text-black dark:hover:bg-[#d9d9d9]" : INK_BUTTON)}>
+                    Choose {plan.name}
+                  </a>
+                </td>
+              ))}
+              <td className={`rounded-br-[17px] border-l ${line} bg-[var(--lx-mist)] p-2 sm:p-3`}>
+                <button type="button" data-ml-goal="book_demo" data-ml-goal-location="compare_table" onClick={onDemo} className={cn(BUTTON, INK_BUTTON, "w-full min-h-11 px-1 text-[13px] sm:px-2 sm:text-[14px]")}>
+                  Book a demo
+                </button>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** How the home page ends (.scene in home-2/index.html). */
+function ClosingScene() {
+  return (
+    <section aria-labelledby="closing-heading" className="relative overflow-hidden border-t border-[var(--lx-line)] bg-[linear-gradient(90deg,#c7dafd,#bed7fe_30%,#b3d1fb)] dark:bg-none">
+      <div className="relative z-[1] flex flex-col items-center gap-6 px-6 pt-14 text-center md:pt-24">
+        <h2 id="closing-heading" className="lx-display">Your AI can <span className="mi-px">start today</span></h2>
+        <Button href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="pricing_closing" className="rounded-[12px]">Get started</Button>
+      </div>
+      <div aria-hidden="true" className="relative mt-2 min-[821px]:-mt-[7.5vw] dark:brightness-[.72]">
+        <picture>
+          <source media="(max-width:820px)" srcSet="/home-2/hills-small.webp" />
+          <img src="/home-2/hills.webp" alt="" width={2000} height={713} loading="lazy" className="block h-auto w-full [mask-image:linear-gradient(transparent,#000_16%)] dark:[mask-image:linear-gradient(transparent_4%,#000_55%)]" />
+        </picture>
+        <img src="/home-2/mark-3d.webp" alt="" width={417} height={440} loading="lazy" className="absolute bottom-[19.6%] left-[29.4%] h-auto w-[24%] -translate-x-1/2 min-[821px]:left-[49%] min-[821px]:w-[11.5%]" />
+      </div>
+    </section>
+  );
+}
+
+/** The /pricing page. */
+export default function PricingSection() {
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
   const [demoOpen, setDemoOpen] = useState(false);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  // Decided after mount so the prerendered HTML never shows an expired offer.
-  const [promoActive, setPromoActive] = useState(false);
-  useEffect(() => { setPromoActive(Date.now() <= BLACK_FRIDAY_ENDS_AT); }, []);
-  const toggle = (id: string) => setExpanded((s) => ({ ...s, [id]: !s[id] }));
-
+  const openDemo = () => setDemoOpen(true);
   return (
-    // Slightly open letter spacing for the whole section; elements with their own tracking override it.
-    <section className={`bg-black text-[#D9D9D9] ${className}`} style={{ ...gen, letterSpacing: "0.02em" }}>
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-[46px] pt-[40px] pb-[80px]">
-
-        {/* Title */}
-        <div className="flex flex-col items-center gap-4 text-center">
-          <Heading style={{ ...serif, letterSpacing: "-0.01em" }} className="text-[40px] sm:text-[56px] text-white leading-[1.1] max-w-[640px]">
-            Pricing for every stage of{" "}
-            <span className="relative inline-block">growth<Scribble className="-bottom-0.5 h-[12px]" /></span>
-          </Heading>
-          <p className="max-w-[560px] text-[15px] sm:text-[16px] text-white/75 leading-relaxed">
-            Choose a plan to continue to checkout after sign-in. Ads and email start on Pro.
-          </p>
-          {showCreditUsage && <a href="#credits" className="py-2 text-white underline underline-offset-4">Estimate monthly credits</a>}
-        </div>
-
-        {/* Black Friday - countdown + how it applies */}
-        {promoActive && (
-          <div className="mt-8 mx-auto max-w-[760px] flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[20px] border border-white/[0.06] px-5 py-4"
-            style={{ background: CARD_BG }}>
-            <div className="text-center sm:text-left">
-              <p style={medium} className="text-[18px] text-white">
-                Black Friday: <span className="relative inline-block">20% off<Scribble className="-bottom-1 h-[9px]" /></span> your first month
-              </p>
-              <p className="text-[13px] text-white/50 mt-1.5 leading-[1.45]">
-                Monthly plans, applied automatically at checkout. Ends Nov 29 at 11:59 PM UTC (6:59 PM ET).
-              </p>
-            </div>
-            <Countdown endsAt={BLACK_FRIDAY_ENDS_AT} />
+    <div className="lx lx-green">
+      <Container className="pt-28 md:pt-40">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Kicker>Pricing</Kicker>
+            <h1 className="lx-display mt-5 max-w-[720px]">
+              Grow your <span className="mi-px">brand</span> <span className="lx-soft">across search, social and ads.</span>
+            </h1>
+            <p className="lx-lead mt-5 max-w-[600px]">Plan your marketing, create content and track results in one place. Add paid ads, email and client management as you grow.</p>
           </div>
-        )}
-
-        {/* Billing period toggle */}
-        <div className="mt-8 mb-8 flex justify-center">
-          <div className="flex items-center gap-1 rounded-[14px] p-1" style={{ background: "#212121" }}>
+          <div role="group" aria-label="Billing period" className="flex w-fit shrink-0 gap-1 rounded-[14px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-1">
             {BILLING_OPTS.map((opt) => {
               const active = period === opt.id;
               return (
-                <button key={opt.id} type="button" aria-pressed={active} onClick={() => setPeriod(opt.id)} style={medium}
-                  className={`flex items-center gap-2 min-h-[44px] px-2 sm:px-4 rounded-[10px] text-[15px] transition-all whitespace-nowrap ${
-                    active ? "bg-white text-[#08090A]" : "text-white/70 hover:text-white"
-                  }`}>
+                <button key={opt.id} type="button" aria-pressed={active} onClick={() => setPeriod(opt.id)}
+                  className={cn("flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[10px] px-4 text-[15px] font-medium transition-colors",
+                    active ? "bg-[var(--lx-ink)] text-[var(--lx-ground)]" : "text-[var(--lx-slate)] hover:text-[var(--lx-ink)]")}>
                   {opt.label}
-                  {opt.badge && (
-                    <span className="text-[12px] rounded-full px-[7px] py-[2px] text-[#CFE0FF]" style={{ background: "rgba(110,155,255,0.18)", color: active ? "#163c79" : "#cfe0ff" }}>
-                      {opt.badge}
-                    </span>
-                  )}
+                  {opt.badge && <span className="text-[13px] font-normal opacity-75">{opt.badge}</span>}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Plan cards - one row of four on wide screens, 2x2 on tablets/laptops,
-            one column on phones (Pro first) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-          {PLANS.map((plan) => {
-            // The marketing page shows each plan's entry tier; bigger credit options are picked in the app.
-            const tier = plan.tiers[0];
-            const monthly = tier.prices.monthly;
-            const annual = tier.prices.annual;
-            // Annual shows its monthly equivalent; the yearly charge goes underneath.
-            const price = period === "annual" ? annual / 12 : monthly;
-            const rec = !!plan.highlighted;
-            const label = rec ? "Ads and email" : plan.badge;
-            const tag = period === "annual" ? "Save 25%" : promoActive ? "20% off" : undefined;
-
-            return (
-              <div key={plan.id} id={plan.name.toLowerCase()}
-                className={`relative flex flex-col gap-6 rounded-[20px] p-5 pt-11 md:p-6 border ${rec ? "order-first md:order-none border-[rgba(110,155,255,0.16)]" : "border-transparent"}`}
-                style={{ background: rec ? REC_BG : CARD_BG }}>
-                <NotchBadge label={label} tag={tag} />
-
-                {/* 1. Name + one short line; phones put the price on the right */}
-                <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 style={medium} className="text-[20px] leading-[28px] text-white">{plan.name}</h3>
-                    <p className="md:hidden text-[13px] text-[#848484] leading-[18px] mt-0.5">Cancel anytime</p>
-                  </div>
-                  <div className="hidden md:block shrink-0"><Badge label={label} tag={tag} /></div>
-                  <div className="md:hidden shrink-0 text-right">
-                    <span style={{ ...serif, letterSpacing: "-0.02em" }} className="text-[40px] leading-none text-white">{formatUsd(price)}</span>
-                    <span className="text-[13px] text-[#848484]"> /mo</span>
-                    {period === "annual" && <p className="text-[12px] text-[#848484] mt-1">Billed {formatUsd(annual)} yearly</p>}
-                  </div>
-                </div>
-                <p className="hidden md:block text-[13px] text-[#848484] leading-[18px] mt-0.5">Cancel anytime</p>
-                </div>
-
-                {/* 2. Price (md+) */}
-                <div className="hidden md:block">
-                  <div className="flex items-baseline gap-2 flex-wrap">
-                    {period === "annual" && (
-                      <span style={serif} className="text-[24px] text-white/35 line-through decoration-[1.5px]">{formatUsd(monthly)}</span>
-                    )}
-                    <span style={{ ...serif, letterSpacing: "-0.02em" }} className="text-[48px] leading-[1.1] text-white">{formatUsd(price)}</span>
-                    <span className="text-[15px] text-[#848484]">/mo</span>
-                  </div>
-                  {period === "annual" && <p className="text-[13px] text-[#848484] leading-[18px] mt-1">Billed {formatUsd(annual)} yearly</p>}
-                </div>
-
-                {/* 3. Carry the selected plan and period through authentication */}
-                <a data-ml-goal="choose_plan" data-ml-goal-plan={plan.id} data-ml-goal-period={period} href={checkoutLink(plan, period)} style={medium}
-                  className={`w-full min-h-[46px] inline-flex items-center justify-center rounded-[12px] text-[15px] transition-colors ${
-                    rec ? "bg-white text-black hover:bg-white/90" : "bg-[#212121] text-white hover:bg-[#2b2b2b]"
-                  }`}>
-                  Choose {plan.name}
-                </a>
-
-                {/* 4. Usage */}
-                <div className="pt-6 border-t border-white/[0.06] flex flex-col gap-4 xl:min-h-[110px]">
-                  <UsageRow icon="credits" accent={rec} title={`${fmtNum(tier.credits)} AI credits a month`} />
-                  <UsageRow icon="team" accent={rec} title={plan.meta}
-                    sub={plan.seatAddon ? `Extra seats ${formatUsd(plan.seatAddon.prices.monthly)}/mo` : undefined} />
-                </div>
-
-                {/* 5. What this plan adds */}
-                <FeatureList intro={plan.featuresIntro === "Key features" ? undefined : plan.featuresIntro} highlights={plan.highlights} groups={plan.features} accent={rec}
-                  open={!!expanded[plan.id]} onToggle={() => toggle(plan.id)} />
-              </div>
-            );
-          })}
-
-          {/* Enterprise - sales-led, same zones as the plan cards */}
-          <div className="relative flex flex-col gap-6 rounded-[20px] p-5 pt-11 md:p-6" style={{ background: CARD_BG }}>
-            <NotchBadge label="Tailored" />
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 style={medium} className="text-[20px] leading-[28px] text-white">Enterprise</h3>
-                  <p className="md:hidden text-[13px] text-[#848484] leading-[18px] mt-0.5">Billed annually</p>
-                </div>
-                <div className="hidden md:block shrink-0"><Badge label="Tailored" /></div>
-                <span style={{ ...serif, letterSpacing: "-0.02em" }} className="md:hidden shrink-0 text-[40px] leading-none text-white">Custom</span>
-              </div>
-              <p className="hidden md:block text-[13px] text-[#848484] leading-[18px] mt-0.5">Billed annually</p>
-            </div>
-            <div className="hidden md:flex items-baseline">
-              <span style={{ ...serif, letterSpacing: "-0.02em" }} className="text-[48px] leading-[1.1] text-white">Custom</span>
-            </div>
-            <button type="button" data-ml-goal="book_demo" data-ml-goal-location="pricing_enterprise" style={medium}
-              onClick={() => setDemoOpen(true)}
-              className="w-full min-h-[46px] inline-flex items-center justify-center rounded-[12px] text-[15px] bg-[#212121] text-white hover:bg-[#2b2b2b] transition-colors">
-              Book a demo
-            </button>
-            <div className="pt-6 border-t border-white/[0.06] flex flex-col gap-4 xl:min-h-[110px]">
-              <UsageRow icon="credits" title="Custom AI credits" />
-              <UsageRow icon="team" title="Unlimited brands and seats" />
-            </div>
-            <FeatureList intro="Everything in Scale" highlights={ENTERPRISE_HIGHLIGHTS} groups={ENTERPRISE_FEATURES}
-              open={!!expanded.ENTERPRISE} onToggle={() => toggle("ENTERPRISE")} />
-          </div>
+        <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-3">
+          {PLANS.map((plan) => <PlanCard key={plan.id} plan={plan} period={period} />)}
         </div>
+        <AddOns period={period} />
+        <EnterpriseCard onDemo={openDemo} />
+        <p className="mt-5 text-[14px] leading-5 text-[var(--lx-slate)]">Prices in USD. Cancel anytime. You can get more credits in the app.</p>
 
-        <p className="mt-5 text-center text-[13px] text-white/40">
-          Prices in USD. More credits and team seats are available in the app.
-        </p>
-
-        {/* ── How credits work - plain rows, two columns on wide screens ── */}
-        {showCreditUsage && (
-          <div className="mt-24 sm:mt-32 flex w-full flex-col gap-10">
-            <div className="flex flex-col gap-3">
-              <h3 style={{ ...serif, letterSpacing: "-0.01em" }} className="text-[34px] sm:text-[44px] text-white leading-[1.05]">How credits work</h3>
-              <p className="max-w-[560px] text-[15px] text-white/50 leading-relaxed">
-                Every task your AI team runs costs credits. Plan credits refresh every month, and you can top up anytime.
-              </p>
-            </div>
-            <CreditPlanner />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 border-b border-white/[0.08]">
-              {CREDIT_ROWS.map((row) => (
-                <div key={row.label} className="flex items-center justify-between gap-6 py-3.5 border-t border-white/[0.08]">
-                  <span className="text-[14px] sm:text-[15px] text-white leading-[22px]">{row.label}</span>
-                  <span className="shrink-0 text-[14px] sm:text-[15px] text-white/50 tabular-nums">{row.cost} {row.cost === "1" ? "credit" : "credits"}</span>
-                </div>
-              ))}
-            </div>
-            {CREDIT_FOOTNOTES.map(note => <p className="text-sm text-white/70" key={note}>{note}</p>)}
-          </div>
-        )}
-      </div>
-
+        <PlanCompare period={period} onDemo={openDemo} />
+      </Container>
+      <FaqSection items={PRICING_FAQ} />
+      <ClosingScene />
       <BookDemoModal open={demoOpen} onOpenChange={setDemoOpen} />
-    </section>
+    </div>
   );
 }

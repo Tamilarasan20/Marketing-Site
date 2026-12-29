@@ -293,7 +293,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
         'Postiz plans and limits, including yearly totals: docs.postiz.com/cloud/plans',
         'Postiz self-hosting requirements: docs.postiz.com/installation/docker-compose',
         'Postiz providers and developer apps: docs.postiz.com/self-host/providers/overview',
-        'Loraloop plans and credit costs: loraloop.com/pricing',
+        'Loraloop plans: loraloop.com/pricing',
       ]},
 
       { type: 'heading', text: 'Frequently Asked Questions' },

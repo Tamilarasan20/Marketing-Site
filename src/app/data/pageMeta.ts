@@ -10,6 +10,7 @@ import { segments, SHARED_FAQ } from './segments';
 import { DESKTOP_AND_HOSTING } from './features';
 import { ENTERPRISE_META } from './enterprise';
 import { INTEGRATION_META } from './integrations';
+import { PRICING_FAQ, PRICING_H1 } from './pricingPlans';
 import { META_AUDIT_ANSWER, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
 import {
   DOWNLOAD_ANSWER, DOWNLOAD_DESCRIPTION, DOWNLOAD_FAQ, DOWNLOAD_H1, DOWNLOAD_PATH, DOWNLOAD_TITLE,
@@ -113,8 +114,9 @@ export const pageMeta: PageMeta[] = [
     path: '/pricing',
     title: 'Pricing: Plans and Credits',
     description: 'Loraloop plans start at $39 a month (Starter), $99 (Pro) and $199 (Scale), 25% off annual.',
-    h1: 'Loraloop pricing',
+    h1: PRICING_H1,
     summary: 'Starter from $39 a month, Pro from $99 and Scale from $199, each with a set number of monthly credits and 25% off annual billing. No contracts; cancel anytime. Enterprise plans are custom.',
+    faq: PRICING_FAQ,
     product: true,
     links: [{ href: '/', label: 'How Loraloop works' }, ...AGENT_LINKS],
   },

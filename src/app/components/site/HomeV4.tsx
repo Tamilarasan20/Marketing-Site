@@ -362,9 +362,9 @@ function Definition() {
 /* ─── Plans strip ────────────────────────────────────────────────────────── */
 
 const PLANS = [
-  { name: "Starter", price: "$39", note: "200 credits a month · 3 brands" },
-  { name: "Pro", price: "$99", note: "700 credits a month · add seats" },
-  { name: "Scale", price: "$199", note: "2,000 credits a month · more brands" },
+  { name: "Starter", price: "$39", note: "Social posts, articles and videos for up to 3 brands" },
+  { name: "Pro", price: "$99", note: "Adds paid ads, email and competitor tracking" },
+  { name: "Scale", price: "$199", note: "Adds client reports and unlimited brands" },
 ];
 
 function Plans() {

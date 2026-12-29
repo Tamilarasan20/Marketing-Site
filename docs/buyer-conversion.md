@@ -13,7 +13,7 @@ Use unique visitors in Minilytics and separate organic, referral and paid traffi
 | demo_approve | A simulated social schedule was approved |
 | buyer_pricing | An audience reached pricing |
 | plan_preview | A plan was selected on Home 2 |
-| credit_estimate_edit | The visitor changed a calculator input |
+| compare_plans | The Compare plans button on Home 2 was clicked |
 | buyer_signup_intent | A signup link was clicked |
 
 The buyer events carry the most recent audience in this tab. Unselected visitors remain separate. Use one signup-intent event per visitor. Counting legacy signup_click or choose_plan again would inflate the total. The plan field describes interest only. Explicit pricing choices pass the plan, billing period and tier through sign-in to checkout. GROWTH is Pro.
