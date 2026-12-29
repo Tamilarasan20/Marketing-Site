@@ -121,10 +121,10 @@ function softwareOffersSchema() {
   return {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE,
     applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
-    description: 'An autonomous AI marketing team: AI agents plan, write and publish social posts and run paid ads from $39 a month, with SEO, AI search and email on Pro. Approval by default, Autopilot per channel.',
+    description: 'An autonomous AI marketing team: AI agents plan, write and publish social posts and write email campaigns from $39 a month, with paid ads, SEO and AI search on Pro. Approval by default, Autopilot per channel.',
     offers: [
-      { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD', description: '200 credits a month, 14 social channels, unlimited scheduled posts, paid ads, market research, 3 brands' },
-      { '@type': 'Offer', name: 'Pro', price: '99', priceCurrency: 'USD', description: '700 credits a month, adds SEO articles, AI answer checks and email, 5 brands, 2 seats' },
+      { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD', description: '200 credits a month, connects 55+ social apps, unlimited scheduled posts, email marketing, market research, 3 brands' },
+      { '@type': 'Offer', name: 'Pro', price: '99', priceCurrency: 'USD', description: '700 credits a month, adds paid ads, SEO articles and AI answer checks, 5 brands, 2 seats' },
       { '@type': 'Offer', name: 'Scale', price: '199', priceCurrency: 'USD', description: '2,000 credits a month, unlimited brands, 5 seats, client reports' },
     ],
   };
@@ -885,7 +885,7 @@ This guide is for people who want to use Loraloop inside their AI assistant, and
 > Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads and email and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Sam, Meta and Google ads manager; Elliot, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
 
 Site: ${SITE}
-Pricing: ${SITE}/pricing (Starter from $39/mo for social, ads and market research, Pro from $99/mo with SEO, AI search and email, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
+Pricing: ${SITE}/pricing (Starter from $39/mo for social, email and market research, Pro from $99/mo with paid ads, SEO and AI search, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
 Blog index: ${SITE}/blog
 Articles as plain Markdown: add .md to an article's address, for example ${SITE}/blog/${blogPosts.at(-1).slug}.md
 RSS: ${SITE}/rss.xml

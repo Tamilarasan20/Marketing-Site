@@ -389,7 +389,7 @@ const clara: Agent = {
     tagline: "AI Email Marketer",
     subhead:
       "Elliot is the email marketer you manage from your inbox. Send a one-line brief, and he analyzes, designs, and schedules the campaign inside your Klaviyo or Mailchimp. You approve. He sends.",
-    trust: "From $99/mo on Pro · Works with your ESP · Approve before every send",
+    trust: "From $39/mo · Works with your ESP · Approve before every send",
   },
   compareHeading: "The old way vs. the Elliot way",
   oldWayHeadline: "Manual campaigns, missed opportunities, hours wasted on repetitive work.",
@@ -539,7 +539,7 @@ const sam: Agent = {
     tagline: "AI Ads Manager",
     subhead:
       "Sam plans, builds, and optimizes your paid campaigns across Meta and Google. Sam writes the copy, generates the creative, watches spend daily, and shifts budget to what's working. You approve. Sam launches.",
-    trust: "From $39/mo · Meta + Google · You approve every campaign",
+    trust: "From $99/mo on Pro · Meta + Google · You approve every campaign",
   },
   compareHeading: "The old way vs. the Sam way",
   oldWayHeadline: "Boosting posts and hoping something sticks.",

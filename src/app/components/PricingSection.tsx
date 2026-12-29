@@ -76,7 +76,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: BillingPeriod }) {
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-[22px] font-medium leading-7 tracking-[-0.02em]">{plan.name}</h2>
           <span className={cn("whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] leading-4", pro ? "border-white/50" : "border-[var(--lx-line)] text-[var(--lx-slate)] dark:border-[#3d3d3d]")}>
-            {pro ? "SEO, AEO and email" : plan.badge}
+            {pro ? "Ads, AEO, SEO" : plan.badge}
           </span>
         </div>
         <p className={cn("mt-2 text-[15px] leading-[22px] lg:min-h-11", soft)}>{plan.description}</p>
@@ -100,7 +100,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: BillingPeriod }) {
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-6 sm:px-6">
         <h3 className="text-[14px] leading-5 text-[var(--lx-slate)]">{plan.featuresIntro}</h3>
-        {plan.groups.map(({ title, features, logos, more, note }) => (
+        {plan.groups.map(({ title, features, logos, total, note }) => (
           <section key={title} className="mt-7 first-of-type:mt-4">
             <div className="mb-3 flex min-h-6 flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <h4 className="text-[17px] font-semibold leading-6 tracking-[-0.01em]">{title}</h4>
@@ -111,7 +111,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: BillingPeriod }) {
                       <img src={`/home-2/logos/${logo}`} alt="" width={16} height={16} loading="lazy" className="size-4 object-contain" />
                     </span>
                   ))}
-                  {more && <span translate="no" className="grid h-6 place-items-center rounded-[7px] bg-[#ececec] px-1.5 text-[12px] font-medium leading-none tabular-nums dark:bg-[#333333]">+{more}</span>}
+                  {total && <span translate="no" className="grid h-6 place-items-center rounded-[7px] bg-[#ececec] px-1.5 text-[12px] font-medium leading-none tabular-nums dark:bg-[#333333]">{total}</span>}
                 </span>
               )}
             </div>
@@ -287,7 +287,7 @@ export default function PricingSection() {
             <h1 className="lx-display mt-5 max-w-[720px]">
               Grow your <span className="mi-px">brand</span> <span className="lx-soft">across search, social and ads.</span>
             </h1>
-            <p className="lx-lead mt-5 max-w-[600px]">Plan your marketing, create posts and run ads in one place. Add SEO, AI search, email and client management as you grow.</p>
+            <p className="lx-lead mt-5 max-w-[600px]">Plan your marketing, create posts and send emails in one place. Add ads, SEO, AI search and client management as you grow.</p>
           </div>
           <div role="group" aria-label="Billing period" className="flex w-fit shrink-0 gap-1 rounded-[14px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-1">
             {BILLING_OPTS.map((opt) => {

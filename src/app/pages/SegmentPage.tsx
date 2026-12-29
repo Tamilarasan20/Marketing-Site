@@ -80,7 +80,7 @@ export default function SegmentPage() {
             </div>
             <p className="mt-1 text-[13.5px] text-[var(--lx-slate)]">{x.trust}</p>
             {s.slug === "/for-ecommerce" && (
-              <Link className="mt-4 inline-block underline underline-offset-4" to="/pricing">Social and ads from $39/month · SEO and email from $99</Link>
+              <Link className="mt-4 inline-block underline underline-offset-4" to="/pricing">Social and email from $39/month · Ads and SEO from $99</Link>
             )}
           </div>
           <div className="pb-20 md:pb-24" aria-hidden="true">

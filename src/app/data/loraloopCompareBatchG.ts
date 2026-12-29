@@ -65,7 +65,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
       { type: 'paragraph', text: 'Loraloop is an AI marketing team for online stores, agencies and small marketing teams. Its ads agent, Sam, checks Meta and Google ads daily, finds tired ads and wasted searches, drafts new ads and proposes budget moves. Other agents handle SEO and AI answers, social posts and email in Klaviyo or Mailchimp, and all of them share the same brand knowledge. It connects to Shopify and WooCommerce, so it can compare Meta with Google using the orders in your store and not only what each ad platform reports. You can use it in its own app or inside Claude and ChatGPT.' },
       { type: 'list', items: [
         'Best for: stores without a full marketing team that want ads, SEO, social and email run together',
-        'Watch out for: it is newer than most tools here, so there are fewer public reviews. There is no free trial. Ads and social start at $39 a month, and SEO and email come with Pro from $99',
+        'Watch out for: it is newer than most tools here, so there are fewer public reviews. There is no free trial. Social and email start at $39 a month, and ads and SEO come with Pro from $99',
       ]},
       { type: 'subheading', text: '2. Ryze AI' },
       { type: 'paragraph', text: 'Ryze AI calls itself an autonomous AI marketer. It runs Google, Meta, TikTok and LinkedIn ads, SEO and website work, and offers one MCP connection for Claude, ChatGPT and Cursor. Its Shopify connection reads products, orders and inventory and can update products, SEO fields and discounts.' },

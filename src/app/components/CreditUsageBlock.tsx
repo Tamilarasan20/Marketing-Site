@@ -138,8 +138,8 @@ export default function CreditUsageBlock({
           <div className="px-5 py-3 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
             <p style={gen} className="text-[12px] text-[#6B7280]">
               e.g. Pro (700 credits) makes ~70 generated ads, ~233 social posts with images or
-              ~140 SEO/GEO articles each month — or any mix. Starter covers social posts and paid ads;
-              SEO/GEO and email marketing start on Pro.
+              ~140 SEO/GEO articles each month — or any mix. Starter covers social posts and email;
+              paid ads and SEO/GEO start on Pro.
             </p>
           </div>
         </div>

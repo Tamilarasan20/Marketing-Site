@@ -44,7 +44,7 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
   }, [agent]);
 
   const id = agent.key;
-  const pro = id === "sophie" || id === "clara";
+  const pro = id === "sophie" || id === "sam";
   // Show performance claims and quotes only when the supporting reference is recorded.
   const stats = agent.stats.filter(stat => stat.source);
   const testimonials = agent.testimonials.filter(quote => quote.source);
