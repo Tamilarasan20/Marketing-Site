@@ -6,6 +6,7 @@ import { inject } from '@vercel/analytics';
 const start = () => {
   inject();
   void import('./lib/mixpanel').then((m) => m.initAnalytics());
+  void import('./lib/freshTab').then((m) => m.keepFresh(m.pageChanged()));
   void import('./lib/aiPill').then(({ mountAiPill }) => {
     // The page's HTML has the texts, so they are in its language.
     const text = document.getElementById('pill-text')!;
