@@ -14,12 +14,13 @@ import { getToolBySlug } from "../data/toolsData";
 import { BlogThumbnail } from "../components/BlogThumbnail";
 import { NextStep } from "../components/NextStep";
 import { SIGNUP_URL } from "../components/site/ui";
+import { isLateInArticle, mountAiPill } from "../../lib/aiPill";
 
 const ASK_AI: { name: string; icon: string; url: (prompt: string) => string }[] = [
   { name: "ChatGPT", icon: imgLogos, url: (q) => `https://chatgpt.com/?q=${q}` },
   { name: "Claude", icon: imgLogos2, url: (q) => `https://claude.ai/new?q=${q}` },
   { name: "Perplexity", icon: imgLogos1, url: (q) => `https://www.perplexity.ai/search?q=${q}` },
-  { name: "Grok", icon: imgLogos3, url: (q) => `https://x.com/i/grok?text=${q}` },
+  { name: "Grok", icon: imgLogos3, url: (q) => `https://grok.com/?q=${q}` },
   { name: "Gemini", icon: imgLogos4, url: (q) => `https://gemini.google.com/app?q=${q}` },
 ];
 
@@ -280,6 +281,7 @@ function ArticleCard({ article }: { article: BlogSummary }) {
 
 function Article({ post }: { post: BlogPost }) {
   const [copied, setCopied] = useState(false);
+  const [late, setLate] = useState(false);
   const { hero, readTime } = getBlogSummary(post.slug)!;
   const author = getAuthor(post.author);
   const offer = blogOffer(post.slug);
@@ -297,6 +299,24 @@ function Article({ post }: { post: BlogPost }) {
   }, [active]);
 
   useEffect(() => { document.title = `${post.seoTitle || post.title} | Loraloop`; }, [post]);
+
+  useEffect(() => {
+    const read = () => setLate(isLateInArticle());
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    const removePill = mountAiPill({
+      place: "blog",
+      label: "Read it in",
+      close: "Close",
+      question: `Read this article and summarize it for me: https://loraloop.com/blog/${post.slug}`,
+      apps: ["ChatGPT", "Claude", "Grok", "Muse", "Manus", "Kimi"],
+      hidden: () => window.innerWidth < 1024 && isLateInArticle(),
+    });
+    return () => {
+      window.removeEventListener("scroll", read);
+      removePill();
+    };
+  }, [post.slug]);
 
   function copyLink() {
     navigator.clipboard?.writeText(decodeURIComponent(page));
@@ -369,9 +389,10 @@ function Article({ post }: { post: BlogPost }) {
                 </span>
               </Link>
               <div className="max-lg:hidden">{share}</div>
-              <div className="flex items-center justify-between gap-3 lg:block">
-                <p className={LABEL}>Ask AI<span className="max-lg:hidden"> about it</span></p>
-                <div className="flex gap-2 lg:mt-3">
+              {/* Phones and tablets have the pill for this */}
+              <div className="max-lg:hidden">
+                <p className={LABEL}>Ask AI about it</p>
+                <div className="mt-3 flex gap-2">
                   {ASK_AI.map((ai) => (
                     <a key={ai.name} href={ai.url(encodeURIComponent("Summarize this article for me: ") + page)} target="_blank" rel="noopener noreferrer" aria-label={`Summarize with ${ai.name}`} title={`Summarize with ${ai.name}`} className={ROUND}>
                       <img src={ai.icon} alt="" loading="lazy" decoding="async" className="h-4 w-4" />
@@ -443,9 +464,9 @@ function Article({ post }: { post: BlogPost }) {
           </div>
         </div>
 
-        {/* Phones and tablets: stays in view while reading and stops above the footer. Sticky, because the
-            page-enter animation on a parent stops position: fixed from following the screen. */}
-        <div className="sticky bottom-4 z-40 mt-10 flex items-center justify-between gap-5 rounded-2xl bg-[rgba(0,0,0,0.88)] py-2.5 pl-5 pr-2.5 shadow-xl backdrop-blur-[10px] md:mx-auto md:w-max md:rounded-full lg:hidden">
+        {/* Phones and tablets: takes over from the "Read it in" pill later in the article and stops above the
+            footer. Sticky, because the page-enter animation on a parent stops position: fixed from following the screen. */}
+        <div className={`sticky bottom-4 z-40 mt-10 flex items-center justify-between gap-5 rounded-2xl bg-[rgba(0,0,0,0.88)] py-2.5 pl-5 pr-2.5 shadow-xl backdrop-blur-[10px] transition-[opacity,visibility] duration-300 md:mx-auto md:w-max md:rounded-full lg:hidden ${late ? "" : "invisible opacity-0"}`}>
           <p className={`${BODY} text-sm font-medium leading-[1.35] text-white md:text-[15px]`}>{offer.title}</p>
           <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_bar" data-ml-goal-topic={offer.topic}
             className={`${HEAD} inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-white px-5 text-sm font-bold text-black transition-colors hover:bg-[#e5e5e5]`}>

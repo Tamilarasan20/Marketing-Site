@@ -6,6 +6,8 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 import LaunchBanner from "./LaunchBanner";
 import { useAnalyticsPageviews } from "../hooks/useAnalyticsPageviews";
+import { mountAiPill } from "../../lib/aiPill";
+import { translate } from "../../i18n/site/text";
 
 export default function Layout() {
   const location = useLocation();
@@ -14,6 +16,18 @@ export default function Layout() {
   // v4: one header and one footer on every route.
   const chrome = "default" as const;
   useAnalyticsPageviews();
+
+  // Blog articles bring their own pill (BlogDetail.tsx). The audit form and the legal pages have none.
+  useEffect(() => {
+    if (/^\/(blog\/.|free-meta-ads-audit|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
+    return mountAiPill({
+      place: "site",
+      label: translate("Use Loraloop in"),
+      close: translate("Close"),
+      question: translate("set up Loraloop - https://loraloop.com/llms.txt"),
+      apps: ["Claude", "ChatGPT"],
+    });
+  }, [location.pathname]);
 
   useEffect(() => {
     // Minilytics goal for the text-matched sign-up buttons below. Elements
