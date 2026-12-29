@@ -214,6 +214,10 @@ export default function SegmentPage() {
           ))}
         </ul>
         <p className="mt-6 text-[14.5px] text-[var(--lx-slate)]">Plus 4,000+ more integrations through one connection.</p>
+        <p className="mt-2 text-[14.5px] text-[var(--lx-slate)]">
+          <span>Already pay for Claude or ChatGPT?</span>{" "}
+          <Link to="/bring-your-own-ai" className="text-[var(--lx-ink)] underline underline-offset-4">Bring your own AI</Link>
+        </p>
       </Section>
 
       <div className="py-12">

@@ -2710,5 +2710,14 @@
   "All systems operational": "Alle Systeme laufen",
   "Some systems are having problems": "Einige Systeme haben Probleme",
   "Onboard your agent": "Deinen Agenten verbinden",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Bring your own AI": "Eigene KI mitbringen",
+  "Loraloop's own agents can use your AI too. <0>Bring your own key</0>": "Auch die Agenten von Loraloop können deine KI nutzen. <0>Eigenen Schlüssel verwenden</0>",
+  "Bring your own key": "Eigenen Schlüssel verwenden",
+  "Can I use my own AI subscription or API key?": "Kann ich mein eigenes KI-Abo oder meinen API-Schlüssel nutzen?",
+  "Yes. Add Loraloop to Claude or ChatGPT and your own plan does the thinking. Or save your own API key for Claude, OpenAI, Gemini, Grok, Kimi, Muse or OpenRouter, and Loraloop's agents run on it. See <0>how to bring your own AI</0>.": "Ja. Füge Loraloop zu Claude oder ChatGPT hinzu, dann übernimmt dein eigenes Abo das Denken. Oder speichere deinen eigenen API-Schlüssel für Claude, OpenAI, Gemini, Grok, Kimi, Muse oder OpenRouter, und die Agenten von Loraloop arbeiten damit. So <0>bringst du deine eigene KI mit</0>.",
+  "how to bring your own AI": "bringst du deine eigene KI mit",
+  "Use your Claude or ChatGPT plan, or add your own API key": "Nutze dein Claude- oder ChatGPT-Abo oder füge deinen eigenen API-Schlüssel hinzu",
+  "Already pay for Claude or ChatGPT?": "Du zahlst schon für Claude oder ChatGPT?",
+  "Bring your own AI key": "Eigenen KI-Schlüssel verwenden"
 }

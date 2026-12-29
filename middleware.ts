@@ -12,6 +12,9 @@ const MINILYTICS_HOST = 'https://minilytics.loraloop.workers.dev';
 const CRAWLER =
   /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|perplexity|-User\b|-ai\b|GoogleOther|Google-Extended|GoogleAgent|Gemini|NotebookLM|ExternalFetcher|ExternalAgent|cohere/i;
 
+/** Addresses that prerender.mjs also writes as <address>.md. */
+const HAS_MARKDOWN = /^\/((blog|compare)\/[a-z][\w-]+|integrations(\/[a-z]+)?|(for|ai)-[a-z-]+|lora|solution|about|tools|pricing|enterprise|market-intelligence|bring-your-own-ai|free-meta-ads-audit)$/;
+
 export default function middleware(request: Request) {
   const ua = request.headers.get('user-agent') ?? '';
   const key = process.env.MINILYTICS_API_KEY;
@@ -32,10 +35,10 @@ export default function middleware(request: Request) {
       ]),
     );
   }
-  // Articles also exist as plain Markdown (prerender.mjs), at the same address with .md. AI apps that ask for
+  // Pages and articles also exist as plain Markdown (prerender.mjs), at the same address with .md. AI apps that ask for
   // Markdown get it straight away. The copy itself stays out of search results, so it can't replace the page.
-  if (/^\/blog\/[\w-]+\.md$/.test(url.pathname)) return next({ headers: { 'X-Robots-Tag': 'noindex' } });
-  if (/^\/blog\/[a-z][\w-]+$/.test(url.pathname) && request.headers.get('accept')?.includes('text/markdown')) {
+  if (/^\/(?!skills\.md$).+\.md$/.test(url.pathname)) return next({ headers: { 'X-Robots-Tag': 'noindex' } });
+  if (HAS_MARKDOWN.test(url.pathname) && request.headers.get('accept')?.includes('text/markdown')) {
     return rewrite(new URL(`${url.pathname}.md`, url), { headers: { Vary: 'Accept' } });
   }
   return next();

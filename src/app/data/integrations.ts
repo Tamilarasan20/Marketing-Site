@@ -493,6 +493,7 @@ export const HUB = {
 };
 
 const ALSO = [
+  { href: '/bring-your-own-ai', label: 'Bring your own AI' },
   { href: '/docs', label: 'MCP connector documentation' },
   { href: '/pricing', label: 'Pricing' },
 ];

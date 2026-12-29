@@ -19,7 +19,7 @@ export default function Layout() {
 
   // Blog articles bring their own pill (BlogDetail.tsx). The audit form, the connect pages and the legal pages have none.
   useEffect(() => {
-    if (/^\/(blog\/.|for-agencies|for-media-buyers|pricing|free-meta-ads-audit|integrations|enterprise|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
+    if (/^\/(blog\/.|for-agencies|for-media-buyers|pricing|free-meta-ads-audit|integrations|bring-your-own-ai|enterprise|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
     return mountAiPill({
       place: "site",
       label: translate("Use Loraloop in"),

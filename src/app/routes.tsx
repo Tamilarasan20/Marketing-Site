@@ -13,6 +13,7 @@ const Lora = lazy(() => import("./pages/Lora"));
 const MarketIntelligence = lazy(() => import("./pages/MarketIntelligence"));
 const Integrations = lazy(() => import("./pages/Integrations"));
 const Integration = lazy(() => import("./pages/Integration"));
+const OwnAi = lazy(() => import("./pages/OwnAi"));
 const Demo = lazy(() => import("./pages/Demo"));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -53,6 +54,7 @@ export const routes: RouteObject[] = [
       { path: "market-intelligence", Component: MarketIntelligence },
       { path: "integrations", Component: Integrations },
       { path: "integrations/:slug", Component: Integration },
+      { path: "bring-your-own-ai", Component: OwnAi },
       { path: "enterprise", Component: Enterprise },
       { path: "demo", Component: Demo },
       { path: "pricing", Component: Pricing },

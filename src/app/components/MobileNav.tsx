@@ -99,7 +99,7 @@ export default function MobileNav() {
             href="https://app.loraloop.com/signup"
             data-ml-goal="signup_click"
             data-ml-goal-location="mobile_header"
-            className={`flex min-h-10 items-center rounded-[10px] px-3.5 text-[14.5px] font-medium text-white ${/^\/(lora|market-intelligence|integrations|enterprise)/.test(location.pathname) ? "bg-[#111111]" : "bg-[#1f5eff]"}`}
+            className={`flex min-h-10 items-center rounded-[10px] px-3.5 text-[14.5px] font-medium text-white ${/^\/(lora|market-intelligence|integrations|bring-your-own-ai|enterprise)/.test(location.pathname) ? "bg-[#111111]" : "bg-[#1f5eff]"}`}
           >
             Get started
           </a>

@@ -65,7 +65,7 @@ export const MENUS: MenuDef[] = [
     heading: "Products",
     items: [], // drawn by ProductMenu
     featured: [
-      { title: "Use it in your own AI", note: "Claude, ChatGPT, Grok, Manus or any tool that takes a connector", to: "/#connect" },
+      { title: "Bring your own AI", note: "Use your Claude or ChatGPT plan, or add your own API key", to: "/bring-your-own-ai" },
       { title: "4,000+ integrations", note: "Shopify, Klaviyo, Meta, Google Ads and thousands more", to: "/#integrations" },
     ],
     featuredLink: { to: "/solution", label: "See how the team works" },
@@ -260,7 +260,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   className={cn(
                     "rounded-[8px] px-4 py-2 text-[15px] font-medium text-white transition-colors",
                     // The product pages use the neutral look with ink buttons (.lx-green in site.css).
-                    /^\/(lora|market-intelligence|integrations|enterprise)/.test(location.pathname) ? "bg-[#111111] hover:bg-[#2e2e2e]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
+                    /^\/(lora|market-intelligence|integrations|bring-your-own-ai|enterprise)/.test(location.pathname) ? "bg-[#111111] hover:bg-[#2e2e2e]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
                   )}
                 >
                   Get started
