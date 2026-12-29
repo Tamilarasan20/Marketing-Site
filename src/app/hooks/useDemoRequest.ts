@@ -2,8 +2,12 @@ import { useState, type FormEvent } from "react";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** Where a visitor goes to agree a time, once their email is saved. */
+export const DEMO_X_URL = "https://x.com/TKtamilarasan2";
+
 /**
- * A demo request: one work email, saved through api/book-demo.ts. The team answers by email.
+ * A demo request: one work email, saved through api/book-demo.ts. Then the visitor can message
+ * us on X (DEMO_X_URL) to set a time; without X, the team answers by email.
  * The form needs a hidden "website" field: people never see it, bots fill it in.
  */
 export function useDemoRequest(location: string, plan = "enterprise") {
@@ -41,5 +45,7 @@ export function useDemoRequest(location: string, plan = "enterprise") {
     setEmail("");
   };
 
-  return { email, setEmail, status, error, submit, reset };
+  const trackX = () => window.minilytics?.("goal", "book_demo_x", { location });
+
+  return { email, setEmail, status, error, submit, reset, trackX };
 }

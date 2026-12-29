@@ -5,22 +5,26 @@ import { EnterpriseScenes } from "../components/site/EnterpriseScenes";
 import { FaqSection } from "../components/site/sections";
 import { Button, Container, Heading, Kicker, Section } from "../components/site/ui";
 import { BRANDS, ENTERPRISE, ENTERPRISE_FAQ, ENTERPRISE_META, INCLUDED, RIGHTS, ROLES, ROLLOUT, RULES, SECURITY } from "../data/enterprise";
-import { useDemoRequest } from "../hooks/useDemoRequest";
+import { DEMO_X_URL, useDemoRequest } from "../hooks/useDemoRequest";
 
 import "../../styles/integrations.css";
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-/** One email field. The team answers with a time for the call. */
+/** One email field, then a link to X to set a time for the call. */
 function DemoForm({ location }: { location: string }) {
-  const { email, setEmail, status, error, submit } = useDemoRequest(location);
+  const { email, setEmail, status, error, submit, trackX } = useDemoRequest(location);
   const id = useId();
   if (status === "done") {
     return (
-      <p className="en-sent" role="status">
+      <div className="en-sent" role="status">
         <Check aria-hidden="true" />
-        Thanks. We’ll email {email.trim()} within one working day to find a time.
-      </p>
+        <p>
+          Thanks! Set a time with us on X.
+          <small>Not on X? We’ll email {email.trim()} within one working day.</small>
+        </p>
+        <a href={DEMO_X_URL} target="_blank" rel="noopener noreferrer" onClick={trackX}>Message us on X</a>
+      </div>
     );
   }
   return (

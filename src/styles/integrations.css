@@ -116,11 +116,15 @@
 .en-form:focus-within{border-color:var(--lx-ink)}
 .en-form input[type=email]{flex:1;min-width:0;height:46px;padding:0 16px;border:0;background:none;font-size:16px;color:var(--lx-ink);outline:none}
 .en-form input::placeholder{color:var(--lx-mute)}
-.en-form button{flex:none;height:46px;padding:0 22px;border-radius:99px;background:var(--lx-ink);color:#fff;font-size:15px;font-weight:500}
+.en-form button,.en-sent a{flex:none;height:46px;padding:0 22px;border-radius:99px;background:var(--lx-ink);color:#fff;font-size:15px;font-weight:500}
 .en-form button:disabled{opacity:.6}
 .en-form p{position:absolute;left:22px;top:calc(100% + 8px);font-size:14px;color:#c4321c}
-.en-sent{display:flex;align-items:center;gap:10px;max-width:460px;margin-top:30px;padding:16px 20px;border:1px solid var(--lx-line);border-radius:20px;background:#fff;font-size:16px;line-height:1.45;text-align:left;overflow-wrap:anywhere}
+.en-sent{display:flex;align-items:center;gap:12px;width:min(100%,560px);margin-top:30px;padding:16px 18px 16px 20px;border:1px solid var(--lx-line);border-radius:20px;background:#fff;font-size:16px;line-height:1.45;text-align:left;overflow-wrap:anywhere}
 .en-sent svg{flex:none;width:18px;height:18px;color:var(--lx-green)}
+.en-sent p{flex:1;min-width:0}
+.en-sent small{display:block;margin-top:3px;font-size:14px;color:var(--lx-slate)}
+.en-sent a{display:grid;place-items:center}
+@media(max-width:560px){.en-sent{flex-wrap:wrap}.en-sent a{width:100%}}
 .en-board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:64px;border:1px solid var(--lx-line);border-radius:26px;background:#fff;box-shadow:0 40px 60px -44px rgba(0,0,0,.5);overflow:hidden}
 .en-brands{display:flex;flex-direction:column;gap:4px;padding:12px;border-right:1px solid var(--lx-line)}
 .en-brands button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 88px;gap:20px;align-items:center;flex:1;min-height:84px;padding:12px 16px;border-radius:16px;font-size:15px;text-align:left;transition:background .2s}

@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { useDemoRequest } from "../hooks/useDemoRequest";
+import { DEMO_X_URL, useDemoRequest } from "../hooks/useDemoRequest";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 
 const sat = { fontFamily: "Satoshi, Inter, sans-serif", fontWeight: 700 } as const;
@@ -7,14 +7,14 @@ const gen = { fontFamily: "General Sans, Inter, sans-serif" } as const;
 
 /**
  * "Book a demo" from the pricing page: one email field. The address is saved to
- * Supabase through api/book-demo.ts and the team follows up by email.
+ * Supabase through api/book-demo.ts, then the visitor is sent to X to set a time.
  */
 export default function BookDemoModal({ open, onOpenChange, plan = "enterprise" }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   plan?: string;
 }) {
-  const { email, setEmail, status, error, submit, reset } = useDemoRequest("pricing", plan);
+  const { email, setEmail, status, error, submit, reset, trackX } = useDemoRequest("pricing", plan);
 
   const change = (next: boolean) => {
     onOpenChange(next);
@@ -27,13 +27,26 @@ export default function BookDemoModal({ open, onOpenChange, plan = "enterprise" 
       <DialogContent className="bg-[#131313] border-white/10 text-white sm:max-w-[420px] rounded-2xl p-7 [&>button]:text-[#9CA3AF]">
         {status === "done" ? (
           <div className="flex flex-col items-center gap-3 py-4 text-center" aria-live="polite">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1877F2]/15">
-              <Check className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10">
+              <Check className="h-5 w-5 text-white" aria-hidden="true" />
             </span>
-            <DialogTitle style={sat} className="text-[20px]">Thanks, we'll be in touch</DialogTitle>
+            <DialogTitle style={sat} className="text-[20px]">Thanks! Set a time with us on X</DialogTitle>
             <DialogDescription style={gen} className="text-[14px] text-[#9CA3AF]">
-              We'll email {email.trim()} within one working day to find a time.
+              Send a message and we'll agree a time for your demo.
             </DialogDescription>
+            <a
+              href={DEMO_X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackX}
+              style={sat}
+              className="mt-2 flex h-11 w-full items-center justify-center rounded-full bg-white text-[15px] text-black transition-all hover:bg-gray-200"
+            >
+              Message us on X
+            </a>
+            <p style={gen} className="text-[13px] leading-[19px] text-[#9CA3AF] [overflow-wrap:anywhere]">
+              Not on X? We'll email {email.trim()} within one working day to find a time.
+            </p>
           </div>
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
