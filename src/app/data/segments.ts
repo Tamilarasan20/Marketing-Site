@@ -49,14 +49,14 @@ export const segments: Segment[] = [
   {
     slug: '/for-ecommerce',
     menuLabel: 'eCommerce and DTC',
-    menuNote: 'Shopify, Klaviyo, Meta and Google Ads',
-    title: 'AI Marketing Agent for Shopify and DTC Brands',
-    description: 'Loraloop runs ad creative, Klaviyo flows, product content and SEO for Shopify, DTC and CPG brands, with your approval on every change.',
+    menuNote: 'Shopify, WooCommerce and retail',
+    title: 'Ecommerce AI Marketing: Shopify and WooCommerce',
+    description: 'Loraloop runs ads, email, social, product content and SEO for Shopify, WooCommerce and retail brands, and asks before any change that adds ad spend.',
     kicker: 'Loraloop for eCommerce',
     h1Lead: 'Your store sells all night.',
     h1Rest: 'Your marketing should too.',
-    lead: 'Fresh ad creative, Klaviyo flows that bring customers back, product content and buyer-intent SEO, planned from your Shopify and ad data and shipped after your OK.',
-    answer: 'Loraloop is an AI marketing team for Shopify, DTC and CPG brands. It connects to Shopify, Klaviyo, Meta Ads, Google Ads and Google Analytics, keeps ad creative fresh, builds email flows, writes product and buying-guide content, and reports revenue each morning.',
+    lead: 'Fresh ad creative, Klaviyo flows that bring customers back, product content and buyer-intent SEO, planned from your store and ad data and shipped after your OK.',
+    answer: 'Loraloop is an AI marketing team for online stores, DTC, CPG and retail brands on Shopify, WooCommerce, BigCommerce or Wix. It connects to your store, Klaviyo, Meta Ads, Google Ads and Google Analytics, keeps ad creative fresh, builds email flows, writes product and buying-guide content, and reports revenue each morning.',
     jobs: [
       { tag: 'Paid social', title: 'Creative refreshed before it fatigues', body: 'Sam watches frequency and click-through every day, drafts new hooks and variations, and proposes moving budget to the winners.', tools: ['Meta Ads', 'TikTok Ads'] },
       { tag: 'Search ads', title: 'Wasted Google spend found weekly', body: 'Search terms that spend without converting become negative keywords, with each change and its reason waiting for your OK.', tools: ['Google Ads'] },
@@ -72,14 +72,16 @@ export const segments: Segment[] = [
       { day: 'Thu', task: 'Sophie publishes a buying guide for a high-volume category term' },
       { day: 'Fri', task: 'Competitor scan: a rival started a free-shipping offer' },
     ],
-    stack: ['Shopify', 'Klaviyo', 'Meta Ads', 'Google Ads', 'Google Analytics', 'Search Console', 'Instagram', 'TikTok', 'Pinterest'],
+    stack: ['Shopify', 'WooCommerce', 'BigCommerce', 'Klaviyo', 'Meta Ads', 'Google Ads', 'Google Analytics', 'Search Console', 'Instagram', 'TikTok', 'Pinterest'],
     faq: [
       { q: 'Does Loraloop work with Shopify and Klaviyo?', a: 'Yes. It reads products and orders from Shopify and writes and schedules campaigns and flows in Klaviyo or Mailchimp once you approve them.' },
+      { q: 'Does Loraloop work with WooCommerce?', a: 'Yes. It reads your WooCommerce orders, products and customers, uses them to plan ads, emails, posts and search content, and compares Meta and Google with the orders in your store. It changes the store only when you ask.' },
       { q: 'Will it change our ad budgets without asking?', a: 'Not by default. Budget changes are proposed with the reason and wait for your media buyer or marketing manager. You can allow small automatic changes inside spend limits if you want.' },
       { q: 'Can it run email, social, blog and ads from one place?', a: 'Yes. Loraloop connects to Shopify, Klaviyo, Meta Ads, Google Ads, your social accounts and your blog, so one person can plan, approve and track all of it without hiring a specialist for each channel.' },
       { q: 'Does it help with ad fatigue and rising acquisition costs?', a: 'Yes. It checks frequency, click-through and cost every day, drafts new hooks and variations when an ad starts to tire, and proposes moving budget to the ads that are working.' },
       { q: 'Can it turn raw footage into video ads?', a: 'Yes. Give it raw footage, product shots or an idea, and it makes image, UGC-style and video ad variations for you to review before anything launches.' },
       { q: 'Is Loraloop for CPG brands too?', a: 'Yes. CPG brands use it for social content, ads, email and search content, and to see which brands AI assistants recommend in their category.' },
+      { q: 'Is Loraloop for retail brands with shops?', a: 'Yes. It plans ads, email, social and search content around your products, offers and key dates, and helps each location with local search and reviews.' },
       { q: 'Can it plan seasonal campaigns like BFCM?', a: 'Yes. Set your key dates and offers, and Lora plans the campaign across ads, email, social and SEO and produces the assets ahead of time for approval.' },
     ],
     ctaLead: 'Keep the store growing',
@@ -88,7 +90,7 @@ export const segments: Segment[] = [
       { to: '/free-meta-ads-audit', title: 'Meta ads audit', note: 'See what your Black Friday and Cyber Monday spend wasted, with a ranked list of fixes.' },
       { to: '/blog/get-new-customers-shopify-without-discounts', title: 'New customers without discounting', note: 'Story-led content, creators and proof that keep sales coming after the holidays.' },
       { to: '/blog/creator-ugc-partnerships-dtc-brands', title: 'UGC creators for DTC brands', note: 'How to pick, pay and measure creators who actually use your product.' },
-      { to: '/blog/after-black-friday-retention-plan-shopify', title: 'After Black Friday: retention plan', note: 'Turn this weekend\'s first-time buyers into repeat customers.' },
+      { to: '/blog/best-ai-agents-meta-google-ads-ecommerce', title: 'AI ads agents compared', note: 'Nine tools for Meta and Google ads, by store platform and by who approves each change.' },
     ],
   },
   {
@@ -166,6 +168,10 @@ export const segments: Segment[] = [
     ],
     ctaLead: 'Scale client output',
     ctaRest: 'and keep the margin.',
+    guides: [
+      { to: '/blog/ai-marketing-tool-for-agencies-2026', title: 'AI tools for agencies', note: 'Seven tools compared by job: reports, paid media, creative and client delivery.' },
+      { to: '/blog/best-ad-creative-testing-tools-dtc', title: 'Ad creative testing tools', note: 'Eleven tools and platforms, with picks for stores, agencies and video ads.' },
+    ],
   },
   {
     slug: '/for-media-buyers',
@@ -202,6 +208,10 @@ export const segments: Segment[] = [
     ],
     ctaLead: 'Spend less time in Ads Manager,',
     ctaRest: 'more time on strategy.',
+    guides: [
+      { to: '/blog/best-ai-agents-meta-google-ads-ecommerce', title: 'AI ads agents compared', note: 'Nine tools for Meta and Google ads, by store platform and by who approves each change.' },
+      { to: '/blog/best-ad-creative-testing-tools-dtc', title: 'Ad creative testing tools', note: 'Eleven tools and platforms, with picks for stores, agencies and video ads.' },
+    ],
   },
   {
     slug: '/for-marketing-teams',

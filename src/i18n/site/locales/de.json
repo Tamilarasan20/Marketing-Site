@@ -2443,5 +2443,22 @@
   "Shopify and your AI": "Shopify und deine KI",
   "Ask about sales and stock, then turn the answer into ads and emails": "Frag nach Verkäufen und Bestand und mach aus der Antwort Anzeigen und E-Mails",
   "Many brands, one team, with spend limits and roles": "Viele Marken, ein Team, mit Ausgabenlimits und Rollen",
-  "See all integrations": "Alle Integrationen ansehen"
+  "See all integrations": "Alle Integrationen ansehen",
+  "WooCommerce and your AI": "WooCommerce und deine KI",
+  "Best AI ads agents for online stores": "Die besten KI-Anzeigen-Agenten für Onlineshops",
+  "Shopify, WooCommerce and retail": "Shopify, WooCommerce und Handel",
+  "Ecommerce AI Marketing: Shopify and WooCommerce": "KI-Marketing für Shops: Shopify und WooCommerce",
+  "Loraloop runs ads, email, social, product content and SEO for Shopify, WooCommerce and retail brands, and asks before any change that adds ad spend.": "Loraloop übernimmt Anzeigen, E-Mail, Social Media, Produkttexte und SEO für Shopify-, WooCommerce- und Handelsmarken und fragt vor jeder Änderung, die mehr Werbebudget kostet.",
+  "Fresh ad creative, Klaviyo flows that bring customers back, product content and buyer-intent SEO, planned from your store and ad data and shipped after your OK.": "Neue Anzeigenmotive, Klaviyo-Flows, die Kunden zurückholen, Produktinhalte und SEO mit Kaufabsicht: geplant mit deinen Shop- und Anzeigendaten, live nach deinem OK.",
+  "Loraloop is an AI marketing team for online stores, DTC, CPG and retail brands on Shopify, WooCommerce, BigCommerce or Wix. It connects to your store, Klaviyo, Meta Ads, Google Ads and Google Analytics, keeps ad creative fresh, builds email flows, writes product and buying-guide content, and reports revenue each morning.": "Loraloop ist ein KI-Marketingteam für Onlineshops sowie DTC-, CPG- und Handelsmarken mit Shopify, WooCommerce, BigCommerce oder Wix. Es verbindet sich mit deinem Shop, Klaviyo, Meta Ads, Google Ads und Google Analytics, hält Anzeigenmotive frisch, baut E-Mail-Flows auf, schreibt Produkttexte und Kaufratgeber und berichtet jeden Morgen den Umsatz.",
+  "Does Loraloop work with WooCommerce?": "Funktioniert Loraloop mit WooCommerce?",
+  "Yes. It reads your WooCommerce orders, products and customers, uses them to plan ads, emails, posts and search content, and compares Meta and Google with the orders in your store. It changes the store only when you ask.": "Ja. Es liest deine Bestellungen, Produkte und Kunden aus WooCommerce, plant damit Anzeigen, E-Mails, Beiträge und Suchinhalte und vergleicht Meta und Google mit den Bestellungen in deinem Shop. Am Shop ändert es nur etwas, wenn du es verlangst.",
+  "Is Loraloop for retail brands with shops?": "Ist Loraloop auch für Händler mit Filialen?",
+  "Yes. It plans ads, email, social and search content around your products, offers and key dates, and helps each location with local search and reviews.": "Ja. Es plant Anzeigen, E-Mail, Social Media und Suchinhalte rund um deine Produkte, Angebote und wichtigen Termine und hilft jedem Standort bei lokaler Suche und Bewertungen.",
+  "AI ads agents compared": "KI-Anzeigen-Agenten im Vergleich",
+  "Nine tools for Meta and Google ads, by store platform and by who approves each change.": "Neun Tools für Meta- und Google-Anzeigen, nach Shopsystem und danach, wer jede Änderung freigibt.",
+  "AI tools for agencies": "KI-Tools für Agenturen",
+  "Seven tools compared by job: reports, paid media, creative and client delivery.": "Sieben Tools nach Aufgabe verglichen: Berichte, bezahlte Werbung, Anzeigenmotive und Kundenarbeit.",
+  "Ad creative testing tools": "Tools zum Testen von Anzeigenmotiven",
+  "Eleven tools and platforms, with picks for stores, agencies and video ads.": "Elf Tools und Plattformen, mit Empfehlungen für Shops, Agenturen und Videoanzeigen."
 }

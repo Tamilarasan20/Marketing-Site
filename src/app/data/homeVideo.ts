@@ -80,5 +80,21 @@ export const HOME_VIDEO = {
   ] as VideoChapter[],
 };
 
+/** /demo, the page whose main content is this video. */
+export const DEMO_PAGE = {
+  path: "/demo",
+  title: "AI Marketing Agent Demo: 86-Second Video",
+  description: "Watch AI marketing agents work for an online store: find the best ad, move budget after a yes, plan social posts, win back Google rankings and draft a cart email.",
+  h1Lead: "An AI marketing team",
+  h1Rest: "at work, in 86 seconds.",
+  lead: "Watch AI agents run a coffee store’s ads, social posts, search and email. The numbers in the video are examples.",
+  links: [
+    { href: "/for-ecommerce", label: "Online stores", note: "Shopify, WooCommerce, BigCommerce and Wix" },
+    { href: "/for-agencies", label: "Agencies", note: "One workspace for each client" },
+    { href: "/for-media-buyers", label: "Media buyers", note: "Meta and Google ads checked every day" },
+    { href: "/integrations", label: "Your own AI", note: "Use it in Claude, ChatGPT or Muse" },
+  ],
+};
+
 /** "1:05" from 65 */
 export const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;

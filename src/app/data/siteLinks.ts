@@ -37,11 +37,13 @@ export const CONNECT: Product[] = [
 
 export const RESOURCES: SiteLink[] = [
   { label: 'Shopify and your AI', to: '/integrations/shopify' },
+  { label: 'WooCommerce and your AI', to: '/integrations/woocommerce' },
   { label: 'Enterprise', to: '/enterprise' },
   { label: 'Blog', to: '/blog' },
   { label: 'Free tools', to: '/tools' },
   { label: 'Comparisons', to: '/compare' },
   { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+  { label: 'Product demo', to: '/demo' },
 ];
 
 export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
@@ -61,10 +63,12 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
     heading: 'Resources',
     links: [
       { label: 'Integrations', to: '/integrations' },
+      { label: 'WooCommerce and your AI', to: '/integrations/woocommerce' },
       { label: 'Blog', to: '/blog' },
       { label: 'Free tools', to: '/tools' },
       { label: 'Comparisons', to: '/compare' },
       { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+      { label: 'Product demo', to: '/demo' },
       { label: 'Docs', to: '/docs' },
     ],
   },

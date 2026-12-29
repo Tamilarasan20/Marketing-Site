@@ -59,6 +59,10 @@ export interface IntegrationPage {
   stepsNote?: string;
   /** public/video/<video>.mp4, 1000 by 700. */
   video?: { name: string; label: string };
+  /** A store instead of an AI app: its example chat runs in Claude. */
+  store?: boolean;
+  /** What the connection can read and change. */
+  access?: { lead: string; rest: string; items: { title: string; text: string }[] };
   faq: Faq[];
 }
 
@@ -177,6 +181,45 @@ const STOCK: Chat = {
     { name: 'Sold out in', value: 'About 2 days', tone: 'down' },
   ],
   next: { text: 'Pause the snow boots campaign?', yes: 'Pause it', done: 'Paused. Turn it back on when stock is in.' },
+};
+
+const REAL_SALES: Chat = {
+  tab: 'Real sales',
+  ask: 'Meta and Google both say they did well. Who is right?',
+  reads: [['store.svg', 'WooCommerce'], ['meta-ads.svg', 'Meta Ads'], ['google-ads.svg', 'Google Ads']],
+  answer: 'They claim 109 orders. Your store has 83.',
+  rows: [
+    { name: 'Meta says', value: '61 orders' },
+    { name: 'Google says', value: '48 orders' },
+    { name: 'Paid orders in your store', value: '83', tone: 'up' },
+  ],
+  next: { text: 'Judge both by store orders from now on?', yes: 'Yes, do that', done: 'Done. Your next report uses store orders.' },
+};
+
+const NEW_PRODUCTS: Chat = {
+  tab: 'New products',
+  ask: 'Plan the launch of our three new candles.',
+  reads: [['store.svg', 'WooCommerce'], ['instagram.svg', 'Instagram']],
+  answer: 'Here is one week, made from your product pages.',
+  rows: [
+    { name: 'Cedar and smoke', value: 'Reel, Tuesday' },
+    { name: 'Sea salt', value: 'Ad and post, Thursday' },
+    { name: 'All three', value: 'Email, Friday' },
+  ],
+  next: { text: 'Draft everything for you to read?', yes: 'Draft it', done: 'Drafts ready. The pictures wait for your OK.' },
+};
+
+const REORDER: Chat = {
+  tab: 'Email',
+  ask: 'Who should hear from us this week?',
+  reads: [['store.svg', 'WooCommerce'], ['klaviyo.svg', 'Klaviyo']],
+  answer: '640 people bought a candle about 60 days ago.',
+  rows: [
+    { name: 'Usual time to reorder', value: '60 to 70 days' },
+    { name: 'Email 1, time for a new one', value: 'Monday' },
+    { name: 'Email 2, pick a new scent', value: 'Friday' },
+  ],
+  next: { text: 'Build both emails in Klaviyo?', yes: 'Build them', done: 'Built in Klaviyo. Switch them on when you are ready.' },
 };
 
 const ACCOUNT_FAQ: Faq = {
@@ -319,6 +362,7 @@ export const INTEGRATION_PAGES: IntegrationPage[] = [
   {
     slug: 'shopify',
     name: 'Shopify',
+    store: true,
     logo: 'shopify.svg',
     title: 'Shopify with Claude and ChatGPT: Ads, SEO, Email',
     description: 'Connect your Shopify store to Loraloop, then ask Claude, ChatGPT or Muse what to advertise, what is running out and who to email next.',
@@ -354,6 +398,57 @@ export const INTEGRATION_PAGES: IntegrationPage[] = [
       ACCOUNT_FAQ,
     ],
   },
+  {
+    slug: 'woocommerce',
+    name: 'WooCommerce',
+    store: true,
+    logo: 'store.svg',
+    title: 'WooCommerce AI Agent for Ads, SEO and Email',
+    description: 'Connect WooCommerce to Loraloop and let AI plan ads, SEO, posts and emails from your real orders and products. Works in Claude, ChatGPT or our app.',
+    h1Lead: 'Your WooCommerce store,',
+    h1Rest: 'with an AI marketing team.',
+    answer: 'Loraloop reads your WooCommerce orders, products and customers, then turns them into ads, posts, search pages and emails. It changes your store only when you ask. Use it in Claude, ChatGPT, Muse or the Loraloop app.',
+    card: 'Plan ads, posts and emails from your real orders.',
+    copy: { title: 'Paste this in your AI', text: SETUP_LINE, then: 'It works in Claude, ChatGPT, Grok bot, Manus and more.' },
+    chats: [REAL_SALES, NEW_PRODUCTS, REORDER],
+    access: {
+      lead: 'What it can do',
+      rest: 'in your store.',
+      items: [
+        { title: 'It reads', text: 'orders with their date, status and total, your products, and customers when you ask about one.' },
+        { title: 'It changes when you ask', text: 'a product’s name, price, text, category or picture. It can also add a new product or a note on an order.' },
+        { title: 'It asks you again first', text: 'before it changes an order’s status, because that can email the buyer or put stock back.' },
+        { title: 'It compares', text: 'what Meta and Google say they sold with the orders your store really has.' },
+      ],
+    },
+    promptsLead: 'Ask about your store,',
+    promptsRest: 'get the work back.',
+    prompts: [
+      { job: 'Ads', text: 'Which ads brought orders in my store this month, not only clicks?' },
+      { job: 'Social', text: 'Turn our five best products into two weeks of posts.' },
+      { job: 'GEO', text: 'Does ChatGPT name our store when people ask for handmade candles?' },
+      { job: 'AEO', text: 'Read our product pages and list the buyer questions they do not answer.' },
+      { job: 'SEO', text: 'Rewrite the descriptions of our ten best products so each one can rank.' },
+      { job: 'Email', text: 'Write a thank-you email for first orders, with one good next product.' },
+    ],
+    stepsLead: 'Connect your store,',
+    stepsRest: 'then your AI.',
+    steps: [
+      { title: 'Connect WooCommerce', text: 'In Loraloop, open your connections and choose WooCommerce. Add your store address and API keys. You make the keys in WooCommerce under Settings, Advanced, REST API.' },
+      { title: 'Connect your AI', text: 'Paste this line in Claude, ChatGPT or another AI and follow what it says.', copy: SETUP_LINE },
+      { title: 'Ask your first question', text: 'Try this one. The answer comes from your own orders.', copy: 'What sold best in my store this month?' },
+    ],
+    stepsNote: 'Want it to read only? Choose Read when you make the API keys in WooCommerce. Then nobody, including Loraloop, can change your store with them.',
+    faq: [
+      { q: 'Can AI run marketing for a WooCommerce store?', a: 'Yes. Loraloop connects to WooCommerce and works on Meta and Google ads, SEO, AI answers, social posts and email from your real orders and products. You approve anything that adds ad spend.' },
+      { q: 'Can Loraloop change my WooCommerce store?', a: 'Only when you ask. It can add or update a product, add a note to an order or add a customer. It asks you again before it changes an order’s status. If you make read-only API keys, it cannot change anything.' },
+      { q: 'Do I need a WordPress plugin?', a: 'No. You connect with your store address and API keys from WooCommerce, so there is nothing to install on your site.' },
+      { q: 'Can it write blog posts for my WordPress site?', a: 'Yes. Connect WordPress too, and Loraloop can write buying guides and articles and publish them there.' },
+      { q: 'Does it work with BigCommerce or Wix?', a: 'Yes. Loraloop reads products from BigCommerce, and products and contacts from Wix. It also works with Shopify.' },
+      safeFaq('Loraloop'),
+      ACCOUNT_FAQ,
+    ],
+  },
 ];
 
 export const integrationBySlug = (slug = '') => INTEGRATION_PAGES.find((p) => p.slug === slug);
@@ -375,7 +470,7 @@ export const TOOL_GROUPS: { name: string; size: string; ask: string; items: [str
   },
   {
     name: 'Store and email', size: 'Reads your store, builds your emails', ask: 'Who should we win back?',
-    items: [['shopify.svg', 'Shopify', 'Products, orders, stock'], ['klaviyo.svg', 'Klaviyo', 'Campaigns and flows'], ['mailchimp.svg', 'Mailchimp', 'Campaigns and flows'], ['slack.svg', 'Slack', 'Reports and approvals']],
+    items: [['shopify.svg', 'Shopify', 'Products, orders, stock'], ['store.svg', 'WooCommerce', 'Orders, products, customers'], ['store.svg', 'BigCommerce', 'Products and variants'], ['store.svg', 'Wix', 'Products and contacts'], ['klaviyo.svg', 'Klaviyo', 'Campaigns and flows'], ['mailchimp.svg', 'Mailchimp', 'Campaigns and flows'], ['slack.svg', 'Slack', 'Reports and approvals']],
   },
 ];
 
@@ -419,6 +514,7 @@ export const INTEGRATION_META: PageMeta[] = [
     path: integrationPath(p), title: p.title, description: p.description, h1: `${p.h1Lead} ${p.h1Rest}`, summary: p.answer, faq: p.faq, parent: { path: HUB.path, name: 'Integrations' },
     sections: [
       { heading: p.copy.title, text: `${p.copy.text} ${p.copy.then}` },
+      ...(p.access ? [{ heading: `${p.access.lead} ${p.access.rest}`, items: p.access.items.map((x) => `${x.title} ${x.text}`) }] : []),
       { heading: `${p.promptsLead} ${p.promptsRest}`, items: p.prompts.map((x) => `${x.job}: ${x.text}`) },
       { heading: `How to connect ${p.name}`, ordered: true, items: p.steps.map((s) => `${s.title}. ${s.text}${s.copy ? ` ${s.copy}` : ''}`) },
       ...(p.stepsNote ? [{ heading: 'Good to know', text: p.stepsNote }] : []),

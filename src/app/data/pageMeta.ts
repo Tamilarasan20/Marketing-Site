@@ -55,6 +55,7 @@ const SEGMENT_META: PageMeta[] = segments.map((seg) => ({
   summary: seg.answer,
   faq: [...seg.faq, ...SHARED_FAQ],
   links: [
+    ...(seg.guides ?? []).map((g) => ({ href: g.to, label: g.title })),
     ...segments.filter((o) => o.slug !== seg.slug).map((o) => ({ href: o.slug, label: o.menuLabel })),
     { href: '/pricing', label: 'Pricing' },
   ],

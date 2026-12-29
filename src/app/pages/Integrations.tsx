@@ -77,7 +77,7 @@ export default function Integrations() {
                 <span className="mi-tile"><img src={`/home-2/logos/${p.logo}`} alt="" width={24} height={24} /></span>
                 <h3>{p.name}</h3>
                 <p>{p.card}</p>
-                <span className="ig-go">{p.slug === "shopify" ? "Connect your store" : `Connect ${p.name}`}<ArrowRight aria-hidden="true" /></span>
+                <span className="ig-go">{p.store ? "Connect your store" : `Connect ${p.name}`}<ArrowRight aria-hidden="true" /></span>
               </Link>
             </li>
           ))}

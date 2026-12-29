@@ -7,7 +7,7 @@ export { authors, getAuthor, DEFAULT_AUTHOR } from './authors';
 export { tools } from './toolsData';
 export { blogOffer, toolOffer, setupLine } from './offers';
 export { pageMeta } from './pageMeta';
-export { HOME_VIDEO, formatTime } from './homeVideo';
+export { DEMO_PAGE, HOME_VIDEO, formatTime } from './homeVideo';
 export { LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ } from './loraContent';
 export { ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath } from '../../i18n/site/languages';
 export { keyOf } from '../../i18n/site/dictionary';
