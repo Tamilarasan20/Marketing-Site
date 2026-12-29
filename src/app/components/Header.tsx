@@ -2,11 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useLocation } from "react-router";
 import {
   ArrowRight,
-  BookOpen,
-  SearchCheck,
-  Calculator,
   Megaphone,
-  Scale,
   ShoppingBag,
   Users,
   Workflow,
@@ -22,7 +18,7 @@ import appLogo from "../../assets/loraloop-icon.svg";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import { cn } from "./ui/utils";
 import { DESKTOP_AND_HOSTING } from "../data/features";
-import { PRODUCTS, SPECIALISTS } from "../data/siteLinks";
+import { CONNECT, PRODUCTS, RESOURCES, SPECIALISTS } from "../data/siteLinks";
 import { segments } from "../data/segments";
 
 function truncateName(name: string, max = 24): string {
@@ -31,7 +27,7 @@ function truncateName(name: string, max = 24): string {
 
 export type HeaderVariant = "default" | "light";
 
-type MenuKey = "product" | "solutions" | "resources" | "app";
+export type MenuKey = "product" | "solutions" | "resources" | "app";
 
 const SEGMENT_ICONS: Record<string, LucideIcon> = {
   "/for-ecommerce": ShoppingBag,
@@ -42,11 +38,13 @@ const SEGMENT_ICONS: Record<string, LucideIcon> = {
   "/for-local-businesses": MapPin,
 };
 
-interface MenuItem {
+export interface MenuItem {
   to: string;
   label: string;
   note: string;
   icon?: LucideIcon;
+  /** A logo, shown in place of the icon. */
+  img?: string;
 }
 interface MenuDef {
   key: MenuKey;
@@ -59,7 +57,8 @@ interface MenuDef {
   featuredLink: { to: string; label: string };
 }
 
-const MENUS: MenuDef[] = [
+/** Also the phone menu (MobileNav.tsx). */
+export const MENUS: MenuDef[] = [
   {
     key: "product",
     label: "Product",
@@ -85,36 +84,24 @@ const MENUS: MenuDef[] = [
   {
     key: "resources",
     label: "Resources",
-    heading: "Resources",
-    items: [
-      { to: "/free-meta-ads-audit", label: "Meta ads audit", note: "A score and ranked fixes for your ad account", icon: SearchCheck },
-      { to: "/blog", label: "Blog", note: "Playbooks for ads, email, SEO and GEO", icon: BookOpen },
-      { to: "/tools", label: "Free tools", note: "Generators and marketing calculators", icon: Calculator },
-      { to: "/compare", label: "Comparisons", note: "Loraloop next to the tools you are weighing", icon: Scale },
-    ],
+    heading: "Connect your AI",
+    items: CONNECT,
     links: [
+      { heading: "Resources", items: RESOURCES.filter((l) => !/^\/(integrations|enterprise)/.test(l.to)) },
       {
         heading: "Popular guides",
         items: [
           { to: "/blog/meta-ads-creative-testing-framework-2026", label: "Meta ads creative testing framework" },
           { to: "/blog/geo-vs-seo-2026", label: "GEO vs SEO in 2026" },
           { to: "/blog/how-to-choose-ai-marketing-agent", label: "How to choose an AI marketing agent" },
-          { to: "/blog/bfcm-post-mortem-template-agencies", label: "BFCM post-mortem template" },
-        ],
-      },
-      {
-        heading: "Calculators",
-        items: [
-          { to: "/tools/break-even-roas-calculator", label: "Break-even ROAS calculator" },
-          { to: "/tools/hook-rate-calculator", label: "Hook rate calculator" },
         ],
       },
     ],
     featured: [
-      { title: "Creative fatigue on Meta ads", note: "How to spot it early and what to do", to: "/blog/creative-fatigue-meta-ads-detect-and-fix" },
-      { title: "Black Friday signups churn fast", note: "How SaaS teams keep them", to: "/blog/saas-black-friday-trials-churn" },
+      { title: "Shopify and your AI", note: "Ask about sales and stock, then turn the answer into ads and emails", to: "/integrations/shopify" },
+      { title: "Enterprise", note: "Many brands, one team, with spend limits and roles", to: "/enterprise" },
     ],
-    featuredLink: { to: "/blog", label: "Read the latest guides" },
+    featuredLink: { to: "/integrations", label: "See all integrations" },
   },
   ...(DESKTOP_AND_HOSTING ? [{
     key: "app" as const,
@@ -134,7 +121,7 @@ const MENUS: MenuDef[] = [
 ];
 
 /** Hash links ("/#integrations") need a scroll after the home route renders. */
-function FeaturedLink({ to, onClick, className, children }: { to: string; onClick: () => void; className: string; children: React.ReactNode }) {
+export function FeaturedLink({ to, onClick, className, children }: { to: string; onClick: () => void; className: string; children: React.ReactNode }) {
   return (
     <Link
       to={to}
@@ -272,7 +259,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                   className={cn(
                     "rounded-[8px] px-4 py-2 text-[15px] font-medium text-white transition-colors",
                     // The product pages use the neutral look with ink buttons (.lx-green in site.css).
-                    /^\/(lora|market-intelligence)/.test(location.pathname) ? "bg-[#111111] hover:bg-[#2e2e2e]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
+                    /^\/(lora|market-intelligence|integrations|enterprise)/.test(location.pathname) ? "bg-[#111111] hover:bg-[#2e2e2e]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
                   )}
                 >
                   Get started
@@ -302,8 +289,8 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
                           return (
                             <li key={item.to}>
                               <Link to={item.to} onClick={closeAll} className="flex items-center gap-4 rounded-[14px] p-2 transition-colors hover:bg-[#f6f8fb]">
-                                <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#f6f8fb] text-[#425166]" aria-hidden="true">
-                                  <Icon className="size-[18px]" strokeWidth={1.7} />
+                                <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-[12px] text-[#425166]", item.img ? "bg-white shadow-[0_0_0_1px_#e3e8ef]" : "bg-[#f6f8fb]")} aria-hidden="true">
+                                  {item.img ? <img src={item.img} alt="" width={24} height={24} className="size-6 object-contain" /> : <Icon className="size-[18px]" strokeWidth={1.7} />}
                                 </span>
                                 <span className="min-w-0">
                                   <span className="block text-[16px] font-medium text-[#0b1b33]">{item.label}</span>
