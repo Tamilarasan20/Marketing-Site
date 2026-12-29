@@ -1,4 +1,4 @@
-import { next, waitUntil } from '@vercel/functions';
+import { next, rewrite, waitUntil } from '@vercel/functions';
 
 // Vercel Routing Middleware: reports AI / search / link-preview bot hits to Minilytics
 // (crawlers don't run the JS tracker). The visitor's response is never delayed:
@@ -15,8 +15,8 @@ const CRAWLER =
 export default function middleware(request: Request) {
   const ua = request.headers.get('user-agent') ?? '';
   const key = process.env.MINILYTICS_API_KEY;
+  const url = new URL(request.url);
   if (key && CRAWLER.test(ua)) {
-    const url = new URL(request.url);
     const report = (path: string, body: object) =>
       fetch(`${MINILYTICS_HOST}${path}`, {
         method: 'POST',
@@ -31,6 +31,12 @@ export default function middleware(request: Request) {
         report('/api/v1/crawlers', { ua, path: url.pathname + url.search }),
       ]),
     );
+  }
+  // Articles also exist as plain Markdown (prerender.mjs), at the same address with .md. AI apps that ask for
+  // Markdown get it straight away. The copy itself stays out of search results, so it can't replace the page.
+  if (/^\/blog\/[\w-]+\.md$/.test(url.pathname)) return next({ headers: { 'X-Robots-Tag': 'noindex' } });
+  if (/^\/blog\/[a-z][\w-]+$/.test(url.pathname) && request.headers.get('accept')?.includes('text/markdown')) {
+    return rewrite(new URL(`${url.pathname}.md`, url), { headers: { Vary: 'Accept' } });
   }
   return next();
 }

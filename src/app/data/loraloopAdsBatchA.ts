@@ -11,6 +11,9 @@ export const loraloopAdsBatchA: BlogPost[] = [
     description: 'A step-by-step Meta ads creative testing framework for DTC brands: budget split, batch design, campaign structure, metrics to judge winners and weekly cadence.',
     category: 'Advertising',
     date: publishDate,
+    updated: 'December 29, 2026',
+    relatedSlugs: ["how-many-ad-creatives-to-test-per-week", "best-ad-creative-testing-tools-dtc", "creative-fatigue-meta-ads-detect-and-fix", "find-new-ad-angles-when-winners-stop-working"],
+    relatedTools: ["creative-testing-calculator", "hook-rate-calculator"],
     imageIndex: 122,
     tableOfContents: [
       'What Is a Meta Ads Creative Testing Framework?',
@@ -22,6 +25,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       'Weekly Creative Testing Cadence',
       'How Loraloop Fits',
       'Frequently Asked Questions',
+      'Sources',
     ],
     content: [
       { type: 'paragraph', text: "A Meta ads creative testing framework is a repeatable process for deciding what to make, how to launch it, how to judge it and what to do with the result. Most DTC brands that scale in 2026 run one version of the same loop: a fixed testing budget, weekly batches built around distinct angles, a simple campaign structure, a short list of metrics and a rule for promoting winners. This guide walks through each step with the numbers practitioners actually use, so you can run it with a team of one or a team of ten." },
@@ -69,6 +73,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'heading', text: 'Step 3: Structure the Test Campaign' },
       { type: 'paragraph', text: "There are two structures that work in 2026. The first is a dedicated testing campaign with one broad ad set and all of the week's new ads inside it, on a daily budget equal to your weekly test budget divided by seven. This is simple, keeps tests separate from scaling and makes reporting easy. The downside is that the algorithm will often push most spend to one or two ads early, so some ads never get a fair read." },
       { type: 'paragraph', text: "The second is to drop new ads directly into your Advantage+ sales campaign alongside proven winners and let the system decide. This is closer to how the ads will actually run at scale, and it avoids the budget-split problem. The trade-off is that new ads sometimes get almost no delivery against strong incumbents. Many teams run both: a small testing campaign to force spend onto every new ad, then a second life inside the main campaign for anything that shows promise." },
+      { type: 'paragraph', text: "When you need a firm answer to one question, such as a new offer against the old one, use Meta's A/B test tool instead. It compares up to five versions and splits the audience evenly. Meta says two ad sets running side by side are not a true experiment, because the system does not split people evenly between them. Change one thing at a time, and let the test run for at least two weeks or until Meta declares a winner." },
       { type: 'numbered-list', items: [
         'Create one campaign named with the batch date, for example Test 2026-W40.',
         'One ad set, broad targeting, your normal conversion event, no interest stacks.',
@@ -110,17 +115,23 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is an AI marketing platform where a team of AI agents plans and executes marketing with a human approval step before anything publishes or spends. For creative testing, Sam, the ads agent, generates ad creatives and copy from your Brand DNA, drafts the test campaign and then handles daily optimisation such as shifting budget toward winners and pausing losers. Each generated ad costs 10 credits, so the $99 Pro plan covers roughly 70 ads a month and Scale covers around 200. You still set the angles and approve every launch. It is a way to keep the weekly batch full without hiring a bigger team." },
+      { type: 'paragraph', text: "Loraloop is an AI marketing platform where a team of AI agents plans and executes marketing with a human approval step before anything publishes or spends. For creative testing, Sam, the ads agent, generates ad creatives and copy from your Brand DNA, drafts the test campaign and then handles daily optimisation such as shifting budget toward winners and pausing losers. Each generated ad costs 10 credits, so the $99 Pro plan covers about 70 ads a month and the $199 Scale plan about 200, if you use the credits only for ads. You still set the angles and approve every launch. It is a way to keep the weekly batch full without hiring a bigger team." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
-        { q: 'How long should a Meta ads creative test run?', a: 'Most practitioners judge a test ad after 3 to 5 days, provided it has spent enough to produce a handful of conversions or several thousand impressions. Shorter than 48 hours is usually too noisy. Longer than 7 days ties up test budget on ads you already have a read on. Set the window before you launch and stick to it.' },
+        { q: "Can AI run creative testing on Meta for me?", a: "It can do most of the weekly work. Loraloop's ads agent, Sam, makes the ads and copy from your brand, drafts the test campaign and proposes which ads to scale or pause. You choose the angles and approve every launch. AI does not design your offer or fix broken tracking, so check those two first." },
+        { q: 'How long should a Meta ads creative test run?', a: 'Most practitioners judge a test ad after 3 to 5 days, provided it has spent enough to produce a handful of conversions or several thousand impressions. Shorter than 48 hours is usually too noisy. Longer than 7 days ties up test budget on ads you already have a read on. Meta\'s own A/B test tool is different: Meta advises at least two weeks, or until it declares a winner.' },
         { q: 'Should I test creative in a separate campaign or inside Advantage+?', a: 'Both work. A separate testing campaign forces spend onto every new ad and keeps reporting clean. Testing inside an Advantage+ sales campaign is closer to real scaling conditions but new ads can be starved by strong incumbents. Many teams use a small testing campaign first, then move promising ads into the main campaign.' },
         { q: 'How many ads should be in one test batch?', a: 'Four to eight is the common range. Fewer than four and you learn little per week. More than eight in one ad set and the algorithm tends to spend on two or three and ignore the rest. If you have more ideas, split them across two ad sets or two weeks.' },
         { q: 'What is a good meta ads creative testing budget for a small brand?', a: 'Around 20% of total Meta spend. A brand spending $5,000 a month would reserve about $1,000 for tests, roughly $250 a week, which supports 2 to 4 new ads at a typical DTC cost per purchase. Below that, test fewer ads per week rather than giving each ad too little spend.' },
         { q: 'Does creative testing still matter with Advantage+ creative enhancements?', a: 'Yes. Enhancements adjust brightness, crop, music or text placement on an existing ad. They do not invent a new angle, a new hook or a new proof point. The algorithm can only optimise among the ideas you give it, so the quality and variety of the batch still decide your ceiling.' },
       ]},
 
+
+      { type: 'heading', text: "Sources" },
+      { type: 'sources', items: [
+        { title: "Meta for Business: A/B testing", url: "https://www.facebook.com/business/measurement/ab-testing" },
+      ]},
       { type: 'cta', text: "Keep your weekly test batch full without the production scramble. Loraloop's ads agent drafts creatives and campaigns from your brand, and you approve before anything spends." },
     ],
   },
@@ -133,16 +144,21 @@ export const loraloopAdsBatchA: BlogPost[] = [
     description: 'How many ad creatives to test per week on Meta, by monthly spend: 2 to 4 under $10k, 4 to 8 at $10k to $30k, 8 to 15 up to $100k, 15+ above. Plus budgeting.',
     category: 'Advertising',
     date: publishDate,
+    updated: 'December 29, 2026',
+    relatedSlugs: ["meta-ads-creative-testing-framework-2026", "creative-fatigue-meta-ads-detect-and-fix", "best-ad-creative-testing-tools-dtc", "find-new-ad-angles-when-winners-stop-working"],
+    relatedTools: ["creative-testing-calculator", "hook-rate-calculator"],
     imageIndex: 123,
     tableOfContents: [
       'How Many Ad Creatives Should You Test Per Week?',
       'Testing Ranges by Monthly Ad Spend',
+      'How Many Ads Can Your Budget Really Test?',
       'Why Testing Volume Matters More in 2026',
       'What Counts as One Creative?',
       'How to Set a Testing Budget You Can Sustain',
       'Signs You Are Testing Too Much or Too Little',
       'How Loraloop Fits',
       'Frequently Asked Questions',
+      'Sources',
     ],
     content: [
       { type: 'paragraph', text: "If you are asking how many ad creatives to test per week, the honest answer is: as many as your budget can give a fair read, and no fewer than two. For most DTC brands that works out to 2 to 4 new ads a week under $10,000 in monthly Meta spend, 4 to 8 between $10,000 and $30,000, 8 to 15 up to $100,000, and 15 or more above that. The constraint is rarely ideas. It is giving each ad enough spend to produce a signal, and having a production process that can keep up." },
@@ -174,6 +190,15 @@ export const loraloopAdsBatchA: BlogPost[] = [
         ['$300,000+', '$7,500+', '30 to 60+', 'Dedicated creative pod per product line'],
       ]},
       { type: 'paragraph', text: "Above $100,000 a month the binding constraint flips. Budget is no longer the issue, production is. That is where teams invest in creator networks, modular editing templates and AI-assisted drafting so the volume of distinct concepts can keep up with what the account can absorb." },
+
+      { type: 'heading', text: "How Many Ads Can Your Budget Really Test?" },
+      { type: 'paragraph', text: "Your cost per purchase changes the answer. This table uses the formula above: 20% of spend for testing at $5,000 a month, 15% at $15,000 and 10% at $50,000, with each ad spending 3 times the cost per purchase." },
+      { type: 'table', headers: ["Monthly Meta spend", "Weekly test budget", "$25 cost per purchase", "$50 cost per purchase", "$100 cost per purchase"], rows: [
+        ["$5,000", "About $230", "3 ads", "2 ads*", "2 ads*"],
+        ["$15,000", "About $520", "6 ads", "3 ads", "2 ads*"],
+        ["$50,000", "About $1,160", "15 ads", "7 ads", "3 ads"],
+      ]},
+      { type: 'paragraph', text: "* The budget covers fewer than 2 ads at this cost. Run 2 anyway and judge them on hook rate and CTR, because you will not get enough purchases to decide." },
 
       { type: 'heading', text: 'Why Testing Volume Matters More in 2026' },
       { type: 'paragraph', text: "Two things changed. First, Meta's ranking system now rewards creative diversity: accounts that supply a wider range of genuinely different ads tend to find more pockets of the audience, while accounts that run minor variations of one concept see those ads compete with each other. Second, creative fatigue cycles have shortened. An ad that would have lasted two months in 2022 often shows rising frequency and falling CTR within three to four weeks today." },
@@ -211,7 +236,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'paragraph', text: "If the math says you can only afford one ad a week, lower the bar for a verdict instead of skipping testing. Judge on hook rate and outbound CTR after 2,000 to 3,000 impressions, run two ads, and accept that you are picking the better opening rather than the better converter. Some signal beats none." },
 
       { type: 'heading', text: 'Signs You Are Testing Too Much or Too Little' },
-      { type: 'paragraph', text: "Too much looks like a test campaign where most ads never pass 1,000 impressions, winners are declared on 1 or 2 purchases, and the creative team is exhausted producing filler. Too little looks like a scaling campaign where the top 3 ads are more than 6 weeks old, frequency on your core audience keeps climbing, and the last new winner was found over a month ago." },
+      { type: 'paragraph', text: "Too much looks like a test campaign where most ads never pass 1,000 impressions, winners are declared on 1 or 2 purchases, and the creative team is exhausted producing filler. Too little looks like a scaling campaign where the top 3 ads are more than 6 weeks old, frequency on your core audience keeps climbing, and the last new winner was found over a month ago. Meta gives you a warning too. An ad set shows Learning limited when it is unlikely to get about 50 results in the week after your last big edit, and Meta lists running too many ads at once as one of the causes." },
       { type: 'list', items: [
         'Too much: more than a third of test ads end the week under your minimum spend.',
         'Too much: you cannot name the angle behind each ad in the batch.',
@@ -221,10 +246,12 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "The hardest part of testing volume for a small team is production, and that is where Loraloop helps. Sam, the ads agent, generates ad creative, copy and a campaign draft for 10 credits per ad, drawing on the Brand DNA knowledge base so every variant sounds like you. The Pro plan at $99 a month includes 700 credits, roughly 70 generated ads, which covers the 4 to 8 a week range in the table above. Nothing launches or spends until you approve it, and Sam's daily optimisation shifts budget to winners and pauses losers once the batch is live." },
+      { type: 'paragraph', text: "The hardest part of testing volume for a small team is production, and that is where Loraloop helps. Sam, the ads agent, generates ad creative, copy and a campaign draft for 10 credits per ad, drawing on the Brand DNA knowledge base so every variant sounds like you. The Pro plan at $99 a month includes 700 credits. That is about 70 generated ads if you use them only for ads, which covers the 4 to 8 a week range in the table above. Nothing launches or spends until you approve it, and Sam's daily optimisation shifts budget to winners and pauses losers once the batch is live." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
+        { q: "Can you test too many ads at once on Meta?", a: "Yes. Each ad needs enough spend to give you an answer. Meta lists running too many ads at the same time as one reason an ad set shows Learning limited, which means it is unlikely to get about 50 results in a week. If most of your test ads end the week under your minimum spend, launch fewer." },
+        { q: "Can AI make enough ad creatives for weekly testing?", a: "Yes. In Loraloop, one generated ad with creative, copy and a campaign draft costs 10 credits, and the Pro plan has 700 credits a month. That is about 70 ads if you use the credits only for ads, enough for 8 a week with room for iterations. You approve each ad before it runs." },
         { q: 'How many ad creatives should a small business test per week on Meta?', a: 'Two to four new creatives per week is realistic for a business spending under $10,000 a month. Reserve about 20% of spend for testing and make sure each ad can spend roughly 3 to 5 times your target cost per purchase before you judge it. Fewer well-funded tests beat many starved ones.' },
         { q: 'How many ad creatives should I test with a $100 a day budget?', a: 'At $100 a day you have about $700 a week. Putting 20% toward testing gives $140, which funds 1 to 2 new ads at a typical DTC cost per purchase. Judge them on hook rate and outbound CTR after a few thousand impressions rather than waiting for purchase data, and rotate a fresh pair in each week.' },
         { q: 'Is it better to test more ads or give each ad more budget?', a: 'Give each ad enough budget to reach a verdict first, then add ads. An ad that spends $30 and gets zero purchases tells you nothing. Once each ad can reach 3 to 5 conversions or a few thousand impressions within its window, any extra test budget should go toward more distinct concepts.' },
@@ -232,6 +259,12 @@ export const loraloopAdsBatchA: BlogPost[] = [
         { q: 'How often should I refresh Meta ad creative?', a: 'Plan for a new batch every week, with the expectation that any given winner lasts 3 to 8 weeks before fatigue shows up as rising frequency and falling CTR. Weekly testing means you usually have a replacement ready before the current winner declines, instead of scrambling after it.' },
       ]},
 
+
+      { type: 'heading', text: "Sources" },
+      { type: 'sources', items: [
+        { title: "Meta Business Help Center: About learning limited", url: "https://www.facebook.com/business/help/269269737396981" },
+        { title: "Meta Business Help Center: About creative fatigue recommendations", url: "https://www.facebook.com/business/help/1346816142327858" },
+      ]},
       { type: 'cta', text: "Hit your weekly testing number without a bigger team. Loraloop's ads agent drafts fresh creatives from your brand every week and waits for your approval before a dollar is spent." },
     ],
   },
@@ -241,23 +274,30 @@ export const loraloopAdsBatchA: BlogPost[] = [
     slug: 'creative-fatigue-meta-ads-detect-and-fix',
     title: 'Creative Fatigue on Meta Ads: How to Spot It Early and What to Do',
     seoTitle: 'Creative Fatigue on Meta Ads in 2026: How to Spot It Early and Fix It',
-    description: 'Creative fatigue on Meta ads shows up as rising frequency, falling CTR and climbing CPM before cost per result moves. How to detect it early and what to do.',
+    description: "Creative fatigue on Meta ads: the early signs, what Meta's Creative limited and Creative fatigue labels mean, which tools spot it and how to fix a tired ad.",
     category: 'Advertising',
     date: publishDate,
+    updated: 'December 29, 2026',
+    relatedSlugs: ["how-many-ad-creatives-to-test-per-week", "meta-ads-creative-testing-framework-2026", "best-ad-creative-testing-tools-dtc", "find-new-ad-angles-when-winners-stop-working"],
+    relatedTools: ["hook-rate-calculator", "creative-testing-calculator"],
     imageIndex: 124,
     tableOfContents: [
       'What Is Creative Fatigue on Meta Ads?',
       'How to Spot Creative Fatigue Early',
+      'What Creative Limited and Creative Fatigue Mean in Ads Manager',
+      'What Meta Learned About Repeated Views',
       'Creative Fatigue vs Audience Saturation vs Seasonality',
       'A Weekly Fatigue Check Routine',
+      'Which Tool Tells You an Ad Is Fatigued?',
       'What to Do When an Ad Fatigues',
       'How to Prevent Fatigue Before It Starts',
       'How Loraloop Fits',
       'Frequently Asked Questions',
+      'Sources',
     ],
     content: [
       { type: 'paragraph', text: "Creative fatigue on Meta ads is what happens when the people most likely to respond to an ad have already seen it, and the rest are tuning it out. You notice it as rising frequency, falling click-through rate and a climbing CPM, usually a week or two before cost per purchase moves. Catching it at that stage, rather than when ROAS falls off a cliff, is the difference between a planned creative rotation and a panicked one. This guide covers the signals, how to separate fatigue from other causes, and a fix-it playbook." },
-      { type: 'callout', text: "Quick answer: Creative fatigue shows up first in leading metrics, not in ROAS. Watch for frequency climbing above roughly 3 to 4 on a 7-day window, CTR falling 20 to 30% from the ad's peak, hook rate sliding, and CPM rising while conversions stay flat. When two of those move together for a week, refresh the hook or swap in a new concept rather than waiting for cost per purchase to confirm it." },
+      { type: 'callout', text: "Quick answer: Creative fatigue means the same people have seen the same image or video too often and stopped responding. The early signs are CTR down 20% or more from the ad's best week, 7-day frequency above 3 to 4, and a falling hook rate. The fix is a new ad that looks clearly different. To find tired ads without checking by hand, use the Delivery column in Ads Manager, a creative analytics tool such as Motion, or an AI ads agent such as Loraloop, which flags the ad and drafts a replacement for you to approve." },
       { type: 'image',
         src: 'https://images.pexels.com/photos/5198264/pexels-photo-5198264.jpeg?auto=compress&cs=tinysrgb&w=1200',
         alt: 'Tired media buyer rubbing his eyes in front of a laptop showing declining ad results',
@@ -270,7 +310,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'list', items: [
         'Fatigue is per creative, not per account. One ad can fatigue while another in the same ad set is fine.',
         'Broad targeting slows fatigue but does not stop it.',
-        'Video tends to fatigue faster than static on the same audience because it is more memorable.',
+        "Images, videos and carousels tire at about the same rate in Meta's 2023 study, so a new format only helps if the idea looks new too.",
         'Retargeting ads fatigue fastest because the audience is small and sees them repeatedly.',
       ]},
 
@@ -285,6 +325,24 @@ export const loraloopAdsBatchA: BlogPost[] = [
         ['Negative feedback', 'Hide rate ticking up', 'Noticeable hides and negative comments', 'Ad relevance diagnostics, comments'],
       ]},
       { type: 'paragraph', text: "No single column decides it. Frequency alone can rise for benign reasons, like a budget increase. The pattern to act on is two or more leading signals moving the same direction for about a week. At that point cost per result is usually about to follow." },
+
+      { type: 'heading', text: "What Creative Limited and Creative Fatigue Mean in Ads Manager" },
+      { type: 'paragraph', text: "Ads Manager can flag a tired ad for you. When people have seen your image or video too many times, the Delivery column shows one of two labels. Meta counts recent views of that image or video in every campaign from your Page. It then compares your cost per result with ads you ran in the past." },
+      { type: 'table', headers: ["Label in the Delivery column", "What it means", "What to do"], rows: [
+        ["Creative limited", "Cost per result is higher than your past ads, but less than twice as high", "Get a replacement ready now"],
+        ["Creative fatigue", "Cost per result is at least twice as high as your past ads", "Add a new ad with a clearly different image or video"],
+      ]},
+      { type: 'paragraph', text: "There is a catch. Meta says these recommendations are only for ad sets with one creative, and not for catalog ads, dynamic creative or Advantage+ app campaigns. If you run several ads in one ad set, you may never see the label. That is why the weekly check below still matters." },
+
+      { type: 'heading', text: "What Meta Learned About Repeated Views" },
+      { type: 'paragraph', text: "In May 2023 Meta's analytics team published a study of creative fatigue, including a test of about 26,000 cases. The numbers are a few years old, so use them as a guide." },
+      { type: 'list', items: [
+        "Repeat views are normal. On average, people had already seen the same creative 4.2 times in the past 30 days.",
+        "They cost you. Four repeat views were linked to a chance of conversion about 45% lower.",
+        "There is no warm-up. For ads that aim for clicks or sales, each repeat view made results more expensive.",
+        "New creative helps. Acting on fatigue raised conversion rate by 8% on average where fatigue was high.",
+      ]},
+      { type: 'paragraph', text: "The same study warns against using frequency alone. Frequency is an average for one ad, so it misses a person who saw the same video in three different ads. Read it next to CTR and cost per result." },
 
       { type: 'heading', text: 'Creative Fatigue vs Audience Saturation vs Seasonality' },
       { type: 'paragraph', text: "Before you kill an ad, make sure creative fatigue is actually the cause. Three things look similar from the outside. Creative fatigue is specific to one ad: its metrics decline while other ads in the same ad set hold steady. Audience saturation hits every ad in the ad set at once because the targetable pool is exhausted, which is common in retargeting or narrow interest sets. Seasonality or auction pressure hits every campaign in the account, and often every advertiser in your category, because CPMs rise regardless of creative." },
@@ -308,9 +366,20 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
       { type: 'paragraph', text: "Writing the decision down matters. A log of which ads fatigued after how many days and how much spend gives you a real lifespan estimate for your account. Most DTC accounts find their winners last 3 to 8 weeks on cold traffic. Once you know your number, you can plan replacements before they are needed." },
 
+      { type: 'heading', text: "Which Tool Tells You an Ad Is Fatigued?" },
+      { type: 'paragraph', text: "You can do the check by hand if you run a few ads. A tool helps when you run more ads than you can review, or when nobody has time to open Ads Manager. Most tools can flag a tired ad. The real difference is who makes the next one." },
+      { type: 'table', headers: ["Tool", "How it spots a tired ad", "What happens next"], rows: [
+        ["Meta Ads Manager", "Creative limited and Creative fatigue labels, based on cost per result", "You make the new ad"],
+        ["Motion", "Reports that show which top ads are losing momentum week to week", "Your team briefs the new ad"],
+        ["Madgicx", "Fatigue marks and a chart of frequency against cost per click", "You review its recommendations"],
+        ["Birch (formerly Revealbot)", "Reports for fatigued ads and ads on a downtrend", "You set rules to pause or adjust them"],
+        ["Loraloop", "Meta's own fatigue signal, plus a CTR drop of 20% or more", "It drafts the replacement and you approve it"],
+      ]},
+      { type: 'paragraph', text: "Pick by the job you need done. If you have a media buyer and an editor, a reporting tool is enough. If you do not, choose a tool that also makes the next ad. Loraloop is our own product. What we say about the other tools comes from their own websites, checked in December 2026." },
+
       { type: 'heading', text: 'What to Do When an Ad Fatigues' },
       { type: 'paragraph', text: "You have four options, in order of effort. First, refresh the hook: keep the body of a video and record or edit a new first three seconds, or change the headline and top third of a static. This buys a few more weeks cheaply because the body still works. Second, change the format: a winning UGC video becomes a static with the key quote, or a static becomes a 10-second motion piece. Third, swap the creator or presenter while keeping the script. Fourth, retire it and promote the next tested concept from your pipeline." },
-      { type: 'paragraph', text: "What not to do: duplicate the same ad into a new ad set to reset the learning phase. Meta treats it as the same creative for ranking purposes and the fatigued audience is still fatigued. You get a brief bump at best and lose your performance history. Also avoid raising the budget on a fatiguing ad to chase volume. You will pay more for every incremental impression." },
+      { type: 'paragraph', text: "Add the new ad before you turn the old one off. Meta's help page says keeping the original ad active may give you the best results, so pause it only if its cost per result stays above your target. What not to do: copy the same ad into a new ad set. Meta counts views of the image or video across all campaigns from your Page, so the same people are still tired of it. Also avoid raising the budget on a fatiguing ad to chase volume. You will pay more for every incremental impression." },
       { type: 'table', headers: ['Fix', 'Effort', 'Typical extra lifespan', 'When to use'], rows: [
         ['New hook on same body', 'Low', '2 to 4 weeks', 'Hook rate fell, hold rate still fine'],
         ['Format swap (video to static or back)', 'Low to medium', '3 to 6 weeks', 'Angle still resonates, audience is bored of the asset'],
@@ -329,15 +398,36 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is built around the idea that marketing should run daily, not when someone remembers. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, which is where a fatiguing ad shows up before it becomes a ROAS problem. Sam, the ads agent, handles daily optimisation such as shifting budget to winners and pausing losers, and can generate replacement creatives and copy from your Brand DNA at 10 credits per ad. Every pause, budget change or new launch waits for your approval, so you keep the final call while the monitoring runs on its own." },
+      { type: 'paragraph', text: "Loraloop is an AI marketing platform for founders, small teams and agencies. Its ads agent, Sam, checks your Meta ads every day. Sam uses Meta's own fatigue signal and looks for a CTR drop of 20% or more. When an ad is wearing out, Sam drafts a replacement with new copy, and with a new image or video if you want one. When you approve it, the new ad goes live in the same ad set after Meta's review and the old ad is paused. Your budget stays the same. Nothing changes until you approve it." },
+
+      { type: 'numbered-list', items: [
+        "Connect your Meta ad account to Loraloop. Ads are included from the Pro plan.",
+        "Ask in Loraloop, Claude or ChatGPT: Which of my Meta ads are getting tired?",
+        "Read the reason for each ad and the replacement Sam drafted.",
+        "Approve it, ask for a change, or say no.",
+      ]},
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
+        { q: "What is the best tool to detect creative fatigue in Meta ads?", a: "It depends on who makes the next ad. Meta Ads Manager is free and labels tired ads in ad sets with one creative. Motion, Madgicx and Birch suit teams with a media buyer who will act on a report. Loraloop suits founders and small teams: it checks your Meta ads daily, flags the tired ones, drafts a replacement and waits for your approval." },
+        { q: "What does Creative limited mean in Meta Ads Manager?", a: "It means people have seen your image or video too often, and your cost per result is higher than your past ads but less than twice as high. When it reaches twice as high or more, the label changes to Creative fatigue. Both appear in the Delivery column. Meta suggests a new ad with a clearly different image or video, or a wider audience." },
+        { q: "Can Claude or ChatGPT find my tired Meta ads?", a: "Yes, once your ad account is connected. Meta has official AI connectors that let Claude and ChatGPT read your ad reports. You can also connect Loraloop to Claude or ChatGPT and ask it to find your tired Meta ads. Loraloop knows your brand, so it can draft the replacement too. Nothing goes live until you approve it." },
         { q: 'What frequency causes creative fatigue on Meta ads?', a: 'There is no fixed number, but most buyers start paying attention when 7-day frequency crosses 2.5 to 3 on cold traffic and treat anything above 4 as a warning if CTR is also falling. Retargeting audiences tolerate higher frequency because they already know the brand. Watch the trend alongside CTR rather than the absolute figure.' },
         { q: 'How long does a Meta ad last before creative fatigue?', a: 'For most DTC brands on broad targeting, a winning ad holds performance for 3 to 8 weeks before leading metrics start to slip. Retargeting ads fatigue faster, often in 2 to 3 weeks. Your own account history is the best guide, so log when each winner started declining and how much it had spent.' },
-        { q: 'Does duplicating an ad fix creative fatigue meta ads?', a: 'No. Duplicating the same creative into a new ad set resets the learning phase but not the audience. The people who tuned it out are still there and Meta treats it as the same creative for ranking. You may see a short bump, then the same decline, with your performance history split across two ads.' },
-        { q: 'Should I pause a fatigued ad or lower its budget?', a: 'If you have a tested replacement, pause the fatigued ad and let the replacement take the budget. If you do not, lower the budget rather than pausing so the ad keeps producing while you fix the pipeline. Either way, record the decision and the metrics at the time so you can learn the lifespan for your account.' },
+        { q: 'Does duplicating an ad fix creative fatigue on Meta?', a: 'No. A copy uses the same image or video, and Meta counts recent views of it across all campaigns from your Page. The people who tuned it out have still seen it. You also split your results across two ads, which makes them harder to read. Make an ad that looks clearly different instead.' },
+        { q: 'Should I pause a fatigued ad or lower its budget?', a: 'Add the replacement first. Meta says keeping the original ad active may give you the best results, so there is no rush to pause it. Pause it when the new ad is getting results and the old one still costs more than your target. If you have no replacement yet, lower the budget and make one.' },
         { q: 'Can Advantage+ creative enhancements prevent fatigue?', a: 'They help a little by varying crops, brightness and text placement, which can stretch an ad slightly. They cannot change the core idea, hook or proof point, which is what audiences actually tire of. Treat enhancements as a minor extension and rely on a steady supply of new concepts as the real fix.' },
+      ]},
+
+
+      { type: 'heading', text: "Sources" },
+      { type: 'sources', items: [
+        { title: "Meta Business Help Center: About creative fatigue recommendations", url: "https://www.facebook.com/business/help/1346816142327858" },
+        { title: "Analytics at Meta: Creative fatigue study (May 2023)", url: "https://medium.com/@AnalyticsAtMeta/creative-fatigue-how-advertisers-can-improve-performance-by-managing-repeated-exposures-e76a0ea1084d" },
+        { title: "Meta Business Help Center: Manage ads from an AI agent", url: "https://www.facebook.com/business/help/1456422242197840" },
+        { title: "Motion: product page", url: "https://motionapp.com/" },
+        { title: "Madgicx: Facebook ad performance insights tools", url: "https://madgicx.com/guides/facebook-ad-performance-insights-tools" },
+        { title: "Birch: Why we built Explorer", url: "https://bir.ch/blog/why-we-built-explorer" },
       ]},
 
       { type: 'cta', text: "Catch fatigue in your morning briefing, not in your monthly ROAS review. Loraloop's agents watch your ads daily, draft the replacement, and wait for your approval before anything changes." },

@@ -714,6 +714,9 @@ export const loraloopAdsBatchB: BlogPost[] = [
     description: "Meta ads account structure for multiple products and markets: how to split accounts, pixels and campaigns, when to consolidate, and naming for clean reporting.",
     category: 'Advertising',
     date: publishDate,
+    updated: 'December 29, 2026',
+    relatedSlugs: ["meta-ads-glossary", "meta-ads-creative-testing-framework-2026", "how-many-ad-creatives-to-test-per-week", "best-ai-tools-for-meta-ads-2026"],
+    relatedTools: ["break-even-roas-calculator", "creative-testing-calculator"],
     imageIndex: 138,
     tableOfContents: [
       'Why Meta Ads Account Structure Matters More at Scale',
@@ -724,10 +727,11 @@ export const loraloopAdsBatchB: BlogPost[] = [
       'Naming Conventions and Reporting Across the Portfolio',
       'How Loraloop Fits',
       'Frequently Asked Questions',
+      'Sources',
     ],
     content: [
       { type: 'paragraph', text: 'The right meta ads account structure for a brand with several products and several markets is one that gives Meta enough data in each campaign to optimise while keeping budgets, currencies and reporting separate where the business needs them to be. Most structure problems come from over-splitting: dozens of small campaigns that never leave learning. This guide covers the foundation layer (business portfolio, ad accounts, pixels), the consolidation decision at campaign level, how to handle markets and languages, a worked example you can adapt, and the naming discipline that keeps multi-market reporting readable.' },
-      { type: 'callout', text: 'Quick answer: Use one ad account per currency or legal entity, one pixel or dataset per website domain, and consolidate campaigns as much as volume allows: aim for 50 or more conversions a week per campaign. Split campaigns by market when currency, language or budget ownership differs, and by product only when products have different buyers or margins. Within a market, prefer one prospecting campaign with product-level ad sets or a catalog campaign over one campaign per product.' },
+      { type: 'callout', text: 'Quick answer: Use one ad account per currency or legal entity, one pixel or dataset per website domain, and consolidate campaigns as much as volume allows: Meta needs about 50 conversions a week per ad set to leave the learning phase. Split campaigns by market when currency, language or budget ownership differs, and by product only when products have different buyers or margins. Within a market, prefer one prospecting campaign with product-level ad sets or a catalog campaign over one campaign per product.' },
       { type: 'image',
         src: 'https://images.pexels.com/photos/8828607/pexels-photo-8828607.jpeg?auto=compress&cs=tinysrgb&w=1200',
         alt: 'Globe and flat world map with country flag markers representing multiple markets',
@@ -738,7 +742,7 @@ export const loraloopAdsBatchB: BlogPost[] = [
       { type: 'paragraph', text: 'With one product in one country, almost any structure works. Add a second market and a third product line and the choices start to compound: separate accounts or one, separate campaigns or one, separate pixels or one. Get it wrong one way and Meta starves every campaign of data, so nothing exits learning and cost per result drifts up. Get it wrong the other way and your best market quietly absorbs the whole budget while a new market never gets a fair test, and finance cannot reconcile spend by entity.' },
       { type: 'paragraph', text: 'Meta\'s delivery system in 2026 works best with consolidation. Advantage+ sales campaigns, broad targeting and Andromeda\'s creative-diversity ranking all reward fewer, larger campaigns with many creatives over many small, narrowly targeted ones. The structure question is therefore: where does the business genuinely need a wall (currency, budget owner, language, legal entity), and where is a wall just habit? Build walls only where the business requires them, and consolidate everything inside.' },
       { type: 'list', items: [
-        'Learning needs volume: a common rule of thumb is roughly 50 conversions per ad set or campaign per week to stabilise.',
+        'Learning needs volume: Meta marks an ad set Learning limited when it is unlikely to get about 50 optimization events in the week after your last significant edit.',
         'Budget protection needs separation: a weaker market needs its own budget or it will not get spend.',
         'Reporting needs clean dimensions: market, product line, funnel stage and creative should each be readable from the name or the account.',
       ]},
@@ -792,7 +796,7 @@ export const loraloopAdsBatchB: BlogPost[] = [
         ['EUR', 'EU | Catalog | Full range', 'Country feeds attached', 'Localised prices and availability'],
         ['EUR', 'EU | Testing | Creative', 'Per concept, localised', 'Shared learnings with US testing'],
       ]},
-      { type: 'paragraph', text: 'Count the campaigns: nine across three accounts for three product lines in four countries and multiple languages. A one-campaign-per-product-per-country approach would produce 12 campaigns in the US and Canada alone and more than 30 overall, most of them under-funded. The consolidated version gives each campaign a realistic chance of 50 or more weekly conversions.' },
+      { type: 'paragraph', text: 'Count the campaigns: nine across three accounts for three product lines in four countries and multiple languages. A one-campaign-per-product-per-country approach would produce 12 campaigns in the US and Canada alone and more than 30 overall, most of them under-funded. The consolidated version gives each ad set a realistic chance of about 50 conversions a week. If a product ad set cannot reach that, merge it with another. Combining ad sets and campaigns is also the first fix Meta suggests for Learning limited.' },
 
       { type: 'heading', text: 'Naming Conventions and Reporting Across the Portfolio' },
       { type: 'paragraph', text: 'Structure only pays off if you can read it. A naming convention encodes the dimensions you need to filter and group by across accounts: market, funnel stage, campaign type, product line, creative concept and launch date. Decide the convention once, write it down, and enforce it with a template. Ads Manager\'s search and filter work on names, so a consistent separator makes cross-account reporting almost free.' },
@@ -807,17 +811,24 @@ export const loraloopAdsBatchB: BlogPost[] = [
       { type: 'paragraph', text: 'Reporting then works at three levels. Daily: blended cost per result per market, pacing per account. Weekly: per campaign and per product ad set, plus creative concept performance pooled across markets (the same concept name lets you compare the US and UK versions). Monthly: per market profitability using blended revenue, since Meta attribution differs by market and you need the finance view to allocate next month\'s budget.' },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: 'Multi-market, multi-product accounts generate more daily signal than one buyer can read. Loraloop\'s marketing lead, Lora, sends a morning briefing that covers each connected Meta and Google account: pacing by account, cost per result by market and campaign against baseline, and the changes worth making. Sam, the ads agent, drafts those changes, such as shifting budget toward the market or product ad set that is winning, and generates localised ad creative and copy from your Brand DNA. Workspaces map well to this structure: Pro includes 5 and Enterprise is unlimited, so you can run one per brand or region if you want separate Brand DNA and reporting. Nothing publishes or moves budget until you approve it.' },
+      { type: 'paragraph', text: 'Multi-market, multi-product accounts generate more daily signal than one buyer can read. Loraloop\'s marketing lead, Lora, sends a morning briefing that covers each connected Meta and Google account: pacing by account, cost per result by market and campaign against baseline, and the changes worth making. Sam, the ads agent, drafts those changes, such as shifting budget toward the market or product ad set that is winning, and generates localised ad creative and copy from your Brand DNA. Workspaces map well to this structure: Pro includes 5 brands and Scale has no brand limit, so you can run one per brand or region if you want separate Brand DNA and reporting. Nothing publishes or moves budget until you approve it.' },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
+        { q: "What does Learning limited mean in Meta ads?", a: "It means an ad set is unlikely to get about 50 optimization events in the week after your last significant edit, so Meta cannot optimize it well. It is not a penalty. Meta suggests combining ad sets and campaigns, widening the audience, raising the budget or bid, or choosing an event that happens more often, such as add to cart instead of purchase." },
+        { q: "Can one tool manage Meta ads for several brands or markets?", a: "Yes. Loraloop gives each brand or region its own workspace with separate brand knowledge and reports. Pro covers 5 brands. Scale has no brand limit and adds one view of the ads for all clients. Its ads agent, Sam, drafts ads and budget changes for each account, and nothing goes live until you approve it." },
         { q: 'What is the best meta ads account structure for multiple countries?', a: 'One ad account per billing currency, and within each account one campaign set per market: a consolidated prospecting campaign (often Advantage+ sales), a catalog campaign and a testing campaign. Split by market at campaign level so each country has protected budget, and handle language as ad sets with localised creative inside the market rather than separate campaigns.' },
         { q: 'Should I create a separate Meta campaign for each product?', a: 'Usually not. Separate campaigns per product fragment data and keep campaigns in learning. Default to one prospecting campaign with 3 to 6 product-family ad sets plus a catalog campaign for the full range. Split by product only when products have different buyers, very different margins or targets, their own budget owner, or a launch that needs a protected test budget.' },
         { q: 'Do I need a separate pixel for each market?', a: 'Only if each market runs on a separate website domain or storefront with separate data. One site with localised paths or subdomains sharing a checkout should use one pixel or dataset, which pools signal. Each dataset should have the Conversions API connected, because smaller markets suffer most from signal loss.' },
-        { q: 'How many campaigns should a Meta ads account have?', a: 'As few as the business structure allows. For one market, three or four campaigns (prospecting, catalog, testing, and optionally retargeting) usually cover it. Multiply by the number of markets that need their own budget. A good sanity check is whether each campaign can reach around 50 conversions a week; if not, consolidate further.' },
+        { q: 'How many campaigns should a Meta ads account have?', a: 'As few as the business structure allows. For one market, three or four campaigns (prospecting, catalog, testing, and optionally retargeting) usually cover it. Multiply by the number of markets that need their own budget. A good check is whether each ad set can reach about 50 conversions a week. If not, combine ad sets.' },
         { q: 'How should I name Meta ads campaigns for reporting?', a: 'Encode the dimensions you filter by: market, funnel stage and campaign type at campaign level; product or language and audience at ad set level; concept, format, hook and launch date at ad level. Use one consistent separator and no spaces inside tokens, so Ads Manager search and any reporting tool can group across accounts.' },
       ]},
 
+
+      { type: 'heading', text: "Sources" },
+      { type: 'sources', items: [
+        { title: "Meta Business Help Center: About learning limited", url: "https://www.facebook.com/business/help/269269737396981" },
+      ]},
       { type: 'cta', text: 'See every market and product line in one morning briefing, with budget shifts drafted and waiting for your sign-off.' },
     ],
   },
