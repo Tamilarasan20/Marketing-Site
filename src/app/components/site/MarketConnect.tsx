@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Heading, Kicker, Section, SIGNUP_URL } from "./ui";
 import { translate } from "../../../i18n/site/text";
 
-const LINE = translate("set up Loraloop - https://loraloop.com/llms.txt");
+const LINE = translate("Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.");
 
 interface Tool {
   name: string;

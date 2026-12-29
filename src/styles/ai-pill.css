@@ -18,21 +18,76 @@
 /* Some logos are black, so each gets a light tile. */
 [data-theme=dark] .ai-pill-app img{padding:2px;border-radius:5px;background:#f2f2f2}
 
-/* Phones: two apps, and the button opens the others above them. */
+/* The pill with a question to copy shows two apps, and the button opens the rest. Phones do this for every pill. */
+.ai-pill-menu .ai-pill-extra,.ai-pill-prompt{display:none}
+.ai-pill-menu{padding-right:3px;gap:4px}
+.ai-pill-menu .ai-pill-more,.ai-pill-open .ai-pill-more{display:grid}
+.ai-pill-copy{border:0;font-family:inherit;font-weight:inherit;line-height:inherit;cursor:pointer}
+.ai-pill-more svg{transition:transform .2s}
+
+/* Phones */
 @media(max-width:767px){
   .ai-pill{gap:4px;padding:5px 3px 5px 12px;font-size:13.5px}
   .ai-pill-label{margin-right:2px}
   .ai-pill-app{gap:5px;min-height:42px;padding:0 9px 0 8px;font-size:13.5px}
   .ai-pill-more,.ai-pill-close{width:30px;height:42px}
   .ai-pill-more{display:grid}
-  .ai-pill-more svg{transition:transform .2s}
   .ai-pill-extra{display:none}
-  .ai-pill-open{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(340px,100vw - 24px);padding:6px}
-  .ai-pill-open .ai-pill-label{grid-area:1/1/auto/3;margin:0;padding:0 76px 0 10px;white-space:normal}
-  .ai-pill-open .ai-pill-app{display:inline-flex}
-  .ai-pill-open :is(.ai-pill-more,.ai-pill-close){grid-area:1/2;justify-self:end}
-  .ai-pill-open .ai-pill-more{margin-right:36px}
-  .ai-pill-open .ai-pill-more svg{transform:rotate(180deg)}
+  .ai-pill-open{grid-template-columns:1fr 1fr;width:min(340px,100vw - 24px);padding:6px}
+  .ai-pill-open .ai-pill-copy{grid-column:1/-1;justify-content:center}
 }
+/* Narrow phones: the arrow needs the room of the two logos. */
+@media(min-width:358px) and (max-width:409px){.ai-pill-menu:not(.ai-pill-open) .ai-pill-app img{display:none}.ai-pill-menu:not(.ai-pill-open) .ai-pill-app{padding:0 11px}}
 /* Very small phones: the logos say it. */
 @media(max-width:357px){.ai-pill:not(.ai-pill-open) .ai-pill-label{display:none}.ai-pill:not(.ai-pill-open){padding-left:5px}}
+
+/* Opened, on every screen. */
+.ai-pill-open{display:grid;gap:6px}
+.ai-pill-open .ai-pill-label{grid-area:1/1/auto/-1;margin:0;padding:0 76px 0 10px;white-space:normal}
+.ai-pill-open .ai-pill-prompt{display:block;grid-column:1/-1;margin:0;padding:0 10px 8px;color:#6e6e6e;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+[data-theme=dark] .ai-pill-open .ai-pill-prompt{color:#a6a6a6}
+.ai-pill-open .ai-pill-app{display:inline-flex}
+.ai-pill-open :is(.ai-pill-more,.ai-pill-close){grid-area:1/-2;justify-self:end}
+.ai-pill-open .ai-pill-more{margin-right:36px}
+.ai-pill-open .ai-pill-more svg{transform:rotate(180deg)}
+@media(min-width:768px){.ai-pill-open{grid-template-columns:repeat(3,1fr);width:430px;padding:8px}}
+
+/* The blog's menu: one row for each thing to do. */
+.ai-pill-verb,.ai-pill-rule{display:none}
+.ai-pill-list.ai-pill-open{grid-template-columns:1fr;gap:0;width:min(330px,100vw - 24px);max-height:calc(100dvh - 100px);padding:6px;overflow-y:auto;border-radius:22px}
+.ai-pill-list.ai-pill-open .ai-pill-label{padding-block:9px}
+.ai-pill-list.ai-pill-open .ai-pill-app{grid-column:1/-1;justify-content:flex-start;gap:11px;min-height:40px;padding:0 12px;border-radius:12px;background:none;text-align:left}
+.ai-pill-list.ai-pill-open .ai-pill-app:hover{background:#f3f3f3}
+[data-theme=dark] .ai-pill-list.ai-pill-open .ai-pill-app:hover{background:#2b2b2b}
+.ai-pill-list.ai-pill-open .ai-pill-app>svg{flex:none;width:18px;height:18px;stroke-width:1.35}
+.ai-pill-list.ai-pill-open .ai-pill-verb{display:inline}
+.ai-pill-list.ai-pill-open .ai-pill-rule{display:block;box-sizing:border-box;width:auto;height:1px;margin:5px 12px;border:0;background:rgba(0,0,0,.1)}
+[data-theme=dark] .ai-pill-list.ai-pill-open .ai-pill-rule{background:rgba(255,255,255,.12)}
+.ai-pill-list.ai-pill-open .ai-pill-copy:has(small){min-height:52px}
+.ai-pill-copy small{display:block;color:#6e6e6e;font-size:12.5px;font-weight:400}
+[data-theme=dark] .ai-pill-copy small{color:#a6a6a6}
+.ai-pill-logos{display:flex;flex:none}
+.ai-pill-logos img+img{margin-left:-6px}
+
+/* "Copy for AI" beside a blog article. Its list uses the rows above. */
+.ai-copy{position:relative;display:flex;width:max-content;color:#111;font:500 14px/1.2 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
+.ai-copy>button{height:36px;border:1px solid rgba(0,0,0,.12);background:#f5f5f5;color:inherit;font:inherit;cursor:pointer;transition:background .2s}
+.ai-copy>button:hover,.ai-copy-more[aria-expanded=true]{background:#e7e7e7}
+.ai-copy-main{display:flex;align-items:center;gap:8px;width:152px;padding:0 10px 0 8px;border-radius:99px 0 0 99px;text-align:left}
+.ai-copy-more{display:grid;place-items:center;width:36px;margin-left:-1px;padding:0 3px 0 0;border-radius:0 99px 99px 0}
+.ai-copy-more svg{transition:transform .2s}
+.ai-copy-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.ai-copy .ai-pill-logos img{box-sizing:border-box;width:20px;height:20px;padding:3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1);object-fit:contain}
+.ai-copy :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ai-copy-list{position:absolute;left:0;top:calc(100% + 8px);z-index:1;box-sizing:border-box;border:1px solid rgba(0,0,0,.1);background:#fff;box-shadow:0 14px 34px -12px rgba(0,0,0,.28);overscroll-behavior:contain}
+.ai-copy-list.ai-pill-list.ai-pill-open{width:300px}
+/* Low rows, so the whole list fits in a short window. */
+.ai-copy-list.ai-pill-list.ai-pill-open .ai-pill-app{min-height:33px}
+.ai-copy-list.ai-pill-list.ai-pill-open .ai-pill-copy:has(small){min-height:46px}
+.ai-copy-list.ai-pill-list.ai-pill-open .ai-pill-rule{margin-block:3px}
+.ai-copy-list[hidden]{display:none!important}
+[data-theme=dark] .ai-copy{color:#f2f2f2}
+[data-theme=dark] .ai-copy>button{border-color:rgba(255,255,255,.14);background:#1f1f1f}
+[data-theme=dark] .ai-copy>button:hover,[data-theme=dark] .ai-copy-more[aria-expanded=true]{background:#333}
+[data-theme=dark] .ai-copy .ai-pill-logos img{background:#f2f2f2}
+[data-theme=dark] .ai-copy-list{border-color:rgba(255,255,255,.14);background:#1b1b1b;box-shadow:0 14px 34px -12px rgba(0,0,0,.8)}
