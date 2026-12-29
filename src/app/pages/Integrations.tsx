@@ -82,6 +82,7 @@ export default function Integrations() {
             </li>
           ))}
         </ul>
+        <p className="ig-tip">Have your own API key? Loraloop’s agents can run on it. <Link to="/bring-your-own-ai" className="text-[var(--lx-ink)] underline underline-offset-4">Bring your own AI</Link></p>
       </Section>
 
       <Section id="tools" tone="mist" aria-labelledby="ig-tools">

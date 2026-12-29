@@ -36,6 +36,7 @@ export const CONNECT: Product[] = [
 ];
 
 export const RESOURCES: SiteLink[] = [
+  { label: 'Bring your own AI', to: '/bring-your-own-ai' },
   { label: 'Shopify and your AI', to: '/integrations/shopify' },
   { label: 'WooCommerce and your AI', to: '/integrations/woocommerce' },
   { label: 'Enterprise', to: '/enterprise' },
@@ -63,6 +64,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
     heading: 'Resources',
     links: [
       { label: 'Integrations', to: '/integrations' },
+      { label: 'Bring your own AI', to: '/bring-your-own-ai' },
       { label: 'Shopify and your AI', to: '/integrations/shopify' },
       { label: 'WooCommerce and your AI', to: '/integrations/woocommerce' },
       { label: 'Blog', to: '/blog' },

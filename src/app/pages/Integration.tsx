@@ -65,6 +65,7 @@ export default function Integration() {
           ))}
         </ol>
         {p.stepsNote && <p className="ig-tip">{p.stepsNote}</p>}
+        {!p.store && <p className="ig-tip">Want Loraloop’s own agents to think with {p.name} too? <Link to="/bring-your-own-ai" className="text-[var(--lx-ink)] underline underline-offset-4">Bring your own AI key</Link></p>}
       </Section>
   );
 

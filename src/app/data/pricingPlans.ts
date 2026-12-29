@@ -95,6 +95,7 @@ export const PLANS: Plan[] = [
         "Connect 4,000+ apps",
         "Shopify and Google Analytics",
         "Works in Claude and ChatGPT",
+        "Bring your own AI key",
       ] },
     ],
   },
@@ -263,6 +264,7 @@ export const COMPARE: { title: string; note?: string; rows: CompareRow[] }[] = [
     { label: "Connect 4,000+ apps", cells: ALL },
     { label: "Shopify and Google Analytics", cells: ALL },
     { label: "Works in Claude and ChatGPT", cells: ALL },
+    { label: "Bring your own AI key", cells: ALL },
     { label: "Custom integrations and API", cells: ENTERPRISE_ONLY },
   ] },
 ];
