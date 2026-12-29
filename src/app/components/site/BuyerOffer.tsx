@@ -38,15 +38,18 @@ export type Buyer = keyof typeof offers;
 export function BuyerActions({ buyer, closing = false }: { buyer: Buyer; closing?: boolean }) {
   const offer = offers[buyer];
   const agency = buyer === "agency";
-  const plan = agency ? "scale" : "pro";
+  // Ads are on every plan, so people who only run ads start on Starter; stores also need email and search.
+  const { plan, price, size } = agency ? { plan: "scale", price: "Scale from $199/month", size: "5 seats · Unlimited brands · 2,000 credits" }
+    : buyer === "performance" ? { plan: "starter", price: "Starter from $39/month", size: "1 seat · 3 brands · 200 credits" }
+    : { plan: "pro", price: "Pro from $99/month", size: "2 seats · 5 brands · 700 credits" };
   const place = buyer + (closing ? "_closing" : "_hero");
   return (
     <div className="buyer-actions">
       <p className="buyer-price">
-        <Link to={agency ? "/pricing#scale" : "/pricing#pro"} data-ml-goal="buyer_plan_click" data-ml-goal-location={place} data-ml-goal-plan={plan}>
-          {agency ? "Scale from $199/month" : "Pro from $99/month"} <ArrowUpRight size={16} aria-hidden />
+        <Link to={`/pricing#${plan}`} data-ml-goal="buyer_plan_click" data-ml-goal-location={place} data-ml-goal-plan={plan}>
+          {price} <ArrowUpRight size={16} aria-hidden />
         </Link>
-        <span>{agency ? "5 seats · Unlimited brands · 2,000 credits" : "2 seats · 5 brands · 700 credits"}</span>
+        <span>{size}</span>
       </p>
       <div className="flex flex-wrap gap-3">
         <Button href={SIGNUP_URL} arrow data-ml-goal="signup_click" data-ml-goal-location={place}>

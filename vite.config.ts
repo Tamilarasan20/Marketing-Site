@@ -36,6 +36,14 @@ const home2: Plugin = {
       if (path === '/home-2' || (path === '/' && homeConfig.home === 2)) req.url = '/home-2/index.html' + (query ? `?${query}` : '')
       next()
     })
+    // The footer's status light. On the published site Vercel runs this file.
+    server.middlewares.use('/api/status', (_req, res, next) => {
+      server.ssrLoadModule('/api/status.ts').then(async (status) => {
+        const answer: Response = await status.default()
+        res.setHeader('Content-Type', 'application/json')
+        res.end(await answer.text())
+      }).catch(next)
+    })
   },
 }
 

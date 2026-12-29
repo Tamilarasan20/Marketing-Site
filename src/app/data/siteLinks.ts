@@ -91,6 +91,12 @@ export const LEGAL_LINKS: SiteLink[] = [
   { label: 'Data deletion', to: '/data-deletion' },
 ];
 
+/** Plain files for AI assistants. prerender.mjs writes them, so they open on the published site only. */
+export const AI_FILES = ['llms.txt', 'llms-full.txt', 'skills.md'];
+
+/** On the footer's "Onboard your agent" button. */
+export const AGENT_LOGOS = ['/home-2/logos/chatgpt-white.svg', '/home-2/logos/claude.svg', '/home-2/logos/gemini.svg'];
+
 export const COPYRIGHT = '© 2026 Orimoretail Pvt. Ltd.';
 
 /** This page in every language, or the home page where the page exists in English only. */
@@ -103,13 +109,24 @@ const a = ({ label, to }: SiteLink) => `<a href="${esc(to)}"${to.startsWith('htt
 /** The light and dark switch. The script in dark-theme.ts makes it work, and site-footer.css shows the current choice. */
 const themeButton = '<button type="button" class="site-foot-theme" aria-label="Switch between light and dark"><span>Light</span><span>Dark</span></button>';
 
-/** The footer as HTML for Home 2. Keep the markup the same as components/Footer.tsx. */
+/** The footer as HTML for Home 2. Keep the markup the same as components/Footer.tsx. home2.ts shows the status. */
 export const footerHtml = () => `<footer class="site-foot"><div class="site-foot-in">
   <div class="site-foot-cols"><a class="site-foot-brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
     ${FOOTER_COLUMNS.map((c) => `<div><p>${esc(c.heading)}</p><ul>${c.links.map((l) => `<li>${a(l)}</li>`).join('')}</ul></div>`).join('\n    ')}
   </div>
-  <nav class="site-foot-languages" aria-label="Language">${languageLinks('/').map((l) => `<a href="${l.href}" hreflang="${l.tag}" lang="${l.tag}" translate="no">${l.label}</a>`).join('')}</nav>
-  <div class="site-foot-legal"><span>${COPYRIGHT}</span>${LEGAL_LINKS.map(a).join('')}${themeButton}</div>
+  <div class="site-foot-row">
+    <nav class="site-foot-links" aria-label="Language">${languageLinks('/').map((l) => `<a href="${l.href}" hreflang="${l.tag}" lang="${l.tag}" translate="no">${l.label}</a>`).join('')}</nav>
+    ${themeButton}
+  </div>
+  <div class="site-foot-row">
+    <div class="site-foot-links site-foot-files"><p><span>RSS</span><a href="/rss.xml">Blog</a></p><p><span>For AI assistants</span>${AI_FILES.map((f) => `<a href="/${f}" translate="no">${f}</a>`).join('')}</p></div>
+    <div class="site-foot-links">${LEGAL_LINKS.map(a).join('')}</div>
+  </div>
+  <div class="site-foot-end">
+    <span>${COPYRIGHT}</span>
+    <span class="site-foot-status" title="Some systems are having problems" hidden>All systems operational</span>
+    <a class="site-foot-agent" href="/integrations" data-ml-goal="footer_onboard_agent"><span>${AGENT_LOGOS.map((logo) => `<img src="${logo}" alt="" width="16" height="16">`).join('')}</span><b>Onboard your agent</b></a>
+  </div>
 </div></footer>`;
 
 const withImage = (p: Product) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="44" height="44"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`;

@@ -224,7 +224,7 @@ const REORDER: Chat = {
 
 const ACCOUNT_FAQ: Faq = {
   q: 'What does it cost?',
-  a: 'You need a Loraloop plan. Starter is $39 a month and covers social and search. Pro is $99 a month and adds ads and email. The connection itself has no extra price.',
+  a: 'You need a Loraloop plan. Starter is $39 a month and covers social, ads and market research. Pro is $99 a month and adds SEO, AI search and email. The connection itself has no extra price.',
 };
 
 const safeFaq = (app: string): Faq => ({
@@ -458,10 +458,10 @@ export const integrationPath = (p: { slug: string }) => `/integrations/${p.slug}
 export const TOOL_GROUPS: { name: string; size: string; ask: string; items: [string, string, string][] }[] = [
   {
     name: 'Ads', size: 'Your own ad accounts', ask: 'Which ad should I stop today?',
-    items: [['meta-ads.svg', 'Meta Ads', 'Daily checks, new creative'], ['google-ads.svg', 'Google Ads', 'Wasted searches, bids'], ['tiktok-ads.svg', 'TikTok Ads', 'Results, tired ads'], ['linkedin.svg', 'LinkedIn Ads', 'Cost per lead, audiences']],
+    items: [['meta-ads.svg', 'Meta Ads', 'Daily checks, new creative'], ['google-ads.svg', 'Google Ads', 'Wasted searches, bids'], ['tiktok-ads.svg', 'TikTok Ads', 'Results, tired ads']],
   },
   {
-    name: 'Social', size: '19 channels, one calendar', ask: 'Plan next week’s posts.',
+    name: 'Social', size: '14 channels, one calendar', ask: 'Plan next week’s posts.',
     items: [['instagram.svg', 'Instagram', 'Posts, reels, comments'], ['tiktok.svg', 'TikTok', 'Videos and results'], ['linkedin.svg', 'LinkedIn', 'Company and founder posts'], ['youtube.svg', 'YouTube', 'Videos and Shorts'], ['x.svg', 'X', 'Posts and threads']],
   },
   {

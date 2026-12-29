@@ -246,12 +246,12 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "The hardest part of testing volume for a small team is production, and that is where Loraloop helps. Sam, the ads agent, generates ad creative, copy and a campaign draft for an estimated 2 credits per ad, drawing on the Brand DNA knowledge base so every variant sounds like you. The Pro plan at $99 a month includes 700 credits. Eight new ads a week for four weeks would use about 64 credits for generation. Nothing launches or spends until you approve it, and Sam's daily optimisation shifts budget to winners and pauses losers once the batch is live." },
+      { type: 'paragraph', text: "The hardest part of testing volume for a small team is production, and that is where Loraloop helps. Sam, the ads agent, generates ad creative, copy and a campaign draft for an estimated 2 credits per ad, drawing on the Brand DNA knowledge base so every variant sounds like you. The Starter plan at $39 a month includes 200 credits. Eight new ads a week for four weeks would use about 64 credits for generation. Nothing launches or spends until you approve it, and Sam's daily optimisation shifts budget to winners and pauses losers once the batch is live." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
         { q: "Can you test too many ads at once on Meta?", a: "Yes. Each ad needs enough spend to give you an answer. Meta lists running too many ads at the same time as one reason an ad set shows Learning limited, which means it is unlikely to get about 50 results in a week. If most of your test ads end the week under your minimum spend, launch fewer." },
-        { q: "Can AI make enough ad creatives for weekly testing?", a: "Yes. In Loraloop, one generated ad with creative, copy and a campaign draft is estimated at 2 credits, and the Pro plan has 700 credits a month. Eight generated ads use about 16 credits before other tasks. You approve each ad before it runs." },
+        { q: "Can AI make enough ad creatives for weekly testing?", a: "Yes. In Loraloop, one generated ad with creative, copy and a campaign draft is estimated at 2 credits. Starter has 200 credits a month and Pro has 700. Eight generated ads use about 16 credits before other tasks. You approve each ad before it runs." },
         { q: 'How many ad creatives should a small business test per week on Meta?', a: 'Two to four new creatives per week is realistic for a business spending under $10,000 a month. Reserve about 20% of spend for testing and make sure each ad can spend roughly 3 to 5 times your target cost per purchase before you judge it. Fewer well-funded tests beat many starved ones.' },
         { q: 'How many ad creatives should I test with a $100 a day budget?', a: 'At $100 a day you have about $700 a week. Putting 20% toward testing gives $140, which funds 1 to 2 new ads at a typical DTC cost per purchase. Judge them on hook rate and outbound CTR after a few thousand impressions rather than waiting for purchase data, and rotate a fresh pair in each week.' },
         { q: 'Is it better to test more ads or give each ad more budget?', a: 'Give each ad enough budget to reach a verdict first, then add ads. An ad that spends $30 and gets zero purchases tells you nothing. Once each ad can reach 3 to 5 conversions or a few thousand impressions within its window, any extra test budget should go toward more distinct concepts.' },
@@ -401,7 +401,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'paragraph', text: "Loraloop is an AI marketing platform for founders, small teams and agencies. Its ads agent, Sam, checks your Meta ads every day. Sam uses Meta's own fatigue signal and looks for a CTR drop of 20% or more. When an ad is wearing out, Sam drafts a replacement with new copy, and with a new image or video if you want one. When you approve it, the new ad goes live in the same ad set after Meta's review and the old ad is paused. Your budget stays the same. Nothing changes until you approve it." },
 
       { type: 'numbered-list', items: [
-        "Connect your Meta ad account to Loraloop. Ads are included from the Pro plan.",
+        "Connect your Meta ad account to Loraloop. Ads are included in every plan.",
         "Ask in Loraloop, Claude or ChatGPT: Which of my Meta ads are getting tired?",
         "Read the reason for each ad and the replacement Sam drafted.",
         "Approve it, ask for a change, or say no.",
@@ -762,7 +762,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop sits in the agent-style row of the table above. It learns your brand once through its Brand DNA knowledge base, then Sam, the ads agent, generates ad creative, copy and a campaign draft for an estimated 2 credits per ad, with 700 shared credits on Pro and 2,000 on Scale. Once ads are live, Sam handles daily optimisation such as shifting budget to winners and pausing losers, and tracks competitor ads. The human approval step is built in: nothing publishes or changes budget without your sign-off. It handles the middle of the sandwich, and you keep the research and the final call." },
+      { type: 'paragraph', text: "Loraloop sits in the agent-style row of the table above. It learns your brand once through its Brand DNA knowledge base, then Sam, the ads agent, generates ad creative, copy and a campaign draft for an estimated 2 credits per ad, with 200 shared credits on Starter, 700 on Pro and 2,000 on Scale. Once ads are live, Sam handles daily optimisation such as shifting budget to winners and pausing losers, and tracks competitor ads. The human approval step is built in: nothing publishes or changes budget without your sign-off. It handles the middle of the sandwich, and you keep the research and the final call." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [

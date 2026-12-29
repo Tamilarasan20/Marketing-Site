@@ -362,8 +362,8 @@ function Definition() {
 /* ─── Plans strip ────────────────────────────────────────────────────────── */
 
 const PLANS = [
-  { name: "Starter", price: "$39", note: "Social posts, articles and videos for up to 3 brands" },
-  { name: "Pro", price: "$99", note: "Adds paid ads, email and competitor tracking" },
+  { name: "Starter", price: "$39", note: "Social posts, ads and market research for up to 3 brands" },
+  { name: "Pro", price: "$99", note: "Adds SEO, AI answers and email" },
   { name: "Scale", price: "$199", note: "Adds client reports and unlimited brands" },
 ];
 

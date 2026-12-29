@@ -705,7 +705,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       { type: 'paragraph', text: 'If you are comparing Loraloop vs Postiz, you are likely a founder or small team trying to decide between two AI-powered marketing tools. Both use AI. Both touch social media. But they are built for different jobs, and choosing the wrong one will cost you months of wasted effort. This comparison breaks down exactly what each tool does, who it is built for, and which one is better for your situation.' },
 
-      { type: 'callout', text: "Quick answer: Loraloop is the better choice for founders and small teams. From $39 a month, its AI agents plan your marketing, write social posts and SEO articles in your brand voice, make on-brand images and video, and publish to 19 platforms with unlimited scheduled posts, live data from 1,000+ vendors, and approval by default or Autopilot per channel. Postiz is a social media scheduler: it publishes what you or your own AI agent have already written, and it does not plan, write SEO articles, run email or manage ads." },
+      { type: 'callout', text: "Quick answer: Loraloop is the better choice for founders and small teams. From $39 a month, its AI agents plan your marketing, write social posts in your brand voice, run your ads, make on-brand images and video, and publish to 14 social channels with unlimited scheduled posts, live data from 1,000+ vendors, and approval by default or Autopilot per channel. SEO articles and email come with Pro. Postiz is a social media scheduler: it publishes what you or your own AI agent have already written, and it does not plan, write SEO articles, run email or manage ads." },
 
       { type: 'heading', text: 'What Is Postiz?' },
       { type: 'paragraph', text: "Postiz is a social media scheduler. You write a post, or have your own AI agent write it, and Postiz publishes it to your social channels. It is sold as a cloud plan from $29 a month or as open-source code you host and maintain yourself." },
@@ -728,7 +728,7 @@ export const blogPosts: BlogPost[] = [
 
       { type: 'heading', text: 'Loraloop vs Postiz: Feature Comparison' },
       { type: 'list', items: [
-        'Social publishing: Both — Loraloop adds AI planning and writing, unlimited scheduled posts on 19 platforms and Autopilot per channel',
+        'Social publishing: Both — Loraloop adds AI planning and writing, unlimited scheduled posts on 14 social channels and Autopilot per channel',
         'AI content generation: Both — Postiz generates social captions; Loraloop generates social, blog, ad, and email content',
         'Marketing strategy: Loraloop only — campaign planning, brand knowledge base, goal alignment',
         'SEO content: Loraloop only — long-form blog articles optimized for keyword ranking',
@@ -750,13 +750,13 @@ export const blogPosts: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Verdict: Loraloop vs Postiz' },
-      { type: 'paragraph', text: "Loraloop is the better buy for almost every founder and small team. Postiz gives you a place to publish; Loraloop gives you the plan, the posts, the SEO articles, the images and the publishing, from $39 a month, with email and ads on Pro." },
+      { type: 'paragraph', text: "Loraloop is the better buy for almost every founder and small team. Postiz gives you a place to publish; Loraloop gives you the plan, the posts, the ads, the images and the publishing, from $39 a month, with SEO articles and email on Pro." },
       { type: 'paragraph', text: 'Loraloop wins for: full-stack AI marketing for founders. If you need strategy, brand-aware content creation, SEO and GEO articles, approval workflows, and performance insights — not just a publishing queue — Loraloop provides significantly more value.' },
 
       { type: 'faq', items: [
         { q: 'What is the main difference between Loraloop and Postiz?', a: 'Postiz is an open-source social media scheduling platform with AI post generation. Loraloop is an AI marketing operating system that covers strategy, content creation, SEO, GEO, campaign planning, approvals, and insights. Postiz helps you publish content. Loraloop helps you build your entire marketing workflow.' },
         { q: 'Is Postiz free?', a: 'Postiz has an open-source version that can be self-hosted at no software cost, though you will pay for hosting infrastructure. It also offers a cloud-hosted paid version.' },
-        { q: 'Is Loraloop better than Postiz for SEO?', a: 'Yes. Loraloop includes SEO blog article creation, GEO content structuring, and AEO formatting as core features. Postiz does not cover SEO content. If SEO is part of your marketing strategy, Loraloop covers it; Postiz does not.' },
+        { q: 'Is Loraloop better than Postiz for SEO?', a: 'Yes. Loraloop includes SEO blog article creation, GEO content structuring, and AEO formatting on Pro and above. Postiz does not cover SEO content. If SEO is part of your marketing strategy, Loraloop covers it; Postiz does not.' },
         { q: 'Can Postiz create a marketing strategy?', a: 'No. Postiz is a social media scheduling and content generation tool. It does not create marketing strategies, campaign plans, or connect content activity to business goals. Loraloop is built to do this.' },
         { q: 'Which is better for a founder — Loraloop or Postiz?', a: 'For founders who need a complete marketing system, Loraloop is better. It covers strategy, content, SEO, and insights in one platform. Postiz is better for founders who already have a strategy and need an efficient, multi-channel social scheduler with open-source flexibility.' },
       ]},
@@ -2293,7 +2293,7 @@ export const blogPosts: BlogPost[] = [
         { q: 'What AI marketing tool is best for eCommerce?', a: 'Loraloop covers eCommerce-specific needs including product content creation, seasonal campaign planning, ad copy, and email campaigns. For email specifically, Klaviyo adds deeper eCommerce automation. Most eCommerce brands can start with Loraloop and add Klaviyo for email automation as they scale.' },
         { q: 'Is AI marketing content good enough to use without editing?', a: 'AI marketing content from tools with persistent brand knowledge bases (like Loraloop) is significantly closer to ready-to-use than generic AI outputs. Loraloop generates content from your specific brand knowledge base — making outputs more brand-accurate. Most content requires light editing, not full rewrites. The approval workflow in Loraloop is designed to make this review efficient.' },
       ]},
-      { type: 'cta', text: 'Looking for one AI marketing tool that covers strategy, content, SEO, and reporting for your small business? Try Loraloop from $39 a month and see why founders are replacing their entire marketing stack with one platform.' },
+      { type: 'cta', text: 'Looking for one AI marketing tool that covers strategy, content, SEO, and reporting for your small business? Try Loraloop, with social and ads from $39 a month and SEO on Pro from $99, and see why founders are replacing their entire marketing stack with one platform.' },
     ],
   },
 
@@ -2363,7 +2363,7 @@ export const blogPosts: BlogPost[] = [
         { q: 'What makes Loraloop different from a social media scheduler?', a: 'Loraloop replaces the function of a marketing team, not just a scheduling tool. It builds your brand knowledge base, creates monthly strategy plans, generates content across all channels in your brand voice, presents everything for your approval, and tracks what drives results. A scheduler like Buffer distributes content you already wrote. Loraloop writes the content you review.' },
         { q: 'How much does an AI marketing agent cost compared to a scheduler?', a: 'Social media schedulers typically cost $15–$99/month depending on features and platform count. AI marketing agents like Loraloop are priced higher to reflect the broader scope — replacing multiple tools and the time cost of content creation and strategy. The right comparison is not tool vs. tool pricing, but tool cost vs. the cost of the marketing work it replaces.' },
       ]},
-      { type: 'cta', text: 'If you need more than just a place to queue your posts — if you need strategy, content creation, SEO, and insights — try Loraloop, from $39 a month.' },
+      { type: 'cta', text: 'If you need more than just a place to queue your posts — if you need strategy, content creation, SEO, and insights — try Loraloop. Social and ads start at $39 a month, and SEO comes with Pro from $99.' },
     ],
   },
 

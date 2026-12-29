@@ -90,7 +90,7 @@ export default function FreeMetaAdsAudit() {
                 <AuditCta location="audit_hero" />
                 <Button href="#checks" variant="secondary">See the 11 checks</Button>
               </div>
-              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]"><a className="underline underline-offset-4" href="/pricing#pro">Pro from $99/month</a> · <span>Included in Scale</span></p>
+              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]"><a className="underline underline-offset-4" href="/pricing#starter">Starter from $39/month</a> · <span>Included in every plan</span></p>
             </div>
             <div aria-hidden="true">
               <SampleReport />

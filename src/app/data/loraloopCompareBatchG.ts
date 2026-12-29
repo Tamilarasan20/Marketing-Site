@@ -48,7 +48,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
 
       { type: 'heading', text: 'All 9 Tools Side by Side' },
       { type: 'table', headers: ['Tool', 'Ad platforms', 'Store platforms', 'Who approves changes', 'Best for'], rows: [
-        ['Loraloop', 'Meta and Google; reports on TikTok and LinkedIn', 'Shopify, WooCommerce, BigCommerce, Wix', 'You approve anything that adds ad spend', 'Stores that want every channel run together'],
+        ['Loraloop', 'Meta and Google; reports on TikTok', 'Shopify, WooCommerce, BigCommerce, Wix', 'You approve anything that adds ad spend', 'Stores that want every channel run together'],
         ['Ryze AI', 'Google, Meta, TikTok, LinkedIn', 'Shopify; WooCommerce, BigCommerce and Magento in its app', 'You choose which actions need approval', 'Stores that want ads, SEO and site work automated'],
         ['AdScale', 'Google and Meta', 'Shopify, WooCommerce, Magento, BigCommerce', 'You approve before campaigns go live', 'Google and Meta only, from a product catalog'],
         ['Madgicx', 'Meta; reporting for Google and TikTok', 'Shopify (reporting)', 'You approve the changes it prepares', 'Stores that spend mostly on Meta'],
@@ -65,7 +65,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
       { type: 'paragraph', text: 'Loraloop is an AI marketing team for online stores, agencies and small marketing teams. Its ads agent, Sam, checks Meta and Google ads daily, finds tired ads and wasted searches, drafts new ads and proposes budget moves. Other agents handle SEO and AI answers, social posts and email in Klaviyo or Mailchimp, and all of them share the same brand knowledge. It connects to Shopify and WooCommerce, so it can compare Meta with Google using the orders in your store and not only what each ad platform reports. You can use it in its own app or inside Claude and ChatGPT.' },
       { type: 'list', items: [
         'Best for: stores without a full marketing team that want ads, SEO, social and email run together',
-        'Watch out for: it is newer than most tools here, so there are fewer public reviews. There is no free trial, and ads are included from the $99 a month Pro plan',
+        'Watch out for: it is newer than most tools here, so there are fewer public reviews. There is no free trial. Ads and social start at $39 a month, and SEO and email come with Pro from $99',
       ]},
       { type: 'subheading', text: '2. Ryze AI' },
       { type: 'paragraph', text: 'Ryze AI calls itself an autonomous AI marketer. It runs Google, Meta, TikTok and LinkedIn ads, SEO and website work, and offers one MCP connection for Claude, ChatGPT and Cursor. Its Shopify connection reads products, orders and inventory and can update products, SEO fields and discounts.' },

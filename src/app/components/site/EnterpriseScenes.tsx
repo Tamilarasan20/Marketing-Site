@@ -138,7 +138,7 @@ function Ads() {
 }
 
 const SOURCES = ["google-analytics.svg", "meta-ads.svg", "shopify.svg", "klaviyo.svg", "instagram.svg"];
-const MIX: [string, number][] = [["Meta Ads", 45], ["Google Ads", 30], ["TikTok Ads", 15], ["LinkedIn Ads", 10]];
+const MIX: [string, number][] = [["Meta Ads", 50], ["Google Ads", 35], ["TikTok Ads", 15]];
 
 function Plan() {
   return (

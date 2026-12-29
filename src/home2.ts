@@ -8,6 +8,13 @@ const start = () => {
   inject();
   void import('./lib/mixpanel').then((m) => m.initAnalytics());
   void import('./lib/freshTab').then((m) => m.keepFresh(m.pageChanged()));
+  void import('./lib/systemStatus').then((m) => m.onSystemStatus((up) => {
+    const status = document.querySelector<HTMLElement>('.site-foot-status')!;
+    if (!up) status.textContent = status.title;
+    status.removeAttribute('title');
+    status.dataset.up = String(up);
+    status.hidden = false;
+  }));
   void import('./lib/aiPill').then(({ mountAiPill, USE_APPS }) => {
     // The page's HTML has the texts, so they are in its language.
     const text = document.getElementById('pill-text')!;

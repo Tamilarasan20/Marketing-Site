@@ -2,8 +2,8 @@ import { getToolBySlug, type ToolCategory } from './toolsData';
 
 /**
  * What a blog post or a free tool offers next: one offer per topic, picked from the page's address.
- * Used by the pages and by prerender.mjs. Prices follow PLANS in PricingSection.tsx: social, articles and
- * search start on Starter; ads, email and competitor tracking on Pro; client reports on Scale.
+ * Used by the pages and by prerender.mjs. Prices follow PLANS in pricingPlans.ts: social, ads and
+ * competitor tracking start on Starter; articles, search and email on Pro; client reports on Scale.
  * There is no free plan and no trial, so never promise one here.
  */
 export interface Offer {
@@ -24,33 +24,33 @@ const OFFERS = {
   tired_ads: {
     title: 'Let Loraloop find your tired ads.',
     body: 'Connect your Meta ad account. Loraloop shows which ads are wearing out, the spend at stake and what to change. Nothing changes until you approve it.',
-    price: PRO,
+    price: STARTER,
     ask: 'find my tired Meta ads',
     more: AUDIT,
   },
   new_ads: {
     title: 'Let Loraloop make your next ads.',
     body: 'Give it your product and brand. It writes the hooks and makes image and video ads. Only the ones you approve go live.',
-    price: PRO,
+    price: STARTER,
     ask: 'make 5 new ads for my best product',
   },
   meta_ads: {
     title: 'Let Loraloop check your Meta ads.',
     body: 'You get a score, the spend at stake each month and a ranked list of fixes. Nothing changes until you approve it.',
-    price: PRO,
+    price: STARTER,
     ask: 'audit my Meta ads and rank the fixes',
     more: AUDIT,
   },
   google_ads: {
     title: 'Let Loraloop check your Google Ads.',
     body: 'It finds search terms that waste money, low Quality Scores and budget problems, then ranks the fixes. Nothing changes until you approve it.',
-    price: PRO,
+    price: STARTER,
     ask: 'audit my Google Ads and find wasted spend',
   },
   competitors: {
     title: 'See the ads your competitors run.',
     body: 'Loraloop tracks their ads and tells you what changed, so you can plan your answer.',
-    price: PRO,
+    price: STARTER,
     ask: 'show me the ads my competitors are running',
   },
   client_reports: {
@@ -68,7 +68,7 @@ const OFFERS = {
   search: {
     title: 'Show up in Google and AI answers.',
     body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
-    price: STARTER,
+    price: PRO,
     ask: 'write an article that answers a question my buyers ask',
   },
   email: {
@@ -79,20 +79,20 @@ const OFFERS = {
   },
   social: {
     title: 'Let Loraloop write and schedule your posts.',
-    body: 'Posts for 19 channels in your brand voice, planned in one calendar. You approve them first.',
+    body: 'Posts for 14 social channels in your brand voice, planned in one calendar. You approve them first.',
     price: STARTER,
     ask: 'plan a week of posts for my brand',
   },
   local: {
     title: 'Get found by people near you.',
-    body: 'Loraloop writes the posts and articles local buyers look for. You approve everything before it goes live.',
+    body: 'Loraloop writes your posts and drafts ads for people in your area. You approve everything before it goes live.',
     price: STARTER,
     ask: "plan this week's marketing for my local business",
   },
   general: {
     title: 'Give this work to Loraloop.',
     body: 'Say what you need in plain words. It plans, writes and publishes your posts, articles, emails and ads. You approve everything first.',
-    price: 'Plans from $39 a month. Ads and email start on Pro, $99.',
+    price: 'Plans from $39 a month. SEO and email start on Pro, $99.',
     ask: 'plan my marketing for this week',
   },
 } satisfies Record<string, Offer>;
