@@ -1,0 +1,8 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Online store">
+  <!-- Generic shop, not a brand logo: used for store platforms whose own logo is not in this folder. -->
+  <g fill="none" stroke="#5B5B66" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M4.500 10v9.500h15V10"/>
+    <path d="M3 9.200 5 4.500h14l2 4.700a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/>
+    <path d="M10 19.500V14h4v5.500"/>
+  </g>
+</svg>

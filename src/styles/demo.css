@@ -1,0 +1,32 @@
+/* The /demo page. Colours come from .lx-green in site.css. */
+.dm-top{max-width:1000px;margin-inline:auto;padding-block:20px 24px}
+.dm-top h1{text-align:center}
+.dm-top video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:32px;border:1px solid var(--lx-line);border-radius:22px;background:#000;box-shadow:0 40px 60px -44px rgba(0,0,0,.5)}
+.dm-say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center;margin-top:28px}
+.dm-parts{margin-top:36px;border-top:1px solid var(--lx-line)}
+.dm-parts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 48px;padding:22px 0;border-bottom:1px solid var(--lx-line)}
+.dm-parts a{display:flex;gap:18px;align-items:baseline}
+.dm-parts span{flex:none;min-width:36px;font-size:14px;color:var(--lx-slate)}
+.dm-parts h3{font-size:19px;font-weight:500;letter-spacing:-.015em;line-height:1.35}
+.dm-parts a:hover h3,.dm-parts [data-now] h3{text-decoration:underline;text-underline-offset:4px}
+.dm-parts p{font-size:16px;line-height:1.55;color:var(--lx-slate);text-wrap:pretty}
+.dm-next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.dm-next a{display:flex;flex-direction:column;height:100%;padding:20px;border:1px solid var(--lx-line);border-radius:20px;background:#fff;transition:border-color .2s}
+.dm-next a:hover{border-color:var(--lx-mute)}
+.dm-next b{font-size:18px;font-weight:500;letter-spacing:-.015em}
+.dm-next small{margin:4px 0 22px;font-size:15px;line-height:1.45;color:var(--lx-slate)}
+.dm-next svg{width:17px;height:17px;margin-top:auto}
+@media(max-width:1023px){
+  .dm-next{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+  .dm-top video{margin-top:22px;border-radius:16px}
+  .dm-say,.dm-parts li{grid-template-columns:minmax(0,1fr)}
+  .dm-parts{margin-top:24px}
+  .dm-parts li{padding:16px 0}
+  .dm-parts p{padding-left:54px}
+}
+@media(max-width:479px){
+  .dm-next{grid-template-columns:minmax(0,1fr);gap:8px}
+  .dm-next small{margin-bottom:12px}
+}

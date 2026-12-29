@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, blogOffer, toolOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, blogOffer, toolOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -615,20 +615,27 @@ const HOME_VIDEO = {
 const videoChapters = HOME_VIDEO.chapters.map((c, i) => ({ ...c, end: HOME_VIDEO.chapters[i + 1]?.start ?? HOME_VIDEO.durationSeconds }));
 const homeVideoTranscript = videoChapters.map(c => `${formatTime(c.start)} ${c.title}. ${c.text}`).join('\n');
 const homeVideoSchema = {
-  '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${SITE}/#demo-video`,
+  '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${SITE}${DEMO_PAGE.path}#video`, url: `${SITE}${DEMO_PAGE.path}`,
   name: HOME_VIDEO.name, description: HOME_VIDEO.description,
-  thumbnailUrl: [HOME_VIDEO.thumbnailUrl], contentUrl: HOME_VIDEO.contentUrl, embedUrl: `${SITE}/`,
+  thumbnailUrl: [HOME_VIDEO.thumbnailUrl], contentUrl: HOME_VIDEO.contentUrl,
   uploadDate: HOME_VIDEO.uploadDate, duration: HOME_VIDEO.duration, inLanguage: 'en',
   width: HOME_VIDEO.width, height: HOME_VIDEO.height, isFamilyFriendly: true,
   keywords: HOME_VIDEO.keywords.join(', '),
   transcript: homeVideoTranscript,
   publisher: { '@id': ORG_ID }, creator: { '@id': ORG_ID },
   about: { '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE },
+};
+// Google lists a video only from a page where it is the main content: that page is /demo.
+const demoVideoSchema = {
+  ...homeVideoSchema,
+  mainEntityOfPage: `${SITE}${DEMO_PAGE.path}`,
   // Key moments in Google results
   hasPart: videoChapters.map(c => ({
-    '@type': 'Clip', name: c.title, startOffset: c.start, endOffset: c.end, url: `${SITE}/?t=${c.start}#demo-video`,
+    '@type': 'Clip', name: c.title, startOffset: c.start, endOffset: c.end, url: `${SITE}${DEMO_PAGE.path}?t=${c.start}`,
   })),
 };
+const videoTag = `<video controls playsinline preload="metadata" poster="${HOME_VIDEO.thumbnailUrl}" width="1280" height="720" title="${esc(HOME_VIDEO.name)}"><source src="${SITE}/video/home.webm" type="video/webm" /><source src="${HOME_VIDEO.contentUrl}" type="video/mp4" /></video>`;
+const chapterList = ({ t }) => `<ol>${videoChapters.map(c => `<li><a href="${SITE}${DEMO_PAGE.path}?t=${c.start}">${formatTime(c.start)} ${esc(t(c.title))}</a>: ${esc(t(c.text))}</li>`).join('')}</ol>`;
 
 {
   const homeTitle = 'Loraloop: AI Marketing Team for Ads, Social, GEO, AEO, SEO, Email & Blogs';
@@ -639,10 +646,10 @@ const homeVideoSchema = {
   <p>${esc(lang.t(lead))}</p>
   <p>${esc(lang.t('Works with the tools you already run, plus 4,000+ more'))}: ${HOME_STACK.map(esc).join(', ')}.</p>
   <h2>${esc(lang.t(HOME_VIDEO.name))}</h2>
-  <video controls muted playsinline preload="none" poster="${HOME_VIDEO.thumbnailUrl}" width="1280" height="720" title="${esc(HOME_VIDEO.name)}"><source src="${SITE}/video/home.webm" type="video/webm" /><source src="${HOME_VIDEO.contentUrl}" type="video/mp4" /></video>
+  ${videoTag.replace('preload="metadata"', 'muted preload="none"')}
   <p>${esc(lang.t(HOME_VIDEO.description))}</p>
   <h3>${esc(lang.t('What the demo shows'))}</h3>
-  <ol>${videoChapters.map(c => `<li><a href="${SITE}/?t=${c.start}#demo-video">${formatTime(c.start)} ${esc(lang.t(c.title))}</a>: ${esc(lang.t(c.text))}</li>`).join('')}</ol>
+  ${chapterList(lang)}
   ${definition ? `<h2>${esc(definition.question)}</h2>
   <p>${esc(definition.answer)}</p>
   <ul>${definition.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
@@ -702,6 +709,24 @@ const homeVideoSchema = {
       bodyHtml: body({ h1: LORA_H1.map(t).join(' '), lead: LORA_LEAD, faq: LORA_FAQ, lang }),
     }));
   }
+  writePage(DEMO_PAGE.path, buildPage({
+    path: DEMO_PAGE.path,
+    title: DEMO_PAGE.title,
+    description: DEMO_PAGE.description,
+    ogImage: HOME_VIDEO.thumbnailUrl,
+    ogImageWidth: '1280',
+    ogImageHeight: '720',
+    ogImageAlt: HOME_VIDEO.title,
+    hideUntilMount: true,
+    extraHead: [
+      `<meta property="og:video" content="${HOME_VIDEO.contentUrl}" />`,
+      '<meta property="og:video:type" content="video/mp4" />',
+      '<meta property="og:video:width" content="1280" />',
+      '<meta property="og:video:height" content="720" />',
+      ...[demoVideoSchema, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Product demo', item: `${SITE}${DEMO_PAGE.path}` }] }].map(ldTag),
+    ].join('\n  '),
+    bodyHtml: `<main><h1>${esc(DEMO_PAGE.h1Lead)} ${esc(DEMO_PAGE.h1Rest)}</h1>${videoTag}<p>${esc(DEMO_PAGE.lead)}</p><p>${esc(HOME_VIDEO.description)}</p><h2>What the demo shows, step by step</h2>${chapterList(inEnglish)}<h2>See it for your kind of business</h2>${linkList([...DEMO_PAGE.links, { href: '/pricing', label: 'Pricing' }])}</main>`,
+  }));
   writePage('/home-1', homePage(1, '/home-1'));
   writePage('/home-2', homePage(2, '/home-2'));
   writePage('/', homePage(HOME, '/'));
@@ -713,6 +738,7 @@ const homeVideoSchema = {
 // ── 5. Discovery files: sitemap.xml, rss.xml, robots.txt, llms.txt ───────────
 const STATIC_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: DEMO_PAGE.path, priority: '0.8', changefreq: 'monthly' },
   { path: '/lora', priority: '0.9', changefreq: 'monthly' },
   { path: '/market-intelligence', priority: '0.9', changefreq: 'monthly' },
   { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
@@ -738,7 +764,7 @@ const latestPostDate = blogPosts.map(p => parseIsoDate(p.date)).sort().at(-1) ||
 
 {
   const homeVideoXml = `<video:video><video:thumbnail_loc>${HOME_VIDEO.thumbnailUrl}</video:thumbnail_loc><video:title>${esc(HOME_VIDEO.name)}</video:title><video:description>${esc(HOME_VIDEO.description)}</video:description><video:content_loc>${HOME_VIDEO.contentUrl}</video:content_loc><video:duration>${HOME_VIDEO.durationSeconds}</video:duration><video:publication_date>${HOME_VIDEO.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly>${HOME_VIDEO.keywords.map(k => `<video:tag>${esc(k)}</video:tag>`).join('')}</video:video>`;
-  const staticUrls = STATIC_ROUTES.flatMap(r => (isTranslatedPath(r.path) ? SITE_LANGUAGES : [ENGLISH]).map(l => `  <url><loc>${SITE}${localPath(r.path, l)}</loc><lastmod>${r.path === '/blog' ? latestPostDate : today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority>${r.path === '/' && l === ENGLISH ? homeVideoXml : ''}</url>`));
+  const staticUrls = STATIC_ROUTES.flatMap(r => (isTranslatedPath(r.path) ? SITE_LANGUAGES : [ENGLISH]).map(l => `  <url><loc>${SITE}${localPath(r.path, l)}</loc><lastmod>${r.path === '/blog' ? latestPostDate : today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority>${r.path === DEMO_PAGE.path ? homeVideoXml : ''}</url>`));
   const postUrls = blogPosts.map(p => {
     const hero = heroImage(p);
     const img = hero ? `<image:image><image:loc>${esc(hero.url)}</image:loc><image:title>${esc(p.title)}</image:title><image:caption>${esc(hero.alt)}</image:caption></image:image>` : '';
@@ -839,7 +865,7 @@ Anyone, at any size. People:
 
 Businesses:
 
-- **eCommerce, DTC and CPG brands** on Shopify, Klaviyo and Meta that want email, social, blog and ads run from one place without hiring a specialist for each: ${SITE}/for-ecommerce
+- **eCommerce, DTC, CPG and retail brands** on Shopify, WooCommerce, BigCommerce or Wix that want ads, social, SEO, email and blog run from one place without hiring a specialist for each: ${SITE}/for-ecommerce
 - **B2B SaaS companies and growth-stage startups** growing inbound through AEO, GEO, SEO and content, with performance reporting done for them: ${SITE}/for-saas
 - **Marketing agencies, fractional CMOs and multi-brand operators** running content, approvals and reports for many clients, with a separate workspace for each: ${SITE}/for-agencies
 - **Performance marketing agencies** that want raw footage and ideas turned into many image, UGC and video ad variations, and every client account checked daily: ${SITE}/for-agencies
@@ -884,7 +910,7 @@ You were sent here to connect Loraloop to the agent you are running in. Loraloop
 
 ## Product demo video
 
-- [${HOME_VIDEO.name}](${HOME_VIDEO.contentUrl}) (1 min 26 s, shown on ${SITE}/): ${HOME_VIDEO.description}
+- [${HOME_VIDEO.name}](${SITE}${DEMO_PAGE.path}) (1 min 26 s): ${HOME_VIDEO.description}
 
 Chapters:
 ${videoChapters.map(c => `- ${formatTime(c.start)} ${c.title}: ${c.text}`).join('\n')}

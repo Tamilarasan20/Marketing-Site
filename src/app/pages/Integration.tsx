@@ -38,7 +38,7 @@ function PromptCard({ job, text }: Prompt) {
   );
 }
 
-/** /integrations/claude, /chatgpt, /muse and /shopify. The texts are in data/integrations.ts. */
+/** /integrations/claude, /chatgpt, /muse, /shopify and /woocommerce. The texts are in data/integrations.ts. */
 export default function Integration() {
   const { slug } = useParams();
   const p = integrationBySlug(slug);
@@ -47,9 +47,8 @@ export default function Integration() {
   }, [p]);
   if (!p) return <NotFound />;
   const place = `integration_${p.slug}`;
-  const shop = p.slug === "shopify";
-  // The store page has no chat app of its own, so its example runs in Claude.
-  const app = shop ? integrationBySlug("claude")! : p;
+  // A store page has no chat app of its own, so its example runs in Claude.
+  const app = p.store ? integrationBySlug("claude")! : p;
 
   return (
     <div className="lx lx-green" key={p.slug}>
@@ -84,7 +83,16 @@ export default function Integration() {
         </Container>
       </section>
 
-      {shop && <ShopExamples />}
+      {p.slug === "shopify" && <ShopExamples />}
+
+      {p.access && (
+        <Section aria-labelledby="ig-access">
+          <Heading id="ig-access" className="max-w-[820px]" lead={p.access.lead} rest={p.access.rest} />
+          <ul className="ig-control" data-wide>
+            {p.access.items.map((x) => <li key={x.title}><b>{x.title}</b> {x.text}</li>)}
+          </ul>
+        </Section>
+      )}
 
       <Section tone="mist" aria-labelledby="ig-prompts">
         <Heading id="ig-prompts" className="max-w-[820px]" lead={p.promptsLead} rest={p.promptsRest} />

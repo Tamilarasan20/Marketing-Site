@@ -87,12 +87,13 @@ export const MENUS: MenuDef[] = [
     heading: "Connect your AI",
     items: CONNECT,
     links: [
-      { heading: "Resources", items: RESOURCES.filter((l) => !/^\/(integrations|enterprise)/.test(l.to)) },
+      { heading: "Resources", items: RESOURCES.filter((l) => !/^\/(integrations\/shopify|enterprise)/.test(l.to)) },
       {
         heading: "Popular guides",
         items: [
           { to: "/blog/meta-ads-creative-testing-framework-2026", label: "Meta ads creative testing framework" },
           { to: "/blog/geo-vs-seo-2026", label: "GEO vs SEO in 2026" },
+          { to: "/blog/best-ai-agents-meta-google-ads-ecommerce", label: "Best AI ads agents for online stores" },
           { to: "/blog/how-to-choose-ai-marketing-agent", label: "How to choose an AI marketing agent" },
         ],
       },
