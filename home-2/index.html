@@ -96,11 +96,13 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .links{display:flex;gap:28px}.links a,.login{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink2)}
 .links>a:hover,.login:hover{color:var(--ink)}
 .prod{position:relative}.prod button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.prod button:hover,.prod.on button{color:var(--ink)}.prod svg{transition:transform .2s}.prod.on svg{transform:rotate(180deg)}
-#prods,#sols{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods,.prod.on #sols{visibility:visible;opacity:1;transform:none}
-#sols{display:grid;grid-template-columns:1fr 1fr;width:600px}#sols p{display:none}#sols a{display:block;padding:12px;border-radius:12px;line-height:1.4}#sols a:hover{background:var(--tint)}#sols b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#sols small{font-size:14px;color:var(--ink2)}
-#prods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}
+#prods,#sols,#rscs{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods,.prod.on #sols,.prod.on #rscs{visibility:visible;opacity:1;transform:none}
+#sols{display:grid;grid-template-columns:1fr 1fr;width:600px}#sols a{display:block;padding:12px;border-radius:12px;line-height:1.4}#sols a:hover{background:var(--tint)}#sols b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#sols small{font-size:14px;color:var(--ink2)}
+#prods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}.team{display:none}
+#rscs{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;width:600px;padding:16px 10px 10px}#rscs p{margin:0 12px 6px;font-size:14px;color:var(--ink2)}#rscs a{display:flex;align-items:center;gap:14px;min-height:44px;padding:8px 12px;border-radius:12px;font-size:16px;line-height:1.35;color:var(--ink)}#rscs a:hover{background:var(--tint)}#rscs img{flex:none;width:36px;height:36px;padding:7px;border-radius:10px;background:#f4f4f4;object-fit:contain}#rscs b{display:block;font-weight:500}#rscs small{font-size:14px;color:var(--ink2)}
+[data-theme=dark] #rscs img{background:#f2f2f2}[data-theme=dark] #rscs img[src*="/muse."]{padding:0;background:#fff}
 .nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
-#burger,.links .m-login{display:none}
+#burger,.links .m-login,.quick{display:none}
 #burger{width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);place-items:center}
 #burger .x,.nav.open #burger .bars{display:none}.nav.open #burger .x{display:block}
 
@@ -315,15 +317,19 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 
 @media(max-width:1260px){.got b{font-size:clamp(36px,3.7vw,46px)}.got .tile{width:28px;height:28px}.got .tile:nth-child(4){display:none}}
 @media(min-width:1021px) and (max-width:1180px){.week{padding:16px 14px}.week .cal{gap:5px}.week .post span{flex-wrap:wrap;gap:2px 4px;font-size:12px;letter-spacing:-.03em}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:1021px) and (max-width:1180px){.nav-in{column-gap:18px}.links{gap:16px}.nav-r{gap:14px}}
+@media(min-width:1021px) and (max-width:1180px){.nav-in{column-gap:18px}.links{gap:16px}.nav-r{gap:14px}#rscs{left:-160px}}
+@media(min-width:640px) and (max-width:1020px){.links .prod.on :is(#prods,#sols,#rscs){grid-template-columns:repeat(2,minmax(0,1fr))!important}.links #rscs>div+div{margin-top:0!important}.nav-in{grid-template-columns:auto 1fr auto!important}.quick{display:flex;gap:20px;padding-left:28px}.quick button{min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.quick button:hover{color:var(--ink)}}
 @media(max-width:1020px){
   .links{display:none}.nav-in{grid-template-columns:1fr auto}
-  /* The links become a sheet under the bar. It scrolls by itself and never locks the page. */
+  /* The links become a sheet under the bar: the same menus as rows, one open at a time. It scrolls by itself and never locks the page. */
   #burger{display:grid}.nav-r{gap:12px}.nav.open{background:var(--bg);border-color:var(--line)}
-  .nav.open .links{display:block;position:absolute;inset:100% 0 auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:8px calc(12px + var(--pad)) 24px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 30px 40px -30px rgba(0,0,0,.4)}
-  .nav.open .links>a{display:flex;min-height:50px;font-size:17px;color:var(--ink);border-top:1px solid var(--line2)}
-  .links .prod button{display:none}.links #prods{position:static;width:auto;padding:0 0 8px;border:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}.links #prods a{padding-inline:0}
-  .links #sols{position:static;width:auto;gap:0 16px;padding:12px 0;border:0;border-top:1px solid var(--line2);border-radius:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}#sols p{display:block;grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}.links #sols a{display:flex;align-items:center;min-height:48px;padding:4px 0;line-height:1.3}.links #sols b{font-size:15px}#sols small{display:none}
+  .nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;inset:100% 0 auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:4px calc(12px + var(--pad)) max(20px,env(safe-area-inset-bottom));background:var(--bg)}
+  .nav.open .links>*{flex:none;border-bottom:1px solid var(--line2)}.nav.open .links>a,.links .prod button{display:flex;justify-content:space-between;width:100%;min-height:56px;font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}.links .prod button svg{width:20px;height:20px;color:var(--ink3)}
+  .nav.open .links>a:nth-last-child(2){margin-bottom:20px}.nav.open .links>.m-login{justify-content:center;min-height:50px;margin-top:auto;border:1px solid var(--line);border-radius:12px;font-size:16px}
+  .links :is(#prods,#sols,#rscs){display:none;position:static;width:auto;padding:0 0 18px;border:0;border-radius:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}.links .prod.on :is(#prods,#sols,#rscs){display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+  .links :is(#prods,#sols,#rscs) a{padding:8px 0}.links #rscs img{width:44px;height:44px;padding:10px;border-radius:12px}.links #rscs p,.team p{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}
+  .links .team{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin-top:12px}.links #prods .team a{display:block;padding:0}.links #prods .team img{margin-bottom:8px;border-radius:99px}.links #prods .team b{font-size:15px}.links #prods .team small{display:block;font-size:13.5px;line-height:1.35}
+  .links #rscs>div+div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;margin-top:14px}
   .panel,.demo{grid-template-columns:minmax(0,1fr)}
   .week .cal>div{min-height:240px}
   .got,.asks{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -371,6 +377,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 @media(max-width:560px){.ways{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:auto;gap:0}.ways button,.ways button[aria-pressed=true]{min-width:0;padding:0}.ways span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media(max-width:620px){.got,.asks{grid-template-columns:minmax(0,1fr)}.got li{padding:20px 20px 24px}.got div{margin-bottom:12px}.got b{font-size:44px}.asks li{min-height:0;gap:14px 12px;padding:20px 12px 10px 20px}}
 @media(max-width:480px){.pick{grid-template-columns:repeat(5,minmax(0,1fr))}.give p{gap:6px;padding-left:10px}.give p::before{font-size:11.5px}.give code{font-size:11.5px;letter-spacing:-.045em}.give .btn{min-width:58px;padding:0 8px}.login,.slip li span{display:none!important}}
+@media(max-width:359px){.nav-r{gap:4px}.nav-r .btn{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.pulse{display:none}}
 
 /* dark mode exceptions */
@@ -445,7 +452,8 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 
 <nav class="nav" id="nav" aria-label="Main"><div class="nav-in">
   <a class="brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
-  <div class="links" id="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><div class="prod"><button type="button" id="sol" aria-expanded="false" aria-controls="sols">Solutions<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="sols"><!--site-solutions--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="#connect">Connect</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
+  <div class="links" id="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><div class="prod"><button type="button" id="sol" aria-expanded="false" aria-controls="sols">Solutions<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="sols"><!--site-solutions--></div></div><div class="prod"><button type="button" id="rsc" aria-expanded="false" aria-controls="rscs">Resources<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="rscs"><!--site-resources--></div></div><a href="#uses">Use cases</a><a href="#compare">Compare</a><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
+  <div class="quick"><button type="button" data-menu="prod">Product</button><button type="button" data-menu="sol">Solutions</button><button type="button" data-menu="rsc">Resources</button></div>
   <div class="nav-r">
     <a class="login" href="https://app.loraloop.com/signin">Log in</a>
     <a class="btn sm pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_header">Get started</a>
@@ -702,22 +710,26 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   // Links like /#how from the other pages arrive by a reload, which keeps the old scroll position.
   if(location.hash&&scrollY<9){history.scrollRestoration='manual';addEventListener('load',function(){var h=$(location.hash.slice(1));if(h)h.scrollIntoView({behavior:'instant'})})}
 
-  // The Product and Solutions menus. Only one is open at a time.
-  var drops=all('.prod');
+  // The Product, Solutions and Resources menus. Only one is open at a time. Small screens show them as rows of the sheet.
+  var drops=all('.prod'),wide=matchMedia('(min-width:1021px)');
   function menu(open){drops.forEach(function(d){var on=d===open;d.classList.toggle('on',on);d.querySelector('button').setAttribute('aria-expanded',String(on))})}
   drops.forEach(function(d){
-    d.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')menu(d)});d.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')menu()});
-    d.querySelector('button').addEventListener('click',function(e){menu(e.detail&&matchMedia('(hover:hover)').matches||!d.classList.contains('on')?d:null)});
-    d.lastElementChild.addEventListener('click',function(){menu()});
-    d.addEventListener('focusout',function(e){if(d.classList.contains('on')&&!d.contains(e.relatedTarget))menu()});
+    d.addEventListener('pointerenter',function(e){if(wide.matches&&e.pointerType==='mouse')menu(d)});d.addEventListener('pointerleave',function(e){if(wide.matches&&e.pointerType==='mouse')menu()});
+    d.querySelector('button').addEventListener('click',function(e){menu(wide.matches&&e.detail&&matchMedia('(hover:hover)').matches||!d.classList.contains('on')?d:null);$('links').scrollTop=0});
+    d.lastElementChild.addEventListener('click',function(){if(wide.matches)menu()});
+    d.addEventListener('focusout',function(e){if(wide.matches&&d.classList.contains('on')&&!d.contains(e.relatedTarget))menu()});
   });
-  addEventListener('keydown',function(e){if(e.key==='Escape'){menu();sheet(false)}});
+  addEventListener('keydown',function(e){if(e.key==='Escape')sheet(false)});
 
-  // Small screens: the button opens the same links as a sheet. A link, a tap outside or Escape closes it.
-  function sheet(on){$('nav').classList.toggle('open',on);$('burger').setAttribute('aria-expanded',String(on))}
+  // Small screens: the button opens the same links as a sheet, with one menu open. A link, a tap outside or Escape closes it.
+  function sheet(on,first){$('nav').classList.toggle('open',on);$('burger').setAttribute('aria-expanded',String(on));menu(on?first||drops[0]:null);$('links').scrollTop=0}
   $('burger').addEventListener('click',function(){sheet(!$('nav').classList.contains('open'))});
+  wide.addEventListener('change',function(){sheet(false)});
   $('links').addEventListener('click',function(e){if(e.target.closest('a'))sheet(false)});
   document.addEventListener('click',function(e){if(!$('nav').contains(e.target))sheet(false)});
+
+  // Tablets: three words in the bar open the sheet at that menu. The same word again closes it.
+  all('.quick button').forEach(function(b){b.addEventListener('click',function(){var d=$(b.dataset.menu).parentNode;sheet(!d.classList.contains('on'),d)})});
 
   addEventListener('scroll',function(){$('nav').classList.toggle('on',scrollY>8)},{passive:true});
   var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});

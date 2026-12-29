@@ -4,18 +4,18 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import homeConfig from './home.config.json'
 import { readFileSync } from 'fs'
-import { footerHtml, productsHtml, solutionsHtml } from './src/app/data/siteLinks'
+import { footerHtml, productsHtml, resourcesHtml, solutionsHtml } from './src/app/data/siteLinks'
 import { ENGLISH, languageOf } from './src/i18n/site/languages'
 import { darkColors, themeScript } from './dark-theme'
 import { blogData } from './blog-data'
 
-// Home 2 is a standalone page. It gets the site's footer, products and solutions here, so every page shows the
+// Home 2 is a standalone page. It gets the site's footer and menus here, so every page shows the
 // same ones, and in development it is served at the addresses it has in production.
 const home2: Plugin = {
   name: 'home-2',
   transformIndexHtml: {
     order: 'pre',
-    handler: (html) => html.replace('<!--site-footer-->', footerHtml).replace('<!--site-products-->', productsHtml).replace('<!--site-solutions-->', solutionsHtml),
+    handler: (html) => html.replace('<!--site-footer-->', footerHtml).replace('<!--site-products-->', productsHtml).replace('<!--site-solutions-->', solutionsHtml).replace('<!--site-resources-->', resourcesHtml),
   },
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {

@@ -27,6 +27,23 @@ export const SPECIALISTS: Product[] = [
   { label: 'Clara', note: 'Email', to: '/ai-email-marketer', img: '/agents/clara.webp' },
 ];
 
+/** "Connect your AI" in the Resources menu: every integration, then a page for each AI app. */
+export const CONNECT: Product[] = [
+  { label: 'MCP', note: 'Every app and tool, one address', to: '/integrations', img: '/home-2/favicon.svg' },
+  { label: 'Claude', note: 'Run your marketing from Claude', to: '/integrations/claude', img: '/home-2/logos/claude.svg' },
+  { label: 'ChatGPT', note: 'Posts, ads and search in one chat', to: '/integrations/chatgpt', img: '/home-2/logos/chatgpt.webp' },
+  { label: 'Muse', note: 'Let Meta’s AI agent do your marketing', to: '/integrations/muse', img: '/home-2/logos/muse.webp' },
+];
+
+export const RESOURCES: SiteLink[] = [
+  { label: 'Shopify and your AI', to: '/integrations/shopify' },
+  { label: 'Enterprise', to: '/enterprise' },
+  { label: 'Blog', to: '/blog' },
+  { label: 'Free tools', to: '/tools' },
+  { label: 'Comparisons', to: '/compare' },
+  { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+];
+
 export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
   {
     heading: 'Product',
@@ -36,12 +53,14 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
       { label: 'Sophie, SEO and AI answers', to: '/ai-seo-geo-strategist' },
       { label: 'Clara, email', to: '/ai-email-marketer' },
       { label: 'Pricing', to: '/pricing' },
+      { label: 'Enterprise', to: '/enterprise' },
     ],
   },
   { heading: 'Solutions', links: segments.map((s) => ({ label: s.menuLabel, to: s.slug })) },
   {
     heading: 'Resources',
     links: [
+      { label: 'Integrations', to: '/integrations' },
       { label: 'Blog', to: '/blog' },
       { label: 'Free tools', to: '/tools' },
       { label: 'Comparisons', to: '/compare' },
@@ -88,10 +107,16 @@ export const footerHtml = () => `<footer class="site-foot"><div class="site-foot
   <div class="site-foot-legal"><span>${COPYRIGHT}</span>${LEGAL_LINKS.map(a).join('')}${themeButton}</div>
 </div></footer>`;
 
-/** The two products as HTML for Home 2's menu. */
-export const productsHtml = () =>
-  PRODUCTS.map((p) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="44" height="44"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`).join('');
+const withImage = (p: Product) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="44" height="44"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`;
 
-/** The Solutions menu as HTML for Home 2. The heading shows on small screens only, where the menu has no button. */
+/** The products as HTML for Home 2's menu. The team shows on small screens only, as in MobileNav. */
+export const productsHtml = () =>
+  `${PRODUCTS.map(withImage).join('')}<div class="team"><p>On Lora's team</p>${SPECIALISTS.map(withImage).join('')}</div>`;
+
+/** The Solutions menu as HTML for Home 2. */
 export const solutionsHtml = () =>
-  `<p>Solutions</p>${segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('')}`;
+  segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('');
+
+/** The Resources menu as HTML for Home 2: the AI apps, then the plain links. */
+export const resourcesHtml = () =>
+  `<div><p>Connect your AI</p>${CONNECT.map((p) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="36" height="36"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`).join('')}</div><div><p>Resources</p>${RESOURCES.map(a).join('')}</div>`;

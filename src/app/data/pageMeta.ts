@@ -8,6 +8,8 @@
  */
 import { segments, SHARED_FAQ } from './segments';
 import { DESKTOP_AND_HOSTING } from './features';
+import { ENTERPRISE_META } from './enterprise';
+import { INTEGRATION_META } from './integrations';
 import { META_AUDIT_ANSWER, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
 import {
   DOWNLOAD_ANSWER, DOWNLOAD_DESCRIPTION, DOWNLOAD_FAQ, DOWNLOAD_H1, DOWNLOAD_PATH, DOWNLOAD_TITLE,
@@ -30,6 +32,10 @@ export interface PageMeta {
   /** Plain links listed in the prerendered body so crawlers can follow them. */
   links?: { href: string; label: string }[];
   faq?: { q: string; a: string }[];
+  /** The rest of the page as plain text, for crawlers that don't run JavaScript. */
+  sections?: { heading: string; text?: string; items?: string[]; ordered?: boolean }[];
+  /** The page above this one in the breadcrumb, when that isn't the home page. */
+  parent?: { path: string; name: string };
   /** Adds SoftwareApplication schema with the plan prices. */
   product?: boolean;
 }
@@ -78,6 +84,8 @@ const APP_META: PageMeta[] = [
 export const pageMeta: PageMeta[] = [
   ...SEGMENT_META,
   ...(DESKTOP_AND_HOSTING ? APP_META : []),
+  ...INTEGRATION_META,
+  ENTERPRISE_META,
   {
     path: META_AUDIT_PATH,
     title: META_AUDIT_TITLE,

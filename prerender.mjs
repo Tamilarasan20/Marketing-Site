@@ -569,6 +569,11 @@ const ldTag = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)
 const faqPage = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const linkList = (links = [], { language, t } = inEnglish) => links.length ? `<ul>${links.map(l => `<li><a href="${SITE}${localHref(l.href, language)}">${esc(t(l.label))}</a></li>`).join('')}</ul>` : '';
 const faqHtml = (items = [], { t } = inEnglish) => items.length ? `<h2>${esc(t('Frequently asked questions'))}</h2>${items.map(f => `<h3>${esc(t(f.q))}</h3><p>${esc(t(f.a))}</p>`).join('')}` : '';
+// Only English-only pages have sections, so they need no translation.
+const sectionsHtml = (sections = []) => sections.map((s) => {
+  const tag = s.ordered ? 'ol' : 'ul';
+  return `<h2>${esc(s.heading)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<${tag}>${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}`;
+}).join('');
 const faqIn = (items = [], { t }) => items.map((f) => ({ q: t(f.q), a: t(f.a) }));
 
 for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLanguage : [inEnglish]) {
@@ -576,7 +581,7 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
   const path = localPath(m.path, language);
   const title = t(m.title);
   const description = t(m.description);
-  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home'), item: `${SITE}${language.prefix}` }, { '@type': 'ListItem', position: 2, name: title, item: `${SITE}${path}` }] };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home'), item: `${SITE}${language.prefix}` }, ...(m.parent ? [{ '@type': 'ListItem', position: 2, name: m.parent.name, item: `${SITE}${m.parent.path}` }] : []), { '@type': 'ListItem', position: m.parent ? 3 : 2, name: title, item: `${SITE}${path}` }] };
   const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}${path}`, name: title, description, ...(language === ENGLISH ? {} : { inLanguage: language.tag }), isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG_ID } };
   const schemas = [webPage, crumbs, ...(m.product ? [softwareIn(t)] : []), ...(m.faq?.length ? [faqPage(faqIn(m.faq, lang))] : [])];
   const fullBody = language === ENGLISH ? fullBodies[m.path] : undefined;
@@ -591,7 +596,7 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
     extraHead: schemas.map(ldTag).join('\n  '),
     bodyHtml: fullBody
       ? `<main>${fullBody}</main>`
-      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${linkList(m.path === '/tools' ? tools.map((tool) => ({ href: `/tools/${tool.slug}`, label: `${tool.name}: ${tool.description}` })) : m.links, lang)}${faqHtml(m.faq, lang)}</main>`,
+      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${sectionsHtml(m.sections)}${linkList(m.path === '/tools' ? tools.map((tool) => ({ href: `/tools/${tool.slug}`, label: `${tool.name}: ${tool.description}` })) : m.links, lang)}${faqHtml(m.faq, lang)}</main>`,
   }));
 }
 
@@ -711,6 +716,7 @@ const STATIC_ROUTES = [
   { path: '/lora', priority: '0.9', changefreq: 'monthly' },
   { path: '/market-intelligence', priority: '0.9', changefreq: 'monthly' },
   { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
+  ...pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) => ({ path: m.path, priority: '0.9', changefreq: 'monthly' })),
   { path: '/solution', priority: '0.8', changefreq: 'monthly' },
   { path: '/blog', priority: '0.9', changefreq: 'daily' },
   { path: '/tools', priority: '0.8', changefreq: 'monthly' },
@@ -848,7 +854,8 @@ You were sent here to connect Loraloop to the agent you are running in. Loraloop
 
 **First identify where you run.** The setups differ, and the wrong one cannot work.
 
-- **Hosted assistant** (Claude on claude.ai or the Claude desktop app, ChatGPT, Grok, Muse, Mausbot on a subscription): you cannot add a connector yourself, and you need no key. Tell the human to open their assistant's Connectors settings, add a custom connector named Loraloop with the URL ${MCP_URL}, then click Connect, sign in to Loraloop and approve access. In ChatGPT, Developer Mode must be on first (Settings → Connectors → Advanced; Plus, Pro or Business). In Claude, this link opens the right screen with the name and URL filled in: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loraloop&connectorUrl=${encodeURIComponent(MCP_URL)} . Then stop.
+- **Muse**: you build the connector yourself, and you need no key. Create a custom connector named Loraloop for the MCP server ${MCP_URL} (streamable HTTP, OAuth), then open the Loraloop sign-in page so the human can sign in and approve access.
+- **Hosted assistant** (Claude on claude.ai or the Claude desktop app, ChatGPT, Grok, Mausbot on a subscription): you cannot add a connector yourself, and you need no key. Tell the human to open their assistant's Connectors settings, add a custom connector named Loraloop with the URL ${MCP_URL}, then click Connect, sign in to Loraloop and approve access. In ChatGPT (paid plans, on the web) the path is Plugins (https://chatgpt.com/plugins) → the plus button → Add custom MCP server; choose OAuth, press Create, install it, then type @ in a chat to pick Loraloop. In Claude, this link opens the right screen with the name and URL filled in: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loraloop&connectorUrl=${encodeURIComponent(MCP_URL)} . Then stop.
 - **Local or self-hosted agent** (Claude Code, Codex, Cursor, Gemini CLI, opencode, pi, OpenClaw, Hermes, open-source Mausbot, or any other MCP client): ask the human for a Loraloop API key. They create one in Loraloop under Settings → API Keys, named after this agent; it starts with \`llk_\`. Never print the key back in full. Then add the server with the key as a Bearer header, using the form for your client:
 
       # Claude Code
@@ -885,6 +892,10 @@ ${videoChapters.map(c => `- ${formatTime(c.start)} ${c.title}: ${c.text}`).join(
 ## Industry pages
 
 ${pageMeta.filter(m => m.path.startsWith('/for-')).map(m => `- [${m.title}](${SITE}${m.path}): ${m.description}`).join('\n')}
+
+## Integrations and enterprise
+
+${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) => `- [${m.title}](${SITE}${m.path}): ${m.description}`).join('\n')}
 
 ## Product pages
 

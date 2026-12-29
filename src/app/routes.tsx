@@ -11,6 +11,9 @@ import { DESKTOP_AND_HOSTING } from "./data/features";
 // on first paint).
 const Lora = lazy(() => import("./pages/Lora"));
 const MarketIntelligence = lazy(() => import("./pages/MarketIntelligence"));
+const Integrations = lazy(() => import("./pages/Integrations"));
+const Integration = lazy(() => import("./pages/Integration"));
+const Enterprise = lazy(() => import("./pages/Enterprise"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -47,6 +50,9 @@ export const routes: RouteObject[] = [
       { path: "home-2", Component: Home2 },
       { path: "lora", Component: Lora },
       { path: "market-intelligence", Component: MarketIntelligence },
+      { path: "integrations", Component: Integrations },
+      { path: "integrations/:slug", Component: Integration },
+      { path: "enterprise", Component: Enterprise },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
       { path: "blog", Component: Blog },

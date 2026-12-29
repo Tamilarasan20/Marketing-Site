@@ -53,10 +53,20 @@ function icon(path: string): Node {
   return holder.firstElementChild!;
 }
 
+const closedKey = (pill: 'read' | 'use') => `loraloop_pill_${pill}_closed`;
+
+// A closed pill stays closed from page to page. A refresh brings it back. Runs once per page load.
+try {
+  const [load] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  if (load?.type === 'reload') {
+    sessionStorage.removeItem(closedKey('read'));
+    sessionStorage.removeItem(closedKey('use'));
+  }
+} catch { /* storage blocked: nothing was saved */ }
+
 /** Adds the pill to the page and returns a function that removes it. */
 export function mountAiPill({ place, label, close, question, apps, hidden }: Options): () => void {
-  // Closed for the rest of the visit.
-  const key = `loraloop_pill_${place === 'blog' ? 'read' : 'use'}_closed`;
+  const key = closedKey(place === 'blog' ? 'read' : 'use');
   try { if (sessionStorage.getItem(key)) return () => {}; } catch { /* storage blocked: the pill shows again on the next page */ }
 
   const text = el('span', { class: 'ai-pill-label', 'aria-live': 'polite' }, label);

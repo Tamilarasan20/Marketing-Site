@@ -19,6 +19,8 @@
 
 /* Logos are drawn for white tiles, and some are black, so a tile that only holds an image stays light. */
 [data-theme=dark] .bg-white:has(>img:only-child),[data-theme=dark] .mi-src{background:#f2f2f2}
+/* The Muse logo has a white square of its own. */
+[data-theme=dark] :is(.bg-white,.ig-dot,.ig-pair span,.mi-tile)>img[src*="/muse."]{mix-blend-mode:multiply}
 [data-theme=dark] .lx img:is([src*="/chatgpt."],[src*="/tiktok"],[src*="/x."],[src*="/threads."],[src*="/grok."],[src*="/hermes."]),
 [data-theme=dark] img.w-4:is([src*="808cf4a87ce2"],[src*="d1c6a905b8b3"]){background:#f2f2f2;border-radius:4px;box-shadow:0 0 0 2px #f2f2f2}
 [data-theme=dark] .lx img[src*="fill='%23111110'"]{filter:invert(1)}

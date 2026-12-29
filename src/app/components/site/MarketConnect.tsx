@@ -27,7 +27,7 @@ const TOOLS: Tool[] = [
   { name: "Manus & more", logo: "manus.svg", how: "Your tool reads the guide and shows you what to press.", then: "Log in to Loraloop when your tool asks, then allow access." },
 ];
 
-function Copy({ text, label }: { text: string; label: string }) {
+export function Copy({ text, label }: { text: string; label: string }) {
   const ref = useRef<HTMLElement>(null);
   const [said, setSaid] = useState("Copy");
   const say = (t: string) => {

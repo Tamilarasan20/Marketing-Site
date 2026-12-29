@@ -1,9 +1,6 @@
-import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
+import { useDemoRequest } from "../hooks/useDemoRequest";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const goal = (name: string) => window.minilytics?.("goal", name, { location: "pricing" });
 
 const sat = { fontFamily: "Satoshi, Inter, sans-serif", fontWeight: 700 } as const;
 const gen = { fontFamily: "General Sans, Inter, sans-serif" } as const;
@@ -17,42 +14,12 @@ export default function BookDemoModal({ open, onOpenChange, plan = "enterprise" 
   onOpenChange: (open: boolean) => void;
   plan?: string;
 }) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"form" | "saving" | "done">("form");
-  const [error, setError] = useState("");
+  const { email, setEmail, status, error, submit, reset } = useDemoRequest("pricing", plan);
 
   const change = (next: boolean) => {
     onOpenChange(next);
     // A fresh form next time, after a successful request.
-    if (!next && status === "done") {
-      setStatus("form");
-      setEmail("");
-    }
-  };
-
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const value = email.trim();
-    if (!EMAIL_RE.test(value)) {
-      setError("Please enter a valid work email.");
-      return;
-    }
-    const website = (new FormData(e.currentTarget).get("website") as string) || "";
-    setError("");
-    setStatus("saving");
-    try {
-      const res = await fetch("/api/book-demo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value, plan, page: window.location.pathname, lang: document.documentElement.lang || navigator.language, website }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      goal("book_demo_submit");
-      setStatus("done");
-    } catch {
-      setError("Something went wrong. Please try again.");
-      setStatus("form");
-    }
+    if (!next && status === "done") reset();
   };
 
   return (
