@@ -2142,7 +2142,7 @@ export const blogPosts: BlogPost[] = [
     ],
     content: [
       { type: 'paragraph', text: 'The AI marketing agent market in 2026 is full of platforms that promise to "handle all your marketing" and "replace your marketing team." Most of them do not. They generate generic content that sounds nothing like your brand, auto-publish without approval, and provide analytics that tell you how many posts went out rather than whether marketing is working. This guide gives you the 12 specific features to evaluate before paying for any AI marketing agent.' },
-      { type: 'callout', text: 'The difference between an AI marketing agent that creates real value and one that disappoints almost always comes down to these 12 features. Check them during your free trial before committing to a paid plan.' },
+      { type: 'callout', text: 'The difference between an AI marketing agent that creates real value and one that disappoints almost always comes down to these 12 features. Check them before you commit to a plan.' },
       { type: 'heading', text: 'Why Most AI Marketing Agents Disappoint' },
       { type: 'paragraph', text: 'Most AI marketing agent disappointments trace back to two root causes: generic output that sounds like no one\'s brand in particular, and autonomous publishing that bypasses human quality control. A platform that generates marketing content efficiently is only valuable if the content is good enough to represent your brand — and if you stay in control of what actually reaches your audience.' },
       { type: 'heading', text: 'The 12 Features to Check Before Paying' },
@@ -2396,7 +2396,7 @@ export const blogPosts: BlogPost[] = [
         { q: 'Does Loraloop generate SEO content for client websites?', a: 'Yes. Loraloop generates SEO-optimized blog articles targeting client keywords, plus GEO-structured content for citation by Perplexity, ChatGPT, and Google AI Overviews. This allows agencies to offer content marketing and SEO blog delivery to clients without hiring a dedicated SEO writer for each account.' },
         { q: 'How does Loraloop pricing work for agencies?', a: 'The Agency plan provides a multi-brand workspace, higher credit limits designed for multiple clients, team access, and all content generation features. For larger agencies or enterprise-scale operations managing many clients, contact us for custom arrangements tailored to your client count and content volume.' },
       ]},
-      { type: 'cta', text: 'Run 3 client brands free for 7 days. Test the full agency workflow — multi-brand workspace, client approval, content generation, and reporting — on real client accounts.' },
+      { type: 'cta', text: 'Start with one client brand and run the full agency workflow on it: content, client approval and reporting.' },
     ],
   },
 

@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, blogOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -64,7 +64,7 @@ function getReadTime(content) {
   return Math.max(1, Math.ceil(words / 230));
 }
 
-function renderContentToHtml(content) {
+function renderContentToHtml(content, offer) {
   return content.map(s => {
     switch (s.type) {
       case 'heading':      return `<h2>${esc(s.text)}</h2>`;
@@ -74,7 +74,7 @@ function renderContentToHtml(content) {
       case 'list':         return `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
       case 'numbered-list':return `<ol>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
       case 'faq':          return s.items.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('');
-      case 'cta':          return `<div><p>${esc(s.text)}</p><a href="${SITE}/pricing">Get started: plans from $39 a month</a></div>`;
+      case 'cta':          return `<aside><p><strong>${esc(offer.title)}</strong> ${esc(s.text)}</p><p><a href="${SITE}/pricing">${esc(offer.price)}</a></p><p>Use Claude or ChatGPT? Paste this line there: <code>${esc(setupLine(offer))}</code></p></aside>`;
       case 'video':        return `<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ''} controls playsinline muted preload="none"></video><figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption></figure>`;
       case 'image':        return `<figure><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="${s.width ?? 1200}" height="${s.height ?? 800}" loading="lazy" decoding="async" />${s.caption ? `<figcaption>${s.captionLink ? `<a href="${esc(s.captionLink)}" rel="nofollow noopener">${esc(s.caption)}</a>` : esc(s.caption)}</figcaption>` : ''}</figure>`;
       case 'youtube':      return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.videoId)}" title="${esc(s.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=${esc(s.videoId)}" rel="noopener">${esc(s.caption || `Video: ${s.title} (YouTube)`)}</a></figcaption></figure>`;
@@ -321,7 +321,7 @@ for (const post of blogPosts) {
     <a itemprop="author" rel="author" href="${SITE}/authors/${author.slug}">${esc(author.name)}</a>
   </header>
   <section itemprop="articleBody">
-${renderContentToHtml(post.content)}
+${renderContentToHtml(post.content, blogOffer(post.slug))}
   </section>${relatedHtml}
 </article>`,
   });

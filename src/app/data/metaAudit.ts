@@ -9,14 +9,8 @@
 
 export const META_AUDIT_PATH = '/free-meta-ads-audit';
 
-/** Pre-filled in the Lora chat after signup (never sent automatically: sending spends credits). */
-export const META_AUDIT_PROMPT =
-  'Run a full audit of my Meta ads account. Check spend with zero conversions, cost per conversion against my baseline, budget pacing, delivery, conversion tracking, placements, dayparts, devices, budget fragmentation and creative fatigue. Rank the fixes by money at stake per month.';
-
-/** Signup, then straight to the chat with the audit request typed in. */
-export const META_AUDIT_URL = `https://app.loraloop.com/signup?next=${encodeURIComponent(
-  `/chat?prompt=${encodeURIComponent(META_AUDIT_PROMPT)}`,
-)}`;
+/** What to paste into Lora. The app does not take a request from a link, so the page offers it to copy. */
+export const META_AUDIT_PROMPT = 'Run a full audit of my Meta ads account and rank the fixes by the money at stake each month.';
 
 export const META_AUDIT_H1 = 'Meta ads audit: find the spend that is not working';
 
@@ -49,7 +43,7 @@ export const META_AUDIT_CHECKS: AuditCheck[] = [
 export const META_AUDIT_STEPS = [
   { title: 'Choose a plan', body: 'Sign up with your work email and pick Pro or Scale, the plans that run paid ads. Cancel anytime.' },
   { title: 'Connect your Meta ad account', body: 'Sign in with the Meta login you use for Ads Manager and pick the ad account. Running the audit changes nothing in it.' },
-  { title: 'Send the audit request', body: 'The audit request is typed in for you in the Lora chat. Press send and the checks run on your account.' },
+  { title: 'Send the audit request', body: 'Paste this request into the Lora chat and press send. The checks run on your account.' },
 ];
 
 export const META_AUDIT_OUTPUT = [
