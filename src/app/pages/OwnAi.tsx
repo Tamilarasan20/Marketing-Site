@@ -88,13 +88,10 @@ export default function OwnAi() {
       <Section tone="mist" id="ways" aria-labelledby="ow-ways">
         <Heading id="ow-ways" className="max-w-[820px]" lead="How it works." rest="Sign in, then chat." />
         <ul className="ow-ways">
-          {OWN_AI_WAYS.map((w) => (
-            <li key={w.title}>
-              <div className="ow-logos" aria-hidden="true">
-                {w.apps.map((a) => <span key={a.name} className="mi-tile"><img src={`/home-2/logos/${a.logo}`} alt="" width={24} height={24} /></span>)}
-              </div>
-              <h3>{w.title}</h3>
-              <p className="ow-fits">{w.fits}</p>
+          {OWN_AI_WAYS.map((w, n) => {
+            const apps = w.apps.length > 4 ? w.apps.filter((a) => !AI_ACCOUNTS.some((x) => x.name === a.name && x.plan)) : w.apps;
+            const logos = <span className="ow-logos" aria-hidden="true">{apps.map((a) => <span key={a.name} className="mi-tile"><img src={`/home-2/logos/${a.logo}`} alt="" width={24} height={24} /></span>)}</span>;
+            const steps = (
               <ol>
                 {w.steps.map((s, i) => (
                   <li key={s.text}>
@@ -103,13 +100,24 @@ export default function OwnAi() {
                   </li>
                 ))}
               </ol>
-              <dl>
-                <div><dt>No Loraloop credits</dt><dd>{w.yours}</dd></div>
-                <div><dt>Uses Loraloop credits</dt><dd>{w.ours}</dd></div>
-              </dl>
-              <p className="ow-small">{w.note}</p>
-            </li>
-          ))}
+            );
+            return n === 0 ? (
+              <li key={w.title}>
+                {logos}
+                <h3>{w.title}</h3>
+                {steps}
+                <p className="ow-small">{OWN_AI.credits}</p>
+              </li>
+            ) : (
+              <li key={w.title}>
+                <details>
+                  <summary>{logos}<span><b>{w.title}</b><small>{w.fits}</small></span><ChevronDown aria-hidden="true" /></summary>
+                  {steps}
+                  <p className="ow-small">{w.note} Uses Loraloop credits: {w.ours.charAt(0).toLowerCase() + w.ours.slice(1)}.</p>
+                </details>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

@@ -18,6 +18,7 @@ export const OWN_AI = {
   h1Lead: 'Connect your AI subscription.',
   h1Rest: 'Chat on your plan, not on credits.',
   answer: 'Sign in to your Claude, ChatGPT, Kimi or other AI subscription inside Loraloop. Your marketing agents then chat on your plan’s usage, and that uses 0 Loraloop credits. An API key (BYOK) works too.',
+  credits: 'Chat uses 0 Loraloop credits. Pictures, videos, web research and weekly post plans still use credits.',
   plans: 'On every Loraloop plan, from $39 a month. Your AI plan’s own limits apply.',
 };
 
@@ -63,9 +64,9 @@ export const OWN_AI_WAYS: OwnAiWay[] = [
     fits: 'Use the Claude, ChatGPT or other AI plan you already pay for.',
     apps: [...WITH_PLAN, OTHERS],
     steps: [
-      { text: 'In Loraloop, open Settings, then Your AI.' },
-      { text: 'Press Sign in next to your AI. Its own sign-in page opens.' },
-      { text: 'Pick its model at the top of a chat. Chat now runs on your plan.' },
+      { text: 'Open Settings, then Your AI.' },
+      { text: 'Press Sign in next to your AI.' },
+      { text: 'Pick its model in a chat.' },
     ],
     yours: 'What your agents think and write in chat',
     ours: 'Pictures, videos, web research and automatic weekly post plans',
@@ -73,12 +74,12 @@ export const OWN_AI_WAYS: OwnAiWay[] = [
   },
   {
     title: 'Or add an API key',
-    fits: 'For Gemini, Grok, Muse and others, or if you prefer to pay per use.',
+    fits: 'For Gemini, Grok, Muse and others.',
     apps: AI_ACCOUNTS,
     steps: [
-      { text: 'Make an API key at the AI company you like.' },
-      { text: 'In Loraloop, open Settings, then Your AI, and add the key.' },
-      { text: 'Pick its model at the top of a chat.' },
+      { text: 'Make an API key at your AI company.' },
+      { text: 'Add it in Settings, then Your AI.' },
+      { text: 'Pick its model in any chat.' },
     ],
     yours: 'What your agents think and write in chat',
     ours: 'Pictures, videos, web research and automatic weekly post plans',
@@ -86,12 +87,12 @@ export const OWN_AI_WAYS: OwnAiWay[] = [
   },
   {
     title: 'Or add Loraloop to your own chat',
-    fits: 'Work from Claude, ChatGPT and others, with Loraloop connected.',
+    fits: 'Work from Claude, ChatGPT and others.',
     apps: [...AI_ACCOUNTS.slice(0, 2), OTHERS],
     steps: [
       { text: 'Paste this line in your chat.', copy: SETUP_LINE },
       { text: 'Sign in to Loraloop and allow access.' },
-      { text: 'Ask for posts, emails or a look at your results.' },
+      { text: 'Ask for posts, emails or results.' },
     ],
     yours: 'Thinking, writing and planning in your chat',
     ours: 'Market data, jobs you hand to Lora, and pictures or videos Loraloop makes',

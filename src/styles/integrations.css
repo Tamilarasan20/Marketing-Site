@@ -197,23 +197,27 @@
 .ow-models em{flex:none;padding:1px 8px;border-radius:99px;background:var(--lx-mist);font-size:12.5px;font-style:normal;color:var(--lx-slate)}
 .ow-bill{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid var(--lx-line);background:var(--lx-mist);font-size:14px;color:var(--lx-slate)}
 .ow-bill b{flex:none;font-weight:500;color:var(--lx-ink)}
-.ow-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
-.ow-ways>li:first-child{grid-column:1/-1}
-.ow-ways>li{display:flex;flex-direction:column;min-width:0;padding:28px 28px 22px;border:1px solid var(--lx-line);border-radius:26px;background:#fff}
+.ow-ways{display:grid;gap:12px;margin-top:40px}
+.ow-ways>li{min-width:0;border:1px solid var(--lx-line);border-radius:26px;background:#fff}
+.ow-ways>li:first-child{padding:28px 28px 20px}
 .ow-logos{display:flex;flex-wrap:wrap;gap:8px}
-.ow-ways h3{margin-top:24px;font-size:24px;font-weight:500;letter-spacing:-.025em}
-.ow-fits{margin-top:4px;font-size:16.5px;line-height:1.45;color:var(--lx-slate);text-wrap:pretty}
-.ow-ways ol{margin:20px 0 26px}
-.ow-ways>li:first-child :is(ol,dl){display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:0 28px}
-.ow-ways>li:first-child dl{--n:2}
+.ow-ways h3{margin-top:22px;font-size:24px;font-weight:500;letter-spacing:-.025em}
+.ow-ways ol{margin:18px 0 20px}
+.ow-ways>li:first-child ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 .ow-ways ol li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:9px 0;font-size:16.5px;line-height:1.5}
 .ow-ways ol li>span{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--lx-mist);font-size:13px}
 .ow-ways ol .mi-copy{flex-direction:column;align-items:stretch;margin-top:10px;padding:12px}
-.ow-ways dl{margin-top:auto}
-.ow-ways>li+li h3{font-size:21px}
-.ow-ways dl div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--lx-line);font-size:15.5px;line-height:1.45}
-.ow-ways dt{color:var(--lx-slate)}
-.ow-small{padding-top:14px;border-top:1px solid var(--lx-line);font-size:14.5px;line-height:1.45;color:var(--lx-slate)}
+.ow-small{padding-top:14px;border-top:1px solid var(--lx-line);font-size:14.5px;line-height:1.45;color:var(--lx-slate);text-wrap:pretty}
+.ow-ways summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:18px 24px 18px 20px;border-radius:26px;list-style:none;cursor:pointer}
+.ow-ways summary::-webkit-details-marker{display:none}
+.ow-ways summary .mi-tile{width:38px;height:38px}
+.ow-ways summary b{display:block;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.ow-ways summary small{display:block;margin-top:1px;font-size:15.5px;line-height:1.4;color:var(--lx-slate)}
+.ow-ways summary>svg{width:20px;height:20px;color:var(--lx-slate);transition:transform .2s}
+.ow-ways details[open] summary>svg{transform:rotate(180deg)}
+.ow-ways details>:is(ol,p){margin-left:24px;margin-right:24px}
+.ow-ways details ol{max-width:560px;margin-top:2px}
+.ow-ways details .ow-small{margin-bottom:18px}
 .ow-vs{width:100%;margin-top:40px;border:1px solid var(--lx-line);border-radius:22px;border-collapse:separate;border-spacing:0;background:#fff;overflow:hidden;font-size:16.5px;line-height:1.45;text-align:left}
 .ow-vs :is(th,td){padding:16px 22px;vertical-align:top;text-align:left}
 .ow-vs tbody :is(th,td){border-top:1px solid var(--lx-line)}
@@ -234,7 +238,6 @@
 .ow-keys b{display:block;font-size:16px;font-weight:500}
 .ow-keys small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--lx-slate)}
 @media(max-width:1023px){
-  .ow-ways,.ow-ways>li:first-child :is(ol,dl){grid-template-columns:minmax(0,1fr)}
   .ow-for{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ow-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ow-keys li:last-child{grid-column:span 2}
@@ -259,12 +262,18 @@
   .ow-talk li{gap:10px;padding:11px 12px;font-size:15px}
   .ow-bill{padding:12px 16px;font-size:13.5px}
   .ow-ways{gap:10px;margin-top:24px}
-  .ow-ways>li{padding:20px 18px 16px;border-radius:22px}
+  .ow-ways>li:first-child ol{grid-template-columns:minmax(0,1fr)}
+  .ow-ways>li{border-radius:22px}
+  .ow-ways>li:first-child{padding:20px 18px 16px}
   .ow-ways h3{margin-top:18px;font-size:21px}
-  .ow-ways ol{margin:12px 0 18px}
-  .ow-ways ol li{gap:12px;font-size:16px}
-  .ow-ways ol .mi-copy{flex-direction:column;align-items:stretch;padding:12px}
-  .ow-ways dl div{grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0}
+  .ow-ways ol{margin:10px 0 14px}
+  .ow-ways ol li{gap:12px;padding:7px 0;font-size:16px}
+  .ow-ways ol .mi-copy{padding:12px}
+  .ow-ways summary{grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;padding:16px 18px;border-radius:22px}
+  .ow-ways summary>span:last-of-type{grid-column:1/-1;grid-row:2}
+  .ow-ways summary .mi-tile{width:34px;height:34px}
+  .ow-ways summary b{font-size:18px}
+  .ow-ways details>:is(ol,p){margin-left:18px;margin-right:18px}
   .ow-for{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:24px}
   .ow-for a{padding:18px}
   .ow-for q{margin:14px 0 16px}
