@@ -1,8 +1,6 @@
 import { useState, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { ChevronRight, Link as LinkIcon, Clock, Check, X } from "lucide-react";
-import imgCallToActionSection from "../../imports/BlogL2-1/226049655f3871f3dac264b316138eae1882ff2f.png";
-import imgFeatureImageSmall from "../../imports/BlogL2-1/18110a4df5acac34f23ec4990a55463713d90bef.png";
 import imgLogos from "../../imports/BlogL2-1/808cf4a87ce2d856a11af393004688f1a9052950.png";
 import imgLogos1 from "../../imports/BlogL2-1/6f9e851061034196060606283f0f5c6f664e7d42.png";
 import imgLogos2 from "../../imports/BlogL2-1/72ee0c7d47bda910cca59fa484d03b9bb78885a3.png";
@@ -11,8 +9,10 @@ import imgLogos4 from "../../imports/BlogL2-1/c19b58cb0cef79f0c6f9f6c2d6119a3abc
 import { getBlogSummary, getRelatedPosts } from "../data/blogList";
 import type { BlogPost, ContentSection } from "../data/blogData";
 import { getAuthor } from "../data/authors";
+import { blogOffer, type TopicOffer } from "../data/offers";
 import { getToolBySlug } from "../data/toolsData";
 import { BlogThumbnail } from "../components/BlogThumbnail";
+import { NextStep } from "../components/NextStep";
 import { SIGNUP_URL } from "../components/site/ui";
 
 const aiTools = [
@@ -104,7 +104,7 @@ function XIcon({ size }: { size: number }) {
   );
 }
 
-function renderSection(section: ContentSection, index: number) {
+function renderSection(section: ContentSection, index: number, offer: TopicOffer) {
   switch (section.type) {
     case "heading":
       return (
@@ -170,16 +170,8 @@ function renderSection(section: ContentSection, index: number) {
       );
     case "cta":
       return (
-        <div key={index} className="bg-gradient-to-br from-[#1877f2] to-[#0d5ed9] rounded-3xl p-8 md:p-10 mt-12 text-white">
-          <p className="font-['Satoshi',sans-serif] font-bold leading-[1.4] text-xl md:text-2xl mb-6 text-white/95">{section.text}</p>
-          <a
-            href={SIGNUP_URL}
-            data-ml-goal="signup_click"
-            data-ml-goal-location="blog_article"
-            className="inline-block bg-white text-[#1877f2] font-['Satoshi',sans-serif] font-bold px-8 py-4 rounded-full text-base hover:bg-blue-50 transition-colors shadow-sm"
-          >
-            Try Loraloop →
-          </a>
+        <div key={index} className="mt-8">
+          <NextStep offer={offer} place="blog_article" text={section.text} />
         </div>
       );
     case "video":
@@ -388,6 +380,7 @@ export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
   const displayRelated = relatedReading.slice(0, 3);
   const relatedTools = (post.relatedTools ?? []).map((slug) => getToolBySlug(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
   const contents = getContents(post.content);
+  const offer = blogOffer(post.slug);
 
   return (
     <div className="bg-white">
@@ -479,24 +472,9 @@ export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
             {/* Article body — max width for readability */}
             <div className="flex-1 min-w-0 w-full lg:w-auto">
               <div className="max-w-[740px] flex flex-col gap-6">
-                {post.content.map((section, index) => renderSection(section, index))}
+                {post.content.map((section, index) => renderSection(section, index, offer))}
 
-                {/* Meta ads posts bring most search visitors: offer the audit where the problem is fresh. */}
-                {/meta|facebook|instagram|advantage|andromeda|creative|ugc|cpm|roas|hook-rate|media-buyer/.test(post.slug) && !/google/.test(post.slug) && (
-                  <aside className="mt-6 rounded-2xl bg-[#0f172a] p-6 md:p-8 flex flex-col gap-4" aria-label="Meta ads audit">
-                    <p className="font-['Satoshi',sans-serif] font-bold text-white text-xl md:text-2xl leading-[1.3]">Check your own account for this, free.</p>
-                    <p className="font-['General_Sans',sans-serif] font-medium text-[#cbd5e1] text-base leading-[1.6]">
-                      Connect your Meta ad account and get a score, the spend at stake each month and a ranked list of fixes: wasted spend, tracking, placements, budgets and creative fatigue.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <Link to="/free-meta-ads-audit" data-ml-goal="meta_audit_cta" data-ml-goal-location="blog_post"
-                        className="inline-flex h-11 items-center rounded-full bg-[#1877f2] px-5 font-['Satoshi',sans-serif] font-bold text-white text-[15px] hover:bg-[#1466d8] transition-colors">
-                        Get a Meta ads audit →
-                      </Link>
-                      <span className="font-['General_Sans',sans-serif] font-medium text-[#94a3b8] text-sm">4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more</span>
-                    </div>
-                  </aside>
-                )}
+                {!post.content.some((s) => s.type === "cta") && <NextStep offer={offer} place="blog_article" />}
 
                 {/* Internal links: related reading + paired free tools */}
                 {(relatedReading.length > 0 || relatedTools.length > 0) && (
@@ -552,17 +530,13 @@ export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
               </div>
 
               {/* CTA card */}
-              <div className="h-[280px] rounded-3xl relative overflow-hidden border border-[#08f]">
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0073ff] to-[#0da2ff]" />
-                <div className="absolute inset-0 opacity-40 mix-blend-plus-lighter" style={{ backgroundImage: `url('${imgCallToActionSection}')`, backgroundSize: "307.2px 307.2px" }} />
-                <div className="absolute inset-0 backdrop-blur-[2px]" />
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[150px] w-[170px]">
-                  <img loading="lazy" decoding="async" alt="" className="w-full h-full object-cover" src={imgFeatureImageSmall} />
-                </div>
-                <div className="absolute top-6 left-1/2 -translate-x-1/2 flex flex-col gap-3 items-center w-[220px]">
-                  <p className="font-['Satoshi',sans-serif] font-bold leading-[1.4] text-base text-center text-white">Your AI marketing team that delivers results, never sleeps!</p>
-                  <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_sidebar" className="bg-white text-[#0073ff] px-5 py-2.5 rounded-full font-['Satoshi',sans-serif] font-bold text-sm hover:bg-blue-50 transition-colors">Try Loraloop</a>
-                </div>
+              <div className="max-lg:hidden rounded-3xl border border-[#e5e5e5] bg-[#fafafa] p-6">
+                <p className="font-['Satoshi',sans-serif] font-bold text-[#111111] text-lg leading-[1.35]">{offer.title}</p>
+                <p className="mt-2 text-[#525252] text-sm leading-[1.55]">{offer.price}</p>
+                <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_sidebar" data-ml-goal-topic={offer.topic}
+                  className="mt-4 flex h-11 items-center justify-center rounded-full bg-[#111111] font-['Satoshi',sans-serif] font-bold text-white text-sm hover:bg-[#333333] transition-colors">
+                  Start with Loraloop
+                </a>
               </div>
             </div>
           </div>
@@ -605,10 +579,10 @@ export default function BlogDetail({ post }: { post: BlogPost | undefined }) {
         {/* Stays in view while reading and stops above the footer. Sticky, because the page-enter animation
             on a parent stops position: fixed from following the screen. */}
         <div className="sticky bottom-4 mx-3 mt-10 md:mx-auto md:w-max z-40 backdrop-blur-[10px] bg-[rgba(0,0,0,0.88)] rounded-2xl md:rounded-full shadow-xl pl-5 pr-2.5 py-2.5 flex items-center justify-between gap-5">
-          <p className="font-['General_Sans',sans-serif] font-medium text-white text-sm md:text-[15px] leading-[1.35]">Let AI do your marketing. You approve everything.</p>
-          <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_bar"
-            className="shrink-0 inline-flex h-11 items-center rounded-full bg-[#1877f2] px-5 font-['Satoshi',sans-serif] font-bold text-white text-sm whitespace-nowrap hover:bg-[#1466d8] transition-colors">
-            Try Loraloop
+          <p className="font-['General_Sans',sans-serif] font-medium text-white text-sm md:text-[15px] leading-[1.35]">{offer.title}</p>
+          <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_bar" data-ml-goal-topic={offer.topic}
+            className="shrink-0 inline-flex h-11 items-center rounded-full bg-white px-5 font-['Satoshi',sans-serif] font-bold text-black text-sm whitespace-nowrap hover:bg-[#e5e5e5] transition-colors">
+            Start now
           </a>
         </div>
 

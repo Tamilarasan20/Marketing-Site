@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import CTABanner from '../../components/CTABanner';
+import { CopyResult, ToolNextStep } from '../../components/NextStep';
 import { useStreamGeneration } from '../../hooks/useStreamGeneration';
 import NextToolsSection from '../../components/NextToolsSection';
 import ToolCtaSection from '../../components/ToolCtaSection';
@@ -73,21 +73,14 @@ export default function SocialCalendar() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold text-gray-900">Your 30-Day Content Calendar</h2>
-            {output && !isLoading && <button onClick={() => navigator.clipboard.writeText(output)} className="text-sm text-violet-600 hover:text-violet-700 font-medium border border-violet-200 px-3 py-1.5 rounded-lg hover:bg-violet-50 transition-colors">Copy to clipboard</button>}
+            {output && !isLoading && <CopyResult text={output} />}
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 lg:p-8 text-gray-800 whitespace-pre-wrap leading-7 text-sm min-h-[200px]">
             {output}{isLoading && <span className="inline-block w-2 h-5 bg-violet-500 animate-pulse ml-0.5 align-text-bottom rounded-sm" />}
           </div>
-          {output && !isLoading && (
-            <div className="mt-6 p-6 bg-violet-50 border border-violet-100 rounded-xl">
-              <p className="font-semibold text-violet-900 mb-1">Let Loraloop create the actual content for every day on this calendar.</p>
-              <p className="text-sm text-violet-700 mb-4">Auto-generate captions, creatives, and approval-ready posts — then schedule them automatically.</p>
-              <a data-ml-goal="signup_click" data-ml-goal-location="tool_result" href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
-            </div>
-          )}
         </div>
       )}
-      <CTABanner heading="Auto-generate captions, creatives, and posts for every day on this calendar." subtext="Loraloop turns your content calendar into scheduled, brand-consistent posts — without you writing a single caption." />
+      <ToolNextStep slug="social-calendar" />
       <div className="mt-12">
         <h3 className="text-xl font-bold text-gray-900 mb-6">Frequently asked questions</h3>
         <div className="space-y-1">

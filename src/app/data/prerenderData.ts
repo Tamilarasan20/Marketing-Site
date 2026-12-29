@@ -5,6 +5,7 @@ export { calculators } from './calculatorsData';
 export { comparisons } from './comparisons';
 export { authors, getAuthor, DEFAULT_AUTHOR } from './authors';
 export { tools } from './toolsData';
+export { blogOffer, setupLine } from './offers';
 export { pageMeta } from './pageMeta';
 export { HOME_VIDEO, formatTime } from './homeVideo';
 export { LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ } from './loraContent';

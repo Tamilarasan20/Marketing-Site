@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link } from "react-router";
 import { Check } from "lucide-react";
-import { Button, Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
+import { CopyLine } from "../components/NextStep";
+import { Button, Container, Heading, Kicker, Section, SIGNUP_URL, Tile } from "../components/site/ui";
 import { ControlsSection, FaqSection } from "../components/site/sections";
 import {
   META_AUDIT_ANSWER,
@@ -10,12 +11,14 @@ import {
   META_AUDIT_H1,
   META_AUDIT_LEAD,
   META_AUDIT_OUTPUT,
+  META_AUDIT_PROMPT,
   META_AUDIT_STEPS,
   META_AUDIT_TITLE,
-  META_AUDIT_URL,
   type AuditCheck,
 } from "../data/metaAudit";
 import { translate } from "../../i18n/site/text";
+
+const REQUEST = translate(META_AUDIT_PROMPT);
 
 const GROUPS: AuditCheck["group"][] = ["Waste", "Tracking", "Budget", "Creative and delivery"];
 
@@ -29,7 +32,7 @@ const SAMPLE_FINDINGS = [
 
 function AuditCta({ location, label = "Get my audit" }: { location: string; label?: string }) {
   return (
-    <Button href={META_AUDIT_URL} arrow data-ml-goal="meta_audit_start" data-ml-goal-location={location}>
+    <Button href={SIGNUP_URL} arrow data-ml-goal="meta_audit_start" data-ml-goal-location={location}>
       {label}
     </Button>
   );
@@ -162,10 +165,15 @@ export default function FreeMetaAdsAudit() {
             {META_AUDIT_STEPS.map((s, i) => (
               <li key={s.title} className="grid grid-cols-[52px_1fr] gap-4 border-b border-[var(--lx-line)] py-5">
                 <span className="lx-mono text-[13px] text-[var(--lx-blue)]">0{i + 1}</span>
-                <span>
+                <div className="min-w-0">
                   <span className="block text-[17px] font-medium">{s.title}</span>
                   <span className="mt-1 block text-[15px] leading-[1.6] text-[var(--lx-slate)]">{s.body}</span>
-                </span>
+                  {i === META_AUDIT_STEPS.length - 1 && (
+                    <div className="mt-4">
+                      <CopyLine text={REQUEST} onCopy={() => window.minilytics?.("goal", "offer_copy", { location: "audit_steps", topic: "meta_ads" })} />
+                    </div>
+                  )}
+                </div>
               </li>
             ))}
           </ol>

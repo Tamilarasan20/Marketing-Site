@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import CTABanner from '../../components/CTABanner';
+import { CopyResult, ToolNextStep } from '../../components/NextStep';
 import { useStreamGeneration } from '../../hooks/useStreamGeneration';
 import NextToolsSection from '../../components/NextToolsSection';
 import ToolCtaSection from '../../components/ToolCtaSection';
@@ -55,21 +55,14 @@ export default function ProductDescription() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold text-gray-900">Your Product Copy</h2>
-            {output && !isLoading && <button onClick={() => navigator.clipboard.writeText(output)} className="text-sm text-violet-600 hover:text-violet-700 font-medium border border-violet-200 px-3 py-1.5 rounded-lg hover:bg-violet-50 transition-colors">Copy to clipboard</button>}
+            {output && !isLoading && <CopyResult text={output} />}
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 lg:p-8 text-gray-800 whitespace-pre-wrap leading-7 text-sm min-h-[200px]">
             {output}{isLoading && <span className="inline-block w-2 h-5 bg-violet-500 animate-pulse ml-0.5 align-text-bottom rounded-sm" />}
           </div>
-          {output && !isLoading && (
-            <div className="mt-6 p-6 bg-violet-50 border border-violet-100 rounded-xl">
-              <p className="font-semibold text-violet-900 mb-1">Product copy done. Now drive traffic with Loraloop.</p>
-              <p className="text-sm text-violet-700 mb-4">Loraloop turns your output into an automated marketing system on autopilot.</p>
-              <a data-ml-goal="signup_click" data-ml-goal-location="tool_result" href="https://app.loraloop.com" className="inline-block px-5 py-2.5 bg-violet-600 text-white text-sm font-semibold rounded-lg hover:bg-violet-700 transition-colors">Get Started with Loraloop →</a>
-            </div>
-          )}
         </div>
       )}
-      <CTABanner heading="Great product copy deserves great traffic." subtext="Loraloop creates the social posts, stories, and ads that drive buyers to your product pages — all in your brand voice, all on autopilot." />
+      <ToolNextStep slug="product-description" />
       <div className="mt-12"><h3 className="text-xl font-bold text-gray-900 mb-6">Frequently asked questions</h3><div className="space-y-1">{ faqs.map((faq) => (<details key={faq.q} className="bg-white border border-gray-200 rounded-xl overflow-hidden group"><summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 text-sm flex items-center justify-between list-none">{faq.q}<span className="text-violet-500 text-lg group-open:rotate-45 transition-transform">+</span></summary><p className="px-6 pb-5 text-sm text-gray-600 leading-relaxed">{faq.a}</p></details>))}</div></div>
       <NextToolsSection currentSlug="product-description" />
       <ToolCtaSection />

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useStreamGeneration } from '../../hooks/useStreamGeneration';
 import { getToolBySlug } from '../../data/toolsData';
+import { CopyResult, ToolNextStep } from '../../components/NextStep';
 import NextToolsSection from '../../components/NextToolsSection';
 import ToolCtaSection from '../../components/ToolCtaSection';
 
@@ -131,14 +132,7 @@ export default function GenericTool() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold text-gray-900">Your Result</h2>
-            {output && !isLoading && (
-              <button
-                onClick={() => navigator.clipboard.writeText(output)}
-                className="text-sm text-violet-600 hover:text-violet-700 font-medium border border-violet-200 px-3 py-1.5 rounded-lg hover:bg-violet-50 transition-colors"
-              >
-                Copy to clipboard
-              </button>
-            )}
+            {output && !isLoading && <CopyResult text={output} />}
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 lg:p-8 text-gray-800 whitespace-pre-wrap leading-7 text-sm min-h-[200px]">
             {output}
@@ -146,6 +140,8 @@ export default function GenericTool() {
           </div>
         </div>
       )}
+
+      <ToolNextStep slug={tool.slug} />
 
       {/* Info sections */}
       <div className="mt-12 space-y-8">

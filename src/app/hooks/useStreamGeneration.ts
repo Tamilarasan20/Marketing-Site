@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { currentTool } from '../components/NextStep';
 
 export function useStreamGeneration() {
   const [output, setOutput] = useState('');
@@ -33,6 +34,7 @@ export function useStreamGeneration() {
         const chunk = decoder.decode(value, { stream: true });
         setOutput((prev) => prev + chunk);
       }
+      window.minilytics?.('goal', 'tool_used', { tool: currentTool() });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong. Please try again.');
     } finally {

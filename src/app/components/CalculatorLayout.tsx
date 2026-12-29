@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { getBlogSummary } from '../data/blogList';
 import { getCalculator } from '../data/calculatorsData';
+import { ToolNextStep } from './NextStep';
 import NextToolsSection from './NextToolsSection';
 import ToolCtaSection from './ToolCtaSection';
 
@@ -12,6 +13,7 @@ interface Props {
 
 /** Shared chrome for the interactive calculators: header, how-to, benchmarks, FAQ, related posts. */
 export default function CalculatorLayout({ slug, children }: Props) {
+  const used = useRef(false);
   const info = getCalculator(slug);
   if (!info) return null;
   const related = info.relatedPosts.map((s) => getBlogSummary(s)).filter(Boolean);
@@ -35,7 +37,10 @@ export default function CalculatorLayout({ slug, children }: Props) {
         <p className="text-lg text-gray-500 leading-relaxed max-w-2xl">{info.intro}</p>
       </div>
 
-      {children}
+      {/* The first number typed counts as using the calculator. */}
+      <div onChange={() => { if (!used.current) window.minilytics?.('goal', 'tool_used', { tool: slug }); used.current = true; }}>{children}</div>
+
+      <ToolNextStep slug={slug} />
 
       <div className="mt-12 space-y-8">
         <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
