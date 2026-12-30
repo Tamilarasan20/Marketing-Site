@@ -28,8 +28,8 @@
 .task-bar a,[data-theme=dark] .task-bar a{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#f6f6f4;color:#111}
 [data-busy] .task-bar svg{visibility:hidden}[data-busy] .task-bar a::after,[data-theme=dark] [data-busy] .task-bar a::after{content:"";position:absolute;width:17px;height:17px;box-sizing:border-box;border:2.5px solid #111;border-top-color:transparent;border-radius:50%}
 .btn.mint,[data-theme=dark] .btn.mint{border-color:var(--mint);background:var(--mint);color:#0c2a19}
-.stats{display:flex;justify-content:center;gap:8px 44px;color:var(--ink2);font-size:15px;line-height:1.35}
-.stats b{display:block;font-size:21px;font-weight:500;letter-spacing:-.03em;color:var(--ink)}.stats a:hover{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;color:var(--ink2);font-size:16px;line-height:1.35}
+.stats li{white-space:nowrap}.stats b{font-weight:600;color:var(--ink)}.stats a:hover{color:var(--ink)}
 .handoff{padding-top:72px}
 @media(prefers-reduced-motion:no-preference){
   .pick-word{animation:pick-word .9s cubic-bezier(.6,0,.2,1) .35s backwards}.pick-word img{animation:pick-by .9s cubic-bezier(.6,0,.2,1) .35s backwards,bob 3.4s ease-in-out 1.4s infinite}
@@ -49,7 +49,7 @@ html:not(.pinned) .tour .fs-lap{order:-1;width:100%;margin-bottom:44px}
 html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
 @media(max-width:620px){
   .hero .cta{width:100%;flex-direction:column}.hero .cta .btn{width:100%;min-height:54px}
-  .stats{gap:8px 28px;font-size:14px}.task ul{min-height:104px;font-size:17px}.task .j span{margin-right:14px}
+  .stats{gap:4px 16px;font-size:14px}.task ul{min-height:104px;font-size:17px}.task .j span{margin-right:14px}
 }
 
 /* A request in large type on a bright page. Each job is highlighted, with a character at the end of the bar. */
@@ -187,7 +187,7 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
   .pinned .pitch h1{font-size:min(10.6vw,44px)}.pinned .pitch p{margin-top:12px;font-size:16.5px;line-height:1.4}
   .pinned .task{margin-top:16px;padding:14px 12px 12px 18px;border-radius:22px}.pinned .task ul{min-height:74px;font-size:16px}.pinned .task-bar{margin-top:6px}
   .pinned .cta{gap:9px;margin:16px 0 14px}.pinned .hero .cta .btn{min-height:48px}
-  .pinned .stats b{font-size:18px}.pinned .stats{font-size:13.5px}
+  .pinned .stats{font-size:min(3.4vw,13.5px)}
   .pinned .fs-lap{flex:1;min-height:0;transform:translateY(70vh)}.pinned #live-demo{height:100%}
   .pinned .tour .ld-stage{padding:78px 10px calc(14px + var(--chin))}
   .pinned .tour .ld-stage h2{font-size:min(7vw,30px)}.pinned .tour .ld-stage>p{margin:6px auto 14px;font-size:15px;line-height:1.35}
