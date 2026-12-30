@@ -156,7 +156,7 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
 .pinned .fs-fly,.pinned .fs-flyer{display:block;position:absolute;z-index:6;left:0;top:0;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;pointer-events:none;opacity:0;will-change:transform}
 .pinned .fs-fly{width:clamp(66px,6.6vw,98px)}
 .pinned .fs-flyer{width:clamp(96px,10vw,150px);filter:drop-shadow(0 0 34px rgba(150,240,120,.6))}
-.pinned .work{height:760vh}.pinned #ways{height:460vh}
+.pinned .work{height:760vh}.pinned #ways{height:550vh}
 .pinned .work-stage{position:sticky;top:0;height:100vh;min-height:0}
 .pinned .work-stage{gap:16px;padding:88px 24px calc(22px + var(--chin,0px))}
 .pinned .moment>h2{font-size:clamp(36px,min(4.8vw,8vh),68px)}
@@ -239,7 +239,7 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
 .ld-typing{display:flex;gap:5px;width:max-content}.ld-typing i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
 @media(prefers-reduced-motion:no-preference){.ld-hero p{animation:moment .45s cubic-bezier(.2,.8,.2,1) both}.ld-typing i{animation:bob 1s ease-in-out infinite}.ld-typing i:nth-child(2){animation-delay:.15s}.ld-typing i:nth-child(3){animation-delay:.3s}}
 
-/* How you work with it: four small demos over the same landscape. */
+/* How you work with it: five small demos over the same landscape. */
 .moment-card.job,[data-theme=dark] .moment-card.job{width:min(620px,100%);padding:10px 26px 20px;box-sizing:border-box;border-radius:30px;background:#fff;color:#17171c;text-align:left;box-shadow:0 44px 70px -34px rgba(8,40,30,.65)}
 .job-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;padding:14px 0 12px;font-size:21px;letter-spacing:-.02em}.job-top b{font-weight:600}.job-top>span,[data-theme=dark] .job-top>span{color:#62636b;font-size:16px;white-space:nowrap}
 .todo{position:relative}
@@ -293,6 +293,19 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
 .often,[data-theme=dark] .often{display:flex;flex:none;padding:4px;border-radius:99px;background:#efeff2}
 .often button,[data-theme=dark] .often button{min-height:44px;padding:0 15px;border:0;border-radius:99px;background:none;color:#17171c;font-size:15px;white-space:nowrap}.often [aria-pressed=true],[data-theme=dark] .often [aria-pressed=true]{background:#17171c;color:#fff}
 
+.moment-card.call,[data-theme=dark] .moment-card.call{width:min(660px,100%);box-sizing:border-box;padding:12px;border-radius:32px;background:#fff;color:#17171c;box-shadow:0 44px 70px -34px rgba(8,40,30,.65)}
+.call-view,[data-theme=dark] .call-view{position:relative;isolation:isolate;height:clamp(270px,40vh,350px);overflow:hidden;border-radius:22px;background:radial-gradient(circle at 50% 40%,#2f7a52,#10261b 78%);color:#fff}
+.call-room{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}[data-mode=video] .call-room{opacity:1}
+.call-view>.lx-mascot{position:absolute;left:50%;top:9%;width:auto;height:62%;aspect-ratio:1;translate:-50% 0;transition:scale .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 60%}[data-mode=video] .call-view>.lx-mascot{scale:1.16}
+.call-wave{position:absolute;left:6%;right:6%;top:26%;display:flex;align-items:center;justify-content:space-between;height:28%;transition:opacity .4s}[data-mode=video] .call-wave{opacity:0}
+.call-wave i,[data-theme=dark] .call-wave i{width:5px;height:var(--h);border-radius:9px;background:#8ce8ac}
+.call-soon,[data-theme=dark] .call-soon{position:absolute;left:14px;top:14px;padding:6px 14px;border-radius:99px;background:#fff0d8;color:#7a4200;font-size:15px;font-weight:600}
+.call-you,[data-theme=dark] .call-you{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:96px;height:72px;border:2px solid #fff;border-radius:16px;background:#3b4163;color:#fff;opacity:0;scale:.8;transition:opacity .4s,scale .4s}[data-mode=video] .call-you{opacity:1;scale:1}
+.call-talk{position:absolute;left:14px;right:14px;bottom:14px;display:grid}
+.call-talk li,[data-theme=dark] .call-talk li{grid-area:1/1;align-self:end;justify-self:center;max-width:100%;box-sizing:border-box;padding:10px 20px;border-radius:20px;background:rgba(10,14,20,.78);color:#fff;font-size:18px;line-height:1.3;visibility:hidden;opacity:0;translate:0 10px;transition:opacity .3s,translate .3s}.call-talk [data-on],[data-theme=dark] .call-talk [data-on]{visibility:visible;opacity:1;translate:0}
+.call-talk small,[data-theme=dark] .call-talk small{margin-right:9px;color:#a9efc0;font-size:15px}
+.call-end{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 0 10px}.call-end>small,[data-theme=dark] .call-end>small{color:#62636b;font-size:14px}
+
 /* People and AI teammates on one piece of work, at dusk. */
 .mates,[data-theme=dark] .mates{position:relative;isolation:isolate;overflow:hidden;background:#141a45;color:#fff}
 .mates>.fs-land{z-index:-2}.mates::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,34,.62),rgba(8,10,34,.2))}
@@ -308,6 +321,10 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
 .desk li>img{width:48px;height:48px;object-fit:contain}.desk li>i,[data-theme=dark] .desk li>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tone);color:#fff;font:600 17px/1 var(--sans)}
 .desk li small,[data-theme=dark] .desk li small{display:block;margin-bottom:2px;color:#62636b;font-size:14.5px}
 .desk em,[data-theme=dark] .desk em{padding:5px 12px;border-radius:99px;background:#dff5e7;color:#0a5f2a;font-size:14px;font-style:normal;font-weight:500;white-space:nowrap}.desk em.wait,[data-theme=dark] .desk em.wait{background:#fff0d8;color:#8a4b00}
+
+.boss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.boss li{padding-top:18px;border-top:1px solid var(--line);color:var(--ink2);font-size:17px;line-height:1.45}.boss b{display:block;margin-bottom:4px;color:var(--ink);font-size:21px;font-weight:500;letter-spacing:-.025em}
+@media(max-width:760px){.boss{grid-template-columns:minmax(0,1fr)}}
 
 /* A greeting and a post in each language of the app. */
 .tongues{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
@@ -337,7 +354,9 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
   .apps{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.apps button,[data-theme=dark] .apps button{gap:6px;min-height:92px;border-radius:22px;font-size:15px}.apps img{width:34px;height:34px}.apps button::after,[data-theme=dark] .apps button::after{right:8px;top:8px;width:24px;height:24px}
   .clock-row{gap:6px}.clock-row>button,[data-theme=dark] .clock-row>button{width:44px;height:44px;font-size:24px}.flip{gap:4px}.flip b,[data-theme=dark] .flip b{width:min(15vw,62px);border-radius:14px}.flip small,[data-theme=dark] .flip small{bottom:0;font-size:12px}
   .work #ways .moment-card,.pinned .work#ways .moment-card{margin-top:0}
+  .call-wave{gap:2px}.call-wave i,[data-theme=dark] .call-wave i{width:4px}.call-talk li,[data-theme=dark] .call-talk li{font-size:16.5px}.call-you,[data-theme=dark] .call-you{width:78px;height:60px}.call .often button{min-width:92px}
   .mates-in{width:calc(100% - 28px)}.desk{padding:4px 16px 10px;border-radius:26px}.desk li{grid-template-columns:44px minmax(0,1fr);font-size:16px}.desk li em{grid-column:2;justify-self:start}.desk>.lx-mascot{top:-86px;width:100px;height:100px}
   .pills button{padding:0 16px;font-size:15px}
 }
-@media(prefers-reduced-motion:no-preference){.todo [data-state=now]:not(:last-child)>i{animation:turn .8s linear infinite}.todo [data-state=now] img{animation:bob 1s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference){.todo [data-state=now]:not(:last-child)>i{animation:turn .8s linear infinite}.todo [data-state=now] img{animation:bob 1s ease-in-out infinite}.moment:not([hidden]) .call-wave i{animation:call-wave .9s ease-in-out infinite alternate}.call-wave i:nth-child(3n){animation-duration:.7s}.call-wave i:nth-child(4n+1){animation-duration:1.15s}}
+@keyframes call-wave{to{transform:scaleY(.35)}}

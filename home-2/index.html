@@ -564,7 +564,17 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
           <div class="often" role="group" aria-label="How often"><button type="button" aria-pressed="false">Every day</button><button type="button" aria-pressed="true">Weekdays</button><button type="button" aria-pressed="false">Mondays</button></div></div>
       </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="How you work with Loraloop"><button type="button" role="tab" id="k1" aria-controls="w1" aria-selected="true">Watch</button><button type="button" role="tab" id="k2" aria-controls="w2" aria-selected="false" tabindex="-1">Your AI</button><button type="button" role="tab" id="k3" aria-controls="w3" aria-selected="false" tabindex="-1">Your apps</button><button type="button" role="tab" id="k4" aria-controls="w4" aria-selected="false" tabindex="-1">Schedule</button></div>
+    <div class="moment" id="w5" data-nosnippet role="tabpanel" aria-labelledby="k5" hidden>
+      <h2>Or just call your team.</h2><p>Voice and video calls with Lora are coming soon.</p>
+      <div class="moment-card call" data-mode="voice">
+        <div class="call-view"><img class="call-room" src="/home-2/town-dawn.webp" alt="" width="1920" height="1280" loading="lazy"><p class="call-wave" aria-hidden="true"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:90%"></i><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:100%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:65%"></i><i style="--h:45%"></i></p><img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy">
+          <b class="call-soon">Coming soon</b>
+          <span class="call-you" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg></span>
+          <ol class="call-talk"><li><small>You</small>How did last week go?</li><li><small>Lora</small>Your taste test video sold the most.</li><li><small>You</small>Make more like that one.</li><li data-on><small>Lora</small>I’ll draft three and wait for your yes.</li></ol></div>
+        <div class="call-end"><small>Example</small><div class="often" role="group" aria-label="Choose voice or video"><button type="button" data-mode="voice" aria-pressed="true">Voice</button><button type="button" data-mode="video" aria-pressed="false">Video</button></div></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="How you work with Loraloop"><button type="button" role="tab" id="k1" aria-controls="w1" aria-selected="true">Watch</button><button type="button" role="tab" id="k2" aria-controls="w2" aria-selected="false" tabindex="-1">Your AI</button><button type="button" role="tab" id="k3" aria-controls="w3" aria-selected="false" tabindex="-1">Your apps</button><button type="button" role="tab" id="k4" aria-controls="w4" aria-selected="false" tabindex="-1">Schedule</button><button type="button" role="tab" id="k5" aria-controls="w5" aria-selected="false" tabindex="-1">Calls</button></div>
 </div></section>
 <section class="mates" id="together" aria-labelledby="together-title"><img class="fs-land" src="/home-2/town-dusk.webp" alt="" width="1920" height="1280" loading="lazy"><div class="mates-in">
     <div data-r><h2 id="together-title">Bring your people in.</h2>
@@ -582,16 +592,9 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
       <img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy">
     </div>
 </div></section>
-<section class="sec" id="control"><div class="wrap"><i id="guardrails"></i>
-  <div class="sh" data-r><h2>You're still <em>the boss</em></h2><p>Out of the box, Loraloop asks before anything goes live.</p></div>
-  <div class="bento" data-r>
-    <article><h3>Approve first</h3><p>Every post waits for your yes. The AI can't approve its own work.</p>
-      <div class="art"><div>Street taste test<span class="tag">Approved</span></div><div>Weekend recipe<span class="tag wait">Needs your OK</span></div></div></article>
-    <article><h3>Your voice, every time</h3><p>Save your brand, offers and words to avoid once.</p>
-      <div class="art"><div>Warm, plain, a little dry<span class="mono">Tone</span></div><div><s>Best coffee ever</s><span class="mono">Never say</span></div></div></article>
-    <article><h3>One stop switch</h3><p>Turn off every automatic action in one go.</p>
-      <div class="art"><div>Automatic actions<span class="sw off"></span></div><div>Ask me before posting<span class="sw"></span></div></div></article>
-  </div>
+<section class="sec" id="control"><div class="wrap" data-nosnippet><i id="guardrails"></i>
+  <div class="sh" data-r><h2>You're still <em>the boss</em></h2></div>
+  <ul class="boss" data-r><li><b>Approve first</b>Every post waits for your yes.</li><li><b>Your voice, every time</b>Save your brand, offers and words to avoid once.</li><li><b>One stop switch</b>Turn off every automatic action in one go.</li></ul>
 </div></section>
 <section class="sec tint" id="compare"><div class="wrap">
   <div class="sh" data-r><h2>Loraloop, a scheduler or an agency?</h2></div>
@@ -648,7 +651,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   <h2>Questions</h2>
   <div>
     <details open><summary><h3>What does Loraloop do?</h3></summary><p>It connects to the AI tool you already use and lets it do marketing work: research your market, write and publish posts, manage ads and emails, improve your SEO, check AI answers and find creators. You approve before anything goes live.</p></details>
-    <details><summary><h3>Who is Loraloop for?</h3></summary><p>Shopify and WooCommerce stores, DTC and CPG brands, retailers, performance marketers, agencies and freelancers use the same tools for their own campaigns or client work.</p></details>
+    <details><summary><h3>Who is Loraloop for?</h3></summary><p>Anyone who does marketing, from one person to a large team. Creators and freelancers <a href="/organic-marketing">plan and publish posts</a>. SEO and AEO teams <a href="/aeo">check AI answers and rankings</a>. People who code <a href="/docs">connect it to Codex and other AI tools</a>. <a href="/for-ecommerce">Online stores</a>, <a href="/for-saas">SaaS startups</a>, <a href="/for-agencies">agencies</a>, <a href="/for-media-buyers">media buyers</a> and <a href="/for-local-businesses">local businesses</a> run ads, email and content in one place.</p></details>
     <details><summary><h3>Which AI tools does it work with?</h3></summary><p>Claude, ChatGPT, Grok bot, Muse, Manus, Mausbot, OpenClaw, Hermes, Codex and any other tool that accepts a custom MCP connector. Some tools need a paid plan to add one.</p></details>
     <details><summary><h3>What if I don't use any of those?</h3></summary><p>You can do the same things by chatting inside the Loraloop app.</p></details>
       <details><summary><h3>Can I use my own AI subscription or API key?</h3></summary><p>Yes. Add Loraloop to Claude or ChatGPT and your own plan does the thinking. Or save your own API key for Claude, OpenAI, Gemini, Grok, Kimi, Muse or OpenRouter, and Loraloop's agents run on it. See <a href="/bring-your-own-ai">how to bring your own AI</a>.</p></details>

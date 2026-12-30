@@ -105,12 +105,33 @@ function startClock(panel: HTMLElement, section: HTMLElement) {
   show();
 }
 
+/** A sample call. It moves from voice to video by itself until the visitor picks one. */
+function startCall(panel: HTMLElement) {
+  const card = panel.querySelector<HTMLElement>(".call")!;
+  const lines = [...panel.querySelectorAll<HTMLElement>(".call-talk li")];
+  const modes = [...panel.querySelectorAll<HTMLButtonElement>("button[data-mode]")];
+  const use = (mode: string) => {
+    card.dataset.mode = mode;
+    modes.forEach((one) => one.setAttribute("aria-pressed", String(one.dataset.mode === mode)));
+  };
+  let at = lines.length - 1, picked = false;
+  const say = (next: number) => { at = next; lines.forEach((line, i) => line.toggleAttribute("data-on", i === at)); };
+  modes.forEach((one) => one.addEventListener("click", () => { picked = true; use(one.dataset.mode!); }));
+  if (!still.matches) say(0);
+  whileShown(panel, 2100, () => {
+    say((at + 1) % lines.length);
+    if (at === 0 && !picked) use(card.dataset.mode === "voice" ? "video" : "voice");
+    return true;
+  });
+}
+
 export function startMoments(section: HTMLElement) {
-  const [list, ai, apps, clock] = [...section.querySelectorAll<HTMLElement>(".moment")];
+  const [list, ai, apps, clock, call] = [...section.querySelectorAll<HTMLElement>(".moment")];
   startChecklist(list!);
   startAiPicker(ai!);
   startApps(apps!);
   startClock(clock!, section);
+  startCall(call!);
 }
 
 /** A greeting and a post in each language of the app. */
