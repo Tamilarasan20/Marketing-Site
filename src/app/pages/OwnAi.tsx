@@ -4,10 +4,16 @@ import { ArrowRight, Check, ChevronDown, KeyRound } from "lucide-react";
 import { Copy } from "../components/site/MarketConnect";
 import { CtaBand, FaqSection } from "../components/site/sections";
 import { Button, Container, Heading, Section, SIGNUP_URL } from "../components/site/ui";
-import { AI_ACCOUNTS, LORALOOP_CREDITS, OWN_AI, OWN_AI_FAQ, OWN_AI_FOR, OWN_AI_SAFETY, OWN_AI_VS, OWN_AI_WAYS } from "../data/ownAi";
+import { AI_ACCOUNTS, LORALOOP_CREDITS, OTHERS, OWN_AI, OWN_AI_FAQ, OWN_AI_FOR, OWN_AI_SAFETY, OWN_AI_VS, OWN_AI_WAYS } from "../data/ownAi";
 
 import "../../styles/market.css";
 import "../../styles/integrations.css";
+
+/** A logo, or the name's capital letters where the site has no logo file for it. */
+function Mark({ a, size, lazy }: { a: { name: string; logo: string }; size: number; lazy?: boolean }) {
+  if (!a.logo) return <b className="ow-mark" aria-hidden="true">{a.name.replace(/[^A-Z]/g, "")}</b>;
+  return <img src={a.logo === "loraloop" ? "/loraloop-icon.svg" : `/home-2/logos/${a.logo}`} alt="" width={size} height={size} loading={lazy ? "lazy" : undefined} />;
+}
 
 /** The app's own model menu: Loraloop credits first, then the AI accounts a brand adds with its key. */
 function ModelMenu() {
@@ -15,22 +21,22 @@ function ModelMenu() {
   const [ai, setAi] = useState<(typeof choices)[number]>(AI_ACCOUNTS[0]!);
   const [model, setModel] = useState(ai.models[0]!);
   const own = AI_ACCOUNTS.find((a) => a.name === ai.name) ?? null;
-  const logo = (a: { logo: string }) => (a.logo === "loraloop" ? "/loraloop-icon.svg" : `/home-2/logos/${a.logo}`);
   return (
     <>
       <p className="ow-head">
         <img src="/agents/lora.webp" alt="" width={28} height={28} />
         <b>Lora</b>
-        <span><i><img src={logo(ai)} alt="" width={14} height={14} /></i>{model}<ChevronDown aria-hidden="true" /></span>
+        <span><i><Mark a={ai} size={14} /></i>{model}<ChevronDown aria-hidden="true" /></span>
       </p>
       <div className="ow-menu">
         <div className="ow-rail" role="group" aria-label="Choose an AI">
           {choices.map((a) => (
             <button key={a.name} type="button" aria-pressed={a === ai} aria-label={a.name} title={a.name} onClick={() => { setAi(a); setModel(a.models[0]!); }}>
-              <img src={logo(a)} alt="" width={20} height={20} />
+              <Mark a={a} size={20} />
               {AI_ACCOUNTS.some((x) => x === a && !x.plan) && <KeyRound aria-hidden="true" />}
             </button>
           ))}
+          <small>+ others</small>
         </div>
         <div className="ow-models">
           <b>{ai.name}{own && <em>{own.plan ? "Signed in" : "Key added"}</em>}</b>
@@ -90,7 +96,7 @@ export default function OwnAi() {
         <ul className="ow-ways">
           {OWN_AI_WAYS.map((w, n) => {
             const apps = w.apps.length > 4 ? w.apps.filter((a) => !AI_ACCOUNTS.some((x) => x.name === a.name && x.plan)) : w.apps;
-            const logos = <span className="ow-logos" aria-hidden="true">{apps.map((a) => <span key={a.name} className="mi-tile"><img src={`/home-2/logos/${a.logo}`} alt="" width={24} height={24} /></span>)}</span>;
+            const logos = <span className="ow-logos" aria-hidden="true">{apps.map((a) => (a === OTHERS ? <span key={a.name} className="ow-others">+ others</span> : <span key={a.name} className="mi-tile"><Mark a={a} size={24} /></span>))}</span>;
             const steps = (
               <ol>
                 {w.steps.map((s, i) => (
@@ -156,11 +162,12 @@ export default function OwnAi() {
           {AI_ACCOUNTS.map((x) => (
             <li key={x.name}>
               <a href={`https://${x.keyPage}`} target="_blank" rel="noopener noreferrer">
-                <span className="mi-tile"><img src={`/home-2/logos/${x.logo}`} alt="" width={24} height={24} loading="lazy" /></span>
-                <span><b>{x.name}</b><small>{x.by}</small></span>
+                <span className="mi-tile"><Mark a={x} size={24} lazy /></span>
+                <span><b>{x.name}</b><small>{x.by === x.name ? "Many models, one key" : x.by}</small></span>
               </a>
             </li>
           ))}
+          <li><span><b>{OTHERS.name}</b><small>More in the app</small></span></li>
         </ul>
         <ul className="ig-control" data-wide>
           {OWN_AI_SAFETY.map((x) => <li key={x.title}><b>{x.title}</b> {x.text}</li>)}
