@@ -1,10 +1,12 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowRight, Check, X } from "lucide-react";
-import { Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
+import { Container, Heading, Kicker, Section, SIGNUP_URL, Tile, Mascot } from "../components/site/ui";
 import { ControlsSection, CtaBand, FaqSection, SignupActions } from "../components/site/sections";
 import { AdsView, ApprovalView, BriefingView, EmailView, SeoView } from "../components/site/views";
+import { LoopVideo } from "../components/site/LoopVideo";
 import { agentList } from "../data/agents";
+import { TEAM_VIDEO } from "../data/homeVideo";
 import { translate } from "../../i18n/site/text";
 
 /** One product view per agent, showing what that agent produces. */
@@ -42,7 +44,7 @@ const HOW = [
 const FAQ = [
   {
     q: "What are Loraloop's AI employees?",
-    a: "Four AI agents that each own a marketing job: Lora plans and reports, Sam runs Meta and Google ads, Sophie handles SEO and AI search, and Elliot runs email. They share one brand knowledge base, so the work reads like one team.",
+    a: "AI agents that each own a marketing job: Lora plans and reports, Sophie handles AI answers and SEO, Buzz writes social posts, Sam runs Meta and Google ads, Remy finds creators, and Elliot runs email. They share one brand knowledge base, so the work reads like one team.",
   },
   {
     q: "What if I don't have a marketing team?",
@@ -74,11 +76,12 @@ export default function Solution() {
   }, [params]);
 
   return (
-    <div className="lx">
+    <div className="lx lx-green">
       {/* Hero */}
       <section aria-labelledby="solution-hero" className="relative overflow-hidden pt-16">
         <Container className="relative">
-          <div className="pb-14 pt-20 md:pb-20 md:pt-28">
+          <div className="pb-14 pt-14 md:pb-20 md:pt-16">
+              <Mascot name="lora" className="mb-5" />
             <Kicker>Your AI marketing team</Kicker>
             <h1 id="solution-hero" className="lx-display mt-6 max-w-[900px]">
               <span>AI marketing employees</span> <span className="lx-soft">that work as one team</span>
@@ -105,16 +108,32 @@ export default function Solution() {
         </Container>
       </section>
 
+      <Section aria-labelledby="solution-video">
+        <Kicker>See them work</Kicker>
+        <Heading id="solution-video" className="mt-4 max-w-[820px]" lead="Give your to-do list" rest="to AI agents." />
+        <p className="lx-lead mt-5 max-w-[640px]">Six marketing jobs, from AI answers to email. Each agent does its job, then waits for your yes.</p>
+        <div className="mt-10 rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-2 shadow-[0_40px_80px_-40px_rgba(17,17,16,0.25)] md:p-4">
+          <LoopVideo
+            name={TEAM_VIDEO.file}
+            audio
+            deepLink
+            details={{ title: TEAM_VIDEO.title, tags: TEAM_VIDEO.tags, description: TEAM_VIDEO.summary, chapters: TEAM_VIDEO.chapters, cta: { label: "Get started", href: SIGNUP_URL } }}
+            label="A coffee brand owner hands a six-item marketing list to AI agents: AI answers, Google, social posts, ads, creators and email. Each agent does its job and waits for a yes."
+          />
+        </div>
+        <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">The coffee brand and its numbers are examples. Double-click the video to watch with sound.</p>
+      </Section>
+
       {/* The team, from the live roster */}
       <Section aria-labelledby="solution-team">
         <Kicker>Meet the team</Kicker>
-        <Heading id="solution-team" className="mt-4 max-w-[820px]" lead="Four specialists." rest="One brand memory, one approval queue." />
+        <Heading id="solution-team" className="mt-4 max-w-[820px]" lead="Get to know four of them." rest="One brand memory, one approval queue." />
         <ul className="mt-12 grid gap-4 md:grid-cols-2">
           {agentList.map((a) => (
             <li key={a.key} id={`agent-${a.key}`} className="scroll-mt-28">
               <Link
                 to={a.slug}
-                className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)] transition-colors hover:bg-[#e9e8e2]"
+                className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--lx-mist)] transition-colors hover:bg-[var(--lx-mist-ink)]"
               >
                 <div className="flex flex-col gap-2 p-6 md:p-7">
                   <p className="lx-kicker !text-[11px]">{a.role}</p>

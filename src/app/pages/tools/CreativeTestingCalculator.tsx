@@ -56,9 +56,9 @@ export default function CreativeTestingCalculator() {
             <Stat label="Typical range at your spend" value={`${tier.min} to ${tier.max}`} note={`Practitioner range ${tier.label}`} />
           </div>
           <div className="bg-gray-900 text-white rounded-2xl p-6">
-            <div className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Recommendation</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Recommendation</div>
             <p className="text-sm leading-relaxed">{advice}</p>
-            {Number.isFinite(monthlyVariants) && <p className="text-xs text-gray-400 mt-3">Testing {monthlyVariants} creatives a month would use about {monthlyVariants * actionCosts.ad.creditsEach} credits for generated ads. Ad spend and other tasks are separate. <a className="underline" href="/pricing#pro">Review Pro pricing</a></p>}
+            {Number.isFinite(monthlyVariants) && <p className="text-xs text-gray-500 mt-3">Testing {monthlyVariants} creatives a month would use about {monthlyVariants * actionCosts.ad.creditsEach} credits for generated ads. Ad spend and other tasks are separate. <a className="underline" href="/pricing#pro">Review Pro pricing</a></p>}
           </div>
         </div>
       </div>

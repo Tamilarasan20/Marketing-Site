@@ -1,8 +1,8 @@
 /* The Market Intelligence page (components/site/MarketHero.tsx, MarketData.tsx, MarketPrice.tsx, MarketVia.tsx, MarketConnect.tsx). Colours come from .lx-green in site.css. */
 @font-face{font-family:Pixel;src:url(/home-2/GeistPixel-400.woff2) format("woff2");font-display:swap}
 
-.mi-h1{font-size:clamp(42px,5.5vw,72px);line-height:1.04;letter-spacing:-.045em;font-weight:400;text-wrap:balance}
-.mi-px{font-family:Pixel,"Geist Mono",monospace;letter-spacing:-.035em;color:var(--lx-blue)}
+.mi-h1{font-size:clamp(42px,5.5vw,72px);line-height:1.02;letter-spacing:-.052em;font-weight:600;text-wrap:balance}
+.mi-px{font-family:Pixel,"Geist Mono",monospace;font-weight:400;letter-spacing:-.035em;color:var(--lx-blue)}
 
 .mi-stage{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;align-items:center}
 .mi-card{position:relative;z-index:1;border:1px solid var(--lx-line);border-radius:20px;background:#fff;box-shadow:0 30px 50px -36px rgba(0,0,0,.45)}
@@ -35,8 +35,8 @@
 .mi-tip{margin-top:8px;padding:11px 14px;border-radius:12px;background:var(--lx-mist);font-size:14.5px;line-height:1.4;animation:mi-in .5s 2s both}
 .mi-tip b{font-weight:500;color:var(--lx-blue)}
 
-.mi-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--lx-line)}
-.mi-tabs button{min-height:40px;padding:0 15px;border-radius:12px;font-size:15px;color:var(--lx-slate);transition:background .2s,color .2s}
+.mi-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--lx-line)}
+.mi-tabs button{min-height:40px;padding:0 16px;border-radius:99px;font-size:15px;color:var(--lx-slate);transition:background .2s,color .2s}
 .mi-tabs button:hover{color:var(--lx-ink)}
 .mi-tabs button[aria-pressed=true]{background:var(--lx-ink);color:#fff}
 

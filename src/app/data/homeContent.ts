@@ -3,10 +3,10 @@
  * AI answer engines see matches what visitors see (FAQ, definition, guardrails, stack).
  */
 
-export const HOME_H1 = 'Your AI marketing team runs ads, social, GEO, AEO, SEO and email every day. You approve every move.';
+export const HOME_H1 = 'Your AI marketing team runs AEO, SEO, social, ads and email every day. You approve every move.';
 
 export const HOME_LEAD =
-  'Connect Shopify, Klaviyo, Meta and Google Ads. Lora plans the week, drafts the work and proposes budget changes, then waits for your OK.';
+  'Connect Shopify, Klaviyo, Meta and Google Ads. Lora plans the week, drafts the ads, posts, articles, emails and creator briefs and proposes budget changes, then waits for your OK.';
 
 /** The business tools buyers check for first, shown right under the hero. */
 export const HOME_STACK = ['Shopify', 'Klaviyo', 'Meta Ads', 'Google Ads', 'Google Analytics', 'Search Console', 'WordPress', 'Instagram', 'LinkedIn', 'TikTok', 'YouTube'];
@@ -54,8 +54,10 @@ export const HOME_DEFINITION = {
   roles: [
     'Lora, marketing lead: plans the week, coordinates the team and sends the daily briefing.',
     "Sam, ads manager: builds and tests Meta and Google ad creative, watches competitors' ads and proposes budget changes.",
-    'Sophie, SEO and GEO strategist: picks keywords from real search volume and ranking data and writes articles that rank on Google and get cited by AI search.',
+    'Sophie, SEO and GEO strategist: picks keywords from real search volume and ranking data and writes articles that rank on Google and get cited by AI search. Checks which AI tools name your brand.',
     'Elliot, email marketer: writes Klaviyo and Mailchimp campaigns and flows.',
+    'Remy, creator marketing manager: finds creators, checks their followers and writes the brief. You contact and pay creators yourself.',
+    'Buzz, Mia, Leo and Nora: social posts, video ideas, design and reports.',
   ],
   data:
     'Every decision starts from real data: your own Shopify, ad, email and analytics accounts, plus live market data on keyword volume and difficulty, Google rankings, AI Overview citations, backlinks, competitor ads, public social posts, reviews and company signals.',

@@ -30,3 +30,11 @@ export const MARKET_GROUPS: MarketGroup[] = [
     items: [["people", "People", "Roles, work emails"], ["companies", "Companies", "Size, funding, tech"], ["creators", "Creators", "Audience, contacts"], ["jobs", "Jobs", "Open roles, salaries"], ["crunchbase", "Crunchbase", "Company profiles"]],
   },
 ];
+
+export const MARKET_FAQ = [
+  { q: "What is market intelligence?", a: "It is what you learn about your market from outside your own business: what buyers search for, what AI apps recommend, which ads competitors run, what reviews complain about and which creators people follow. It helps you decide what to make, say and spend." },
+  { q: "Which AI apps can I use it in?", a: "Claude, ChatGPT, Grok, Muse, Manus and other AI apps that accept a connector. You connect Loraloop once, sign in and ask in your own words. It also works inside Loraloop, where Lora can use the answer to draft posts, ads or articles." },
+  { q: "What does a lookup cost?", a: "Most lookups cost 1 credit, and failed ones are free. Credits come with your Loraloop plan, from $39 a month. One credit is about $0.20 on Starter, $0.14 on Pro and $0.10 on Scale." },
+  { q: "Can I see which ads my competitors are running?", a: "Yes. You can look up live ads on Meta and TikTok and see which ones a competitor keeps running. An ad that stays live for weeks is often one that works, though only the advertiser knows its real results." },
+  { q: "Can I check if AI recommends my brand?", a: "Yes. Ask who gets mentioned when buyers ask AI about your kind of product. You see which brands are named, so you know where you are missing." },
+];

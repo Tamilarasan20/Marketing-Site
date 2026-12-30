@@ -1,3 +1,4 @@
+import { Mascot } from "../components/site/ui";
 import type { ReactNode } from "react";
 
 /**
@@ -14,7 +15,8 @@ export default function McpDocs() {
       <div className="max-w-[860px] px-4 md:px-8 mx-auto">
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-3">
-            <h1 className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#101828] text-4xl md:text-5xl tracking-[-1.2px]">
+            <Mascot name="leo" className="mb-3 -ml-2" />
+              <h1 className="text-[#111111] font-semibold text-[44px] md:text-[64px] leading-[1.03] tracking-[-0.052em]">
               Loraloop MCP connector
             </h1>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-base">
@@ -26,15 +28,15 @@ export default function McpDocs() {
               handling, user setup and brand assets.
             </p>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#374151] text-base leading-7">
-              On this page: <a className="text-[#1877f2] hover:underline" href="#authentication">Authentication</a>
+              On this page: <a className="text-[#111111] underline underline-offset-4" href="#authentication">Authentication</a>
               {" · "}
-              <a className="text-[#1877f2] hover:underline" href="#tools">Tools</a>
+              <a className="text-[#111111] underline underline-offset-4" href="#tools">Tools</a>
               {" · "}
-              <a className="text-[#1877f2] hover:underline" href="#data">Data handling</a>
+              <a className="text-[#111111] underline underline-offset-4" href="#data">Data handling</a>
               {" · "}
-              <a className="text-[#1877f2] hover:underline" href="#setup">Setup guide</a>
+              <a className="text-[#111111] underline underline-offset-4" href="#setup">Setup guide</a>
               {" · "}
-              <a className="text-[#1877f2] hover:underline" href="#brand-assets">Brand assets</a>
+              <a className="text-[#111111] underline underline-offset-4" href="#brand-assets">Brand assets</a>
             </p>
           </div>
 
@@ -271,13 +273,13 @@ MCP gateway (mcp.loraloop.com)  --Bearer-->  Loraloop API  -->  Postgres / Redis
             <div className="flex flex-wrap items-center gap-6 rounded-[11px] border border-[#e5e7eb] bg-white p-5">
               <img src="/logo.svg" alt="Loraloop icon: white loop on a green rounded square" className="h-[88px] w-[88px] rounded-[20px]" />
               <div className="flex flex-col gap-1">
-                <a className="text-[#1877f2] hover:underline" href="/logo.svg" download>
+                <a className="text-[#111111] underline underline-offset-4" href="/logo.svg" download>
                   Download SVG
                 </a>
-                <a className="text-[#1877f2] hover:underline" href="/logo-512.png" download>
+                <a className="text-[#111111] underline underline-offset-4" href="/logo-512.png" download>
                   Download PNG (512 px)
                 </a>
-                <a className="text-[#1877f2] hover:underline" href="/lora-og.jpg" download>
+                <a className="text-[#111111] underline underline-offset-4" href="/lora-og.jpg" download>
                   Download social card
                 </a>
               </div>
@@ -315,13 +317,13 @@ MCP gateway (mcp.loraloop.com)  --Bearer-->  Loraloop API  -->  Postgres / Redis
 
           <Section title="Support and policies">
             <p>
-              Support: <a className="text-[#1877f2] hover:underline" href="/contact">loraloop.com/contact</a>{" "}
+              Support: <a className="text-[#111111] underline underline-offset-4" href="/contact">loraloop.com/contact</a>{" "}
               and loraloopai@gmail.com, Monday to Friday 09:00 to 18:00 IST.
             </p>
             <p>
-              Privacy policy: <a className="text-[#1877f2] hover:underline" href="/privacy-policy">loraloop.com/privacy-policy</a>
+              Privacy policy: <a className="text-[#111111] underline underline-offset-4" href="/privacy-policy">loraloop.com/privacy-policy</a>
               {" · "}
-              Terms: <a className="text-[#1877f2] hover:underline" href="/terms">loraloop.com/terms</a>
+              Terms: <a className="text-[#111111] underline underline-offset-4" href="/terms">loraloop.com/terms</a>
             </p>
             <p className="text-[#6b7280] text-sm">Orimoretail Pvt. Ltd. (Loraloop), India.</p>
           </Section>

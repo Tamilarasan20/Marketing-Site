@@ -1,10 +1,10 @@
 export default function PrivacyPolicy() {
   return (
     <div className="pt-20 md:pt-32 pb-20 px-4">
-      <div className="max-w-[860px] px-4 md:px-8 mx-auto">
+      <div className="max-w-[780px] px-4 md:px-8 mx-auto">
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-3">
-            <h1 className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#101828] text-4xl md:text-5xl tracking-[-1.2px]">Privacy Policy</h1>
+            <h1 className="text-[#111111] font-semibold text-[44px] md:text-[64px] leading-[1.03] tracking-[-0.052em]">Privacy Policy</h1>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-base">
               Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: December 24, 2026
             </p>
@@ -233,7 +233,7 @@ export default function PrivacyPolicy() {
               <li>Company Name: Loraloop</li>
               <li>
                 Email:{" "}
-                <a href="mailto:loraloopai@gmail.com" className="text-[#1877f2] hover:underline">
+                <a href="mailto:loraloopai@gmail.com" className="text-[#111111] underline underline-offset-4">
                   loraloopai@gmail.com
                 </a>
               </li>

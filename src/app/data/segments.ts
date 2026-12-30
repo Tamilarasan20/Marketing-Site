@@ -98,7 +98,7 @@ export const segments: Segment[] = [
     menuLabel: 'Media buyers and growth leads',
     menuNote: 'Daily Meta and Google optimisation',
     title: 'AI Media Buyer for Meta and Google Ads',
-    description: 'Loraloop checks your Meta and Google accounts every day, finds fatigue and wasted spend, generates new creative and proposes budget changes within your guardrails.',
+    description: 'Loraloop checks your Meta and Google accounts every day, finds tired ads and wasted spend, makes new ads and proposes budget changes within your limits.',
     kicker: 'Loraloop for media buyers',
     h1Lead: 'Catch wasted ad spend',
     h1Rest: 'before the next budget increase.',

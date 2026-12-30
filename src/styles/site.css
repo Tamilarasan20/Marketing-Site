@@ -1,9 +1,7 @@
-/* ─── Loraloop site v5 ────────────────────────────────────────────────────────
- * Enrich-style concept, Loraloop content: a quiet light-grey ground with a faint dot
- * grid, regular-weight two-tone headlines (ink, then grey), monospace uppercase labels
- * with a blue square, warm rounded cards that hold white product views, and blue pill
- * buttons. No frame lines, ribbons or dark bands.
- * Scoped to `.lx` so routes not yet redesigned are untouched.
+/* ─── Loraloop site v6 ────────────────────────────────────────────────────────
+ * A near-black (or white) page, large semibold headlines with tight tracking, soft colour, faint
+ * upright lines and dots behind the page (backdrop.css), rounded product windows and pill buttons. The header is a clear bar that turns into a
+ * floating pill on scroll. Scoped to `.lx`.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 .lx {
@@ -48,22 +46,21 @@
   --lx-amber: #8a4b00;
   --lx-btn: #111;
   --lx-btn-ink: #2e2e2e;
-  background-image: none;
 }
 
 /* Type */
 .lx .lx-display {
-  font-weight: 400;
-  font-size: clamp(2.4rem, 5vw, 3.9rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.052em;
   text-wrap: balance;
 }
 .lx .lx-h2 {
-  font-weight: 400;
-  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.047em;
   text-wrap: balance;
 }
 .lx .lx-soft { color: var(--lx-slate); }
@@ -75,20 +72,10 @@
 .lx .lx-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lx-slate);
-}
-.lx .lx-kicker::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  background: var(--lx-blue);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--lx-green);
 }
 .lx .lx-mono {
   font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;

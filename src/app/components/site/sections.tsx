@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { Button, Heading, Kicker, Section, SIGNUP_URL, Tile } from "./ui";
+import { Button, Heading, Kicker, Section, SIGNUP_URL, Tile, Mascot } from "./ui";
 import { ApprovalView } from "./views";
 import { HOME_GUARDRAILS } from "../../data/homeContent";
 import { cn } from "../ui/utils";
@@ -68,8 +68,8 @@ export function FaqSection({ items, id = "faq" }: { items: { q: string; a: strin
   const [open, setOpen] = useState(0);
   return (
     <Section id={id} aria-labelledby={`${id}-heading`}>
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
+      <div className="mx-auto grid max-w-[780px] gap-10">
+        <div className="text-center">
           <Kicker>FAQ</Kicker>
           <Heading id={`${id}-heading`} className="mt-4" lead="Questions," rest="answered." />
         </div>
@@ -104,7 +104,9 @@ export function FaqSection({ items, id = "faq" }: { items: { q: string; a: strin
 /** Closing call to action: centred question, two buttons, the three start steps. */
 export function CtaBand({ lead, rest, location }: { lead: string; rest: string; location: string }) {
   return (
-    <section aria-labelledby={`cta-${location}`} className="pb-28 pt-24 md:pb-36 md:pt-32">
+    <section aria-labelledby={`cta-${location}`} className="lx-close pb-28 pt-24 md:pb-36 md:pt-32">
+      <Mascot name="lora" />
+      <Mascot name="sam" />
       <div className="mx-auto flex max-w-[860px] flex-col items-center px-5 text-center">
         <Heading id={`cta-${location}`} display lead={lead} rest={rest} />
         <div className="mt-9 flex flex-wrap justify-center gap-3">

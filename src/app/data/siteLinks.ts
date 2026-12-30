@@ -17,14 +17,18 @@ export interface Product extends SiteLink {
 }
 
 export const PRODUCTS: Product[] = [
-  { label: 'Lora', note: 'Your AI marketer for social, ads, search and email', to: '/lora', img: '/agents/lora.webp' },
-  { label: 'Market Intelligence', note: 'AI answers, competitor ads, reviews and trends for your AI', to: '/market-intelligence', img: '/home-2/research.webp' },
+  { label: 'Lora', note: 'Your AI marketer for AI answers, SEO, social, ads and email', to: '/lora', img: '/mascots/lora.webp' },
+  { label: 'AI answers', note: 'See if ChatGPT, Claude and Gemini name your brand', to: '/aeo', img: '/mascots/sophie.webp' },
+  { label: 'Market Intelligence', note: 'AI answers, competitor ads, reviews and trends for your AI', to: '/market-intelligence', img: '/mascots/nora.webp' },
+  { label: 'Creator campaigns', note: 'Find creators, check their followers and track results', to: '/creators', img: '/mascots/remy.webp' },
+  { label: 'Organic marketing', note: 'One idea for search, social, email and creators', to: '/organic-marketing', img: '/mascots/buzz.webp' },
 ];
 
 export const SPECIALISTS: Product[] = [
-  { label: 'Sam', note: 'Ads', to: '/ai-ads-manager', img: '/agents/sam.webp' },
-  { label: 'Sophie', note: 'SEO and AI answers', to: '/ai-seo-geo-strategist', img: '/agents/sophie.webp' },
-  { label: 'Elliot', note: 'Email', to: '/ai-email-marketer', img: '/agents/clara.webp' },
+  { label: 'Sam', note: 'Ads', to: '/ai-ads-manager', img: '/mascots/sam.webp' },
+  { label: 'Sophie', note: 'SEO and AI answers', to: '/ai-seo-geo-strategist', img: '/mascots/sophie.webp' },
+  { label: 'Elliot', note: 'Email', to: '/ai-email-marketer', img: '/mascots/elliot.webp' },
+  { label: 'Remy', note: 'Creators', to: '/creators', img: '/mascots/remy.webp' },
 ];
 
 /** "Connect your AI" in the Resources menu: every integration, then a page for each AI app. */

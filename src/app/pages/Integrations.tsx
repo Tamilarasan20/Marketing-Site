@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { Copy, MarketConnect } from "../components/site/MarketConnect";
 import { CtaBand, FaqSection } from "../components/site/sections";
-import { Button, Container, Heading, Kicker, Section, SIGNUP_URL } from "../components/site/ui";
+import { Button, Container, Heading, Kicker, Section, SIGNUP_URL, Mascot } from "../components/site/ui";
 import { CLAUDE_ADD_URL, HUB, INTEGRATION_PAGES, integrationPath, MCP_URL, TOOL_GROUPS } from "../data/integrations";
 
 import "../../styles/market.css";
@@ -52,10 +52,11 @@ export default function Integrations() {
   }, []);
   return (
     <div className="lx lx-green">
-      <section aria-labelledby="ig-hub" className="pt-20 md:pt-28">
+      <section aria-labelledby="ig-hub" className="pt-20 md:pt-24">
         <Container>
           <div className="ig-hub">
-            <Kicker>MCP and integrations</Kicker>
+            <Mascot name="lora" className="mx-auto mb-5" />
+              <Kicker>MCP and integrations</Kicker>
             <Heading as="h1" id="ig-hub" display className="mt-5" lead={HUB.h1Lead} rest={HUB.h1Rest} />
             <p className="lx-lead mt-5 max-w-[620px]">{HUB.answer}</p>
             <div className="ig-address"><Copy text={MCP_URL} label="the MCP address" /></div>

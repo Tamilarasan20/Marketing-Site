@@ -6,6 +6,7 @@ import { loraloopWorkerBatchD } from './loraloopWorkerBatchD';
 import { loraloopCompareBatchE } from './loraloopCompareBatchE';
 import { loraloopCompareBatchF } from './loraloopCompareBatchF';
 import { loraloopCompareBatchG } from './loraloopCompareBatchG';
+import { loraloopCompareBatchH } from './loraloopCompareBatchH';
 import { blogRelations } from './blogRelations';
 
 // 50 SEO/GEO posts (ids 122-171) for the two core audiences, plus batch F (ids 222-226):
@@ -14,6 +15,7 @@ import { blogRelations } from './blogRelations';
 //  E    Tool comparisons, "best of" lists and buyer-intent guides
 //  F    Postiz comparisons (December 2026)
 //  G    AI ads agents for online stores (December 2026)
+//  H    AEO tools for online stores (December 2026)
 // Internal links (related posts + paired free tools) come from blogRelations.ts.
 export const loraloopGrowthBlogPosts: BlogPost[] = [
   ...loraloopAdsBatchA,
@@ -23,6 +25,7 @@ export const loraloopGrowthBlogPosts: BlogPost[] = [
   ...loraloopCompareBatchE,
   ...loraloopCompareBatchF,
   ...loraloopCompareBatchG,
+  ...loraloopCompareBatchH,
 ].map((post) => {
   const rel = blogRelations[post.slug];
   return rel ? { ...post, relatedSlugs: rel.related, relatedTools: rel.tools } : post;

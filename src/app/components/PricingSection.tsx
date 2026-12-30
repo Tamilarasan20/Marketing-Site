@@ -57,10 +57,10 @@ function Features({ items, className }: { items: string[]; className?: string })
   );
 }
 
-function Faces({ faces, rim }: { faces: string[]; rim: string }) {
+function Faces({ faces }: { faces: string[] }) {
   return (
-    <span aria-hidden="true" className="flex shrink-0 -space-x-1.5">
-      {faces.map((face) => <img key={face} src={`/agents/${face}.webp`} alt="" width={32} height={32} className={cn("size-8 rounded-full ring-2", rim)} />)}
+    <span aria-hidden="true" className="flex shrink-0 gap-1">
+      {faces.map((face) => <img key={face} src={`/mascots/${face}.webp`} alt="" width={36} height={36} className="size-9 object-contain" />)}
     </span>
   );
 }
@@ -81,7 +81,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: BillingPeriod }) {
         </div>
         <p className={cn("mt-2 text-[15px] leading-[22px] lg:min-h-11", soft)}>{plan.description}</p>
         <p className="mt-4 flex items-center gap-2.5 text-[14px] leading-5">
-          <Faces faces={plan.team.faces} rim={pro ? "ring-[#2a3240] dark:ring-[#2a3240]" : "ring-white dark:ring-[#202020]"} />
+          <Faces faces={plan.team.faces} />
           {plan.team.label}
         </p>
         <p className="mt-4 flex items-baseline gap-1.5">
@@ -157,7 +157,7 @@ function EnterpriseCard({ onDemo }: { onDemo: () => void }) {
           <div>
             <div className="flex items-center gap-3">
               <h2 className="text-[22px] font-medium leading-7 tracking-[-0.02em]">Enterprise</h2>
-              <Faces faces={FULL_TEAM} rim="ring-white dark:ring-[#202020]" />
+              <Faces faces={FULL_TEAM} />
             </div>
             <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--lx-slate)]">For larger teams with their own tools and approval needs.</p>
           </div>
@@ -196,7 +196,7 @@ function PlanCompare({ period, onDemo }: { period: BillingPeriod; onDemo: () => 
   );
   return (
     <section aria-labelledby="compare-heading" className="pt-20 md:pt-28">
-      <Heading id="compare-heading" lead="What you get" rest="in each plan." />
+      <Heading id="compare-heading" className="text-center" lead="What you get" rest="in each plan." />
       <div className="relative mt-8 overflow-x-auto md:overflow-visible">
         <table className={`w-full min-w-[640px] table-fixed border-separate border-spacing-0 rounded-[18px] border ${line} text-[14px] leading-5`}>
           <thead>
@@ -281,20 +281,20 @@ export default function PricingSection() {
   return (
     <div className="lx lx-green">
       <Container className="pt-28 md:pt-40">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col items-center gap-8 text-center">
           <div>
             <Kicker>Pricing</Kicker>
-            <h1 className="lx-display mt-5 max-w-[720px]">
+            <h1 className="lx-display mx-auto mt-5 max-w-[900px]">
               Grow your <span className="mi-px">brand</span> <span className="lx-soft">across search, social and ads.</span>
             </h1>
-            <p className="lx-lead mt-5 max-w-[600px]">Plan your marketing, create posts and send emails in one place. Add ads, SEO, AI search and client management as you grow.</p>
+            <p className="lx-lead mx-auto mt-5 max-w-[600px]">Plan your marketing, create posts and send emails in one place. Add ads, SEO, AI search and client management as you grow.</p>
           </div>
-          <div role="group" aria-label="Billing period" className="flex w-fit shrink-0 gap-1 rounded-[14px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-1">
+          <div role="group" aria-label="Billing period" className="flex w-fit shrink-0 gap-1 rounded-full border border-[var(--lx-line)] bg-[var(--lx-mist)] p-1">
             {BILLING_OPTS.map((opt) => {
               const active = period === opt.id;
               return (
                 <button key={opt.id} type="button" aria-pressed={active} onClick={() => setPeriod(opt.id)}
-                  className={cn("flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[10px] px-4 text-[15px] font-medium transition-colors",
+                  className={cn("flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[15px] font-medium transition-colors",
                     active ? "bg-[var(--lx-ink)] text-[var(--lx-ground)]" : "text-[var(--lx-slate)] hover:text-[var(--lx-ink)]")}>
                   {opt.label}
                   {opt.badge && <span className="text-[13px] font-normal opacity-75">{opt.badge}</span>}

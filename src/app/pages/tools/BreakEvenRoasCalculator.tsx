@@ -48,7 +48,7 @@ export default function BreakEvenRoasCalculator() {
             <Stat label="Payment fees per order" value={fmtMoney(fees)} />
           </div>
           <div className="bg-gray-900 text-white rounded-2xl p-6">
-            <div className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">How to use these thresholds</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">How to use these thresholds</div>
             <p className="text-sm leading-relaxed">{note}</p>
           </div>
         </div>

@@ -175,9 +175,10 @@ export const tools: Tool[] = [
 
   // ── AI Analytics (Marketing Ops) ─────────────────────────────
   { name: 'AI Marketing Attribution Tracker', slug: 'marketing-attribution-tracker', description: 'Map attribution models to understand what drives revenue', category: 'AI Analytics', icon: '📍' },
-  { name: 'AI ROI Calculator', slug: 'ai-roi-calculator', description: 'Calculate and forecast marketing ROI for any campaign', category: 'AI Analytics', icon: '💹' },
-  { name: 'AI Marketing Budget Allocator', slug: 'marketing-budget-allocator', description: 'Allocate marketing budget across channels for max ROI', category: 'AI Analytics', icon: '💰' },
-  { name: 'AI Performance Benchmark Tool', slug: 'performance-benchmark-tool', description: 'Benchmark your marketing metrics against industry standards', category: 'AI Analytics', icon: '📊' },
+  // The next three and customer-lifetime-value are calculators too (no AI call); their addresses predate that.
+  { name: 'Marketing ROI Calculator', slug: 'ai-roi-calculator', description: 'Work out campaign profit, ROI and the revenue you need to hit your target', category: 'Advertising', icon: '💹' },
+  { name: 'Marketing Budget Allocator', slug: 'marketing-budget-allocator', description: 'Split next month’s budget across channels by the revenue each one brought in', category: 'Advertising', icon: '💰' },
+  { name: 'Ad Performance Benchmark Calculator', slug: 'performance-benchmark-tool', description: 'Compare CTR, CPC, CPA and ROAS with your own earlier results and see what slipped', category: 'Advertising', icon: '📊' },
 
   // ── Business (Product / Startup) ─────────────────────────────
   { name: 'Product Growth Plan Generator', slug: 'product-growth-plan', description: 'Build a data-driven product growth strategy', category: 'Business', icon: '📈' },
@@ -206,8 +207,8 @@ export const tools: Tool[] = [
   { name: 'AI Crisis Management Assistant', slug: 'crisis-management-assistant', description: 'Draft crisis communication responses quickly and clearly', category: 'Business', icon: '🚨' },
   { name: 'AI Cross-sell Recommendation Engine', slug: 'cross-sell-recommendation', description: 'Generate cross-sell strategies and upsell messaging', category: 'Business', icon: '🛒' },
 
-  // ── AI Analytics (Revenue) ───────────────────────────────────
-  { name: 'AI Customer Lifetime Value Predictor', slug: 'customer-lifetime-value', description: 'Predict CLV and identify your most valuable customer segments', category: 'AI Analytics', icon: '💎' },
+  // ── Business (Revenue) ───────────────────────────────────────
+  { name: 'Customer Lifetime Value Calculator', slug: 'customer-lifetime-value', description: 'Find what a customer is worth, your LTV to CAC ratio and the payback time', category: 'Business', icon: '💎' },
 
   // ── Social Media (Commerce) ───────────────────────────────────
   { name: 'AI Social Commerce Optimizer', slug: 'social-commerce-optimizer', description: 'Optimize social commerce listings for maximum conversions', category: 'Social Media', icon: '🛍️' },
@@ -241,6 +242,13 @@ export function getNextTools(currentSlug: string, count = 10): Tool[] {
     next.push(tools[(idx + i) % tools.length]);
   }
   return next;
+}
+
+/** Tools of the same kind, starting after this one, so every tool gets links from its neighbours. */
+export function getSimilarTools(slug: string, from: Tool[] = tools, count = 10): Tool[] {
+  const peers = from.filter((t) => t.category === getToolBySlug(slug)?.category);
+  const at = peers.findIndex((t) => t.slug === slug);
+  return [...peers.slice(at + 1), ...peers.slice(0, Math.max(at, 0))].slice(0, count);
 }
 
 export function getToolsByCategory(category: ToolCategory): Tool[] {

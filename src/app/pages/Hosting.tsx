@@ -38,7 +38,7 @@ export default function Hosting() {
   }, []);
 
   return (
-    <div className="lx">
+    <div className="lx lx-green">
       {/* Hero */}
       <section aria-labelledby="hosting-hero" className="relative overflow-hidden pt-16">
         <Container>

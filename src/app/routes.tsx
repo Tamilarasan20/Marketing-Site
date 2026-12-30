@@ -15,6 +15,10 @@ const Integrations = lazy(() => import("./pages/Integrations"));
 const Integration = lazy(() => import("./pages/Integration"));
 const OwnAi = lazy(() => import("./pages/OwnAi"));
 const Demo = lazy(() => import("./pages/Demo"));
+const InteractiveDemo = lazy(() => import("./pages/InteractiveDemo"));
+const Creators = lazy(() => import("./pages/Creators"));
+const Aeo = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Aeo })));
+const OrganicMarketing = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.OrganicMarketing })));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
@@ -52,11 +56,15 @@ export const routes: RouteObject[] = [
       { path: "home-2", Component: Home2 },
       { path: "lora", Component: Lora },
       { path: "market-intelligence", Component: MarketIntelligence },
+      { path: "creators", Component: Creators },
+      { path: "aeo", Component: Aeo },
+      { path: "organic-marketing", Component: OrganicMarketing },
       { path: "integrations", Component: Integrations },
       { path: "integrations/:slug", Component: Integration },
       { path: "bring-your-own-ai", Component: OwnAi },
       { path: "enterprise", Component: Enterprise },
       { path: "demo", Component: Demo },
+      { path: "interactive-demo", Component: InteractiveDemo },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
       { path: "blog", Component: Blog },

@@ -107,7 +107,7 @@ function Hero() {
     <section aria-labelledby="hero-heading" className="relative overflow-hidden pt-16">
       <Container className="relative">
         <div className="pb-10 pt-12 sm:pb-16 sm:pt-20 md:pb-24 md:pt-28">
-          {avatar && <img src={avatar} alt="" width={72} height={72} className="mb-6 size-[72px] rounded-full" />}
+          {avatar && <img src={avatar} alt="" width={360} height={360} className="mb-5 size-28 object-contain" />}
           <Kicker>{kicker}</Kicker>
           <h1 id="hero-heading" className="lx-display mt-6 max-w-[880px]">
             <span>{h1[0]}</span> <span className="lx-soft">{h1[1]}</span>
@@ -134,9 +134,9 @@ function Hero() {
                   chapters: HOME_VIDEO.chapters,
                   cta: { label: "Get started", href: "https://app.loraloop.com/signup" },
                 }}
-                label="Product demo: Lora and her AI team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email." />
+                label="Product demo: AI agents find the best ad, move budget after a yes, schedule social posts, write a cart email and win back a spot on Google and in AI answers." />
             </div>
-            <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch Lora and her team handle ads, social, GEO, AEO, SEO and email in 1:26. Double-click the video to watch with sound.</p>
+            <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Watch an AI marketing team handle AI answers, SEO, social, ads and email in 86 seconds. Double-click the video to watch with sound.</p>
           </div>
         )}
       </Container>

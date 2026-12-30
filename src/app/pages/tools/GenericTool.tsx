@@ -16,7 +16,7 @@ export default function GenericTool() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
         <p className="text-gray-500 text-lg">Tool not found.</p>
-        <Link to="/tools" className="mt-4 inline-block text-violet-600 hover:underline">
+        <Link to="/tools" className="mt-4 inline-block text-gray-900 hover:underline">
           Browse all tools →
         </Link>
       </div>
@@ -44,10 +44,10 @@ export default function GenericTool() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">
       {/* Breadcrumb */}
-      <nav className="text-sm text-gray-400 mb-6 flex items-center gap-2">
-        <Link to="/" className="hover:text-violet-600">Home</Link>
+      <nav className="text-sm text-gray-500 mb-6 flex items-center gap-2">
+        <Link to="/" className="hover:text-gray-900">Home</Link>
         <span>/</span>
-        <Link to="/tools" className="hover:text-violet-600">Free AI Tools</Link>
+        <Link to="/tools" className="hover:text-gray-900">Free AI Tools</Link>
         <span>/</span>
         <span className="text-gray-700">{tool.name}</span>
       </nav>
@@ -62,7 +62,7 @@ export default function GenericTool() {
           >
             FREE AI TOOLS
           </Link>
-          <span className="text-xs font-semibold text-violet-600 bg-violet-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
             Free · No login required
           </span>
         </div>
@@ -71,7 +71,7 @@ export default function GenericTool() {
 
         {/* Share row */}
         <div className="flex items-center gap-3 mt-5 flex-wrap">
-          <span className="text-sm text-gray-400 font-medium">Share:</span>
+          <span className="text-sm text-gray-500 font-medium">Share:</span>
           <button onClick={() => handleShare('x')} aria-label="Share on X" className="w-9 h-9 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors">
             <svg className="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
           </button>
@@ -101,7 +101,7 @@ export default function GenericTool() {
               placeholder={`e.g. Tell me about your product, audience, goals, and any specific requirements for the ${tool.name.toLowerCase()}…`}
               required
               rows={5}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none leading-relaxed"
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gray-400 resize-none leading-relaxed"
             />
           </div>
           {error && (
@@ -110,7 +110,7 @@ export default function GenericTool() {
           <button
             type="submit"
             disabled={isLoading || !userInput.trim()}
-            className="w-full py-3.5 bg-gray-900 text-white font-bold rounded-xl hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm"
+            className="w-full py-3.5 bg-gray-900 text-white font-bold rounded-full hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm"
           >
             {isLoading ? (
               <span className="flex items-center justify-center gap-2">
@@ -136,7 +136,7 @@ export default function GenericTool() {
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 lg:p-8 text-gray-800 whitespace-pre-wrap leading-7 text-sm min-h-[200px]">
             {output}
-            {isLoading && <span className="inline-block w-2 h-5 bg-violet-500 animate-pulse ml-0.5 align-text-bottom rounded-sm" />}
+            {isLoading && <span className="inline-block w-2 h-5 bg-gray-1000 animate-pulse ml-0.5 align-text-bottom rounded-sm" />}
           </div>
         </div>
       )}
@@ -154,10 +154,10 @@ export default function GenericTool() {
         <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
           <h2 className="text-xl font-bold text-gray-900 mb-3">How to get the best results</h2>
           <ul className="space-y-2 text-sm text-gray-600">
-            <li className="flex gap-2"><span className="text-violet-500 font-bold mt-0.5">→</span><span><strong>Be specific:</strong> The more context you provide, the better the output. Include your product, audience, tone, and goals.</span></li>
-            <li className="flex gap-2"><span className="text-violet-500 font-bold mt-0.5">→</span><span><strong>Include examples:</strong> If you have a preferred style or format, describe it or paste an example.</span></li>
-            <li className="flex gap-2"><span className="text-violet-500 font-bold mt-0.5">→</span><span><strong>Iterate:</strong> Generate multiple times with different inputs to explore different angles.</span></li>
-            <li className="flex gap-2"><span className="text-violet-500 font-bold mt-0.5">→</span><span><strong>Edit the output:</strong> Use the AI's output as a starting point and refine it to perfectly match your voice.</span></li>
+            <li className="flex gap-2"><span className="text-gray-500 font-bold mt-0.5">→</span><span><strong>Be specific:</strong> The more context you provide, the better the output. Include your product, audience, tone, and goals.</span></li>
+            <li className="flex gap-2"><span className="text-gray-500 font-bold mt-0.5">→</span><span><strong>Include examples:</strong> If you have a preferred style or format, describe it or paste an example.</span></li>
+            <li className="flex gap-2"><span className="text-gray-500 font-bold mt-0.5">→</span><span><strong>Iterate:</strong> Generate multiple times with different inputs to explore different angles.</span></li>
+            <li className="flex gap-2"><span className="text-gray-500 font-bold mt-0.5">→</span><span><strong>Edit the output:</strong> Use the AI's output as a starting point and refine it to perfectly match your voice.</span></li>
           </ul>
         </div>
       </div>

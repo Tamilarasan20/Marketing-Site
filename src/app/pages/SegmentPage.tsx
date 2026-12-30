@@ -1,7 +1,7 @@
 import { BuyerActions, BuyerClose, ClientPreview } from "../components/site/BuyerOffer";
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
+import { Container, Heading, Kicker, Section, Tile, Mascot, type MascotName } from "../components/site/ui";
 import { AdsView, ApprovalView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "../components/site/views";
 import { ControlsSection, CtaBand, FaqSection, StackMarquee, SignupActions } from "../components/site/sections";
 import { ShopExamples } from "../components/site/ShopExamples";
@@ -38,6 +38,13 @@ const BAND_VIEW: Record<string, ReactNode> = {
   "/for-local-businesses": <ApprovalView />,
 };
 
+const MASCOTS: Record<string, MascotName> = {
+  "/for-ecommerce": "elliot",
+  "/for-saas": "sophie",
+  "/for-marketing-teams": "buzz",
+  "/for-local-businesses": "sam",
+};
+
 export default function SegmentPage() {
   const { pathname } = useLocation();
   const s = segmentBySlug(pathname.replace(/\/$/, ""));
@@ -51,7 +58,7 @@ export default function SegmentPage() {
   const [viewA, viewB] = HERO_VIEWS[s.slug] ?? [<BriefingView key="a" />, <ApprovalView key="b" />];
 
   return (
-    <div className={buyer ? "lx lx-green" : "lx"}>
+    <div className="lx lx-green">
       {buyer ? (
         <section aria-labelledby="seg-hero">
           <Container>
@@ -69,7 +76,8 @@ export default function SegmentPage() {
       ) : (
       <section aria-labelledby="seg-hero" className="relative overflow-hidden pt-16">
         <Container className="relative">
-          <div className="pb-14 pt-20 md:pb-20 md:pt-28">
+          <div className="pb-14 pt-14 md:pb-20 md:pt-16">
+              <Mascot name={MASCOTS[s.slug] ?? "lora"} className="mb-5" />
             <Kicker>{s.kicker}</Kicker>
             <h1 id="seg-hero" className="lx-display mt-6 max-w-[900px]">
               <span>{s.h1Lead}</span> <span className="lx-soft">{s.h1Rest}</span>
@@ -237,7 +245,7 @@ export default function SegmentPage() {
                   to={g.to}
                   data-ml-goal="segment_guide_click"
                   data-ml-goal-location={location}
-                  className="flex h-full flex-col rounded-[16px] bg-[var(--lx-mist)] p-5 transition-colors hover:bg-[#e9e8e2]"
+                  className="flex h-full flex-col rounded-[16px] bg-[var(--lx-mist)] p-5 transition-colors hover:bg-[var(--lx-mist-ink)]"
                 >
                   <span className="text-[16px] font-medium">{g.title}</span>
                   <span className="mt-2 text-[14px] leading-[1.5] text-[var(--lx-slate)]">{g.note}</span>
@@ -257,7 +265,7 @@ export default function SegmentPage() {
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {segments.filter((o) => o.slug !== s.slug).map((o) => (
             <li key={o.slug}>
-              <Link to={o.slug} className="block rounded-[16px] bg-[var(--lx-mist)] p-4 text-[15px] font-medium transition-colors hover:bg-[#e9e8e2]">
+              <Link to={o.slug} className="block rounded-[16px] bg-[var(--lx-mist)] p-4 text-[15px] font-medium transition-colors hover:bg-[var(--lx-mist-ink)]">
                 {o.menuLabel}
                 <span className="mt-1 block text-[13px] font-normal text-[var(--lx-slate)]">{o.menuNote}</span>
               </Link>

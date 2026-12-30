@@ -125,6 +125,12 @@ export function Button(props: ButtonProps) {
 
 export const SIGNUP_URL = "https://app.loraloop.com/signup";
 
+/** The felt character in the colour of one teammate (/public/mascots). Decoration only, so screen readers skip it. */
+export type MascotName = "lora" | "sam" | "sophie" | "elliot" | "remy" | "buzz" | "mia" | "leo" | "nora";
+export function Mascot({ name, className }: { name: MascotName; className?: string }) {
+  return <img src={`/mascots/${name}.webp`} alt="" width={360} height={360} className={cn("lx-mascot", className)} />;
+}
+
 /** Bordered white tile, the unit of every grid on the site. */
 export function Tile({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("rounded-[20px] bg-[var(--lx-mist)]", className)}>{children}</div>;

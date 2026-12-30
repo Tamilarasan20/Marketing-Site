@@ -40,14 +40,13 @@ export interface Plan {
   featuresIntro: string;
   /** Always open on the card. Only what this plan adds to the one before it; COMPARE has every line. */
   groups: FeatureGroup[];
-  /** Faces on the card (files in /agents) and what they say. Sam (ads) and Sophie (SEO) start on Pro. */
+  /** Characters on the card (files in /mascots) and what they say. Sam (ads) and Sophie (SEO) start on Pro. */
   team: { faces: string[]; label: string };
 }
 
 export const SEAT_ADDON: SeatAddon = { creditsPerSeat: 200, max: 10, prices: { monthly: 39, annual: 351 } };
 
-/** Lora, Sophie, Sam and Elliot (Elliot's picture is clara.webp). */
-export const FULL_TEAM = ["lora", "sophie", "sam", "clara"];
+export const FULL_TEAM = ["lora", "sophie", "sam", "elliot"];
 
 const SEARCH_CONSOLE_NOTE = "Page improvements, weekly checks and keyword gaps need Google Search Console.";
 
@@ -60,7 +59,7 @@ export const PLANS: Plan[] = [
     badge: "Essentials",
     description: "For stores and small brands growing through social and email.",
     meta: "1 seat · 3 brands",
-    team: { faces: ["lora", "clara"], label: "Lora and Elliot" },
+    team: { faces: ["lora", "elliot"], label: "Lora and Elliot" },
     tiers: [
       { credits: 200, prices: { monthly: 39, annual: 351 } },
       { credits: 300, prices: { monthly: 59, annual: 531 } },

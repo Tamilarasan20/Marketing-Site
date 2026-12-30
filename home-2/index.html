@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loraloop | AI Marketing for Ecommerce Brands and Agencies</title>
+<title>AI Marketing Team: AEO, SEO, Social, Ads &amp; Creators | Loraloop</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -19,20 +19,24 @@ gtag('config', 'G-TKEBRE69SP');
 <script defer data-website-id="2w030z0n501f6a4e" src="https://minilytics.loraloop.workers.dev/js/script.js"></script>
 <!-- Session replay: on/off, sampling and consent are set in Minilytics → Settings & install -->
 <script defer data-website-id="2w030z0n501f6a4e" src="https://minilytics.loraloop.workers.dev/js/replay.js"></script>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(min-width:1021px) and (min-height:680px) and (prefers-reduced-motion:no-preference),(max-width:1020px) and (orientation:portrait) and (min-height:500px) and (prefers-reduced-motion:no-preference)').matches)document.documentElement.classList.add('pinned')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- The page is painted without waiting for the fonts -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/src/styles/site-footer.css">
+<link rel="stylesheet" href="/src/styles/live-demo.css">
+<link rel="stylesheet" href="/src/styles/backdrop.css">
+<link rel="stylesheet" href="/src/styles/home-film.css">
 <style>
 @font-face{font-family:Pixel;src:url(/home-2/GeistPixel-400.woff2) format("woff2");font-display:swap}
 :root{
   --bg:#fcfcfc; --tint:#f4f4f4; --card:#fff; --ink:#111; --ink2:#525252; --ink3:#6e6e6e;
   --line:rgba(0,0,0,.12); --line2:rgba(0,0,0,.07);
+  --g1:rgba(124,58,237,.09); --g2:rgba(14,150,148,.09);
   --acc:#111; --brand:#14a148; --warn:#8a4b00; --warn-bg:#fff0d8; --ok-bg:#eee;
-  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; --pixel:Pixel,"Geist Mono",monospace;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; --pixel:Pixel,"Geist Mono",monospace; --glass:rgba(255,255,255,.85);
   --w:1280px; --pad:48px; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light;
 }
 /* Both looks are neutral: green is left to the logo, one word in the headline and small status marks.
@@ -41,7 +45,8 @@ gtag('config', 'G-TKEBRE69SP');
 [data-theme=dark]{
   --bg:#0c0c0c; --tint:#121212; --card:#171717; --surface:#171717; --ink:#f2f2f2; --ink2:#a6a6a6; --ink3:#8a8a8a;
   --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.08);
-  --acc:#f2f2f2; --warn:#f0b45c; --warn-bg:#2b2316; --ok-bg:#242424; --solid:#f2f2f2; --on-solid:#0c0c0c; color-scheme:dark;
+  --g1:rgba(94,62,200,.24); --g2:rgba(18,122,126,.22);
+  --acc:#f2f2f2; --warn:#f0b45c; --warn-bg:#2b2316; --ok-bg:#242424; --solid:#f2f2f2; --on-solid:#0c0c0c; --glass:rgba(24,24,26,.86); color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -49,84 +54,76 @@ body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing
 h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-h1,h2{font-weight:400}
-h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+h1,h2{font-weight:600}
+h2{font-size:clamp(34px,4.9vw,68px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
 h2 em{font-style:normal;color:var(--ink3)}
-h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
+h3{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
 .px{font-family:var(--pixel);letter-spacing:-.035em;color:var(--acc)}
 .mono{font:13px/1.4 var(--mono);color:var(--ink3)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 14px;z-index:99}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 21px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s}
 .btn:hover{border-color:var(--ink3)}
 .btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}.btn.pri:hover{background:#2e2e2e}
-.btn.sm{min-height:40px;padding:0 15px;font-size:14.5px;border-radius:10px}
+.btn.sm{min-height:40px;padding:0 17px;font-size:15px}
 .tile{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#fff;border-radius:11px;box-shadow:0 0 0 1px var(--line2),0 6px 14px -9px rgba(0,0,0,.4)}
 .tile img{width:60%;height:60%;object-fit:contain}
 .tag{font-size:13.5px;font-weight:500;border-radius:99px;padding:4px 11px;background:var(--ok-bg);color:#0a5f2a;white-space:nowrap}
 .tag.wait{background:var(--warn-bg);color:var(--warn)}
-
 /* frame */
-.wrap{width:min(var(--w),100% - 48px);margin:0 auto;padding:0 var(--pad);border-inline:1px solid var(--line);position:relative}
-.sec{position:relative;border-top:1px solid var(--line);scroll-margin-top:64px}
+.wrap{width:min(var(--w),100% - 48px);margin:0 auto;padding:0 var(--pad);position:relative}
+.sec{position:relative;scroll-margin-top:20px}
 .sec>.wrap{padding-block:clamp(72px,9vw,120px)}
-.sec::before,.sec::after{content:"";position:absolute;top:-4px;width:7px;height:7px;z-index:1;background:linear-gradient(var(--ink3),var(--ink3)) 50%/100% 1px no-repeat,linear-gradient(var(--ink3),var(--ink3)) 50%/1px 100% no-repeat}
-.sec::before{left:calc(50% - min(var(--w),100% - 48px)/2 - 3.5px)}.sec::after{right:calc(50% - min(var(--w),100% - 48px)/2 - 3.5px)}
-.tint{background:var(--tint)}
-.sh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(32px,4.4vw,56px)}
-.sh h2:only-child{grid-column:1/-1}
-.sh p{font-size:18px;color:var(--ink2);text-wrap:pretty}
+.sh{display:grid;gap:16px;justify-items:center;text-align:center;margin-bottom:clamp(32px,4.4vw,56px)}
+.sh h2{max-width:17ch}
+.sh p{max-width:560px;font-size:clamp(17px,1.5vw,20px);color:var(--ink2);text-wrap:pretty}
 .js [data-r]{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
 .js [data-r].in{opacity:1;transform:none}
-
 /* demo video */
 #demo-video>.wrap{padding-block:var(--pad)}
 .film{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(0,0,0,.45)}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
-#film-bar{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}#film-bar[hidden]{display:none}
-#hear span{opacity:.65;font-weight:400}#hold{padding:0;width:44px}
-@media(max-width:620px){#film-bar{position:static;padding:10px}#hear{flex:1}}
-#integrations,#guardrails{position:absolute;top:0;scroll-margin-top:64px}
-
+.film-bar{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px}.film-bar[hidden]{display:none}
+.hear span{opacity:.65;font-weight:400}.film-bar .hold{padding:0;width:44px}
+@media(max-width:620px){.film-bar{padding:10px}.hear{flex:1}}
+#integrations,#connect,#guardrails{position:absolute;top:0;scroll-margin-top:64px}
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(252,252,252,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.on{border-color:var(--line)}
-.nav-in{width:min(var(--w),100% - 48px);margin:0 auto;height:64px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:0 16px;pointer-events:none}
+.nav-in{pointer-events:auto;position:relative;display:flex;align-items:center;gap:16px;max-width:1240px;height:68px;margin:4px auto 0;padding:0 16px;border:1px solid transparent;border-radius:99px;white-space:nowrap;transition:max-width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),padding .5s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.nav.on .nav-in{max-width:760px;height:60px;margin-top:12px;padding:0 10px 0 20px;background:var(--glass);border-color:var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.nav.on .brand{gap:0;font-size:0}
 .brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .brand img{width:26px;height:26px}
-.links{display:flex;gap:28px}.links a,.login{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink2)}
+.links{display:flex;gap:24px;margin-left:auto}.nav.on .links{gap:20px}.links a,.login{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink2)}
 .links>a:hover,.login:hover{color:var(--ink)}
 .prod{position:relative}.prod button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.prod button:hover,.prod.on button{color:var(--ink)}.prod svg{transition:transform .2s}.prod.on svg{transform:rotate(180deg)}
 #prods,#sols,#rscs{position:absolute;left:-20px;top:100%;width:360px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}.prod.on #prods,.prod.on #sols,.prod.on #rscs{visibility:visible;opacity:1;transform:none}
 #sols{display:grid;grid-template-columns:1fr 1fr;width:600px}#sols a{display:block;padding:12px;border-radius:12px;line-height:1.4}#sols a:hover{background:var(--tint)}#sols b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#sols small{font-size:14px;color:var(--ink2)}
-#prods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}.team{display:none}
+#prods a{white-space:normal;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;line-height:1.4}#prods a:hover{background:var(--tint)}#prods img{width:44px;height:44px;border-radius:12px;object-fit:contain}#prods b{display:block;font-size:16px;font-weight:500;color:var(--ink)}#prods small{font-size:14px;color:var(--ink2)}.team{display:none}
 #rscs{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;width:600px;padding:16px 10px 10px}#rscs p{margin:0 12px 6px;font-size:14px;color:var(--ink2)}#rscs a{display:flex;align-items:center;gap:14px;min-height:44px;padding:8px 12px;border-radius:12px;font-size:16px;line-height:1.35;color:var(--ink)}#rscs a:hover{background:var(--tint)}#rscs img{flex:none;width:36px;height:36px;padding:7px;border-radius:10px;background:#f4f4f4;object-fit:contain}#rscs b{display:block;font-weight:500}#rscs small{font-size:14px;color:var(--ink2)}
 [data-theme=dark] #rscs img{background:#f2f2f2}[data-theme=dark] #rscs img[src*="/muse."]{padding:0;background:#fff}
-.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-left:8px}.nav.on .nav-r{margin-left:auto}
 #burger,.links .m-login,.quick{display:none}
-#burger{width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);place-items:center}
+#burger{width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);place-items:center}
 #burger .x,.nav.open #burger .bars{display:none}.nav.open #burger .x{display:block}
-
 /* hero picture: assistant, Loraloop, networks */
 .hero{position:relative;padding-top:64px}
 .hero .wrap{padding:0}
 .tile i{font:500 17px/1 var(--sans);font-style:normal;color:var(--ink)}
 .more{position:absolute;left:776px;top:618px;width:464px;padding:0 22px;transform:translateY(-50%);font:calc(12px/var(--k,1))/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink3);text-align:center}
-.small{display:none}
 .lead{display:grid;justify-items:center;padding:4px var(--pad) 44px}
-.give{width:min(100%,500px);padding:6px;border-radius:17px;background:#111;color:#f2f2f2;box-shadow:0 16px 26px -22px rgba(0,0,0,.7)}
+.give{margin:0 auto;width:min(100%,760px);padding:8px;border-radius:26px;text-align:left;background:#111;color:#f2f2f2;box-shadow:0 16px 26px -22px rgba(0,0,0,.7)}
 .give>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 11px;padding:6px 8px 10px}
 .give h2{font-size:14px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 .give ul{display:flex;gap:6px}
 .give .tile{width:18px;height:18px;border-radius:5px;background:none;box-shadow:none}.give .tile img{width:100%;height:100%;border-radius:5px;object-fit:contain}
 .give .tile i{display:grid;place-items:center;width:100%;height:100%;border-radius:5px;background:#fff;font-size:12px}
 .give .inv{filter:brightness(0) invert(1)}.give .neg{filter:invert(1)}
-.give p{display:flex;align-items:center;gap:9px;padding:5px 5px 5px 13px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#242424}
+.give p{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border:1px solid rgba(255,255,255,.07);border-radius:20px;background:#242424}
 .give p::before{content:"$";font:13px/1.45 var(--mono);color:rgba(242,242,242,.5)}
 .give code{flex:1;min-width:0;font:13px/1.45 var(--mono);letter-spacing:-.02em;overflow-wrap:anywhere}
-.give .btn{flex:none;color:var(--ink);min-height:34px;min-width:66px;padding:0 12px;font-size:13.5px;border-radius:8px}
-
+.give .btn{flex:none;color:var(--ink);min-height:40px;min-width:76px;padding:0 16px;font-size:14px}
 /* the loop: jobs on the left, the result on the right */
-.panel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -48px rgba(0,0,0,.5)}
+.panel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 34px 60px -48px rgba(0,0,0,.5)}
 .tabs{display:flex;flex-direction:column;gap:6px;padding:16px;border-right:1px solid var(--line);background:var(--bg)}
 .tabs button{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:14px 12px;border:1px solid transparent;border-radius:14px;background:none;transition:background .2s}
 .tabs button:hover{background:var(--tint)}
@@ -145,16 +142,10 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .cells{height:8px;border-radius:8px;background:rgba(0,0,0,.1)}.cells::before{content:"";display:block;width:calc(var(--d)*1%);height:100%;border-radius:inherit;background:var(--ink)}
 .ad .n{font:400 20px/1 var(--pixel);text-align:right;white-space:nowrap}
 .take{margin-top:auto;padding-top:22px;font-size:16.5px}.take b{font-weight:500;color:var(--acc)}
-.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1;margin-top:16px}
-.cal>div{background:var(--tint);border-radius:12px;padding:10px 8px;font-size:14px;color:var(--ink2)}
-.post{margin-top:calc(8px + var(--i)*34px);padding:7px;border-radius:11px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2),0 12px 18px -14px rgba(0,0,0,.5);font-size:14px;line-height:1.35}
-.post svg{display:block;width:100%;height:auto;border-radius:6px}
-.post span{display:flex;align-items:center;gap:6px;margin:8px 0 3px;font-weight:500;white-space:nowrap}.post img{width:15px;height:15px}
 .plan{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line2);font-size:16.5px}
 .plan>i{font:400 20px/1 var(--pixel);color:var(--acc)}
-
 /* two cards: the chores, then the plan on paper */
-.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:28px;overflow:hidden}
 .pair>article{position:relative;display:flex;flex-direction:column;gap:56px;padding:28px 28px 76px;background:radial-gradient(rgba(0,0,0,.15) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
 .pair>article+article{border-left:1px solid var(--line);background:radial-gradient(rgba(0,0,0,.15) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
 .vds{margin:auto;width:100%;max-width:410px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;box-shadow:0 18px 26px -20px rgba(0,0,0,.4)}
@@ -165,7 +156,7 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .vds .pr::after{content:"";position:absolute;left:-4px;right:-3px;top:50%;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease) calc(var(--i)*.14s + .5s)}
 .in .vds .pr{color:var(--ink3)}.in .vds .pr::after,html:not(.js) .vds .pr::after{transform:none}
 .go{position:absolute;left:0;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);z-index:2}
-.fine{margin-top:18px;font:13px/1.6 var(--mono);letter-spacing:-.02em;color:var(--ink3);max-width:78em}
+.fine{margin:22px auto 0;font-size:14px;line-height:1.55;color:var(--ink3);max-width:52em;text-align:center;text-wrap:pretty}
 .slip{margin:auto;width:100%;max-width:420px;transform:rotate(-1.2deg);filter:drop-shadow(0 18px 20px rgba(0,0,0,.16))}
 .slip>div{background:#fff;padding:20px 20px 28px;font:14px/1.45 var(--mono);--z:10px;-webkit-mask:conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) 50%/calc(var(--z)*1.4) 100%;mask:conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) 50%/calc(var(--z)*1.4) 100%}
 .slip .hd,.slip .sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.slip .hd{color:var(--ink3);padding-bottom:8px}
@@ -174,50 +165,18 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .slip li b{font-weight:500}.slip li img{width:15px;height:15px;flex:none;object-fit:contain;margin-left:4px}.slip li span{color:var(--ink3);overflow:hidden;text-overflow:ellipsis;min-width:0}.slip em{margin-left:auto;font-style:normal}
 .slip .sum{border-top:1.5px dashed var(--line);margin-top:10px;padding-top:16px}
 .slip .sum b{font:400 30px/1 var(--pixel);letter-spacing:-.03em}
-
 /* the demo: a chat on the left fills the week on the right */
-.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;padding:16px;border-radius:26px;background:#e9e9e9}
-.chat,.week{background:#fff;border-radius:14px;padding:20px;min-width:0;display:flex;flex-direction:column}
-.pick{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;padding:4px;border-radius:13px;background:var(--tint)}
-.pick button{display:grid;place-items:center;min-height:44px;padding:0;border:0;border-radius:10px;background:none;transition:background .2s}
-.pick button:hover{background:rgba(255,255,255,.7)}
-.pick button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.pick img{width:22px;height:22px;object-fit:contain;border-radius:5px}
-#who-name{display:block;font-weight:500}
-.ask{align-self:flex-end;max-width:88%;margin:20px 0 18px;padding:11px 16px;border-radius:14px 14px 4px 14px;background:var(--tint);font-size:16px;line-height:1.45}
-.reply{display:flex;gap:12px;font-size:16px;line-height:1.5}.reply>img{width:24px;height:24px;flex:none;object-fit:contain}.reply>div{flex:1;min-width:0}
-.reply ul{margin-top:12px;border-top:1px solid var(--line2)}.reply li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15px}
-.reply li b{flex:none;width:78px;font-weight:500}
-.ok{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0 36px}.ok span{font-size:14.5px;color:var(--ink2)}
-.week .cal>div{min-height:290px}
-.week .post{box-shadow:none;outline:1.5px dashed #e0a04a;outline-offset:-1px;transition:outline-color .3s}
-.week .done .post{outline:1.5px solid #8fd3a7;animation:land .5s cubic-bezier(.2,1.4,.4,1) calc(var(--i)*.13s) backwards}
+.ok{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0 36px}
 @keyframes land{0%{transform:translateY(-14px) rotate(-2deg)}}
-
 /* what you get */
-.got{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.got li{padding:26px 28px 32px;background:var(--card)}
-.got div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-bottom:26px}
-.got b{font:400 clamp(44px,4.4vw,56px)/1 var(--pixel);letter-spacing:-.04em;color:var(--acc)}
-.got div>span{display:flex;gap:5px}.got .tile{width:32px;height:32px;border-radius:9px}
-.got h3{font-size:22px}.got p{margin-top:6px;font-size:17px;line-height:1.45;color:var(--ink2);text-wrap:pretty}
-
 /* use cases */
-.cats{display:flex;gap:2px;width:max-content;max-width:100%;padding:5px;margin-bottom:18px;border-radius:15px;background:var(--tint)}
-.cats button{min-height:44px;padding:0 18px;border:0;border-radius:11px;background:none;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ink2);transition:background .2s,color .2s}
-.cats button:hover{color:var(--ink)}.cats button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.asks[hidden]{display:none}
-.asks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px 12px;align-content:space-between;align-items:center;min-height:190px;padding:24px 18px 14px 24px;background:var(--card);transition:background .2s}
-.asks li:hover{background:#fafafa}
-.asks p{order:-1;grid-column:1/-1;padding-right:8px;font-size:20px;line-height:1.35;letter-spacing:-.02em;text-wrap:pretty}
-.asks .logos{display:flex;gap:6px}.asks .tile{width:30px;height:30px;border-radius:9px}
-.asks button{min-height:44px;min-width:60px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;color:var(--acc)}.asks button:hover{background:var(--tint)}
-
+.cats{display:flex;gap:2px;width:max-content;max-width:100%;padding:6px;margin:0 auto 24px;border-radius:99px;background:var(--tint);box-shadow:0 0 0 1px var(--line2)}
+.cats button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ink2);transition:background .2s,color .2s}
+.cats button:hover{color:var(--ink)}.cats button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 /* comparison */
 #compare h2 em,#lookups h2 em{display:block}
 .vs{display:none}
-.cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
 .cmp table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:16px;line-height:1.4}
 .cmp th,.cmp td{padding:17px 18px;vertical-align:top;font-weight:400}
 .cmp tr>*:first-child{width:21%;padding-left:26px;font-weight:500}.cmp tr>*:nth-child(2){width:25%;background:#f4f4f4}
@@ -228,35 +187,18 @@ h3{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .cmp i{position:absolute;left:18px;top:17px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:500 13px/1 var(--sans);font-style:normal;background:rgba(0,0,0,.07);color:var(--ink2)}
 .cmp .y i{background:var(--ok-bg);color:#0a5f2a}.cmp td.y:nth-child(2) i{background:var(--brand);color:#fff}
 .cmp .cost b{display:block;font:400 28px/1.1 var(--pixel);letter-spacing:-.03em;color:var(--ink)}.cmp .cost td:nth-child(2) b{color:var(--acc)}.cmp .cost span{display:block;margin-top:5px;font-weight:400}
-
 /* bento */
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:28px;background:var(--card);overflow:hidden}
 .bento>*{display:flex;flex-direction:column;padding:28px;min-width:0}.bento>*+*{border-left:1px solid var(--line)}
 .bento p{margin-top:8px;color:var(--ink2)}
 ol.bento{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .num{font:400 44px/1 var(--pixel);color:var(--acc);margin-bottom:22px}
-.url{display:flex;align-items:center;gap:8px;margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:5px 5px 5px 13px;background:var(--bg)}
-.url code{flex:1;min-width:0;overflow-wrap:anywhere;font:13.5px/1.35 var(--mono)}
-.ways{display:flex;gap:2px;width:max-content;max-width:100%;padding:5px;border-radius:15px;background:#fff;box-shadow:0 0 0 1px var(--line2)}
-.ways button{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-width:48px;height:46px;padding:0 12px;border:0;border-radius:11px;background:none;font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background .2s}
-.ways button:hover,.ways button[aria-pressed=true]{background:var(--tint)}
-.ways button[aria-pressed=true]{padding:0 16px 0 12px}
-.ways img{width:24px;height:24px;object-fit:contain;border-radius:5px}
-.ways button:not([aria-pressed=true]) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 /* One card: the line to paste and what happens next. */
-.link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px;align-items:center;margin-top:14px;padding:26px 28px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.link h3{font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
-.link p{margin-top:7px;font-size:17px;line-height:1.45;color:var(--ink2)}
-.link .url{margin-top:0}
-.link .then{grid-column:1/-1;margin:0;padding-top:16px;border-top:1px solid var(--line2);font-size:16px}
-.then a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
-.note{margin-top:18px;font-size:16px;color:var(--ink2)}
 .art{margin-top:26px;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:3px 15px;font-size:15.5px}
 .art>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px}.art>div+div{border-top:1px solid var(--line2)}
 .art s{color:var(--ink3)}
 .sw{width:42px;height:25px;border-radius:99px;background:var(--brand);position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff}
 .sw.off{background:#b5b5b5}.sw.off::after{right:auto;left:3px}
-
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
@@ -265,34 +207,32 @@ summary h3{font:inherit;letter-spacing:inherit}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:400 26px/1 var(--pixel);color:var(--acc);flex:none}details[open] summary::after{content:"-"}
 details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.lead a,.fine a{text-decoration:underline;text-underline-offset:3px}
-
 /* close */
-.scene{position:relative;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(90deg,#c7dafd,#bed7fe 30%,#b3d1fb)}
+.scene{position:relative;overflow:hidden;background:linear-gradient(90deg,#c7dafd,#bed7fe 30%,#b3d1fb)}
 .sky{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;padding:clamp(64px,7vw,104px) 24px 0;text-align:center}
-.sky h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.05em}.sky .px{color:var(--ink)}
+.sky h2{font-size:clamp(40px,6.4vw,92px);line-height:1;letter-spacing:-.055em}.sky .px{color:var(--ink)}
+.crew{position:absolute;inset:0;pointer-events:none}.crew img{position:absolute;width:clamp(84px,8vw,124px);height:auto;aspect-ratio:1}
+.crew img:nth-child(1){left:7%;top:12%;rotate:-8deg}.crew img:nth-child(2){left:1.5%;top:58%;rotate:6deg;animation-delay:-1.4s}.crew img:nth-child(3){left:28%;top:74%;rotate:-5deg;animation-delay:-3s}
+.crew img:nth-child(4){right:7%;top:12%;rotate:8deg;animation-delay:-2.2s}.crew img:nth-child(5){right:1.5%;top:58%;rotate:-6deg;animation-delay:-.7s}.crew img:nth-child(6){right:28%;top:74%;rotate:5deg;animation-delay:-3.8s}
 .land{position:relative;margin-top:-7.5vw}
 .land picture img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .mark{position:absolute;left:49%;bottom:19.6%;width:11.5%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 .7vw .5vw rgba(60,45,20,.38))}
-
-@media(max-width:1260px){.got b{font-size:clamp(36px,3.7vw,46px)}.got .tile{width:28px;height:28px}.got .tile:nth-child(4){display:none}}
-@media(min-width:1021px) and (max-width:1180px){.week{padding:16px 14px}.week .cal{gap:5px}.week .post span{flex-wrap:wrap;gap:2px 4px;font-size:12px;letter-spacing:-.03em}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:1021px) and (max-width:1180px){.nav-in{column-gap:18px}.links{gap:16px}.nav-r{gap:14px}#rscs{left:-160px}}
-@media(min-width:640px) and (max-width:1020px){.links .prod.on :is(#prods,#sols,#rscs){grid-template-columns:repeat(2,minmax(0,1fr))!important}.links #rscs>div+div{margin-top:0!important}.nav-in{grid-template-columns:auto 1fr auto!important}.quick{display:flex;gap:20px;padding-left:28px}.quick button{min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.quick button:hover{color:var(--ink)}}
+@media(min-width:1021px) and (max-width:1180px){.links{gap:16px}.nav-r{gap:14px}#rscs{left:-160px}}
+@media(min-width:640px) and (max-width:1020px){.links .prod.on :is(#prods,#sols,#rscs){grid-template-columns:repeat(2,minmax(0,1fr))!important}.links #rscs>div+div{margin-top:0!important}.quick{display:flex;gap:20px;padding-left:12px}.quick button{min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--ink2)}.quick button:hover{color:var(--ink)}}
 @media(max-width:1020px){
-  .links{display:none}.nav-in{grid-template-columns:1fr auto}
+  .links{display:none}.nav{padding:0 12px}.nav.on .brand{gap:9px;font-size:17px}
+  .nav-in,.nav.on .nav-in{max-width:none;height:56px;margin-top:8px;padding:0 6px 0 16px;background:var(--glass);border-color:var(--line);box-shadow:0 18px 40px -20px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   /* The links become a sheet under the bar: the same menus as rows, one open at a time. It scrolls by itself and never locks the page. */
-  #burger{display:grid}.nav-r{gap:12px}.nav.open{background:var(--bg);border-color:var(--line)}
-  .nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;inset:100% 0 auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:4px calc(12px + var(--pad)) max(20px,env(safe-area-inset-bottom));background:var(--bg)}
+  #burger{display:grid}.nav-r,.nav.on .nav-r{gap:6px;margin-left:auto}
+  .nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;inset:calc(100% + 8px) 0 auto;margin:0;max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 20px;border:1px solid var(--line);border-radius:28px;background:var(--card);white-space:normal;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
   .nav.open .links>*{flex:none;border-bottom:1px solid var(--line2)}.nav.open .links>a,.links .prod button{display:flex;justify-content:space-between;width:100%;min-height:56px;font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}.links .prod button svg{width:20px;height:20px;color:var(--ink3)}
-  .nav.open .links>a:nth-last-child(2){margin-bottom:20px}.nav.open .links>.m-login{justify-content:center;min-height:50px;margin-top:auto;border:1px solid var(--line);border-radius:12px;font-size:16px}
+  .nav.open .links>a[data-ml-goal]{margin-bottom:20px}.nav.open .links>.m-login{justify-content:center;min-height:50px;margin-top:auto;border:1px solid var(--line);border-radius:12px;font-size:16px}
   .links :is(#prods,#sols,#rscs){display:none;position:static;width:auto;padding:0 0 18px;border:0;border-radius:0;background:none;box-shadow:none;visibility:visible;opacity:1;transform:none;transition:none}.links .prod.on :is(#prods,#sols,#rscs){display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
   .links :is(#prods,#sols,#rscs) a{padding:8px 0}.links #rscs img{width:44px;height:44px;padding:10px;border-radius:12px}.links #rscs p,.team p{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}
-  .links .team{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin-top:12px}.links #prods .team a{display:block;padding:0}.links #prods .team img{margin-bottom:8px;border-radius:99px}.links #prods .team b{font-size:15px}.links #prods .team small{display:block;font-size:13.5px;line-height:1.35}
+  .links .team{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin-top:12px}.links #prods .team a{display:block;padding:0}.links #prods .team img{margin-bottom:8px;border-radius:0}.links #prods .team b{font-size:15px}.links #prods .team small{display:block;font-size:13.5px;line-height:1.35}
   .links #rscs>div+div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;margin-top:14px}
-  .panel,.demo{grid-template-columns:minmax(0,1fr)}
-  .week .cal>div{min-height:240px}
-  .got,.asks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cmp th,.cmp td{padding-inline:14px}.cmp td:has(i){padding-left:44px}.cmp i{left:13px}.cmp tr>*:first-child{padding-left:18px}
+  .panel{grid-template-columns:minmax(0,1fr)}
+.cmp th,.cmp td{padding-inline:14px}.cmp td:has(i){padding-left:44px}.cmp i{left:13px}.cmp tr>*:first-child{padding-left:18px}
   .tabs{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:10px}
   .tabs button{flex:1;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;padding:12px 6px}
   .tabs img{width:62px}.tabs small{display:none}.tabs b{font-size:17px}
@@ -300,13 +240,12 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 }
 @media(max-width:820px){
   :root{--pad:20px}
-  .wrap,.nav-in{width:calc(100% - 24px)}
-  .sec::before,.sec::after{display:none}
+  .wrap{width:calc(100% - 24px)}
   .btn.sm{min-height:44px}
-  .sh,.pair,.faq{grid-template-columns:minmax(0,1fr)}
+  .pair,.faq{grid-template-columns:minmax(0,1fr)}
   .give .btn{min-height:44px}
   .go{left:50%;top:0;transform:rotate(90deg)}
-  .demo{padding:10px;gap:10px;border-radius:20px;margin-inline:-10px}.chat,.week{border-radius:12px;padding:16px 14px}.ok{margin-left:0}.week .cal>div{min-height:0}
+  .ok{margin-left:0}
   .vds{padding:2px 16px}.slip>div{padding:20px 18px 28px}.slip .rows+p b{font-size:26px}
   .pair>article{gap:30px;padding:24px 18px 44px}.pair>article+article{border-left:0;border-top:1px solid var(--line)}
   .view{min-height:0}
@@ -316,54 +255,40 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   .cmp thead td,.cmp [data-vs="1"] tr>:nth-child(n+4),.cmp [data-vs="2"] tr>:is(:nth-child(3),:nth-child(5)),.cmp [data-vs="3"] tr>:is(:nth-child(3),:nth-child(4)){display:none}
   .cmp tbody th{grid-column:1/-1;padding-block:14px 4px}.cmp tbody td{border-top:0;padding-block:8px 16px}.cmp th,.cmp td,.cmp tr>*:first-child{padding-left:18px}.cmp td:has(i){padding-left:49px}.cmp i{top:8px;left:18px}.cmp tr>*:nth-child(2){background:none}.cmp thead th{padding-block:16px 14px;font-size:17px;padding-left:18px}
   .ad{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.cells{grid-row:2;grid-column:1/3}
-  .cal{grid-template-columns:minmax(0,1fr)}.cal>div:not(:has(.post)){display:none}
-  .cal>div{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center}
-  .post{margin:0;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;align-items:center}.post svg{grid-row:1/3}.post span{margin:0;align-self:end}.post p{align-self:start}
-  .plan{grid-template-columns:44px minmax(0,1fr);gap:6px 12px}.plan .tag{grid-column:2;justify-self:start}
+.plan{grid-template-columns:44px minmax(0,1fr);gap:6px 12px}.plan .tag{grid-column:2;justify-self:start}
   .land{margin-top:8px}.mark{left:29.4%;width:24%}
 }
-@media(max-width:560px){.ways{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:auto;gap:0}.ways button,.ways button[aria-pressed=true]{min-width:0;padding:0}.ways span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
-@media(max-width:620px){.got,.asks{grid-template-columns:minmax(0,1fr)}.got li{padding:20px 20px 24px}.got div{margin-bottom:12px}.got b{font-size:44px}.asks li{min-height:0;gap:14px 12px;padding:20px 12px 10px 20px}}
-@media(max-width:480px){.pick{grid-template-columns:repeat(5,minmax(0,1fr))}.give p{gap:6px;padding-left:10px}.give p::before{font-size:11.5px}.give code{font-size:11.5px;letter-spacing:-.045em}.give .btn{min-width:58px;padding:0 8px}.login,.slip li span{display:none!important}}
+@media(max-width:480px){.give p{gap:6px;padding-left:10px}.give p::before{font-size:11.5px}.give code{font-size:11.5px;letter-spacing:-.045em}.give .btn{min-width:58px;padding:0 8px}.login,.slip li span{display:none!important}}
 @media(max-width:359px){.nav-r{gap:4px}.nav-r .btn{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.pulse{display:none}}
-
 /* dark mode exceptions */
 [data-theme=dark] h1 .px{color:#4fcb7c}[data-theme=dark] h2 em{color:var(--ink3)}
 [data-theme=dark] .btn.pri:hover{background:#d9d9d9}
-[data-theme=dark] .nav{background:rgba(12,12,12,.88)}
 [data-theme=dark] .gate::after{background:rgba(0,0,0,.5)}
-[data-theme=dark] :is(.wire.hot,.pulse){stroke:#d9d9d9}[data-theme=dark] .small i{background:var(--line)}
+[data-theme=dark] :is(.wire.hot,.pulse){stroke:#d9d9d9}
 [data-theme=dark] .cells{background:rgba(255,255,255,.12)}[data-theme=dark] .cells::before{background:#d9d9d9}
-[data-theme=dark] .demo{background:#1f1f1f}[data-theme=dark] :is(.chat,.week){background:#121212}
 [data-theme=dark] .give{background:#171717;color:var(--ink)}[data-theme=dark] .give p{background:#0c0c0c}
 [data-theme=dark] .pair>article+article{background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px) 0 0/16px 16px,var(--tint)}
-[data-theme=dark] :is(.cats button,.ways button,.pick button)[aria-pressed=true]{background:#2b2b2b;color:var(--ink)}
+[data-theme=dark] .cats button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
 [data-theme=dark] .vs button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
 [data-theme=dark] .cmp tr>*:nth-child(2){background:#202020}
 /* Logos are drawn for white tiles, and some are black, so they keep a light tile. */
 [data-theme=dark] :is(.tile,.face):has(>img){background:#f2f2f2}[data-theme=dark] .face{border-radius:12px}[data-theme=dark] .face img{width:32px;height:32px}
 [data-theme=dark] .give .tile{background:none}
-[data-theme=dark] :is(.pick,.ways,.msg,.reply,.post,.slip,.chg) img:is([src*=chatgpt],[src*=hermes],[src*=tiktok],[src*="/x."],[src*=threads],[src*=grok]){background:#f2f2f2;border-radius:5px;box-shadow:0 0 0 2px #f2f2f2}
 /* The closing picture is a sunny day: dim it and let it rise out of the dark page. */
 [data-theme=dark] .scene{background:var(--bg)}[data-theme=dark] .sky .px{color:var(--ink)}
 [data-theme=dark] .land{filter:brightness(.72)}
 [data-theme=dark] .land picture img{-webkit-mask:linear-gradient(transparent 4%,#000 55%);mask:linear-gradient(transparent 4%,#000 55%)}
-
 /* Phones get their own shorter page: tighter spacing, the point of each section, and less example detail. */
 @media(max-width:620px){
   .sec>.wrap{padding-block:44px}#demo-video>.wrap{padding-block:20px}
   .sh{gap:10px;margin-bottom:22px}.sh p{font-size:16px;line-height:1.45}
-  .say{padding-top:22px}.small{padding-block:26px 24px}.small i{height:16px;margin:7px 0}.lead{padding-bottom:30px}
-  .got{grid-template-columns:repeat(2,minmax(0,1fr))}.got li{padding:16px}.got div{min-height:0;margin-bottom:10px}.got div>span,.got p{display:none}
-  .got b{font-size:34px}.got h3{font-size:16px}
-  .pick{grid-template-columns:repeat(5,minmax(0,1fr))}.pick button:nth-child(n+6),.reply ul{display:none}
-  .ask{margin:14px 0 12px}.ok{margin-top:14px}.ok .btn{width:100%}
+  .say{padding-top:22px}.lead{padding-bottom:30px}
+.ok{margin-top:14px}
   .tabs img{width:44px}.tabs button{gap:4px;padding:8px 4px}.view{padding:18px 16px}.msg{margin-bottom:16px;font-size:15px}
   .ad{padding:10px 0}.ad:nth-of-type(n+5){display:none}.chg,.plan{padding:12px 0}.take{padding-top:16px;font-size:15.5px}
   .cats{margin-bottom:12px}.cats button{font-size:15px}
-  .asks li{gap:6px 12px;padding:14px 8px 6px 16px}.asks p{font-size:17px}.asks .tile{width:26px;height:26px;border-radius:8px}
-  /* One line per row: the job, then a mark for Loraloop and one for the choice above. */
+/* One line per row: the job, then a mark for Loraloop and one for the choice above. */
   .cmp tr{grid-template-columns:minmax(0,1fr) 82px 82px;align-items:center}.cmp thead td{display:block}
   .cmp tbody th{grid-column:auto;font-size:15px}.cmp tr>*{border:0!important;height:100%}.cmp tr+tr,.cmp tbody{border-top:1px solid var(--line)}
   .cmp tr>*,.cmp thead th{display:grid;align-items:center;padding:11px 6px!important}.cmp tr>*:first-child{padding-left:16px!important}
@@ -373,9 +298,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   .cmp tr>*:nth-child(2){background:#f4f4f4}
   .fine{margin-top:12px;font-size:12px;line-height:1.5}
   .pair>article{gap:18px;padding:20px 16px 34px}.vds li:nth-child(n+4){display:none}.vds li{height:48px}
-  .ways{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .link{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 16px 14px}.link h3{font-size:20px}.link p{font-size:15.5px;margin-top:4px}.link .then{padding-top:10px;font-size:15px}
-  .art{display:none}.bento>*{padding:16px 18px}.bento p{margin-top:3px;font-size:15.5px}
+.art{display:none}.bento>*{padding:16px 18px}.bento p{margin-top:3px;font-size:15.5px}
   .faq{gap:16px}summary{min-height:56px;font-size:17px}details p{padding:0 12px 18px 0;font-size:16px}
   .sky{padding-top:48px;gap:18px}
 }
@@ -383,43 +306,36 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   [data-theme=dark] .cmp tr>*:nth-child(2){background:#202020}
 }
 /* Keep the example operable at phone widths and at larger text sizes. */
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(36px,5vw,76px) var(--pad)}
-.pitch{min-width:0}
-/* The picture of what Loraloop connects, next to the headline. Phones show it below. */
-.hero .small{display:flex;flex-direction:column;align-items:center;min-width:0}
-.small .duo{display:flex;gap:9px}
-.small .duo .tile{width:50px;height:50px;border-radius:14px}
-.small i{width:1px;height:26px;background:var(--line);margin:10px 0}
-.slot{display:grid;place-items:center;height:120px}
-.slot>img{width:104px;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))}
-.small .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;width:100%;max-width:420px}
-.small .six .tile{width:100%;height:auto;aspect-ratio:1;border-radius:24%}
-.inside{margin-top:18px;font:12px/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink3)}
-.hero .lead{grid-column:1/-1;padding:0}
-.pitch h1{font-size:clamp(50px,6vw,86px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
+.hero{background:radial-gradient(60rem 30rem at 22% 108%,var(--g1),transparent 74%),radial-gradient(60rem 30rem at 78% 108%,var(--g2),transparent 74%)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(860px,calc(100vh - 64px));padding:clamp(48px,8vh,96px) var(--pad);text-align:center}
+.pitch{min-width:0;max-width:1080px}
+/* The picture of what Loraloop connects. */
+.hero .lead{width:100%;margin-top:34px;padding:0}
+.pitch h1{font-size:clamp(46px,7.3vw,108px);line-height:.98;letter-spacing:-.058em;text-wrap:balance;overflow-wrap:anywhere}
 .pitch em{color:#128541;font-style:normal}
 [data-theme=dark] .pitch em{color:#58d78b}
-.pitch p{margin:24px 0 14px;color:var(--ink2);font-size:clamp(17px,1.5vw,21px);max-width:44ch}
+.pitch p{margin:24px auto 0;color:var(--ink2);font-size:clamp(17px,1.6vw,22px);line-height:1.45;max-width:36em;text-wrap:balance}
+.pitch .px{font-weight:400}
 .safe{display:inline-flex;gap:9px;align-items:baseline}
 .safe:before{content:"✓";color:var(--brand)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
-.terms,.paths small{color:var(--ink2);font-size:14px}
-.stack{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-evenly;gap:18px 30px;padding-block:26px;border-block:1px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0 20px}.cta .btn{min-height:50px;padding:0 26px;font-size:16px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;color:var(--ink2);font-size:15px}
+.paths small{color:var(--ink2);font-size:14px}
+.stack{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-evenly;gap:18px 30px;padding-block:34px}
 .stack i{position:absolute}
 .stack a{display:flex;align-items:center;font-size:18px;font-weight:500}
 .stack img{width:26px;height:26px;object-fit:contain;margin-right:8px}
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.paths a{position:relative;display:grid;align-content:start;gap:8px;border:1px solid var(--line);border-radius:16px;background:var(--tint);padding:24px 40px 24px 24px}
+.paths a{position:relative;display:grid;align-content:start;gap:8px;border:1px solid var(--line);border-radius:24px;background:var(--tint);padding:26px 40px 26px 26px}
 .paths strong{font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
 .paths a:after{content:"↗";position:absolute;right:18px;top:18px;color:var(--ink2)}
 .paths a:hover{border-color:var(--ink2)}
 .safe:hover,.terms:hover,.stack a:hover{text-decoration:underline}
-.audit{text-decoration:underline;text-underline-offset:5px;color:var(--ink)}
-#pay a[href$="#pro"]{border-color:var(--ink)}
-#pay .btn{margin-top:24px}
+#pay .paths a{background:var(--card);padding-block:32px}
+#pay .paths strong{max-width:none;white-space:nowrap}
+#pay a[href$="#pro"]{border-color:rgba(140,110,250,.7);background:linear-gradient(165deg,rgba(112,72,230,.34),rgba(112,72,230,.08)),var(--card)}
+#pay .btn{display:flex;width:max-content;margin:28px auto 0}
 @media(max-width:1020px){
- .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
- .pitch{width:min(100%,620px);margin:auto}
  .paths{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
@@ -427,28 +343,21 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
  .paths a{padding:16px 36px 16px 16px}
  .paths strong{font-size:19px}
  .pitch h1{font-size:clamp(40px,11vw,60px)}
- .pitch p{margin:16px 0 10px}
+ .pitch p{margin:16px auto 0}
+ .hero .wrap{min-height:0;padding-block:52px 40px}
  .stack a{font-size:15px}
  .cta .btn{flex:auto;padding-inline:12px}
 }
+.paths a{position:relative}.paths strong{max-width:calc(100% - 76px)}
+@media(max-width:820px){.sec{scroll-margin-top:64px}}
 </style>
 </head>
-<body>
+<body class="bd-page">
 <a class="skip" href="#main">Skip to content</a>
-<!-- The example posts' picture, reused with a different background each time. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="brew" viewBox="0 0 120 84">
-    <path d="M43 16h34l-4.6 56a5 5 0 0 1-5 4.6H52.600a5 5 0 0 1-5-4.600z" fill="#fff" opacity=".5"/>
-    <path d="M44.500 31h31l-3.300 39.500a4 4 0 0 1-4 3.600H51.800a4 4 0 0 1-4-3.600z" fill="#4a2413"/>
-    <rect x="49" y="28" width="11" height="11" rx="2.500" fill="#fff" opacity=".75" transform="rotate(-12 54 33)"/>
-    <rect x="61" y="30" width="10" height="10" rx="2.500" fill="#fff" opacity=".6" transform="rotate(16 66 35)"/>
-    <path d="M66 6 60 44" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>
-  </symbol>
-</svg>
 
 <nav class="nav" id="nav" aria-label="Main"><div class="nav-in">
   <a class="brand" href="/"><img src="/home-2/favicon.svg" alt="" width="26" height="26">Loraloop</a>
-  <div class="links" id="links"><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><div class="prod"><button type="button" id="sol" aria-expanded="false" aria-controls="sols">Solutions<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="sols"><!--site-solutions--></div></div><div class="prod"><button type="button" id="rsc" aria-expanded="false" aria-controls="rscs">Resources<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="rscs"><!--site-resources--></div></div><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
+  <div class="links" id="links"><a href="#demo">Demo</a><div class="prod"><button type="button" id="prod" aria-expanded="false" aria-controls="prods">Product<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="prods"><!--site-products--></div></div><div class="prod"><button type="button" id="sol" aria-expanded="false" aria-controls="sols">Solutions<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="sols"><!--site-solutions--></div></div><div class="prod"><button type="button" id="rsc" aria-expanded="false" aria-controls="rscs">Resources<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div id="rscs"><!--site-resources--></div></div><a href="/pricing" data-ml-goal="pricing_view">Pricing</a><a class="m-login" href="https://app.loraloop.com/signin">Log in</a></div>
   <div class="quick"><button type="button" data-menu="prod">Product</button><button type="button" data-menu="sol">Solutions</button><button type="button" data-menu="rsc">Resources</button></div>
   <div class="nav-r">
     <a class="login" href="https://app.loraloop.com/signin">Log in</a>
@@ -458,158 +367,248 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
 </div></nav>
 
 <main id="main">
-<header class="hero"><div class="wrap">
-  <div class="pitch">
-    <h1>Your AI <em class="px">marketing</em> team</h1>
-    <p>Find wasted ad spend, draft cart recovery emails and plan product launches for your store or your clients. Work in Claude, ChatGPT or Loraloop.</p>
-    <a class="safe" href="#control">You approve changes before they go live.</a>
-      <div class="cta"><a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_hero">Get started</a><a class="btn" href="#demo-video">Watch demo · 1:26</a></div>
-    <a class="terms" href="#pay">Social and email from $39/month · Ads and SEO from $99</a>
-  </div>
-    <div class="small" aria-hidden="true">
-      <div class="duo"><span class="tile"><img src="/home-2/logos/claude.svg" alt=""></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt=""></span><span class="tile"><img src="/home-2/logos/grokbot.png" alt=""></span><span class="tile"><img src="/home-2/logos/muse.webp" alt=""></span><span class="tile"><img src="/home-2/logos/hermes.png" alt=""></span></div>
-      <i></i><span class="slot" id="slot"><img src="/home-2/mark-3d.webp" alt="" width="417" height="440"></span><i></i>
-      <div class="six"><span class="tile"><img src="/home-2/logos/instagram.svg" alt=""></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt=""></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt=""></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt=""></span><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt=""></span></div>
-      <p class="inside">+4,000 more apps inside</p>
+<div class="story"><i id="demo"></i><div class="story-stage">
+<header class="bd-dots hero"><div class="wrap">
+    <div class="pitch">
+      <h1>Your AI marketing <em class="pick-word">team<img src="/mascots/lora.webp" alt="" width="360" height="360"></em></h1>
+      <p>Show up in AI answers and Google, post on every channel, cut wasted ad spend and find creators.</p>
     </div>
-  <div class="lead">
-  <div class="give" id="give">
+    <div class="task" id="task" role="group" aria-label="Example tasks">
+      <ul><li class="on" data-step="done"><p class="q">Does ChatGPT recommend us?</p><p class="j"><span style="--c:#c39bff"><img src="/mascots/sophie.webp" alt="" width="360" height="360">Asking 5 AI tools</span><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Reading sources</span></p><p class="j"><span style="--c:#7ddc5c"><img src="/mascots/lora.webp" alt="" width="360" height="360">Checking rivals</span><span style="--c:#c39bff"><img src="/mascots/sophie.webp" alt="" width="360" height="360">Finding gaps</span></p><p class="d">3 of 5 answers name you. Two pages need a clearer answer.</p><p class="s">I’ll ask what your buyers ask and see who gets named.</p></li><li><p class="q">Which pages dropped on Google this month?</p><p class="j"><span style="--c:#c39bff"><img src="/mascots/sophie.webp" alt="" width="360" height="360">Checking rankings</span><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Reading your pages</span></p><p class="j"><span style="--c:#7ddc5c"><img src="/mascots/lora.webp" alt="" width="360" height="360">Checking rivals</span><span style="--c:#c39bff"><img src="/mascots/sophie.webp" alt="" width="360" height="360">Writing the fix</span></p><p class="d">Your ratio guide fell from 4th to 9th. A fix is drafted.</p><p class="s">I’ll check your rankings and read the pages that moved.</p></li><li><p class="q">Plan next week’s social posts.</p><p class="j"><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Checking what worked</span><span style="--c:#ff8f8a"><img src="/mascots/mia.webp" alt="" width="360" height="360">Reading trends</span></p><p class="j"><span style="--c:#ffdc4a"><img src="/mascots/buzz.webp" alt="" width="360" height="360">Writing captions</span><span style="--c:#5fdccf"><img src="/mascots/leo.webp" alt="" width="360" height="360">Making pictures</span></p><p class="d">6 posts for 3 networks are ready. Approve them all?</p><p class="s">I’ll see what your followers liked and write for each network.</p></li><li><p class="q">Which of my ads are wasting money?</p><p class="j"><span style="--c:#6db8ff"><img src="/mascots/sam.webp" alt="" width="360" height="360">Reading Meta Ads</span><span style="--c:#6db8ff"><img src="/mascots/sam.webp" alt="" width="360" height="360">Reading Google Ads</span></p><p class="j"><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Comparing sales</span><span style="--c:#6db8ff"><img src="/mascots/sam.webp" alt="" width="360" height="360">Moving budget</span></p><p class="d">One tired banner wastes $25 a day. Move it to your best video?</p><p class="s">I’ll compare what each ad costs with what it sells.</p></li><li><p class="q">How many people left a cart this week?</p><p class="j"><span style="--c:#7ddc5c"><img src="/mascots/lora.webp" alt="" width="360" height="360">Checking your store</span><span style="--c:#ff9ed2"><img src="/mascots/elliot.webp" alt="" width="360" height="360">Reading Klaviyo</span></p><p class="j"><span style="--c:#ff9ed2"><img src="/mascots/elliot.webp" alt="" width="360" height="360">Writing the email</span><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Building the list</span></p><p class="d">38 carts, worth $2,140. A reminder email is ready.</p><p class="s">I’ll check your store and see who has not heard from you.</p></li><li><p class="q">Find creators who fit our brand.</p><p class="j"><span style="--c:#ffb05c"><img src="/mascots/remy.webp" alt="" width="360" height="360">Searching TikTok</span><span style="--c:#ff8f8a"><img src="/mascots/mia.webp" alt="" width="360" height="360">Searching Instagram</span></p><p class="j"><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Checking followers</span><span style="--c:#ffb05c"><img src="/mascots/remy.webp" alt="" width="360" height="360">Writing the brief</span></p><p class="d">2 of 3 fit. The third has too few real followers.</p><p class="s">I’ll look for people your buyers already follow.</p></li><li><p class="q">Launch our cold brew kit next week.</p><p class="j"><span style="--c:#ffdc4a"><img src="/mascots/buzz.webp" alt="" width="360" height="360">Planning posts</span><span style="--c:#6db8ff"><img src="/mascots/sam.webp" alt="" width="360" height="360">Checking rival ads</span><span style="--c:#ff9ed2"><img src="/mascots/elliot.webp" alt="" width="360" height="360">Writing emails</span></p><p class="j"><span style="--c:#5fdccf"><img src="/mascots/leo.webp" alt="" width="360" height="360">Making pictures</span><span style="--c:#7ddc5c"><img src="/mascots/lora.webp" alt="" width="360" height="360">Picking times</span><span style="--c:#e4e4f2"><img src="/mascots/nora.webp" alt="" width="360" height="360">Building the list</span></p><p class="d">6 posts, 2 ads and 3 emails are waiting for your yes.</p><p class="s">I’ll split this between ads, email and social.</p></li></ul>
+      <div class="task-bar"><span><img src="/home-2/logos/claude.svg" alt="" width="20" height="20"><img src="/home-2/logos/chatgpt.webp" alt="" width="20" height="20" class="inv"><img src="/home-2/logos/shopify.svg" alt="" width="20" height="20"><img src="/home-2/logos/meta-ads.svg" alt="" width="20" height="20"><img src="/home-2/logos/google-ads.svg" alt="" width="20" height="20"><img src="/home-2/logos/klaviyo.svg" alt="" width="20" height="20"><small>Example</small></span><a href="#demo" aria-label="Open the demo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="go" d="M9 15V3M3.500 8.500 9 3l5.500 5.500"/><path class="ok" d="M3.500 9.500 7.500 13.500 14.500 5"/></svg></a></div>
+    </div>
+    <div class="cta"><a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_hero">Get started</a><a class="btn mint" href="#demo-video">Watch demo · 1:26</a></div>
+    <ul class="stats"><li><a href="/integrations"><b>4,000+</b> integrations</a></li><li><a href="/market-intelligence"><b>150+</b> data sources</a></li><li><a href="/organic-marketing"><b>55+</b> social apps</a></li></ul>
+</div></header>
+<i class="fs-glow"></i>
+<section class="say" aria-label="What a store owner might ask"><p><small>“I’m launching a new coffee kit next week.</small> <span style="--hl:#c9f2b4">Plan the posts,<img src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy"></span> <span style="--hl:#b5dcff">run the ads<img src="/mascots/sam.webp" alt="" width="360" height="360" loading="lazy"></span> <span style="--hl:#ffc9e6">and email my customers.”<img src="/mascots/elliot.webp" alt="" width="360" height="360" loading="lazy"></span></p></section>
+<section class="tour" aria-labelledby="demo-title"><div class="ld-stage bd-dots">
+  <h2 id="demo-title">Your whole marketing team in one window.</h2>
+  <p>Read the work and try approving a task. It’s a sample store, so nothing goes live.</p>
+  <div class="fs-lap"><div id="live-demo"><!--live-demo--></div><i class="fs-base"></i></div>
+</div></section>
+<section class="night" id="night" aria-labelledby="night-title"><img class="fs-land" src="/home-2/town-dusk.webp" alt="" width="1920" height="1280" loading="lazy"><img class="fs-land fs-dawn" src="/home-2/town-dawn.webp" alt="" width="1920" height="1280" loading="lazy"><div class="night-in">
+  <div>
+    <h2 id="night-title"><span class="fs-shut">Close your laptop.</span> <span>Your team keeps going.</span></h2>
+    <p>Lora and her team keep checking your ads, rankings and plans, then wait for your yes.</p>
+    <a class="btn" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_night">Get started</a>
+  </div>
+  <div class="phone" role="img" aria-label="Example: a phone at night with three updates from the team"><b>2:41</b>
+    <ul><li><img src="/mascots/sam.webp" alt="" width="176" height="176" loading="lazy"><span><b>Sam</b>Your budget change is ready.</span></li><li><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><span><b>Sophie</b>One page dropped. I drafted a fix.</span></li><li><img src="/mascots/lora.webp" alt="" width="176" height="176" loading="lazy"><span><b>Lora</b>Next week’s plan needs your OK.</span></li></ul>
+  </div>
+</div></section>
+<section class="fs-morning" aria-labelledby="morning-title">
+  <h2 id="morning-title">Wake up to finished work.</h2>
+  <p>Read it, change it or say yes. Nothing goes live before that.</p>
+  <ul aria-label="Example: four jobs waiting for approval in the morning"><li><img src="/mascots/sophie.webp" alt="" width="360" height="360" loading="lazy"><b>AI answers</b><p>3 of 5 name you. One fix is drafted.</p><small>Needs your OK</small></li><li><img src="/mascots/buzz.webp" alt="" width="360" height="360" loading="lazy"><b>Social</b><p>6 posts for 3 networks are ready.</p><small>Needs your OK</small></li><li><img src="/mascots/sam.webp" alt="" width="360" height="360" loading="lazy"><b>Ads</b><p>Move $25 a day to your best video?</p><small>Needs your OK</small></li><li><img src="/mascots/elliot.webp" alt="" width="360" height="360" loading="lazy"><b>Email</b><p>A reminder for 38 left carts is written.</p><small>Needs your OK</small></li></ul>
+  <a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_morning">Get started</a>
+  <small class="fs-eg">Example</small>
+</section>
+<div class="fs-mini" aria-hidden="true"><div><img src="/mascots/lora.webp" alt="" width="360" height="360"><b>Lora</b><small>Working overnight</small></div><i></i></div>
+<img class="fs-flyer" src="/mascots/lora.webp" alt="" width="360" height="360">
+</div></div>
+<div class="wrap handoff"><div class="give" id="give">
     <div><h2>Give this to your AI</h2><ul aria-label="Works with"><li class="tile" title="Claude"><img src="/home-2/logos/claude.svg" alt="Claude"></li><li class="tile" title="ChatGPT"><img class="inv" src="/home-2/logos/chatgpt.webp" alt="ChatGPT"></li><li class="tile" title="Grok bot"><img src="/home-2/logos/grokbot.png" alt="Grok bot"></li><li class="tile" title="Muse"><img src="/home-2/logos/muse.webp" alt="Muse"></li><li class="tile" title="Manus"><i role="img" aria-label="Manus">M</i></li><li class="tile" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="Mausbot"></li><li class="tile" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="OpenClaw"></li><li class="tile" title="Hermes"><img class="neg" src="/home-2/logos/hermes.png" alt="Hermes"></li><li class="tile" title="Codex"><img src="/home-2/logos/codex-color.png" alt="Codex"></li><li class="tile" title="Any MCP app"><img class="neg" src="/home-2/logos/other.svg" alt="Any MCP app"></li></ul></div>
     <p><code id="setup">Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.</code><button class="btn" type="button" data-copy="setup">Copy</button></p>
-  </div>
-  </div>
-</div></header>
-<div class="wrap stack" id="get"><i id="integrations"></i>
+  </div></div>
+<div class="wrap stack" id="get"><i id="integrations"></i><i id="connect"></i>
   <a data-audience="shopify" href="/integrations/shopify"><img src="/home-2/logos/shopify.svg" alt="">Shopify</a>
   <a data-audience="woocommerce" href="/integrations/woocommerce"><span translate="no">WooCommerce</span></a>
   <a href="/for-media-buyers"><img src="/home-2/logos/meta-ads.svg" alt="">Meta Ads</a>
   <a href="/ai-ads-manager"><img src="/home-2/logos/google-ads.svg" alt="">Google Ads</a>
   <a href="/ai-email-marketer"><img src="/home-2/logos/klaviyo.svg" alt="">Klaviyo</a>
 </div>
-<section class="sec" id="teams"><div class="wrap">
-  <div class="sh"><h2>What are you working on?</h2><p><a class="audit" data-audience="performance" href="/free-meta-ads-audit" data-ml-goal="audit_click">Check your Meta ad spend →</a></p></div>
-  <div class="paths">
-    <a data-audience="ecommerce" href="/for-ecommerce"><small>Ecommerce &amp; DTC brands</small><strong>Recover abandoned carts</strong></a>
-    <a data-audience="performance" href="/for-media-buyers"><small>Performance marketers</small><strong>Review Meta and Google spend</strong></a>
-    <a data-audience="agency" href="/for-agencies"><small>Agencies</small><strong>Manage separate client workspaces</strong></a>
-    <a data-audience="cpg" href="#how"><small>CPG brands</small><strong>Launch a new product</strong></a>
-    <a data-audience="retail" href="/for-local-businesses"><small>Retailers</small><strong>Promote a local offer</strong></a>
-    <a data-audience="freelance" href="#uses"><small>Freelancers</small><strong>Plan a week of client posts</strong></a>
-  </div>
-</div></section>
 <section class="sec" id="demo-video"><div class="wrap">
+  <div class="sh" data-r><h2>See your AI marketing team <em>at work</em></h2><p>AI answers, Google, social, ads and email, each with your yes. The coffee brand and its numbers are examples.</p></div>
   <div class="film" data-r>
-    <video id="film" muted loop playsinline preload="none" poster="/video/home.jpg" width="1280" height="720" aria-label="Product demo: Lora and her team find a winning ad and ask before moving budget, schedule social posts, win back Google rankings and AI answers, and draft a cart-recovery email."><source src="/video/home.webm" type="video/webm"><source src="/video/home.mp4" type="video/mp4"></video>
-    <div id="film-bar"><button class="btn sm pri" type="button" id="hear"><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1v12l11-6z"/></svg>Watch with sound <span>1:26</span></button><button class="btn sm" type="button" id="hold" aria-label="Pause video"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1h3.500v12H1zM7.500 1H11v12H7.500z"/></svg></button></div>
+    <video data-place="home2" muted loop playsinline preload="none" poster="/video/home.jpg" width="1280" height="720" aria-label="Product demo: AI agents find the best ad, move budget after a yes, schedule social posts, write a cart email and win back a spot on Google and in AI answers."><source src="/video/home.webm" type="video/webm"><source src="/video/home.mp4" type="video/mp4"></video>
+    <div class="film-bar"><button class="btn sm pri hear" type="button"><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1v12l11-6z"/></svg>Watch with sound <span>1:26</span></button><button class="btn sm hold" type="button" aria-label="Pause video"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1h3.500v12H1zM7.500 1H11v12H7.500z"/></svg></button></div>
   </div>
 </div></section>
-<section class="sec" id="try"><div class="wrap">
-  <div class="sh" data-r><h2>Ask once. <em>Approve the week.</em></h2><p>Pick your AI and try the button. This one is only an example, so nothing gets posted.</p></div>
-  <div class="demo" data-r role="group" aria-label="Example: scheduling a week of posts from a chat">
-    <div class="chat">
-      <div class="pick" role="group" aria-label="Choose an AI tool"><button type="button" aria-pressed="true" title="Claude" aria-label="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="ChatGPT" aria-label="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Grok bot" aria-label="Grok bot"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Muse" aria-label="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Manus" aria-label="Manus"><img src="/home-2/logos/manus.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Mausbot" aria-label="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="OpenClaw" aria-label="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Hermes" aria-label="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Codex" aria-label="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"></button><button type="button" aria-pressed="false" title="Any other AI" aria-label="Any other AI"><img src="/home-2/logos/other.svg" alt="" loading="lazy"></button></div>
-      <p class="ask">We're launching cold brew. Plan three posts for this week.</p>
-      <div class="reply"><img id="who" src="/home-2/logos/claude.svg" alt="" loading="lazy"><div><b id="who-name">Claude</b>
-        <p>I checked what other coffee brands are posting, then wrote three posts in your voice with Loraloop.</p>
-        <ul><li><b>Instagram</b><span>18 hours, zero bitterness</span></li><li><b>LinkedIn</b><span>Why we waited a year to launch</span></li><li><b>TikTok</b><span>Pour it like our baristas do</span></li></ul>
-      </div></div>
-      <div class="ok"><button class="btn pri" type="button" id="approve">Approve all three</button><span id="hint" aria-live="polite">Nothing goes out until you do.</span></div>
-    </div>
-    <div class="week">
-      <div class="vh"><h3>This week</h3><span class="tag wait" id="state">Waiting for you</span></div>
-        <div class="cal" id="cal">
-          <div>Mon</div>
-          <div>Tue<div class="post" style="--i:0"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff9a2b"/><use href="#brew"/></svg><span><img src="/home-2/logos/instagram.svg" alt="Instagram" loading="lazy">9:00 am</span><p>18 hours, zero bitterness</p></div></div>
-          <div>Wed<div class="post" style="--i:1"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#7cc3ff"/><use href="#brew"/></svg><span><img src="/home-2/logos/linkedin.svg" alt="LinkedIn" loading="lazy">12:30 pm</span><p>Why we waited a year to launch</p></div></div>
-          <div>Thu</div>
-          <div>Fri<div class="post" style="--i:2"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#ff7a6b"/><use href="#brew"/></svg><span><img src="/home-2/logos/tiktok.svg" alt="TikTok" loading="lazy">5:00 pm</span><p>Pour it like our baristas do</p></div></div>
-        </div>
-    </div>
-  </div>
-</div></section>
-<section class="sec tint" id="how"><div class="wrap">
-  <div class="sh" data-r><h2>Eyes, hands and a <em>night shift</em></h2><p>Here's what that looks like on a normal week.</p></div>
-  <div class="panel" data-r>
-    <div class="tabs" role="tablist" aria-label="What Loraloop gives your AI">
-      <button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="true"><img src="/home-2/research.webp" alt="" width="349" height="293" loading="lazy"><span><b>Eyes</b><small>It sees what's working in your market.</small></span></button>
-      <button type="button" role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1"><img src="/home-2/publish.webp" alt="" width="353" height="321" loading="lazy"><span><b>Hands</b><small>It posts, runs ads and drafts emails.</small></span></button>
-      <button type="button" role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1"><img src="/home-2/autopilot.webp" alt="" width="341" height="305" loading="lazy"><span><b>Night shift</b><small>It keeps going after you close the chat.</small></span></button>
-    </div>
-    <div>
-      <div class="view" id="v1" role="tabpanel" aria-labelledby="t1">
+<section class="work" id="how" aria-label="What Loraloop does"><div class="work-stage"><img class="fs-land" src="/home-2/town-day.webp" alt="" width="1920" height="1280" loading="lazy">
+    <div class="moment" id="v1" role="tabpanel" aria-labelledby="t1" hidden>
+      <h2>See what wins in your market.</h2><p>Loraloop reads competitor ads, posts and reviews for you.</p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
         <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Which competitor ads have been running the longest?</p>
         <div class="vh"><h3>Longest-running competitor ads</h3><span class="mono">Example data</span></div>
         <div class="ad"><span><b>Brand A</b><small>Taste test on the street</small></span><span class="cells" style="--d:92"></span><span class="n">71 days</span></div>
         <div class="ad"><span><b>Brand B</b><small>Founder explains the roast</small></span><span class="cells" style="--d:60"></span><span class="n">46 days</span></div>
         <div class="ad"><span><b>Brand C</b><small>Cold brew at home</small></span><span class="cells" style="--d:36"></span><span class="n">28 days</span></div>
         <div class="ad"><span><b>Brand D</b><small>20% off first order</small></span><span class="cells" style="--d:12"></span><span class="n">9 days</span></div>
-        <p class="take"><b>Try this:</b> taste tests keep running and discounts don't. Open your launch with one.</p>
+        <p class="take"><img src="/mascots/lora.webp" alt="" width="176" height="176" loading="lazy"><span><b>Try this:</b> taste tests keep running and discounts don't. Open your launch with one.</span></p>
       </div>
-      <div class="view" id="v2" role="tabpanel" aria-labelledby="t2" hidden>
+      </div>
+    </div>
+    <div class="moment" id="v2" role="tabpanel" aria-labelledby="t2" hidden>
+      <h2>Stop paying for tired ads.</h2><p>It finds wasted spend and waits for your yes. <a data-audience="performance" href="/free-meta-ads-audit" data-ml-goal="audit_click">Check your Meta ad spend</a></p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/sam.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
         <p class="msg"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy">Which ads are wasting money? Fix it.</p>
         <div class="vh"><h3>Daily budget changes</h3><span class="tag wait">Needs your OK</span></div>
         <div class="chg"><img src="/home-2/logos/meta-ads.svg" alt="Meta" loading="lazy"><span><b>Discount banner</b><small>Few clicks this week</small></span><span class="n"><s>$40</s> $15</span></div>
         <div class="chg"><img src="/home-2/logos/meta-ads.svg" alt="Meta" loading="lazy"><span><b>Taste test video</b><small>Lowest cost per sale</small></span><span class="n"><s>$25</s> $50</span></div>
         <div class="chg"><img src="/home-2/logos/google-ads.svg" alt="Google" loading="lazy"><span><b>Brand search</b><small>Doing fine, so no change</small></span><span class="n">$20</span></div>
-        <p class="take"><b>Same total:</b> still $85 a day. Nothing changes until you approve.</p>
+        <p class="take"><img src="/mascots/sam.webp" alt="" width="176" height="176" loading="lazy"><span><b>Same total:</b> still $85 a day. Nothing changes until you approve.</span></p>
       </div>
-      <div class="view" id="v3" role="tabpanel" aria-labelledby="t3" hidden>
-        <p class="msg"><img src="/home-2/logos/grokbot.png" alt="" loading="lazy">Grow our Instagram reach. Plan every week for me.</p>
-        <div class="vh"><h3>Next week's plan</h3><span class="mono">Example plan, ready Monday</span></div>
-        <div class="plan"><i>Tue</i><span><b>Street taste test</b><small>TikTok, because short tests are holding up in your market</small></span><span class="tag">Approved</span></div>
-        <div class="plan"><i>Wed</i><span><b>Meet the roaster</b><small>LinkedIn, because founder stories get your best replies</small></span><span class="tag">Approved</span></div>
-        <div class="plan"><i>Fri</i><span><b>Weekend recipe</b><small>Instagram, because saves go up before the weekend</small></span><span class="tag wait">Needs your OK</span></div>
-        <p class="take"><b>Coming soon:</b> your own Loraloop bot to chat with.</p>
       </div>
     </div>
-  </div>
+    <div class="moment" id="v5" role="tabpanel" aria-labelledby="t5" hidden>
+      <h2>Get found on Google.</h2><p>It finds pages that slipped and questions you should answer. <a href="/ai-seo-geo-strategist">Meet Sophie</a></p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/sophie.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
+        <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Which pages dropped on Google this month?</p>
+        <div class="vh"><h3>Pages to fix first</h3><span class="mono">Example data</span></div>
+        <div class="chg"><img src="/home-2/logos/search-console.svg" alt="Search Console" loading="lazy"><span><b>Cold brew ratio guide</b><small>Others now answer it in the first line</small></span><span class="n"><s>4th</s> 9th</span></div><div class="chg"><img src="/home-2/logos/search-console.svg" alt="Search Console" loading="lazy"><span><b>How to clean a cold brew jar</b><small>Almost on the first page</small></span><span class="n">12th</span></div><div class="chg"><img src="/home-2/logos/google.svg" alt="Google" loading="lazy"><span><b>How long should cold brew steep?</b><small>People search for this. You have no page</small></span><span class="n">New</span></div>
+        <p class="take"><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><span><b>Start here:</b> I drafted a clear answer for the ratio guide. Read it before it goes live.</span></p>
+      </div>
+      </div>
+    </div>
+    <div class="moment" id="v6" role="tabpanel" aria-labelledby="t6">
+      <h2>Get named in AI answers.</h2><p>See who names you and what to fix. <a href="/aeo">How the check works</a></p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/sophie.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
+        <p class="msg"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy">Does AI recommend us for cold brew kits?</p>
+        <div class="vh"><h3>Answers that name your brand</h3><span class="mono">Example data</span></div>
+        <div class="chg"><img src="/home-2/logos/claude.svg" alt="Claude" loading="lazy"><span><b>Claude</b><small>Used your brewing guide</small></span><span class="n">4 of 5</span></div><div class="chg"><img src="/home-2/logos/chatgpt.webp" alt="ChatGPT" loading="lazy"><span><b>ChatGPT</b><small>Named Brand A first</small></span><span class="n">3 of 5</span></div><div class="chg"><img src="/home-2/logos/gemini.svg" alt="Gemini" loading="lazy"><span><b>Gemini</b><small>Read two review sites</small></span><span class="n">2 of 5</span></div><div class="chg"><img src="/home-2/logos/grok.svg" alt="Grok" loading="lazy"><span><b>Grok</b><small>Named Brand B instead</small></span><span class="n">1 of 5</span></div>
+        <p class="take"><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><span><b>Biggest gap:</b> no page says how to clean the kit. I can draft one today.</span></p>
+      </div>
+      </div>
+    </div>
+    <div class="moment" id="v8" role="tabpanel" aria-labelledby="t8" hidden>
+      <h2>Post on every channel.</h2><p>It writes for each network, then schedules what you approve. <a href="/organic-marketing">How it works</a></p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/buzz.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
+        <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Turn our launch into a week of social posts.</p>
+        <div class="vh"><h3>This week’s posts</h3><span class="mono">Example data</span></div>
+        <div class="chg"><img src="/home-2/logos/instagram.svg" alt="Instagram" loading="lazy"><span><b>18 hours, zero bitterness</b><small>Reel, Tuesday 9:00 am</small></span><span class="tag">Approved</span></div><div class="chg"><img src="/home-2/logos/linkedin.svg" alt="LinkedIn" loading="lazy"><span><b>Why we waited a year to launch</b><small>Post, Wednesday 12:30 pm</small></span><span class="tag">Approved</span></div><div class="chg"><img src="/home-2/logos/tiktok.svg" alt="TikTok" loading="lazy"><span><b>Pour it like our baristas do</b><small>Video, Friday 5:00 pm</small></span><span class="tag wait">Needs your OK</span></div>
+        <p class="take"><img src="/mascots/buzz.webp" alt="" width="320" height="320" loading="lazy"><span><b>From Buzz:</b> each post is written for its own network. Nothing goes out until you approve.</span></p>
+      </div>
+      </div>
+    </div>
+    <div class="moment" id="v9" role="tabpanel" aria-labelledby="t9" hidden>
+      <h2>Bring back people who left.</h2><p>It finds left carts and writes the emails. <a href="/ai-email-marketer">How email works</a></p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/elliot.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
+        <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Win back people who left a cart.</p>
+        <div class="vh"><h3>Left cart emails</h3><span class="mono">Example data</span></div>
+        <div class="plan"><i>1</i><span><b>Your cold brew kit is still here</b><small>One hour after they leave</small></span><span class="tag">Approved</span></div><div class="plan"><i>2</i><span><b>How to brew your first jar</b><small>The next day, with your guide</small></span><span class="tag">Approved</span></div><div class="plan"><i>3</i><span><b>Any questions before you order?</b><small>Three days later, then it stops</small></span><span class="tag wait">Needs your OK</span></div>
+        <p class="take"><img src="/mascots/elliot.webp" alt="" width="176" height="176" loading="lazy"><span><b>This week:</b> 38 carts, worth $2,140. Nothing sends until you approve.</span></p>
+      </div>
+      </div>
+    </div>
+    <div class="moment" id="v3" role="tabpanel" aria-labelledby="t3" hidden>
+      <h2>Find creators who fit your brand.</h2><p>See who really follows them before you spend. <a href="/creators">About creator campaigns</a></p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/remy.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
+        <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Find creators for our cold brew kit.</p>
+        <div class="vh"><h3>Creator shortlist</h3><span class="mono">Example data</span></div>
+        <div class="who"><i style="--tone:#7c3aed" aria-hidden="true">H</i><span><b>Home barista</b><small>Instagram, 42K followers, strong engagement</small></span><span class="tag">91% real followers</span></div>
+        <div class="who"><i style="--tone:#0f7f7c" aria-hidden="true">S</i><span><b>Slow mornings</b><small>TikTok, 18K followers, mostly in the US</small></span><span class="tag">94% real followers</span></div>
+        <div class="who"><i style="--tone:#b4541a" aria-hidden="true">B</i><span><b>Big kitchen</b><small>Instagram, 310K followers, low engagement</small></span><span class="tag wait">58% real followers</span></div>
+        <p class="take"><img src="/mascots/remy.webp" alt="" width="176" height="176" loading="lazy"><span><b>Remy’s pick:</b> the two smaller ones. You contact and pay creators yourself.</span></p>
+      </div>
+      </div>
+    </div>
+    <div class="moment" id="v7" role="tabpanel" aria-labelledby="t7" hidden>
+      <h2>Give every ad its own page.</h2><p>Describe the page you need. You get a private preview to change until it’s right.</p>
+      <div class="moment-card"><img class="lx-mascot" src="/mascots/leo.webp" alt="" width="360" height="360" loading="lazy"><div class="view">
+        <p class="msg"><img src="/home-2/logos/claude.svg" alt="" loading="lazy">Build a landing page for the cold brew kit.</p>
+        <div class="vh"><h3>Cold brew kit page</h3><span class="tag wait">Early access</span></div>
+        <div class="plan"><i>1</i><span><b>Headline</b><small>Smooth cold brew, ready by morning</small></span><span class="tag">Matches your ad</span></div><div class="plan"><i>2</i><span><b>Three short reasons to buy</b><small>Taken from your product page</small></span><span class="tag">Done</span></div><div class="plan"><i>3</i><span><b>Order button</b><small>Goes to your store</small></span><span class="tag wait">Needs your OK</span></div>
+        <p class="take"><img src="/mascots/lora.webp" alt="" width="176" height="176" loading="lazy"><span><b>Early access:</b> not on for every account yet. The preview stays private.</span></p>
+      </div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Choose a job"><button type="button" role="tab" id="t6" aria-controls="v6" aria-selected="true">AI answers</button><button type="button" role="tab" id="t5" aria-controls="v5" aria-selected="false" tabindex="-1">SEO</button><button type="button" role="tab" id="t8" aria-controls="v8" aria-selected="false" tabindex="-1">Social</button><button type="button" role="tab" id="t9" aria-controls="v9" aria-selected="false" tabindex="-1">Email</button><button type="button" role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1">Ads</button><button type="button" role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1">Creators</button><button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="false" tabindex="-1">Research</button><button type="button" role="tab" id="t7" aria-controls="v7" aria-selected="false" tabindex="-1">Landing pages</button></div>
 </div></section>
-<section class="sec" id="uses"><div class="wrap">
-  <div class="sh" data-r><h2>Campaign ideas</h2><p>Choose a channel to see sample requests.</p></div>
-  <div class="cats" data-r role="group" aria-label="Choose a kind of work"><button type="button" aria-pressed="true" aria-controls="use-0">Social</button><button type="button" aria-pressed="false" aria-controls="use-1">Research</button><button type="button" aria-pressed="false" aria-controls="use-2">Ads</button><button type="button" aria-pressed="false" aria-controls="use-3">Search</button><button type="button" aria-pressed="false" aria-controls="use-4">Email</button><button type="button" aria-pressed="false" aria-controls="use-5">Reports</button></div>
-  <div data-r>
-    <ul class="asks" id="use-0" aria-label="Social"><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-00">Turn this launch note into a week of posts.</p><button type="button" data-copy="ask-00" aria-label="Copy: Turn this launch note into a week of posts.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/wordpress.png" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span><p id="ask-02">Make a TikTok slideshow from our best blog post.</p><button type="button" data-copy="ask-02" aria-label="Copy: Make a TikTok slideshow from our best blog post.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-05">Write this week's posts in the style of our top one.</p><button type="button" data-copy="ask-05" aria-label="Copy: Write this week's posts in the style of our top one.">Copy</button></li></ul>
-    <ul class="asks" id="use-1" aria-label="Research" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span></span><p id="ask-10">What did my competitors post this week?</p><button type="button" data-copy="ask-10" aria-label="Copy: What did my competitors post this week?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-11">Which competitor ads have run the longest?</p><button type="button" data-copy="ask-11" aria-label="Copy: Which competitor ads have run the longest?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/reddit.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/trustpilot.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/app-store.svg" alt="" loading="lazy"></span></span><p id="ask-12">What do people complain about in our market?</p><button type="button" data-copy="ask-12" aria-label="Copy: What do people complain about in our market?">Copy</button></li></ul>
-    <ul class="asks" id="use-2" aria-label="Ads" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span></span><p id="ask-20">Which ads are wasting money this week?</p><button type="button" data-copy="ask-20" aria-label="Copy: Which ads are wasting money this week?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-21">Move budget to the ads that sell.</p><button type="button" data-copy="ask-21" aria-label="Copy: Move budget to the ads that sell.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok-ads.svg" alt="" loading="lazy"></span></span><p id="ask-25">Make a video ad from this product page.</p><button type="button" data-copy="ask-25" aria-label="Copy: Make a video ad from this product page.">Copy</button></li></ul>
-    <ul class="asks" id="use-3" aria-label="Search" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/perplexity.svg" alt="" loading="lazy"></span></span><p id="ask-30">Does ChatGPT mention us? Who does it pick instead?</p><button type="button" data-copy="ask-30" aria-label="Copy: Does ChatGPT mention us? Who does it pick instead?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/wordpress.png" alt="" loading="lazy"></span></span><p id="ask-31">Find a question we should answer, then draft it.</p><button type="button" data-copy="ask-31" aria-label="Copy: Find a question we should answer, then draft it.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/search-console.svg" alt="" loading="lazy"></span></span><p id="ask-32">Which pages dropped on Google this month?</p><button type="button" data-copy="ask-32" aria-label="Copy: Which pages dropped on Google this month?">Copy</button></li></ul>
-    <ul class="asks" id="use-4" aria-label="Email" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/mailchimp.png" alt="" loading="lazy"></span></span><p id="ask-40">Write a welcome series for new subscribers.</p><button type="button" data-copy="ask-40" aria-label="Copy: Write a welcome series for new subscribers.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span></span><p id="ask-41">Win back people who left a cart.</p><button type="button" data-copy="ask-41" aria-label="Copy: Win back people who left a cart.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/mailchimp.png" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span></span><p id="ask-42">Turn this month's posts into a newsletter.</p><button type="button" data-copy="ask-42" aria-label="Copy: Turn this month's posts into a newsletter.">Copy</button></li></ul>
-    <ul class="asks" id="use-5" aria-label="Reports" hidden><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-50">What changed since last week, and why?</p><button type="button" data-copy="ask-50" aria-label="Copy: What changed since last week, and why?">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/slack.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span></span><p id="ask-51">Send the team a summary in Slack every Monday.</p><button type="button" data-copy="ask-51" aria-label="Copy: Send the team a summary in Slack every Monday.">Copy</button></li><li><span class="logos"><span class="tile"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/google-ads.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"></span></span><p id="ask-53">Make a client report for last month.</p><button type="button" data-copy="ask-53" aria-label="Copy: Make a client report for last month.">Copy</button></li></ul>
+<section class="sec" id="organic"><div class="wrap">
+  <div class="sh" data-r><h2>One idea. <em>Every channel.</em></h2><p>Get found without paying for each click. <a href="/organic-marketing">How organic marketing works</a></p></div>
+  <div class="spread" data-r>
+    <p><small>The question your buyers ask</small>How long should cold brew steep?</p>
+    <ul><li><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><span><small>Sophie</small><b>An article that answers it in two sentences</b></span><span class="logos"><span class="tile"><img src="/home-2/logos/google.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></span></span></li><li><img src="/mascots/mia.webp" alt="" width="176" height="176" loading="lazy"><span><small>Mia</small><b>A 20-second video and a carousel</b></span><span class="logos"><span class="tile"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/tiktok.svg" alt="" loading="lazy"></span></span></li><li><img src="/mascots/buzz.webp" alt="" width="176" height="176" loading="lazy"><span><small>Buzz</small><b>Posts written for each network</b></span><span class="logos"><span class="tile"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"></span><span class="tile"><img src="/home-2/logos/x.svg" alt="" loading="lazy"></span></span></li><li><img src="/mascots/elliot.webp" alt="" width="176" height="176" loading="lazy"><span><small>Elliot</small><b>A newsletter with the recipe</b></span><span class="logos"><span class="tile"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"></span></span></li><li><img src="/mascots/remy.webp" alt="" width="176" height="176" loading="lazy"><span><small>Remy</small><b>A brief for three coffee creators</b></span><span class="logos"><span class="tile"><img src="/home-2/logos/youtube.svg" alt="" loading="lazy"></span></span></li></ul>
   </div>
-  <p class="fine">Copy one into your AI, or just ask in your own words.</p>
+  <p class="fine">Example campaign. You approve each piece before it goes out.</p>
 </div></section>
-<section class="sec" id="control"><div class="wrap"><i id="guardrails"></i>
-  <div class="sh" data-r><h2>You're still <em>the boss</em></h2><p>Out of the box, Loraloop asks before anything goes live.</p></div>
-  <div class="bento" data-r>
-    <article><h3>Approve first</h3><p>Every post waits for your yes. The AI can't approve its own work.</p>
-      <div class="art"><div>Street taste test<span class="tag">Approved</span></div><div>Weekend recipe<span class="tag wait">Needs your OK</span></div></div></article>
-    <article><h3>Your voice, every time</h3><p>Save your brand, offers and words to avoid once.</p>
-      <div class="art"><div>Warm, plain, a little dry<span class="mono">Tone</span></div><div><s>Best coffee ever</s><span class="mono">Never say</span></div></div></article>
-    <article><h3>One stop switch</h3><p>Turn off every automatic action in one go.</p>
-      <div class="art"><div>Automatic actions<span class="sw off"></span></div><div>Ask me before posting<span class="sw"></span></div></div></article>
+<section class="sec" id="agents"><div class="wrap">
+  <div class="sh" data-r><h2>Give your to-do list <em>to AI agents</em></h2><p>Each one does its job, then waits for your yes. <a href="/solution">Meet the team</a></p></div>
+  <div class="film" data-r>
+    <video data-place="home2_agents" muted loop playsinline preload="none" poster="/video/team.jpg" width="1280" height="720" aria-label="A coffee brand owner hands a six-item marketing list to AI agents: AI answers, Google, social posts, ads, creators and email. Each agent does its job and waits for a yes."><source src="/video/team.webm" type="video/webm"><source src="/video/team.mp4" type="video/mp4"></video>
+    <div class="film-bar"><button class="btn sm pri hear" type="button"><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1v12l11-6z"/></svg>Watch with sound <span>1:10</span></button><button class="btn sm hold" type="button" aria-label="Pause video"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1h3.500v12H1zM7.500 1H11v12H7.500z"/></svg></button></div>
   </div>
+  <ul class="film-jobs" data-until="55" data-r aria-label="Watch one job"><li><button type="button" data-jump="5"><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><b>AI answers</b><small>Sophie</small></button></li><li><button type="button" data-jump="13"><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><b>Google</b><small>Sophie</small></button></li><li><button type="button" data-jump="21"><img src="/mascots/buzz.webp" alt="" width="176" height="176" loading="lazy"><b>Social</b><small>Buzz</small></button></li><li><button type="button" data-jump="30"><img src="/mascots/sam.webp" alt="" width="176" height="176" loading="lazy"><b>Ads</b><small>Sam</small></button></li><li><button type="button" data-jump="38"><img src="/mascots/remy.webp" alt="" width="176" height="176" loading="lazy"><b>Creators</b><small>Remy</small></button></li><li><button type="button" data-jump="46"><img src="/mascots/elliot.webp" alt="" width="176" height="176" loading="lazy"><b>Email</b><small>Elliot</small></button></li></ul>
+  <p class="fine">The coffee brand and its numbers are examples.</p>
 </div></section>
-<section class="sec tint" id="connect"><div class="wrap">
-  <div class="sh" data-r><h2>Pick your AI. <em>Connect it once.</em></h2><p>Choose the tool you use and add Loraloop to it.</p></div>
-  <div class="ways" data-r role="group" aria-label="Choose your AI tool"><button type="button" aria-pressed="true" title="Claude"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"><span>Claude</span></button><button type="button" aria-pressed="false" title="ChatGPT"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"><span>ChatGPT</span></button><button type="button" aria-pressed="false" title="Grok bot"><img src="/home-2/logos/grok.svg" alt="" loading="lazy"><span>Grok bot</span></button><button type="button" aria-pressed="false" title="Muse"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"><span>Muse</span></button><button type="button" aria-pressed="false" title="Mausbot"><img src="/home-2/logos/mausbot.svg" alt="" loading="lazy"><span>Mausbot</span></button><button type="button" aria-pressed="false" title="OpenClaw"><img src="/home-2/logos/openclaw-color.png" alt="" loading="lazy"><span>OpenClaw</span></button><button type="button" aria-pressed="false" title="Hermes"><img src="/home-2/logos/hermes.png" alt="" loading="lazy"><span>Hermes</span></button><button type="button" aria-pressed="false" title="Codex"><img src="/home-2/logos/codex-color.png" alt="" loading="lazy"><span>Codex</span></button><button type="button" aria-pressed="false" title="Manus &amp; more"><img src="/home-2/logos/other.svg" alt="" loading="lazy"><span>Manus &amp; more</span></button></div>
-  <div class="link" data-r>
-    <div aria-live="polite"><h3>Paste this line</h3><p id="h-1">Claude reads the guide and shows you what to press.</p></div>
-    <div class="url"><code id="line">Help me connect Loraloop, an AI marketing tool, to this app. The guide is at https://loraloop.com/llms.txt. Show me the steps first and ask before you change anything.</code><button class="btn sm pri" type="button" data-copy="line">Copy</button></div>
-    <p class="then"><span id="h-2">Log in to Loraloop when Claude asks, then allow access.</span> <a id="b-2" href="https://app.loraloop.com/signup" target="_blank" rel="noopener">Create an account</a></p>
-  </div>
-  <p class="note" id="note" hidden></p>
-    <p class="fine">Loraloop's own agents can use your AI too. <a href="/bring-your-own-ai">Bring your own key</a></p>
+<section class="work" id="ways" aria-label="How you work with Loraloop"><div class="work-stage"><img class="fs-land" src="/home-2/town-day.webp" alt="" width="1920" height="1280" loading="lazy"><img class="fs-land fs-late" src="/home-2/town-dusk.webp" alt="" width="1920" height="1280" loading="lazy">
+    <div class="moment" id="w1" role="tabpanel" aria-labelledby="k1">
+      <h2>Watch the work get done.</h2><p>Every step has a name on it, and the last one is yours.</p>
+      <div class="moment-card job">
+        <p class="job-top"><b>Launch our cold brew kit</b><span><span data-count>3</span> of 4 done</span></p>
+        <ol class="todo"><li data-state="done"><img src="/mascots/nora.webp" alt="" width="176" height="176" loading="lazy"><span><b>Read what buyers ask</b><small>Nora</small></span><i></i></li><li data-state="done"><img src="/mascots/mia.webp" alt="" width="176" height="176" loading="lazy"><span><b>Made the pictures</b><small>Mia</small></span><i></i></li><li data-state="done"><img src="/mascots/buzz.webp" alt="" width="176" height="176" loading="lazy"><span><b>Wrote six posts</b><small>Buzz</small></span><i></i></li><li data-state="now"><img src="/mascots/lora.webp" alt="" width="176" height="176" loading="lazy"><span><b>Your yes</b><small>Nothing goes live before it</small></span><i></i></li></ol>
+        <p class="job-end"><small>Example</small><button class="btn mint" type="button" data-approve>Approve</button><button class="btn" type="button" data-again hidden>Play again</button></p>
+      </div>
+    </div>
+    <div class="moment" id="w2" role="tabpanel" aria-labelledby="k2" hidden>
+      <h2>Pick the AI your team runs on.</h2><p>Use the AI in your Loraloop plan or add your own key. <a href="/bring-your-own-ai">How it works</a></p>
+      <div class="moment-card">
+        <div class="ring" role="group" aria-label="Choose an AI"><button type="button" aria-pressed="true" aria-label="Claude" title="Claude" style="--x:8%;--y:72%"><img src="/home-2/logos/claude.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="OpenAI" title="OpenAI" style="--x:9%;--y:38%"><img src="/home-2/logos/chatgpt.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Gemini" title="Gemini" style="--x:26%;--y:14%"><img src="/home-2/logos/gemini.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Grok" title="Grok" style="--x:50%;--y:5%"><img src="/home-2/logos/grok.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Kimi" title="Kimi" style="--x:74%;--y:14%"><img src="/home-2/logos/kimi.svg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Muse" title="Muse" style="--x:91%;--y:38%"><img src="/home-2/logos/muse.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="OpenRouter" title="OpenRouter" style="--x:92%;--y:72%"><img src="/home-2/logos/openrouter-dark.png" alt="" loading="lazy"></button><img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy"></div>
+        <p class="now">Lora is using <b data-ai>Claude</b></p>
+      </div>
+    </div>
+    <div class="moment" id="w3" role="tabpanel" aria-labelledby="k3" hidden>
+      <h2>Keep the apps you have.</h2><p>Connect your store, ads and social accounts. <a href="/integrations">See 4,000+ apps</a></p>
+      <div class="moment-card">
+        <div class="apps" role="group" aria-label="Tap an app to connect it"><button type="button" aria-pressed="true"><img src="/home-2/logos/shopify.svg" alt="" loading="lazy"><span translate="no">Shopify</span></button><button type="button" aria-pressed="false"><img src="/home-2/logos/google-analytics.svg" alt="" loading="lazy"><span translate="no">Google Analytics</span></button><button type="button" aria-pressed="false"><img src="/home-2/logos/meta-ads.svg" alt="" loading="lazy"><span translate="no">Meta Ads</span></button><button type="button" aria-pressed="false"><img src="/home-2/logos/klaviyo.svg" alt="" loading="lazy"><span translate="no">Klaviyo</span></button><button type="button" aria-pressed="true"><img src="/home-2/logos/instagram.svg" alt="" loading="lazy"><span translate="no">Instagram</span></button><button type="button" aria-pressed="false"><img src="/home-2/logos/linkedin.svg" alt="" loading="lazy"><span translate="no">LinkedIn</span></button><button type="button" aria-pressed="false"><img src="/home-2/logos/wordpress.svg" alt="" loading="lazy"><span translate="no">WordPress</span></button><button type="button" aria-pressed="false"><img src="/home-2/logos/slack.svg" alt="" loading="lazy"><span translate="no">Slack</span></button></div>
+        <p class="now"><b data-count>2</b> of 8 connected in this demo</p>
+      </div>
+    </div>
+    <div class="moment" id="w4" role="tabpanel" aria-labelledby="k4" hidden>
+      <h2>Say it once. It repeats.</h2><p>Pick a time. Sophie does the job and leaves the result in your Inbox.</p>
+      <div class="moment-card clock">
+        <div class="clock-row"><button type="button" data-step="-1" aria-label="Earlier">−</button><p class="flip" aria-hidden="true"><b>0</b><b>8</b><i>:</i><b>0</b><b>0</b><small translate="no">AM</small></p><button type="button" data-step="1" aria-label="Later">+</button></div>
+        <input type="range" min="0" max="47" value="16" aria-label="Start time">
+        <div class="clock-job"><p><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><span><b>Check our Google rankings and tell me what moved.</b><small>Starts at <span data-time>8:00 AM</span></small></span></p>
+          <div class="often" role="group" aria-label="How often"><button type="button" aria-pressed="false">Every day</button><button type="button" aria-pressed="true">Weekdays</button><button type="button" aria-pressed="false">Mondays</button></div></div>
+      </div>
+    </div>
+    <div class="moment" id="w5" data-nosnippet role="tabpanel" aria-labelledby="k5" hidden>
+      <h2>Or just call your team.</h2><p>Voice and video calls with Lora are coming soon.</p>
+      <div class="moment-card call" data-mode="voice">
+        <div class="call-view"><img class="call-room" src="/home-2/town-dawn.webp" alt="" width="1920" height="1280" loading="lazy"><p class="call-wave" aria-hidden="true"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:90%"></i><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:100%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:65%"></i><i style="--h:45%"></i></p><img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy">
+          <b class="call-soon">Coming soon</b>
+          <span class="call-you" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg></span>
+          <ol class="call-talk"><li><small>You</small>How did last week go?</li><li><small>Lora</small>Your taste test video sold the most.</li><li><small>You</small>Make more like that one.</li><li data-on><small>Lora</small>I’ll draft three and wait for your yes.</li></ol></div>
+        <div class="call-end"><small>Example</small><div class="often" role="group" aria-label="Choose voice or video"><button type="button" data-mode="voice" aria-pressed="true">Voice</button><button type="button" data-mode="video" aria-pressed="false">Video</button></div></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="How you work with Loraloop"><button type="button" role="tab" id="k1" aria-controls="w1" aria-selected="true">Watch</button><button type="button" role="tab" id="k2" aria-controls="w2" aria-selected="false" tabindex="-1">Your AI</button><button type="button" role="tab" id="k3" aria-controls="w3" aria-selected="false" tabindex="-1">Your apps</button><button type="button" role="tab" id="k4" aria-controls="w4" aria-selected="false" tabindex="-1">Schedule</button><button type="button" role="tab" id="k5" aria-controls="w5" aria-selected="false" tabindex="-1">Calls</button></div>
+</div></section>
+<section class="mates" id="together" aria-labelledby="together-title"><img class="fs-land" src="/home-2/town-dusk.webp" alt="" width="1920" height="1280" loading="lazy"><div class="mates-in">
+    <div data-r><h2 id="together-title">Bring your people in.</h2>
+      <p>Invite a teammate or a client to your brand. They see the same plans, posts and results as you.</p>
+      <ul><li><b>You choose what each person can do</b><span>Admin, Member or Viewer</span></li><li><b>Keep clients apart</b><span>Each brand has its own workspace</span></li></ul>
+      <a class="btn" href="/pricing">See seats per plan</a></div>
+    <div class="desk" data-r role="group" aria-label="Example: two people and two AI teammates finish one article">
+      <p class="desk-top"><b>Cold brew guide</b><span>Example</span></p>
+      <ol>
+        <li><img src="/mascots/sophie.webp" alt="" width="176" height="176" loading="lazy"><span><small>Sophie, AI teammate</small>The first draft is ready to read.</span></li>
+        <li><i style="--tone:#c2570c" aria-hidden="true">A</i><span><small>Ana, Member</small>I made the first line shorter.</span></li>
+        <li><i style="--tone:#6d3fd1" aria-hidden="true">T</i><span><small>Tom, Admin</small>Good to go.</span><em>Approved</em></li>
+        <li><img src="/mascots/buzz.webp" alt="" width="176" height="176" loading="lazy"><span><small>Buzz, AI teammate</small>I wrote three posts that link to it.</span><em class="wait">Needs your OK</em></li>
+      </ol>
+      <img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy">
+    </div>
+</div></section>
+<section class="sec" id="control"><div class="wrap" data-nosnippet><i id="guardrails"></i>
+  <div class="sh" data-r><h2>You're still <em>the boss</em></h2></div>
+  <ul class="boss" data-r><li><b>Approve first</b>Every post waits for your yes.</li><li><b>Your voice, every time</b>Save your brand, offers and words to avoid once.</li><li><b>One stop switch</b>Turn off every automatic action in one go.</li></ul>
 </div></section>
 <section class="sec tint" id="compare"><div class="wrap">
-  <div class="sh" data-r><h2>Compare marketing workflows</h2></div>
+  <div class="sh" data-r><h2>Loraloop, a scheduler or an agency?</h2></div>
   <div class="cats vs" data-r role="group" aria-label="Compare Loraloop with"><button type="button" aria-pressed="true">Your AI alone</button><button type="button" aria-pressed="false">A scheduler</button><button type="button" aria-pressed="false">An agency</button></div>
   <div class="cmp" data-r><table id="cmp" data-vs="1">
     <thead><tr><td></td><th scope="col"><img src="/home-2/favicon.svg" alt="" width=24 height=24 loading="lazy">Loraloop</th><th scope="col">Your AI alone</th><th scope="col">A scheduler</th><th scope="col">An agency</th></tr></thead>
     <tbody>
+      <tr><th scope="row">Checks AI answers for your brand</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>5 AI tools, side by side</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Only its own answers</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Not usually</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Some do</span></td></tr>
       <tr><th scope="row">Works from your own AI</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Claude, ChatGPT, Grok bot and more</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>It is your AI</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Many do now</span></td><td class="n"><i role="img" aria-label="No">×</i><span>No</span></td></tr>
       <tr><th scope="row">Runs your social accounts</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Connect 55+ social apps</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Not on its own</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>Yes</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>Yes</span></td></tr>
       <tr><th scope="row">Studies your competitors</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Their ads, posts and keywords</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Web search only</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>On some plans</span></td><td class="y"><i role="img" aria-label="Yes">✓</i><span>Yes</span></td></tr>
       <tr><th scope="row">Runs your ads</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Google, Meta and TikTok</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Not on its own</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>A few do</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Often costs extra</span></td></tr>
       <tr><th scope="row">Does search and email</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Articles, AI answers and campaigns</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Drafts only</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Not usually</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Often costs extra</span></td></tr>
+      <tr><th scope="row">Finds and checks creators</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>With follower quality</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Web search only</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Not usually</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Often costs extra</span></td></tr>
       <tr><th scope="row">Works while you sleep</th><td class="y"><i role="img" aria-label="Yes">✓</i><span>Agents keep going</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Limited</span></td><td class="m"><i role="img" aria-label="Partly">~</i><span>Only sends your queue</span></td><td class="n"><i role="img" aria-label="No">×</i><span>Office hours</span></td></tr>
       <tr class="cost"><th scope="row">Price to start</th><td><b>$39</b><span>a month, or $99 with ads and SEO</span></td><td><b>$0</b><span>on top of your AI plan</span></td><td><b>$0 to $29</b><span>a month</span></td><td><b>$1,000+</b><span>a month is common</span></td></tr>
     </tbody>
@@ -632,7 +631,7 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   </div>
   <p class="fine">Credits come with your Loraloop plan. Most lookups cost 1 credit, and failed ones are free. Example receipt. Tool prices: each vendor's lowest paid plan billed monthly, December 2026.</p>
 </div></section>
-<section class="sec tint" id="pay"><div class="wrap">
+<section class="bd-dots sec tint" id="pay"><div class="wrap">
   <div class="sh"><h2>Monthly plans</h2><p>Credits refresh every month. Cancel anytime.</p></div>
   <div class="paths">
     <a data-ml-goal="plan_preview" data-ml-goal-plan="starter" href="/pricing#starter"><small>Starter</small><strong>$39 / 200 credits</strong><span>Social posts, email and market research for up to 3 brands</span></a>
@@ -641,23 +640,36 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   </div>
   <a class="btn pri" data-ml-goal="compare_plans" href="/pricing">Compare plans</a>
 </div></section>
+<section class="bd-dots sec" id="languages"><div class="wrap tongues">
+    <p class="hi" aria-hidden="true" translate="no">Hello</p>
+    <h2>Work in your language. <em>Post in theirs.</em></h2>
+    <p>The app speaks six languages. Your posts, ads and emails can be in a different one.</p>
+    <div class="pills" role="group" aria-label="Choose a language"><button type="button" lang="en" aria-pressed="true" data-hi="Hello" data-line="Smooth cold brew, ready by morning." translate="no">English</button><button type="button" lang="de" aria-pressed="false" data-hi="Hallo" data-line="Milder Cold Brew, fertig am Morgen." translate="no">Deutsch</button><button type="button" lang="fr" aria-pressed="false" data-hi="Bonjour" data-line="Un cold brew tout en douceur, prêt au réveil." translate="no">Français</button><button type="button" lang="es" aria-pressed="false" data-hi="Hola" data-line="Cold brew suave, listo por la mañana." translate="no">Español</button><button type="button" lang="it" aria-pressed="false" data-hi="Ciao" data-line="Cold brew vellutato, pronto al mattino." translate="no">Italiano</button><button type="button" lang="ru" aria-pressed="false" data-hi="Привет" data-line="Мягкий колд брю, готовый к утру." translate="no">Русский</button></div>
+    <p class="bubble"><img src="/mascots/buzz.webp" alt="" width="176" height="176" loading="lazy"><span><small>Example post</small><b data-post translate="no">Smooth cold brew, ready by morning.</b></span></p>
+</div></section>
 <section class="sec" id="faq"><div class="wrap faq">
   <h2>Questions</h2>
   <div>
-    <details open><summary><h3>What does Loraloop do?</h3></summary><p>It connects to the AI tool you already use and lets it do marketing work: research your market, write and publish posts, manage ads and emails. You approve before anything goes live.</p></details>
-    <details><summary><h3>Who is Loraloop for?</h3></summary><p>Shopify and WooCommerce stores, DTC and CPG brands, retailers, performance marketers, agencies and freelancers use the same tools for their own campaigns or client work.</p></details>
+    <details open><summary><h3>What does Loraloop do?</h3></summary><p>It connects to the AI tool you already use and lets it do marketing work: research your market, write and publish posts, manage ads and emails, improve your SEO, check AI answers and find creators. You approve before anything goes live.</p></details>
+    <details><summary><h3>Who is Loraloop for?</h3></summary><p>Anyone who does marketing, from one person to a large team. Creators and freelancers <a href="/organic-marketing">plan and publish posts</a>. SEO and AEO teams <a href="/aeo">check AI answers and rankings</a>. People who code <a href="/docs">connect it to Codex and other AI tools</a>. <a href="/for-ecommerce">Online stores</a>, <a href="/for-saas">SaaS startups</a>, <a href="/for-agencies">agencies</a>, <a href="/for-media-buyers">media buyers</a> and <a href="/for-local-businesses">local businesses</a> run ads, email and content in one place.</p></details>
     <details><summary><h3>Which AI tools does it work with?</h3></summary><p>Claude, ChatGPT, Grok bot, Muse, Manus, Mausbot, OpenClaw, Hermes, Codex and any other tool that accepts a custom MCP connector. Some tools need a paid plan to add one.</p></details>
     <details><summary><h3>What if I don't use any of those?</h3></summary><p>You can do the same things by chatting inside the Loraloop app.</p></details>
       <details><summary><h3>Can I use my own AI subscription or API key?</h3></summary><p>Yes. Add Loraloop to Claude or ChatGPT and your own plan does the thinking. Or save your own API key for Claude, OpenAI, Gemini, Grok, Kimi, Muse or OpenRouter, and Loraloop's agents run on it. See <a href="/bring-your-own-ai">how to bring your own AI</a>.</p></details>
+    <details><summary><h3>Can it help us show up in ChatGPT and other AI answers?</h3></summary><p>Yes. Loraloop asks Claude, ChatGPT, Grok, Muse and Gemini the questions your buyers ask. You see which ones name you, who they name instead and which sites they used. Then Sophie drafts the fixes. No tool can promise a mention, because AI answers change. It’s part of the Pro plan. See <a href="/aeo">how the check works</a>.</p></details>
+    <details><summary><h3>Can it find creators for us?</h3></summary><p>Yes. Remy looks for creators on Instagram, TikTok and YouTube, checks how real their followers look and writes the brief. You contact, hire and pay creators yourself. See <a href="/creators">creator campaigns</a>.</p></details>
+    <details><summary><h3>Can it build landing pages?</h3></summary><p>This is in early access, so it isn’t on for every account yet. You describe the page, get a private preview and ask for changes until you’re happy. Publishing from Loraloop isn’t ready yet.</p></details>
     <details><summary><h3>Will it post without asking me?</h3></summary><p>Not unless you choose that. By default every post waits for your approval.</p></details>
+    <details><summary><h3>Can it run tasks on a schedule?</h3></summary><p>Yes. Ask for a job every day, every weekday, every week or every month, and pick the time. It runs by itself and the result waits in your Inbox. Anything that posts, sends or spends still needs your yes.</p></details>
+    <details><summary><h3>Which languages does Loraloop work in?</h3></summary><p>The app is in English, German, French, Spanish, Italian and Russian. Your posts, ads and emails can be in a different language from the app.</p></details>
     <details><summary><h3>Do I have to use all of it?</h3></summary><p>No. Start with social posts and email. Move up to the plan with ads and SEO when you want them.</p></details>
     <details><summary><h3>How much does it cost?</h3></summary><p>Plans start at $39 a month for social and email, or $99 with ads and SEO. See the <a href="/pricing">pricing page</a> for what each plan includes.</p></details>
   </div>
 </div></section>
 
 <section class="scene">
-  <div class="sky"><h2>Your AI can <span class="px">start today</span></h2>
-    <a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_closing">Get started</a></div>
+  <div class="sky"><div class="crew" data-r aria-hidden="true"><img class="lx-mascot" src="/mascots/sophie.webp" alt="" width="360" height="360" loading="lazy"><img class="lx-mascot" src="/mascots/sam.webp" alt="" width="360" height="360" loading="lazy"><img class="lx-mascot" src="/mascots/elliot.webp" alt="" width="360" height="360" loading="lazy"><img class="lx-mascot" src="/mascots/lora.webp" alt="" width="360" height="360" loading="lazy"><img class="lx-mascot" src="/mascots/remy.webp" alt="" width="360" height="360" loading="lazy"><img class="lx-mascot" src="/mascots/buzz.webp" alt="" width="360" height="360" loading="lazy"></div><h2>Your AI can <span class="px">start today</span></h2>
+    <a class="btn pri" href="https://app.loraloop.com/signup" data-ml-goal="signup_click" data-ml-goal-location="home2_closing">Get started</a>
+    <a class="to-top" href="#top">Back to the top</a></div>
   <div class="land" aria-hidden="true">
     <picture><source media="(max-width:820px)" srcset="/home-2/hills-small.webp"><img src="/home-2/hills.webp" alt="" loading="lazy"></picture>
     <img class="mark" src="/home-2/mark-3d.webp" alt="" width="417" height="440" loading="lazy">
@@ -698,50 +710,50 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   // Tablets: three words in the bar open the sheet at that menu. The same word again closes it.
   all('.quick button').forEach(function(b){b.addEventListener('click',function(){var d=$(b.dataset.menu).parentNode;sheet(!d.classList.contains('on'),d)})});
 
-  addEventListener('scroll',function(){$('nav').classList.toggle('on',scrollY>8)},{passive:true});
+  addEventListener('scroll',function(){$('nav').classList.toggle('on',scrollY>24)},{passive:true});$('nav').classList.toggle('on',scrollY>24);
   var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   all('[data-r]').forEach(function(e){seen.observe(e)});
 
-  // The demo plays silently while it is on screen. "Watch with sound" starts it over with the normal player controls.
-  // Phones wait for a tap: the video is 6 MB.
-  var film=$('film'),listening=false,stopped=still||matchMedia('(max-width:820px)').matches;
-  film.addEventListener('ended',function(){goal('demo_video_complete')});
-  function go(){var p=film.play();if(p)p.catch(function(){})}
-  function icon(){$('hold').setAttribute('aria-label',stopped?'Play video':'Pause video');$('hold').querySelector('path').setAttribute('d',stopped?'M1 1v12l10-6z':'M1 1h3.500v12H1zM7.500 1H11v12H7.500z')}
-  function listen(sec,sound){listening=true;film.controls=true;film.loop=false;film.muted=!sound;$('film-bar').hidden=true;film.currentTime=sec;go()}
-  icon();
-  $('hear').addEventListener('click',function(){listen(0,true);film.focus();if(window.minilytics)window.minilytics('goal','demo_video_play',{location:'home2'})});
-  $('hold').addEventListener('click',function(){stopped=!stopped;icon();if(stopped)film.pause();else go()});
-  film.addEventListener('click',function(){if(stopped&&!listening)$('hold').click()});
-  new IntersectionObserver(function(es){if(listening)return;if(es[0].isIntersecting&&!stopped)go();else film.pause()},{threshold:.25}).observe(film);
-  // Google's "key moments" open /?t=24#demo-video.
-  var from=/[?&]t=(\d+)/.exec(location.search);if(from&&location.hash==='#demo-video')listen(+from[1],false);
-
-  var tabs=all('[role=tab]');
-  function pick(t,focus){tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',String(on));o.tabIndex=on?0:-1;$(o.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){pick(t)});
-    t.addEventListener('keydown',function(e){var s={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();pick(tabs[(i+s+tabs.length)%tabs.length],true)}});
+  // Each video plays silently while it is on screen. "Watch with sound" starts it over with the normal player controls.
+  // Phones wait for a tap, to save their data.
+  var quiet=still||matchMedia('(max-width:820px)').matches,films=all('.film video');
+  films.forEach(function(film){
+    var bar=film.nextElementSibling,hold=bar.querySelector('.hold'),part=film.closest('section'),list=part.querySelector('.film-jobs'),jobs=[].slice.call(part.querySelectorAll('[data-jump]')),listening=false,stopped=quiet;
+    function go(){var p=film.play();if(p)p.catch(function(){})}
+    function icon(){hold.setAttribute('aria-label',stopped?'Play video':'Pause video');hold.querySelector('path').setAttribute('d',stopped?'M1 1v12l10-6z':'M1 1h3.500v12H1zM7.500 1H11v12H7.500z')}
+    function from(sec){film.currentTime=sec;if(!film.readyState)film.addEventListener('loadedmetadata',function(){film.currentTime=sec},{once:true})}
+    function listen(sec,sound){
+      if(sound&&!listening&&window.minilytics)window.minilytics('goal','demo_video_play',{location:film.dataset.place});
+      listening=true;film.controls=true;film.loop=false;film.muted=!sound;bar.hidden=true;
+      films.forEach(function(o){if(o!==film)o.pause()});from(sec);go()}
+    icon();
+    bar.querySelector('.hear').addEventListener('click',function(){listen(0,true);film.focus()});
+    hold.addEventListener('click',function(){stopped=!stopped;icon();if(stopped)film.pause();else go()});
+    film.addEventListener('click',function(){if(stopped&&!listening)hold.click()});
+    film.addEventListener('ended',function(){goal('demo_video_complete')});
+    jobs.forEach(function(b){b.addEventListener('click',function(){listen(+b.dataset.jump,true);film.scrollIntoView({block:'center',behavior:still?'instant':'smooth'})})});
+    if(list)film.addEventListener('timeupdate',function(){
+      var t=film.currentTime,now=t<+list.dataset.until&&jobs.filter(function(b){return t>=+b.dataset.jump}).pop();
+      jobs.forEach(function(b){if(b===now)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})});
+    new IntersectionObserver(function(es){if(listening)return;if(es[0].isIntersecting&&!stopped)go();else film.pause()},{threshold:.25}).observe(film);
+    // Google's "key moments" open /?t=24#demo-video.
+    var at=/[?&]t=(\d+)/.exec(location.search);if(at&&location.hash==='#'+part.id)listen(+at[1],false);
   });
 
-  // Both button rows work the same way: one is pressed, and its panel or column shows.
-  function choose(sel,show){var bs=all(sel);bs.forEach(function(b,i){b.addEventListener('click',function(){
-    bs.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});show(i)})})}
-  choose('#uses .cats button',function(i){all('.asks').forEach(function(u,k){u.hidden=k!==i})});
-  choose('#compare .cats button',function(i){$('cmp').dataset.vs=i+1});
+  all('.work').forEach(function(scene){
+    var tabs=[].slice.call(scene.querySelectorAll('[role=tab]'));
+    function pick(t,focus){tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',String(on));o.tabIndex=on?0:-1;$(o.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){pick(t)});
+      t.addEventListener('keydown',function(e){var s={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();pick(tabs[(i+s+tabs.length)%tabs.length],true)}});
+    });
+  });
+
+  var versus=all('#compare .cats button');
+  versus.forEach(function(b,i){b.addEventListener('click',function(){
+    versus.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});$('cmp').dataset.vs=i+1})});
 
   function goal(name){if(window.minilytics)window.minilytics('goal',name,{location:'home2'})}
-
-  var picks=all('.pick button');
-  picks.forEach(function(b){b.addEventListener('click',function(){picks.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});goal('demo_tool_select');$('who').src=b.firstElementChild.src;$('who-name').textContent=b.title})});
-  // The demo's one action: approving moves the three posts from waiting to scheduled, and back.
-  $('approve').addEventListener('click',function(){
-    var done=$('cal').classList.toggle('done'),s=$('state');
-    goal(done?'demo_approve':'demo_reset');
-    s.textContent=done?'Scheduled':'Waiting for you';s.classList.toggle('wait',!done);
-    $('hint').textContent=done?'Done. All three are scheduled.':'Nothing goes out until you do.';
-    this.textContent=done?'Start again':'Approve all three';this.classList.toggle('pri',!done);
-  });
 
   // The receipt keeps printing: one lookup in at the bottom, one out at the top. The total adds up the four rows on show.
   var LOOKUPS=[["Competitor ads", "Meta", "/home-2/logos/meta-ads.svg", 1], ["Video comments", "TikTok", "/home-2/logos/tiktok.svg", 1], ["Keyword volume", "Google", "/home-2/logos/google.svg", 1], ["Failed lookup", "Reddit", "/home-2/logos/reddit.svg", 0], ["Customer reviews", "App Store", "/home-2/logos/app-store.svg", 1], ["Backlinks", "Moz", "/home-2/logos/moz.svg", 1], ["Brand mentions", "Reddit", "/home-2/logos/reddit.svg", 1]],tape=$('tape'),next=4;
@@ -755,16 +767,6 @@ details p{padding:0 44px 24px 0;color:var(--ink2);font-size:16.5px}details a,.le
   }
   if(!still)setInterval(function(){if(!document.hidden)print()},1800);
 
-  // The line is the same for every tool. Picking one changes what happens after it is pasted.
-  var TOOLS=[{"h1":"Claude reads the guide and shows you what to press.","h2":"Log in to Loraloop when Claude asks, then allow access."},{"h1":"ChatGPT reads the guide and shows you what to press.","h2":"Log in to Loraloop when ChatGPT asks, then allow access.","note":"You need ChatGPT Plus, Pro or Business."},{"h1":"Grok reads the guide and shows you what to press.","h2":"Log in to Loraloop when Grok asks, then allow access.","note":"You need a paid Grok plan."},{"h1":"Muse reads the guide and shows you what to press.","h2":"Log in to Loraloop when Muse asks, then allow access."},{"h1":"Mausbot reads the guide and shows you what to press.","h2":"Log in to Loraloop when Mausbot asks, then allow access."},{"h1":"OpenClaw reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when OpenClaw asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Hermes reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when Hermes asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Codex reads the guide and sets itself up.","h2":"Create an API key in Loraloop, then paste it when Codex asks.","b2":["Get your key","https://app.loraloop.com/settings"]},{"h1":"Your tool reads the guide and shows you what to press.","h2":"Log in to Loraloop when your tool asks, then allow access."}];
-  var ways=all('.ways button');
-  ways.forEach(function(w,i){w.addEventListener('click',function(){
-    goal('setup_tool_select');var c=TOOLS[i],note=$('note');
-    ways.forEach(function(o){o.setAttribute('aria-pressed',String(o===w))});
-    $('h-1').textContent=c.h1;$('h-2').textContent=c.h2;
-    var b=c.b2||['Create an account','https://app.loraloop.com/signup'];$('b-2').textContent=b[0];$('b-2').href=b[1];
-    note.hidden=!c.note;note.textContent=c.note||'';
-  })});
   all('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     var src=$(b.dataset.copy),say=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1800)},select=function(){say('Select it');getSelection().selectAllChildren(src)};
     if(!navigator.clipboard)return select();

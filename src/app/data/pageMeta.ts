@@ -8,11 +8,14 @@
  */
 import { segments, SHARED_FAQ } from './segments';
 import { DESKTOP_AND_HOSTING } from './features';
+import { CREATORS_META } from './creatorCampaigns';
 import { ENTERPRISE_META } from './enterprise';
+import { GROWTH_META } from './growthPages';
 import { INTEGRATION_META } from './integrations';
 import { agents, type Agent } from './agents';
 import { HOME_DEFINITION } from './homeContent';
-import { MARKET_GROUPS } from './marketData';
+import { DEMO_CHATS, LIVE_DEMO } from './liveDemo';
+import { MARKET_FAQ, MARKET_GROUPS } from './marketData';
 import { OWN_AI_META } from './ownAi';
 import { ENTERPRISE_FEATURES, PLANS, PRICING_FAQ, PRICING_H1 } from './pricingPlans';
 import { META_AUDIT_ANSWER, META_AUDIT_CHECKS, META_AUDIT_OUTPUT, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
@@ -105,6 +108,8 @@ export const pageMeta: PageMeta[] = [
   ...INTEGRATION_META,
   OWN_AI_META,
   ENTERPRISE_META,
+  CREATORS_META,
+  ...GROWTH_META,
   {
     path: META_AUDIT_PATH,
     title: META_AUDIT_TITLE,
@@ -124,13 +129,28 @@ export const pageMeta: PageMeta[] = [
     ],
   },
   {
+    path: LIVE_DEMO.path,
+    title: LIVE_DEMO.title,
+    description: LIVE_DEMO.description,
+    h1: LIVE_DEMO.h1,
+    summary: LIVE_DEMO.lead,
+    parent: { path: '/demo', name: 'Product demo' },
+    sections: DEMO_CHATS.map((c) => ({
+      heading: `${c.name}, ${c.role}`,
+      text: `“${c.ask}” ${c.answer}`,
+      items: [...c.card.rows.map((r) => `${r.name}: ${r.value}`), `${c.approval.title} ${c.approval.detail}`],
+    })),
+    links: [{ href: '/demo', label: 'Watch the 86-second demo' }, { href: '/pricing', label: 'Pricing' }],
+  },
+  {
     path: '/market-intelligence',
     title: 'Market Intelligence for your own AI',
     description: 'See if AI recommends you, what competitors run and what customers want. Ask in Claude, ChatGPT, Grok, Muse or Manus, and pay per lookup.',
     h1: "See what's working in your market",
     summary: 'Connect Loraloop to the AI you already use and ask about AI answers, search, competitor ads, social trends, reviews, people and companies. Loraloop checks 150+ sources and brings the answer back into your chat.',
     sections: MARKET_GROUPS.map((g) => ({ heading: `${g.name} (${g.size})`, text: `For example: “${g.ask}”`, items: g.items.map(([, name, what]) => `${name}: ${what}`) })),
-    links: [{ href: '/lora', label: 'Lora, the AI marketer' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs', label: 'MCP connector documentation' }],
+    faq: MARKET_FAQ,
+    links: [{ href: '/aeo', label: 'Check your brand in AI answers' }, { href: '/creators', label: 'Creator campaigns' }, { href: '/lora', label: 'Lora, the AI marketer' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs', label: 'MCP connector documentation' }],
   },
   {
     path: '/pricing',
@@ -166,6 +186,8 @@ export const pageMeta: PageMeta[] = [
     h1: "Hi, I'm Lora, your autonomous AI Marketing Lead.",
     summary: 'Lora turns your goals and data into a weekly plan, hands work to the ads, SEO and email agents, and reports what shipped and how it performed each morning.',
     sections: agentSections(agents.lora),
+    faq: agents.lora.faqs,
+    product: true,
     links: AGENT_LINKS.filter((l) => l.href !== '/ai-marketing-lead'),
   },
   {
@@ -175,6 +197,8 @@ export const pageMeta: PageMeta[] = [
     h1: "Hi, I'm Sam, your AI Ads Manager.",
     summary: 'Sam builds ad creative, runs tests, watches cost per result and frequency every day, and proposes scaling or pausing with the reason. No budget changes without your sign-off.',
     sections: agentSections(agents.sam),
+    faq: agents.sam.faqs,
+    product: true,
     links: [{ href: '/blog/meta-ads-creative-testing-framework-2026', label: 'Meta ads creative testing framework' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-ads-manager')],
   },
   {
@@ -184,7 +208,9 @@ export const pageMeta: PageMeta[] = [
     h1: "Hi, I'm Sophie, your AI SEO & GEO Strategist.",
     summary: 'Sophie plans keywords every week, writes and optimizes articles for Google and AI search, adds internal links and sends a daily SEO and GEO scorecard.',
     sections: agentSections(agents.sophie),
-    links: [{ href: '/blog/geo-vs-seo-2026', label: 'GEO vs SEO in 2026' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-seo-geo-strategist')],
+    faq: agents.sophie.faqs,
+    product: true,
+    links: [{ href: '/aeo', label: 'Check your brand in AI answers' }, { href: '/blog/geo-vs-seo-2026', label: 'GEO vs SEO in 2026' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-seo-geo-strategist')],
   },
   {
     path: '/ai-email-marketer',
@@ -193,6 +219,8 @@ export const pageMeta: PageMeta[] = [
     h1: "Hi, I'm Elliot, your AI Email Marketer.",
     summary: 'Elliot writes campaigns and automated flows for Klaviyo and Mailchimp in your brand voice. Tell him what you need, review the draft, and he sends it after your approval.',
     sections: agentSections(agents.clara),
+    faq: agents.clara.faqs,
+    product: true,
     links: [{ href: '/blog/after-black-friday-retention-plan-shopify', label: 'After Black Friday: a 30-day retention plan' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-email-marketer')],
   },
   {

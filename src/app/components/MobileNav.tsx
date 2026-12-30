@@ -71,7 +71,7 @@ export default function MobileNav() {
 
   return (
     <div className="md:hidden font-['Geist','Inter',sans-serif]" onKeyDown={(e) => e.key === "Escape" && close()}>
-      <div className="fixed inset-x-0 top-[var(--launch-banner-h,0px)] z-[60] flex h-14 items-center justify-between border-b border-[#e3e8ef] bg-white/95 px-4 backdrop-blur">
+      <div className="fixed inset-x-3 top-[calc(var(--launch-banner-h,0px)+0.5rem)] z-[61] flex h-14 items-center justify-between rounded-full border border-[#e3e8ef] bg-white/85 pl-4 pr-1.5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-xl">
         <Link to="/" className="flex items-center gap-2">
           <img src={appLogo} alt="" className="size-7" />
           <span className="text-[18px] font-semibold tracking-[-0.03em] text-[#0b1b33]">Loraloop</span>
@@ -99,7 +99,7 @@ export default function MobileNav() {
             href="https://app.loraloop.com/signup"
             data-ml-goal="signup_click"
             data-ml-goal-location="mobile_header"
-            className={`flex min-h-10 items-center rounded-[10px] px-3.5 text-[14.5px] font-medium text-white ${/^\/(lora|market-intelligence|integrations|bring-your-own-ai|enterprise)/.test(location.pathname) ? "bg-[#111111]" : "bg-[#1f5eff]"}`}
+            className="flex min-h-10 items-center rounded-full bg-[#111111] px-4 text-[14.5px] font-medium text-white"
           >
             Get started
           </a>
@@ -112,7 +112,7 @@ export default function MobileNav() {
               if (!open) show("product");
               setOpen(!open);
             }}
-            className="-mr-2.5 flex size-11 items-center justify-center rounded-[10px] text-[#0b1b33]"
+            className="flex size-11 items-center justify-center rounded-full text-[#0b1b33]"
           >
             {open ? <X className="size-[22px]" /> : <Menu className="size-[22px]" />}
           </button>
@@ -124,7 +124,7 @@ export default function MobileNav() {
         ref={sheet}
         hidden={!open}
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 top-[calc(var(--launch-banner-h,0px)+3.5rem)] z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-1"
+        className="fixed inset-x-0 bottom-0 top-[var(--launch-banner-h,0px)] z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-[4.75rem]"
       >
         {MENUS.map((m) => {
           const on = section === m.key;
@@ -140,11 +140,11 @@ export default function MobileNav() {
                 {m.key === "product" && (
                   <>
                     <p className={cn(HEADING, "mt-3")}>On Lora's team</p>
-                    <ul className="mt-2.5 grid grid-cols-3 gap-3">
+                    <ul className="mt-2.5 grid grid-cols-4 gap-3">
                       {SPECIALISTS.map((p) => (
                         <li key={p.to}>
                           <Link to={p.to} className="block">
-                            <img src={p.img} alt="" width={44} height={44} className="size-11 rounded-full" />
+                            <img src={p.img} alt="" width={44} height={44} className="size-12 object-contain" />
                             <span className="mt-2 block text-[15px] font-medium text-[#0b1b33]">{p.label}</span>
                             <span className="block text-[13.5px] leading-[1.35] text-[#55657d]">{p.note}</span>
                           </Link>
@@ -182,6 +182,9 @@ export default function MobileNav() {
             </div>
           );
         })}
+        <Link to="/interactive-demo" className={ROW}>
+          Demo
+        </Link>
         <Link to="/pricing" data-ml-goal="pricing_view" className={cn(ROW, "mb-5 border-b border-[#e3e8ef]")}>
           Pricing
         </Link>

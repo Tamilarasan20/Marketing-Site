@@ -6,12 +6,12 @@ import { HOME_FAQ } from './homeContent';
  */
 
 export const LORA_PATH = '/lora';
-export const LORA_TITLE = 'Lora: AI Marketer for Ads, Social, SEO and Email';
+export const LORA_TITLE = 'Lora: AI Marketer for AEO, SEO, Social and Ads';
 export const LORA_DESCRIPTION =
-  'Lora is the AI marketer that runs your social, ads, AEO, SEO and email. Use her in Loraloop or inside Claude, ChatGPT and your own AI. You approve every move.';
+  'Lora is the AI marketer that runs your AEO, SEO, social, ads and email. Use her in Loraloop or inside Claude, ChatGPT and your own AI. You approve every move.';
 
 /** Dark part, then the soft grey part. */
-export const LORA_H1: [string, string] = ['Meet Lora, your AI marketer.', 'She runs social, ads, AEO, SEO and email. You approve every move.'];
+export const LORA_H1: [string, string] = ['Meet Lora, your AI marketer.', 'She runs AEO, SEO, social, ads and email. You approve every move.'];
 
 export const LORA_LEAD =
   'Work with Lora in Loraloop, or ask her from the AI you already use. She plans the week, drafts the work, then waits for your OK.';

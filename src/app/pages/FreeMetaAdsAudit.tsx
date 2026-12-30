@@ -77,7 +77,7 @@ export default function FreeMetaAdsAudit() {
   }, []);
 
   return (
-    <div className="lx">
+    <div className="lx lx-green">
       {/* Hero */}
       <section aria-labelledby="audit-hero" className="relative overflow-hidden pt-16">
         <Container>

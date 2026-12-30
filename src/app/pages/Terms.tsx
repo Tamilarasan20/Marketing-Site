@@ -1,10 +1,10 @@
 export default function Terms() {
   return (
     <div className="pt-20 md:pt-32 pb-20 px-4">
-      <div className="max-w-[860px] px-4 md:px-8 mx-auto">
+      <div className="max-w-[780px] px-4 md:px-8 mx-auto">
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-3">
-            <h1 className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#101828] text-4xl md:text-5xl tracking-[-1.2px]">Terms of Service</h1>
+            <h1 className="text-[#111111] font-semibold text-[44px] md:text-[64px] leading-[1.03] tracking-[-0.052em]">Terms of Service</h1>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-base">
               Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: May 1, 2026
             </p>
@@ -34,7 +34,7 @@ export default function Terms() {
               <ul className="list-disc pl-6 flex flex-col gap-1">
                 <li>You must provide accurate, current, and complete information when registering.</li>
                 <li>You are solely responsible for safeguarding your account credentials and for all activity that occurs under your account.</li>
-                <li>You agree to notify us immediately at <a href="mailto:loraloopai@gmail.com" className="text-[#1877f2] hover:underline">loraloopai@gmail.com</a> of any unauthorized use or security breach.</li>
+                <li>You agree to notify us immediately at <a href="mailto:loraloopai@gmail.com" className="text-[#111111] underline underline-offset-4">loraloopai@gmail.com</a> of any unauthorized use or security breach.</li>
                 <li>We reserve the right to refuse service, suspend accounts, or cancel registrations at our sole discretion.</li>
               </ul>
             </div>
@@ -156,7 +156,7 @@ export default function Terms() {
             <p className="font-['Satoshi',sans-serif] font-bold text-[#101828] text-2xl leading-8">12. Governing Law & Disputes</p>
             <div className="flex flex-col gap-3 font-['General_Sans',sans-serif] font-medium text-[#374151] text-base leading-7">
               <p>
-                These Terms are governed by the laws of India. Any dispute arising out of or relating to these Terms or the Service shall be subject to the exclusive jurisdiction of the courts located in Tamil Nadu, India. Before initiating a formal claim, you agree to first attempt to resolve the dispute informally by contacting us at <a href="mailto:loraloopai@gmail.com" className="text-[#1877f2] hover:underline">loraloopai@gmail.com</a>.
+                These Terms are governed by the laws of India. Any dispute arising out of or relating to these Terms or the Service shall be subject to the exclusive jurisdiction of the courts located in Tamil Nadu, India. Before initiating a formal claim, you agree to first attempt to resolve the dispute informally by contacting us at <a href="mailto:loraloopai@gmail.com" className="text-[#111111] underline underline-offset-4">loraloopai@gmail.com</a>.
               </p>
             </div>
           </div>
@@ -180,11 +180,11 @@ export default function Terms() {
                 <li>Company: Loraloop (Orimoretail Pvt. Ltd.)</li>
                 <li>
                   Email:{" "}
-                  <a href="mailto:loraloopai@gmail.com" className="text-[#1877f2] hover:underline">
+                  <a href="mailto:loraloopai@gmail.com" className="text-[#111111] underline underline-offset-4">
                     loraloopai@gmail.com
                   </a>
                 </li>
-                <li>Website: <a href="https://www.loraloop.com" className="text-[#1877f2] hover:underline">www.loraloop.com</a></li>
+                <li>Website: <a href="https://www.loraloop.com" className="text-[#111111] underline underline-offset-4">www.loraloop.com</a></li>
               </ul>
             </div>
           </div>
