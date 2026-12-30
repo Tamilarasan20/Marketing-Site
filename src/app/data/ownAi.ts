@@ -24,13 +24,13 @@ export const OWN_AI = {
 
 export interface OwnAiApp {
   name: string;
-  /** In public/home-2/logos. */
+  /** In public/home-2/logos. Empty only for OTHERS, which the page shows as a word. */
   logo: string;
 }
 
 /**
  * The AIs a brand can connect, as OWN_AI_ACCOUNTS in the app has them. `plan`: the app has a subscription sign-in for it
- * (Grok's is Grok Build with a Cursor account, so it is listed by key here). The last one is always "Others".
+ * (Grok's is Grok Build with a Cursor account, so it is listed by key here). OpenRouter is its own account; a list of AIs ends with OTHERS.
  */
 export const AI_ACCOUNTS: (OwnAiApp & { by: string; keyPage: string; plan?: boolean; /** As the app lists them, the default first. */ models: string[] })[] = [
   { name: 'Claude', logo: 'claude.svg', by: 'Anthropic', keyPage: 'console.anthropic.com/settings/keys', plan: true, models: ['Claude Sonnet 5.6', 'Claude Opus 5.6', 'Claude Haiku 5.5', 'Claude Fable 5.2'] },
@@ -39,9 +39,10 @@ export const AI_ACCOUNTS: (OwnAiApp & { by: string; keyPage: string; plan?: bool
   { name: 'Gemini', logo: 'gemini.svg', by: 'Google', keyPage: 'aistudio.google.com/api-keys', models: ['Gemini 4 Carbon', 'Gemini Helium', 'Gemini 3.8 Flash'] },
   { name: 'Grok', logo: 'grok.svg', by: 'xAI', keyPage: 'console.x.ai', models: ['Grok 4.7'] },
   { name: 'Muse', logo: 'muse.webp', by: 'Meta', keyPage: 'dev.meta.ai', models: ['Muse Spark 1.3', 'Muse Spark 1.2', 'Muse Ember 1.1'] },
-  { name: 'Others', logo: 'other.svg', by: 'OpenRouter', keyPage: 'openrouter.ai/keys', models: ['DeepSeek V4.1 Flash', 'Qwen4 Max', 'Claude Sonnet 5.6', 'GPT-6.2 Sol'] },
+  { name: 'OpenRouter', logo: 'openrouter.png', by: 'OpenRouter', keyPage: 'openrouter.ai/keys', models: ['DeepSeek V4.1 Flash', 'Qwen4 Max', 'Claude Sonnet 5.6', 'GPT-6.2 Sol'] },
 ];
-const OTHERS = AI_ACCOUNTS[AI_ACCOUNTS.length - 1]!;
+/** Owner, 30 Dec 2026: "others" is a word, never a logo, and never means OpenRouter. */
+export const OTHERS: OwnAiApp = { name: 'Others', logo: '' };
 const WITH_PLAN = AI_ACCOUNTS.filter((x) => x.plan);
 
 /** The first choice in the app's model menu. */
@@ -74,8 +75,8 @@ export const OWN_AI_WAYS: OwnAiWay[] = [
   },
   {
     title: 'Or add an API key',
-    fits: 'For Gemini, Grok, Muse and others.',
-    apps: AI_ACCOUNTS,
+    fits: 'For Gemini, Grok, Muse, OpenRouter and others.',
+    apps: [...AI_ACCOUNTS, OTHERS],
     steps: [
       { text: 'Make an API key at your AI company.' },
       { text: 'Add it in Settings, then Your AI.' },
@@ -132,7 +133,7 @@ export const OWN_AI_FAQ = [
   { q: 'Can I use my Claude or ChatGPT subscription with Loraloop?', a: 'Yes. In Loraloop, open Settings, then Your AI, and sign in to your Claude, ChatGPT or Kimi plan. Your agents then chat on your plan’s usage, and that uses 0 Loraloop credits. You can also add Loraloop to Claude, ChatGPT and others and work from your own chat. You need a Loraloop plan either way.' },
   { q: 'Which AI marketing tool lets me use my own Claude or ChatGPT subscription?', a: 'Loraloop does. You sign in to your Claude, ChatGPT or Kimi plan inside Loraloop, and its marketing agents chat on that plan’s usage instead of Loraloop credits. Many AI marketing tools sell their own AI credits, and the ones that offer BYOK usually need an API key, which the AI company bills separately from a chat subscription.' },
   { q: 'Is there a limit on chat?', a: 'Loraloop sets no credit limit on what your agents think and write in chat when they run on your own AI. Your AI plan’s own usage limits apply. With an API key, the AI company bills you for what you use. Pictures, videos, web research and automatic weekly post plans still use Loraloop credits.' },
-  { q: 'Which AI can I connect?', a: 'Sign in with a Claude, ChatGPT or Kimi subscription, or with Grok Build through a Cursor account. With an API key you can add Claude (Anthropic), ChatGPT models (OpenAI), Gemini (Google), Grok (xAI), Kimi (Moonshot AI), Muse (Meta) and others: one OpenRouter key gives you many more models.' },
+  { q: 'Which AI can I connect?', a: 'Sign in with a Claude, ChatGPT or Kimi subscription, or with Grok Build through a Cursor account. With an API key you can add Claude (Anthropic), ChatGPT models (OpenAI), Gemini (Google), Grok (xAI), Kimi (Moonshot AI), Muse (Meta), OpenRouter and others. One OpenRouter key reaches many more models.' },
   { q: 'What is BYOK?', a: 'BYOK means “bring your own key”. You connect your own account with an AI company, such as Anthropic, OpenAI, Google or others, to another product. The product then runs on your account, and you pay the AI company directly for what you use.' },
   { q: 'What is the difference between BYOK and AI credits?', a: 'With AI credits, you buy the AI from the marketing tool, and the tool picks the model. With BYOK or your own AI subscription, the tool runs on your account with the AI company, you pick the model, and that use is paid there. Loraloop does both: your own AI for chat, and Loraloop credits for pictures, videos, web research and automatic weekly post plans.' },
   { q: 'Is it cheaper to bring my own AI?', a: 'It depends on the AI you pick and how much your agents do. What they think and write in a chat no longer uses Loraloop credits. It runs on the AI plan you already pay for, or the AI company bills your key. Pictures, videos, web research and automatic weekly post plans still use Loraloop credits. Plans start at $39 a month.' },
@@ -156,7 +157,7 @@ export const OWN_AI_META: PageMeta = {
     ]),
     { heading: 'Loraloop compared with a typical AI marketing tool', text: OWN_AI_VS.note, items: OWN_AI_VS.rows.map(([what, them, us]) => `${what}. Typical tool: ${them}. Loraloop: ${us}.`) },
     { heading: 'Who it is for', items: OWN_AI_FOR.map((x) => `${x.name}: ${x.text} Ask: “${x.ask}”`) },
-    { heading: 'Where to get an API key', items: AI_ACCOUNTS.map((x) => `${x.name} (${x.by}): https://${x.keyPage}`) },
+    { heading: 'Where to get an API key', items: AI_ACCOUNTS.map((x) => `${x.by === x.name ? x.name : `${x.name} (${x.by})`}: https://${x.keyPage}`) },
     { heading: 'How Loraloop keeps your key safe', items: OWN_AI_SAFETY.map((x) => `${x.title} ${x.text}`) },
   ],
   links: [

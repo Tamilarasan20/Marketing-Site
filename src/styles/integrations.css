@@ -183,6 +183,9 @@
 .ow-rail button{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--lx-line)}
 .ow-rail button[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border:2px solid var(--lx-ink);border-radius:16px}
 .ow-rail img{width:21px;height:21px;object-fit:contain}
+.ow-rail small{grid-column:1/-1;font-size:12.5px;line-height:1;text-align:center;color:var(--lx-slate)}
+:is(.ow-head i,.ow-logos,.ow-keys) img{object-fit:contain}
+.ow-others{align-self:center;padding:0 4px;font-size:15px;white-space:nowrap;color:var(--lx-slate)}
 .ow-rail svg{position:absolute;right:-4px;bottom:-4px;z-index:1;width:17px;height:17px;padding:3.5px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--lx-line);color:var(--lx-slate)}
 .ow-models{min-width:0;min-height:264px;padding:16px 10px 10px}
 .ow-models>:is(b,small){display:block;padding-inline:10px}
@@ -233,14 +236,13 @@
 .ow-for h3{font-size:20px;font-weight:500;letter-spacing:-.02em}
 .ow-for p{margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--lx-slate);text-wrap:pretty}
 .ow-for q{align-self:flex-start;margin:20px 0 24px;padding:11px 15px;border-radius:16px 16px 16px 4px;background:var(--lx-mist);font-size:15px;line-height:1.4}
-.ow-keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:40px}
+.ow-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:40px}
+.ow-keys li>span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:16px;border:1px dashed var(--lx-line);border-radius:18px}
 .ow-keys a{display:flex;flex-direction:column;gap:20px;height:100%;padding:16px;border:1px solid var(--lx-line);border-radius:18px;background:#fff;transition:border-color .2s}
 .ow-keys b{display:block;font-size:16px;font-weight:500}
 .ow-keys small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--lx-slate)}
 @media(max-width:1023px){
   .ow-for{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ow-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .ow-keys li:last-child{grid-column:span 2}
 }
 @media(max-width:639px){
   .ow-head{padding:12px 14px}
@@ -278,8 +280,9 @@
   .ow-for a{padding:18px}
   .ow-for q{margin:14px 0 16px}
   .ow-keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
-  .ow-keys li:last-child{grid-column:1/-1}
   .ow-keys a{flex-direction:row;align-items:center;gap:12px;padding:12px}
+  .ow-keys li>span{justify-content:center;padding:12px}
+  .ow-others{font-size:14.5px}
 }
 
 /* Logos are drawn for white tiles. */
