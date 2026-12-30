@@ -24,6 +24,51 @@ export interface Comparison {
 
 export const comparisons: Comparison[] = [
   {
+    slug: 'loraloop-vs-ryze-ai',
+    competitor: 'Ryze AI',
+    competitorUrl: 'https://www.get-ryze.ai',
+    title: 'Loraloop vs Ryze AI',
+    seoTitle: 'Loraloop vs Ryze AI (2026): Which AI Marketer Fits You?',
+    description: 'Ryze AI runs ads, SEO and websites. Loraloop adds social, email, AI answers and creators in one place. Compare channels, approvals and who each one suits.',
+    intro: 'Ryze AI and Loraloop both do marketing work for you, let you choose what needs approval, and work inside Claude and ChatGPT. Ryze AI is strongest in paid ads and covers LinkedIn and Microsoft ads. Loraloop covers more kinds of marketing in one plan.',
+    verdict: 'Choose Ryze AI if paid ads are most of the job, or you advertise on LinkedIn. Choose Loraloop if you want ads, SEO, AI answers, social posts, email and creators run together, with one approval list.',
+    table: {
+      headers: ['Compared on', 'Ryze AI', 'Loraloop'],
+      rows: [
+        ['What it is', 'An AI marketer for ads, SEO and websites', 'An AI marketing team for ads, SEO, AI answers, social, email and creators'],
+        ['Ads', 'Google, Meta, TikTok, LinkedIn and Microsoft', 'Google, Meta and TikTok, checked daily (Pro and up)'],
+        ['Approval', 'Approval controls on every change', 'Asks by default; you can let one channel run on its own inside your limits'],
+        ['SEO and AI answers', 'Sold as separate SEO plans, with AI visibility tracking', 'Part of Pro: checks who Claude, ChatGPT, Grok, Muse and Gemini name, then drafts the fixes'],
+        ['Social posts', 'Sold as a separate package', 'On every plan; 55+ social apps connect'],
+        ['Email', 'Not listed in its plans', 'Campaigns and flows in Klaviyo or Mailchimp'],
+        ['Creators', 'Not listed in its plans', 'Finds creators, checks their followers and drafts the brief; you contact and pay them'],
+        ['Use it in Claude or ChatGPT', 'Yes, on every plan', 'Yes, and in Grok, Muse and Manus'],
+        ['Price (December 2026)', 'See get-ryze.ai/pricing; paid ads has a free trial', 'From $39 a month; ads and SEO from $99. No free trial'],
+        ['Best for', 'Teams that mainly need paid ads run, or LinkedIn ads', 'Stores and small teams that want all marketing in one place'],
+      ],
+    },
+    chooseCompetitor: [
+      'You need LinkedIn or Microsoft ads managed.',
+      'Paid ads are the only job you want to hand over.',
+      'You want a free trial first.',
+      'You want backlinks or a website built as part of the service.',
+    ],
+    chooseLoraloop: [
+      'You want social posts, email and ads planned together.',
+      'You sell on Shopify, WooCommerce, BigCommerce or Wix.',
+      'You want to know who AI apps recommend, and get the fixes drafted.',
+      'You work with creators.',
+    ],
+    faq: [
+      { q: 'Is Loraloop a Ryze AI alternative?', a: 'Yes, for Google, Meta and TikTok ads, SEO and AI answers. Loraloop also includes social posts, email and creators. If you need LinkedIn ads managed, Ryze AI lists them and Loraloop’s plans do not.' },
+      { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+      { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It moves budgets within the limits you set, and asks before any change that adds spend unless you have let that platform run on its own.' },
+      { q: 'Do both work with Claude and ChatGPT?', a: 'Yes. Both offer a connector, so you can ask about your ads and approve changes from the AI app you already use. Loraloop also works in Grok, Muse and Manus.' },
+    ],
+    blogSlug: 'best-ai-agents-meta-google-ads-ecommerce',
+    updated: 'December 31, 2026',
+  },
+  {
     slug: 'loraloop-vs-madgicx',
     competitor: 'Madgicx',
     competitorUrl: 'https://madgicx.com',
@@ -31,7 +76,7 @@ export const comparisons: Comparison[] = [
     seoTitle: 'Loraloop vs Madgicx (2026): AI Ads Manager or Meta Optimization Dashboard?',
     description: 'Loraloop vs Madgicx compared: Madgicx gives hands-on media buyers automation rules and dashboards; Loraloop runs an AI ads manager agent with approvals. See which fits.',
     intro: 'Both products promise to make Meta ads less manual, but they expect a different relationship with your account. Madgicx is a control panel for people who want to stay in the account with better tools. Loraloop is an AI ads manager that drafts, launches and optimizes for you, with every meaningful change waiting for your approval.',
-    verdict: 'Choose Madgicx if you have a media buyer who enjoys configuring rules, auditing dashboards and acting on recommendations inside a Meta-centric platform. Choose Loraloop if you want out of the account: an agent that generates creatives and copy, drafts campaigns, proposes daily budget moves and reports in a morning briefing, while nothing publishes or spends without your sign-off.',
+    verdict: 'Choose Madgicx if you have a media buyer who enjoys configuring rules, auditing dashboards and acting on recommendations inside a Meta-centric platform. Choose Loraloop if you want out of the account: an agent that generates creatives and copy, drafts campaigns, proposes daily budget moves and reports in a morning briefing, while nothing publishes or spends without your sign-off by default. You can let one ad platform run on its own inside your spend limits.',
     table: {
       headers: ['Row', 'Madgicx', 'Loraloop'],
       rows: [
@@ -40,7 +85,7 @@ export const comparisons: Comparison[] = [
         ['Creative generation', 'AI ad generator and creative insights features (check vendor)', 'Ads agent generates creatives and copy from a brand knowledge base'],
         ['Campaign management', 'User-configured automation rules plus AI recommendations and audience tools', 'Agent drafts campaigns, launches on approval, shifts budget to winners, pauses losers daily'],
         ['Channels', 'Meta-centric, with reporting across other sources (check vendor)', 'Meta Ads, Google Ads, TikTok ads optimization, social scheduling, SEO/GEO content, email via Mailchimp and Klaviyo'],
-        ['Approval model', 'Rules and recommendations you set and apply', 'Nothing publishes or changes budget without sign-off; loosen over time'],
+        ['Approval model', 'Rules and recommendations you set and apply', 'Asks by default; you can let one channel run on its own inside your limits'],
         ['Your own AI', 'Built-in AI features (check vendor)', 'Sign in with your Claude, ChatGPT or other AI plan, or add an API key (BYOK). Agent chat then uses 0 Loraloop credits'],
         ['Reporting', 'Dashboards and reporting features inside the platform', 'Daily morning briefing across channels with recommendations'],
         ['Multi-client work', 'Multiple ad accounts inside one login (check vendor)', 'One workspace per client: 3 on Starter, 5 on Pro, unlimited on Scale'],
@@ -60,13 +105,14 @@ export const comparisons: Comparison[] = [
       'You want SEO/GEO content and social handled by the same system, not only ads.',
     ],
     faq: [
+      { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
       { q: 'Is Loraloop a Madgicx alternative?', a: 'Partly. Both reduce manual work on Meta ads, but Madgicx is a platform a media buyer operates while Loraloop is an agent that operates the account for you with approvals. Teams with a buyer often keep a dashboard tool; teams without one usually want the agent.' },
       { q: 'Does Loraloop have automation rules like Madgicx?', a: 'Loraloop replaces hand-written rules with an agent that proposes changes daily, explains why, and applies them once you approve. Over time you can let routine budget shifts run without a prompt while new campaigns and larger moves still wait for you.' },
       { q: 'Which is better for agencies?', a: 'Agencies with experienced buyers who want control typically favour a dashboard-style tool. Agencies that want to serve more small accounts per buyer tend to prefer an agent with per-client workspaces and automated client-ready reporting. Many run both: a dashboard for large accounts, an agent for the long tail.' },
       { q: 'How much does Loraloop cost compared with Madgicx?', a: 'Loraloop starts at $39 per month on Starter, with social, email and 200 credits. Pro, from $99 per month for 700 credits, adds paid ads and SEO. Scale starts at $199 and Enterprise is custom. Madgicx pricing changes; check madgicx.com for current plans.' },
     ],
     blogSlug: 'loraloop-vs-madgicx',
-    updated: 'December 29, 2026',
+    updated: 'December 31, 2026',
   },
   {
     slug: 'loraloop-vs-adcreative-ai',

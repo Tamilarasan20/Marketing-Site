@@ -16,6 +16,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
     category: 'Advertising',
     date: 'December 29, 2026',
     imageIndex: 400,
+    updated: 'December 31, 2026',
     softwareOffers: true,
     itemList: ['Loraloop', 'Ryze AI', 'AdScale', 'Madgicx', 'GoMarble', 'Birch', 'Optmyzr', 'Shopify Campaign Autopilot', 'Meta and Google MCP servers'],
     tableOfContents: [
@@ -37,6 +38,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
       { type: 'table', headers: ['Your situation', 'Look at first', 'Why'], rows: [
         ['Small store, no marketer, several channels to run', 'Loraloop', 'One team of agents for ads, SEO, social and email, with your OK before it adds ad spend'],
         ['You want ads, SEO and your website handled with little input', 'Ryze AI', 'Describes itself as an autonomous AI marketer for all three'],
+        ['You want ads to run without daily approvals, inside a limit', 'Loraloop or Ryze AI', 'Both let you choose which actions need your approval'],
         ['You only need Google and Meta campaigns from your catalog', 'AdScale', 'Builds campaigns from store products and orders'],
         ['Nearly all your budget is on Meta', 'Madgicx', 'Its optimization is made for Meta ads'],
         ['A paid media team that wants the analysis done', 'GoMarble', 'Agents explain what changed and queue the next move for approval'],
@@ -48,7 +50,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
 
       { type: 'heading', text: 'All 9 Tools Side by Side' },
       { type: 'table', headers: ['Tool', 'Ad platforms', 'Store platforms', 'Who approves changes', 'Best for'], rows: [
-        ['Loraloop', 'Meta and Google; reports on TikTok', 'Shopify, WooCommerce, BigCommerce, Wix', 'You approve anything that adds ad spend', 'Stores that want every channel run together'],
+        ['Loraloop', 'Google, Meta and TikTok', 'Shopify, WooCommerce, BigCommerce, Wix', 'You approve anything that adds ad spend, or let one platform run inside your limits', 'Stores that want every channel run together'],
         ['Ryze AI', 'Google, Meta, TikTok, LinkedIn', 'Shopify; WooCommerce, BigCommerce and Magento in its app', 'You choose which actions need approval', 'Stores that want ads, SEO and site work automated'],
         ['AdScale', 'Google and Meta', 'Shopify, WooCommerce, Magento, BigCommerce', 'You approve before campaigns go live', 'Google and Meta only, from a product catalog'],
         ['Madgicx', 'Meta; reporting for Google and TikTok', 'Shopify (reporting)', 'You approve the changes it prepares', 'Stores that spend mostly on Meta'],
@@ -147,7 +149,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
         { q: 'Which AI ads tools work with WooCommerce?', a: 'Loraloop, AdScale and Ryze AI all list WooCommerce. GoMarble listed it as coming soon in December 2026. Shopify Campaign Autopilot works only on Shopify. Loraloop reads your WooCommerce orders, products and customers, and changes the store only when you ask.' },
         { q: 'Can ChatGPT or Claude run my ads?', a: 'Yes, once an ad account is connected. Meta has an official MCP server that works with ChatGPT, Claude and Perplexity, and Google has one for developers. Tools such as Loraloop, Ryze AI, GoMarble and Birch also connect to Claude and ChatGPT and add daily checks, reports and store data.' },
         { q: 'Will an AI ads agent replace my agency?', a: 'It can replace daily checks, reporting and first drafts of ads. It does not replace someone who decides your offer, your prices and what to sell next. Many agencies use these tools themselves to look after more clients.' },
-        { q: 'Can an AI agent overspend my ad budget?', a: 'It can if you give it full control with no limit. Pick a tool with a spending limit it cannot raise and with approval on budget changes, and keep a limit inside Meta and Google too. Loraloop asks before any change that adds ad spend.' },
+        { q: 'Can an AI agent overspend my ad budget?', a: 'It can if you give it full control with no limit. Pick a tool with a spending limit it cannot raise and with approval on budget changes, and keep a limit inside Meta and Google too. By default, Loraloop asks before any change that adds ad spend.' },
         { q: 'What should performance marketers look for?', a: 'Clear reasons behind each suggestion, a log of every change, control over the rules, and results checked against store orders. Birch and Optmyzr suit people who want to write their own rules. GoMarble and Loraloop suit people who want the first analysis done for them.' },
       ]},
 
