@@ -6,7 +6,7 @@ import { translate } from "../../i18n/site/text";
 const CONTENT: SitePageContent = {
   id: "lora",
   lora: true,
-  avatar: "/lora-144.webp",
+  avatar: "/mascots/lora.webp",
   kicker: "Lora, by Loraloop",
   h1: LORA_H1,
   lead: LORA_LEAD,

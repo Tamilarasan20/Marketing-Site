@@ -1,0 +1,42 @@
+/* The page backdrop, shared by the static home page and the React pages: soft purple and teal colour, faint upright
+   lines 96px apart, and a dot grid (24px, so it meets the lines) behind the main windows. */
+:root{--bd-line:rgba(17,17,17,.045);--bd-dot:rgba(17,17,17,.13);--bd-rule:rgba(17,17,17,.13);--bd-1:rgba(124,58,237,.085);--bd-2:rgba(14,150,148,.085)}
+[data-theme=dark]{--bd-line:rgba(255,255,255,.036);--bd-dot:rgba(255,255,255,.13);--bd-rule:rgba(255,255,255,.12);--bd-1:rgba(98,66,210,.2);--bd-2:rgba(16,130,130,.19)}
+
+body.bd-page,.lx.lx-green,.page-enter>div:not(.lx,.max-w-4xl),.page-enter:has(>.max-w-4xl){
+  background-image:linear-gradient(90deg,var(--bd-line) 1px,transparent 1px);
+  background-size:96px 100%;background-position:50% 0;background-repeat:repeat-x}
+.lx.lx-green,.page-enter>div:not(.lx,.max-w-4xl),.page-enter:has(>.max-w-4xl){
+  background-image:radial-gradient(52rem 30rem at 20% -3rem,var(--bd-1),transparent 74%),radial-gradient(52rem 30rem at 80% -3rem,var(--bd-2),transparent 74%),linear-gradient(90deg,var(--bd-line) 1px,transparent 1px);
+  background-size:100% 66rem,100% 66rem,96px 100%;background-repeat:no-repeat,no-repeat,repeat-x}
+
+.bd-dots{position:relative;isolation:isolate}
+.bd-dots::before,.bd-dots::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bd-dots::before{background:radial-gradient(44rem 32rem at 2% 62%,var(--bd-1),transparent 74%),radial-gradient(44rem 32rem at 98% 62%,var(--bd-2),transparent 74%);
+  -webkit-mask:linear-gradient(transparent,#000 22%,#000 72%,transparent);mask:linear-gradient(transparent,#000 22%,#000 72%,transparent)}
+.bd-dots::after{background:radial-gradient(var(--bd-dot) 1px,transparent 1.4px) 50% 0/24px 24px;
+  -webkit-mask:radial-gradient(64% 62% at 50% 56%,#000 25%,transparent);mask:radial-gradient(64% 62% at 50% 56%,#000 25%,transparent)}
+
+/* A hairline between sections that fades out at both ends. */
+.bd-page .sec,.lx.lx-green>section+section{background-image:linear-gradient(90deg,transparent,var(--bd-rule) 20%,var(--bd-rule) 80%,transparent);background-size:100% 1px;background-position:0 0;background-repeat:no-repeat}
+
+/* Heroes and section headings are centred. Headings inside a two-column layout keep to their column. */
+.lx-green section>div>div>div:has(>.lx-display),.lx-green section>div>div:has(>.lx-display){text-align:center}
+.lx-green section>div>div>div:has(>.lx-display)>*,.lx-green section>div>div:has(>.lx-display)>*{margin-inline:auto}
+.lx-green section>div>div>div:has(>.lx-display) .flex-wrap,.lx-green section>div>div:has(>.lx-display) .flex-wrap{justify-content:center}
+.lx-green section>div>div>:is(.lx-kicker,.lx-lead):is(:has(+.lx-h2),.lx-h2+*),.lx-green section>div>div>.lx-h2,
+.lx-green section>div>div>div>:is(.lx-kicker,.lx-lead):is(:has(+.lx-h2),.lx-h2+*),.lx-green section>div>div>div>.lx-h2{margin-inline:auto;text-align:center}
+.lx-green section>div>div>.lx-kicker:has(+.lx-h2),.lx-green section>div>div>div>.lx-kicker:has(+.lx-h2){display:flex;justify-content:center}
+
+/* The plans already have a coloured card, so they keep the soft colour and drop the dots. */
+#pay.bd-dots::after{display:none}
+
+/* Felt characters: one opens a page, two stand beside the closing call to action. */
+.lx-mascot{display:block;width:96px;height:96px;object-fit:contain}
+.lx-close{position:relative;overflow:hidden}
+.lx-close>.lx-mascot{position:absolute;top:44%;width:132px;height:132px;display:none}
+.lx-close>.lx-mascot:first-child{left:max(24px,calc(50% - 620px));rotate:-9deg}
+.lx-close>.lx-mascot:nth-child(2){right:max(24px,calc(50% - 620px));top:24%;rotate:9deg}
+@media(min-width:1180px){.lx-close>.lx-mascot{display:block}}
+@media(prefers-reduced-motion:no-preference){.lx-mascot{animation:mascot 5s ease-in-out infinite alternate}.lx-close>.lx-mascot:nth-child(2){animation-delay:-2.5s}}
+@keyframes mascot{from{transform:translateY(4px)}to{transform:translateY(-6px)}}

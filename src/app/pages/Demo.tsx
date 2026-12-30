@@ -49,7 +49,8 @@ export default function Demo() {
               <p className="lx-lead">{DEMO_PAGE.lead}</p>
               <div className="flex flex-wrap gap-3">
                 <Button href={SIGNUP_URL} arrow data-ml-goal="signup_click" data-ml-goal-location="demo_hero">Get started</Button>
-                <Button to="/pricing" variant="secondary">See pricing</Button>
+                <Button to="/interactive-demo" variant="secondary">Try it yourself</Button>
+                    <Button to="/pricing" variant="secondary">See pricing</Button>
               </div>
             </div>
           </div>

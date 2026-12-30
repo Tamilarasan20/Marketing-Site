@@ -1,8 +1,19 @@
 import './lib/buyerJourney';
+import { startHomeFilm, startWorkday } from './lib/homeFilm';
+import { heroChat } from './lib/heroChat';
+import { startHeroTasks } from './lib/heroTasks';
+import { startLiveDemo } from './lib/liveDemo';
 // Tracking and the floating pill for the standalone Home 2 page (home-2/index.html). Google and Minilytics tags
 // are in its <head>.
 // Loaded when the browser is idle so it never delays the page.
 import { inject } from '@vercel/analytics';
+
+const story = document.querySelector<HTMLElement>('.story')!;
+const demo = document.getElementById('live-demo')!;
+startLiveDemo(demo, startHomeFilm(story).demoProgress);
+const work = document.getElementById('how')!;
+startWorkday(work);
+startHeroTasks(document.getElementById('task')!, () => heroChat(demo, () => demo.getBoundingClientRect().top > innerHeight * 0.55));
 
 const start = () => {
   inject();
@@ -27,8 +38,11 @@ const start = () => {
       question: document.getElementById('setup')!.textContent!,
       apps: USE_APPS,
       copy: { label: copy.textContent!, done: copy.title },
-      // The box in the hero has the same line, so the pill waits until it is gone.
-      hidden: () => card.getBoundingClientRect().bottom > 0,
+      // The box in the hero has the same line, and these scenes fill the screen with controls at the bottom.
+      hidden: () => card.getBoundingClientRect().bottom > 0 || [story, work].some((scene) => {
+        const { top, bottom } = scene.getBoundingClientRect();
+        return top < innerHeight && bottom > innerHeight / 2;
+      }),
     });
   });
 };

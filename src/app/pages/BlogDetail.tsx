@@ -1,3 +1,4 @@
+import { pageTitle } from '../data/pageTitle';
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, Check, ChevronDown, Link as LinkIcon, X } from "lucide-react";
@@ -286,7 +287,7 @@ function Article({ post }: { post: BlogPost }) {
     if (nav && link) nav.scrollTop = link.offsetTop - nav.clientHeight / 2;
   }, [active]);
 
-  useEffect(() => { document.title = `${post.seoTitle || post.title} | Loraloop`; }, [post]);
+  useEffect(() => { document.title = pageTitle(post.seoTitle || post.title); }, [post]);
 
   useEffect(() => {
     const read = () => setLate(isLateInArticle());

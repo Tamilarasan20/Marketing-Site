@@ -20,10 +20,10 @@ export default function CalculatorLayout({ slug, children }: Props) {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">
-      <nav className="text-sm text-gray-400 mb-6 flex items-center gap-2">
-        <Link to="/" className="hover:text-violet-600">Home</Link>
+      <nav className="text-sm text-gray-500 mb-6 flex items-center gap-2">
+        <Link to="/" className="hover:text-gray-900">Home</Link>
         <span>/</span>
-        <Link to="/tools" className="hover:text-violet-600">Free AI Tools</Link>
+        <Link to="/tools" className="hover:text-gray-900">Free AI Tools</Link>
         <span>/</span>
         <span className="text-gray-700">{info.name}</span>
       </nav>
@@ -31,7 +31,7 @@ export default function CalculatorLayout({ slug, children }: Props) {
       <div className="mb-8">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <Link to="/tools" className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full hover:bg-emerald-100 transition-colors">FREE CALCULATOR</Link>
-          <span className="text-xs font-semibold text-violet-600 bg-violet-50 px-3 py-1 rounded-full">Runs in your browser · Nothing stored</span>
+          <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full">Runs in your browser · Nothing stored</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">{info.name}</h1>
         <p className="text-lg text-gray-500 leading-relaxed max-w-2xl">{info.intro}</p>
@@ -48,7 +48,7 @@ export default function CalculatorLayout({ slug, children }: Props) {
           <ol className="space-y-3 text-sm text-gray-600">
             {info.howTo.map((step, i) => (
               <li key={i} className="flex gap-3">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-violet-50 text-violet-600 font-bold text-xs flex items-center justify-center mt-0.5">{i + 1}</span>
+                <span className="shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center mt-0.5">{i + 1}</span>
                 <span className="leading-relaxed">{step}</span>
               </li>
             ))}
@@ -81,9 +81,9 @@ export default function CalculatorLayout({ slug, children }: Props) {
           <div className="flex flex-col gap-3">
             {info.faq.map((item, i) => (
               <details key={i} className="border border-gray-200 rounded-xl overflow-hidden group">
-                <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none bg-gray-50 hover:bg-violet-50 transition-colors">
+                <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none bg-gray-50 hover:bg-gray-100 transition-colors">
                   <span className="font-semibold text-gray-900 text-sm">{item.q}</span>
-                  <span className="text-violet-600 text-lg font-bold shrink-0 group-open:rotate-45 transition-transform">+</span>
+                  <span className="text-gray-900 text-lg font-bold shrink-0 group-open:rotate-45 transition-transform">+</span>
                 </summary>
                 <p className="px-5 py-4 text-sm text-gray-600 leading-relaxed border-t border-gray-200">{item.a}</p>
               </details>
@@ -97,7 +97,7 @@ export default function CalculatorLayout({ slug, children }: Props) {
             <ul className="space-y-2">
               {related.map((p) => p && (
                 <li key={p.slug}>
-                  <Link to={`/blog/${p.slug}`} className="text-sm font-semibold text-violet-700 hover:underline">{p.title}</Link>
+                  <Link to={`/blog/${p.slug}`} className="text-sm font-semibold text-gray-900 hover:underline">{p.title}</Link>
                   <p className="text-sm text-gray-500 leading-relaxed">{p.description}</p>
                 </li>
               ))}
@@ -106,7 +106,7 @@ export default function CalculatorLayout({ slug, children }: Props) {
         )}
       </div>
 
-      <NextToolsSection currentSlug={slug} />
+      <NextToolsSection guide={false} currentSlug={slug} />
       <ToolCtaSection />
     </div>
   );
@@ -119,12 +119,12 @@ export function Field({ label, hint, value, onChange, prefix, suffix, step = 'an
   return (
     <label className="block">
       <span className="block text-sm font-semibold text-gray-800 mb-1">{label}</span>
-      <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-violet-500 bg-white">
-        {prefix && <span className="px-3 text-gray-400 text-sm">{prefix}</span>}
+      <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-gray-400 bg-white">
+        {prefix && <span className="px-3 text-gray-500 text-sm">{prefix}</span>}
         <input type="number" inputMode="decimal" min={min} step={step} value={value} onChange={(e) => onChange(e.target.value)} className="flex-1 min-w-0 px-3 py-3 text-sm focus:outline-none" />
-        {suffix && <span className="px-3 text-gray-400 text-sm">{suffix}</span>}
+        {suffix && <span className="px-3 text-gray-500 text-sm">{suffix}</span>}
       </div>
-      {hint && <span className="block text-xs text-gray-400 mt-1 leading-relaxed">{hint}</span>}
+      {hint && <span className="block text-xs text-gray-500 mt-1 leading-relaxed">{hint}</span>}
     </label>
   );
 }

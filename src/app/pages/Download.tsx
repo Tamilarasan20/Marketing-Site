@@ -133,7 +133,7 @@ export default function Download() {
       : DESKTOP_RELEASES.comingSoonNote;
 
   return (
-    <div className="lx">
+    <div className="lx lx-green">
       {/* Hero */}
       <section aria-labelledby="download-hero" className="relative overflow-hidden pt-16">
         <Container>

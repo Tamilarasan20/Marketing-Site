@@ -1,3 +1,4 @@
+import { Mascot } from "../components/site/ui";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { Clock } from "lucide-react";
@@ -58,22 +59,30 @@ export default function Blog() {
     <div className="bg-white">
       <div className="pt-20 md:pt-32 pb-10">
 
+        <div className="px-4 sm:px-6 md:px-20">
+          <div className="max-w-[1280px] mx-auto">
+            <Mascot name="sophie" className="mb-4 -ml-1" />
+            <h1 className="font-semibold text-[#0f172a] text-[44px] sm:text-6xl lg:text-[76px] leading-[1.02] tracking-[-0.052em]">Blog</h1>
+            <p className="mt-4 max-w-[560px] text-[17px] sm:text-[20px] leading-[1.5] text-[#4b5563]">Practical guides to ads, search, social and email for stores and agencies.</p>
+          </div>
+        </div>
+
         {/* Featured post — always the newest */}
-        <div className="px-4 sm:px-6 md:px-20 pt-4 pb-10 sm:py-12 md:py-20">
+        <div className="px-4 sm:px-6 md:px-20 pt-8 pb-10 sm:py-12">
           <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row gap-6 sm:gap-10 md:gap-14 items-start md:items-center">
             <Link to={`/blog/${featuredPost.slug}`} className="h-[200px] sm:h-[320px] md:h-[400px] w-full md:w-[560px] rounded-3xl overflow-hidden shrink-0 hover:scale-[1.01] transition-transform duration-300">
               <BlogThumbnail src={featuredHero?.src} alt={featuredHero?.alt} category={featuredPost.category} />
             </Link>
             <div className="flex flex-col gap-5 w-full">
               <div className="flex items-center gap-3">
-                <span className="font-['Satoshi',sans-serif] font-bold text-xs text-[#1877f2] bg-[#eff6ff] px-3 py-1 rounded-full">{featuredPost.category}</span>
+                <span className="font-['Satoshi',sans-serif] font-bold text-xs text-[#111827] bg-[#f1f5f9] px-3 py-1 rounded-full">{featuredPost.category}</span>
                 <span className="flex items-center gap-1.5 font-['General_Sans',sans-serif] font-medium text-[#64748b] text-xs"><Clock size={12} />{featuredReadTime} min read</span>
-                <span className="font-['Satoshi',sans-serif] font-bold text-xs text-white bg-[#1877f2] px-3 py-1 rounded-full">Latest</span>
+                <span className="font-['Satoshi',sans-serif] font-bold text-xs text-white bg-[#111111] px-3 py-1 rounded-full">Latest</span>
               </div>
               <Link to={`/blog/${featuredPost.slug}`}>
-                <h1 className="font-['Satoshi',sans-serif] font-bold leading-[1.05] text-[#0f172a] text-[30px] sm:text-5xl lg:text-[64px] tracking-[-0.03em] text-balance hover:text-[#1877f2] transition-colors">
+                <h2 className="font-['Satoshi',sans-serif] font-bold leading-[1.08] text-[#0f172a] text-[28px] sm:text-4xl lg:text-[46px] tracking-[-0.04em] text-balance hover:text-[#4b5563] transition-colors">
                   {featuredPost.title}
-                </h1>
+                </h2>
               </Link>
               <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px] sm:text-[18px] md:text-[20px] max-sm:line-clamp-3">
                 {featuredPost.description}
@@ -83,7 +92,7 @@ export default function Blog() {
                 <span className="w-1 h-1 rounded-full bg-[#cbd5e1]" />
                 <span className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-[14px]">Loraloop Team</span>
               </div>
-              <Link to={`/blog/${featuredPost.slug}`} className="inline-flex items-center gap-2 text-[#1877f2] font-['Satoshi',sans-serif] font-bold text-base hover:gap-3 transition-all">
+              <Link to={`/blog/${featuredPost.slug}`} className="inline-flex items-center gap-2 text-[#111827] font-['Satoshi',sans-serif] font-bold text-base hover:gap-3 transition-all">
                 Read article →
               </Link>
             </div>
@@ -91,7 +100,7 @@ export default function Blog() {
         </div>
 
         {/* Grid */}
-        <div className="bg-[#f8fafc] px-4 sm:px-6 md:px-20 py-12">
+        <div className="px-4 sm:px-6 md:px-20 py-12">
           <div className="max-w-[1280px] mx-auto flex flex-col gap-10">
 
             {/* Filters + search */}
@@ -101,8 +110,8 @@ export default function Blog() {
                   <button key={category} onClick={() => setSelectedCategory(category)}
                     className={`px-5 py-2.5 rounded-full font-['Satoshi',sans-serif] font-bold text-sm transition-colors ${
                       selectedCategory === category
-                        ? "bg-[#1877f2] text-white shadow-sm"
-                        : "bg-white text-[#374151] border border-[#e2e8f0] hover:border-[#1877f2] hover:text-[#1877f2]"
+                        ? "bg-[#111111] text-white shadow-sm"
+                        : "bg-white text-[#374151] border border-[#e2e8f0] hover:border-[#94a3b8] hover:text-[#4b5563]"
                     }`}>
                     {category}
                   </button>
@@ -111,7 +120,7 @@ export default function Blog() {
               <div className="flex gap-2 w-full md:w-[360px]">
                 <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search articles..."
-                  className="flex-1 h-10 px-4 rounded-full border border-[#e2e8f0] bg-white font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm focus:outline-none focus:border-[#1877f2] focus:ring-2 focus:ring-[#1877f2]/10"
+                  className="flex-1 h-10 px-4 rounded-full border border-[#e2e8f0] bg-white font-['General_Sans',sans-serif] font-medium text-[#64748b] text-sm focus:outline-none focus:border-[#94a3b8] focus:ring-2 focus:ring-[#94a3b8]/10"
                 />
               </div>
             </div>
@@ -131,7 +140,7 @@ export default function Blog() {
                   const { hero, readTime: rt } = post;
                   return (
                     <Link key={post.id} to={`/blog/${post.slug}`}
-                      className="group flex flex-col max-sm:flex-row rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#1877f2] hover:shadow-lg transition-all duration-200 overflow-hidden">
+                      className="group flex flex-col max-sm:flex-row rounded-2xl bg-white border border-[#e2e8f0] hover:border-[#94a3b8] hover:shadow-lg transition-all duration-200 overflow-hidden">
                       {/* On phones a card is a short row: small picture, title and date. */}
                       <div className="h-[220px] max-sm:h-auto max-sm:w-[112px] max-sm:shrink-0 overflow-hidden">
                         <div className="w-full h-full group-hover:scale-105 transition-transform duration-300">
@@ -140,10 +149,10 @@ export default function Blog() {
                       </div>
                       <div className="flex flex-col gap-1.5 sm:gap-3 p-3.5 sm:p-5 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-['Satoshi',sans-serif] font-bold text-xs text-[#1877f2] bg-[#eff6ff] px-2.5 py-0.5 rounded-full">{post.category}</span>
+                          <span className="font-['Satoshi',sans-serif] font-bold text-xs text-[#111827] bg-[#f1f5f9] px-2.5 py-0.5 rounded-full">{post.category}</span>
                           <span className="flex items-center gap-1 text-xs text-[#94a3b8] font-['General_Sans',sans-serif] font-medium"><Clock size={11} />{rt} min</span>
                         </div>
-                        <h3 className="font-['Satoshi',sans-serif] font-semibold leading-[1.25] text-[#111827] text-[16px] sm:text-[22px] tracking-[-0.015em] group-hover:text-[#1877f2] transition-colors line-clamp-3 sm:line-clamp-2">
+                        <h3 className="font-['Satoshi',sans-serif] font-semibold leading-[1.25] text-[#111827] text-[16px] sm:text-[22px] tracking-[-0.015em] group-hover:text-[#4b5563] transition-colors line-clamp-3 sm:line-clamp-2">
                           {post.title}
                         </h3>
                         <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px] line-clamp-3 max-sm:hidden">
@@ -151,7 +160,7 @@ export default function Blog() {
                         </p>
                         <div className="flex items-center justify-between pt-1">
                           <span className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-[14px]">{post.date}</span>
-                          <span className="text-[#1877f2] text-sm font-['Satoshi',sans-serif] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Read →</span>
+                          <span className="text-[#111827] text-sm font-['Satoshi',sans-serif] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Read →</span>
                         </div>
                       </div>
                     </Link>
@@ -173,7 +182,7 @@ export default function Blog() {
                 </div>
                 <button
                   onClick={() => { setSearchQuery(""); setSelectedCategory("All"); }}
-                  className="px-6 py-2.5 rounded-full bg-[#1877f2] text-white font-['Satoshi',sans-serif] font-bold text-sm hover:bg-[#1565c0] transition-colors duration-150"
+                  className="px-6 py-2.5 rounded-full bg-[#111111] text-white font-['Satoshi',sans-serif] font-bold text-sm hover:bg-[#2e2e2e] transition-colors duration-150"
                 >
                   View all articles
                 </button>
@@ -186,7 +195,7 @@ export default function Blog() {
                 <button
                   onClick={() => goTo(safePage - 1)}
                   disabled={safePage === 1}
-                  className="h-10 px-4 rounded-full font-['Satoshi',sans-serif] font-bold text-sm border border-[#e2e8f0] bg-white text-[#374151] hover:border-[#1877f2] hover:text-[#1877f2] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="h-10 px-4 rounded-full font-['Satoshi',sans-serif] font-bold text-sm border border-[#e2e8f0] bg-white text-[#374151] hover:border-[#94a3b8] hover:text-[#4b5563] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                   ← Prev
                 </button>
@@ -200,8 +209,8 @@ export default function Blog() {
                       onClick={() => goTo(p as number)}
                       className={`h-10 w-10 rounded-full font-['Satoshi',sans-serif] font-bold text-sm transition-colors ${
                         safePage === p
-                          ? "bg-[#1877f2] text-white shadow-sm"
-                          : "bg-white text-[#374151] border border-[#e2e8f0] hover:border-[#1877f2] hover:text-[#1877f2]"
+                          ? "bg-[#111111] text-white shadow-sm"
+                          : "bg-white text-[#374151] border border-[#e2e8f0] hover:border-[#94a3b8] hover:text-[#4b5563]"
                       }`}
                     >
                       {p}
@@ -212,7 +221,7 @@ export default function Blog() {
                 <button
                   onClick={() => goTo(safePage + 1)}
                   disabled={safePage === totalPages}
-                  className="h-10 px-4 rounded-full font-['Satoshi',sans-serif] font-bold text-sm border border-[#e2e8f0] bg-white text-[#374151] hover:border-[#1877f2] hover:text-[#1877f2] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="h-10 px-4 rounded-full font-['Satoshi',sans-serif] font-bold text-sm border border-[#e2e8f0] bg-white text-[#374151] hover:border-[#94a3b8] hover:text-[#4b5563] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                   Next →
                 </button>

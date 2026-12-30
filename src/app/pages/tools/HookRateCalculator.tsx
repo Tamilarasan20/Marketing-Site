@@ -47,7 +47,7 @@ export default function HookRateCalculator() {
             <Stat label="Completion rate" value={fmtPct(completion)} note="ThruPlays ÷ impressions" />
           </div>
           <div className="bg-gray-900 text-white rounded-2xl p-6">
-            <div className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">What to fix first</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">What to fix first</div>
             <p className="text-sm leading-relaxed">{verdict}</p>
           </div>
         </div>

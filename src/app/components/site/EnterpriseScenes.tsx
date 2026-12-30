@@ -81,7 +81,7 @@ function Brief() {
               ))}
             </ul>
             <div className="sc-mail">
-              <p className="sc-from" {...show(4)}><img src="/agents/lora.webp" alt="" width={34} height={34} loading="lazy" /><span><b>Lora</b><small>Brief for Northtrail</small></span></p>
+              <p className="sc-from" {...show(4)}><img src="/mascots/lora.webp" alt="" width={360} height={360} loading="lazy" /><span><b>Lora</b><small>Brief for Northtrail</small></span></p>
               <p className="sc-title" {...show(5)}>Good morning. Here is yesterday.</p>
               <ul className="sc-kpi">
                 {[["Revenue", "$9,640", "12%"], ["Return on ads", "3.1x", "0.3"], ["New subscribers", "186", "9%"]].map(([name, value, up], i) => (
@@ -152,7 +152,7 @@ function Plan() {
             {SOURCES.map((s, i) => <path key={s} d={`M0 ${10 + i * 20}C32 ${10 + i * 20} 28 50 60 50`} data-on={step >= i + 1 ? "" : undefined} />)}
           </svg>
           <div className="sc-win">
-            <p className="sc-from"><img src="/agents/lora.webp" alt="" width={34} height={34} loading="lazy" /><b>Lora</b><Swap on={step >= 12} before={<em className="sc-check"><LoaderCircle />Reading</em>} after={<Ok>Plan ready</Ok>} /></p>
+            <p className="sc-from"><img src="/mascots/lora.webp" alt="" width={360} height={360} loading="lazy" /><b>Lora</b><Swap on={step >= 12} before={<em className="sc-check"><LoaderCircle />Reading</em>} after={<Ok>Plan ready</Ok>} /></p>
             <p className="sc-title" {...show(6)}>January to March plan</p>
             <div {...show(7)}>
               <p className="sc-cap">Goal</p>
@@ -281,7 +281,7 @@ function Rivals() {
             ))}
           </ul>
           <div className="sc-idea" {...show(5)}>
-            <img src="/agents/lora.webp" alt="" width={34} height={34} loading="lazy" />
+            <img src="/mascots/lora.webp" alt="" width={360} height={360} loading="lazy" />
             <p><b>Lora’s answer</b>Do not match the 20% offer. Lead with your free repairs.</p>
             <Swap on={step >= 7} before={<em className="sc-check"><LoaderCircle />Writing</em>} after={<Ok>Draft ready</Ok>} />
           </div>

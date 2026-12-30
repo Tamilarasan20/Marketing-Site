@@ -1,15 +1,11 @@
-/* ─── Font families ──────────────────────────────────────────────────────────
- *
- * The actual @font-face data is loaded at runtime from Fontshare via a <link>
- * in index.html (Satoshi for display/headings, General Sans for body/UI).
- *
- * These variables are the single source of truth for the font stacks. Inline
- * `fontFamily: "Satoshi, …"` / `"General Sans, …"` strings throughout the app
- * resolve to the same loaded families; new code should prefer these tokens or
- * the Tailwind `font-display` / `font-sans` utilities mapped to them.
- * ──────────────────────────────────────────────────────────────────────────── */
+/* The whole site is set in Geist, loaded in index.html. Many pages still name the two older families inline,
+   so the rules below point those names at the same tokens. New code uses `font-display` / `font-sans`. */
 
 :root {
-  --font-display: 'Satoshi', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-sans: 'General Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+
+[class*="Satoshi"] { font-family: var(--font-display); }
+[class*="General_Sans"], [class*="General Sans"] { font-family: var(--font-sans); }
+[style*="Satoshi"], [style*="General Sans"] { font-family: var(--font-sans) !important; }

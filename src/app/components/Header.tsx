@@ -66,7 +66,7 @@ export const MENUS: MenuDef[] = [
     items: [], // drawn by ProductMenu
     featured: [
       { title: "Bring your own AI", note: "Use your Claude or ChatGPT plan, or add your own API key", to: "/bring-your-own-ai" },
-      { title: "4,000+ integrations", note: "Shopify, Klaviyo, Meta, Google Ads and thousands more", to: "/#integrations" },
+      { title: "4,000+ integrations", note: "Shopify, Klaviyo, Meta, Google Ads and thousands more", to: "/integrations" },
     ],
     featuredLink: { to: "/solution", label: "See how the team works" },
   },
@@ -149,7 +149,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
   const closeAll = useCallback(() => setMenu(null), []);
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 8);
+    const handler = () => setScrolled(window.scrollY > 24);
     handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
@@ -178,21 +178,30 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
   const active = MENUS.find((m) => m.key === menu) ?? null;
 
   return (
-    <header className="fixed inset-x-0 top-[var(--launch-banner-h,0px)] z-50 font-['Geist','Inter',sans-serif]" onMouseLeave={closeAll}>
-      <div
-        ref={barRef}
-        className={cn(
-          "relative bg-white/95 backdrop-blur-[10px] transition-[box-shadow,border-color] duration-200",
-          scrolled || menu ? "border-b border-[#e3e8ef] shadow-[0_6px_24px_-12px_rgba(20,20,18,0.12)]" : "border-b border-transparent",
-        )}
-      >
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-4 whitespace-nowrap px-6 lg:gap-8 lg:px-8">
+    <header className="pointer-events-none fixed inset-x-0 top-[var(--launch-banner-h,0px)] z-50 px-4 font-['Geist','Inter',sans-serif]">
+      {/* A clear bar at the top of the page. On scroll it draws in to a floating pill. */}
+      <div ref={barRef} className="pointer-events-auto relative mx-auto max-w-[1240px]" onMouseLeave={closeAll}>
+        <div
+          className={cn(
+            "mx-auto flex items-center gap-4 whitespace-nowrap rounded-full border transition-[max-width,height,margin,padding,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+            scrolled
+              ? "mt-3 h-[60px] max-w-[760px] border-[#e3e8ef] bg-white/85 pl-5 pr-2.5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+              : "mt-1 h-[68px] max-w-[1240px] border-transparent px-2 lg:px-4",
+          )}
+        >
           <Link to="/" className="flex shrink-0 items-center gap-2" onClick={closeAll}>
             <img src={appLogo} alt="" className="size-[30px] object-contain" />
-            <span className="font-['Geist',sans-serif] text-[19px] font-semibold tracking-[-0.03em] text-[#0b1b33]">Loraloop</span>
+            <span className={cn("font-['Geist',sans-serif] text-[19px] font-semibold tracking-[-0.03em] text-[#0b1b33]", scrolled && "sr-only")}>Loraloop</span>
           </Link>
 
-          <nav aria-label="Main" className="flex items-center gap-1">
+          <nav aria-label="Main" className="ml-auto flex items-center gap-0.5">
+            <Link
+              to="/interactive-demo"
+              onMouseEnter={closeAll}
+              className="rounded-full px-2.5 py-2 text-[15px] text-[#425166] transition-colors hover:text-[#0b1b33] lg:px-3"
+            >
+              Demo
+            </Link>
             {MENUS.map((m) => (
               <button
                 key={m.key}
@@ -230,7 +239,7 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
             </Link>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2" onMouseEnter={closeAll}>
+          <div className={cn("flex items-center gap-2", scrolled && "ml-auto")} onMouseEnter={closeAll}>
             {authLoading ? (
               <div className="h-10 w-32 animate-pulse rounded-full bg-black/5" />
             ) : currentUser ? (
@@ -250,18 +259,14 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
               </a>
             ) : (
               <>
-                <a href="https://app.loraloop.com/signin" className="rounded-full px-3 py-2 text-[15px] text-[#425166] transition-colors hover:text-[#0b1b33]">
+                <a href="https://app.loraloop.com/signin" className="rounded-full px-2.5 py-2 text-[15px] text-[#425166] transition-colors hover:text-[#0b1b33]">
                   Log in
                 </a>
                 <a
                   data-ml-goal="signup_click"
                   data-ml-goal-location="header"
                   href={`https://app.loraloop.com/signup?lang=${typeof window !== "undefined" ? (localStorage.getItem("loraloop_language") ?? "en") : "en"}`}
-                  className={cn(
-                    "rounded-[8px] px-4 py-2 text-[15px] font-medium text-white transition-colors",
-                    // The product pages use the neutral look with ink buttons (.lx-green in site.css).
-                    /^\/(lora|market-intelligence|integrations|bring-your-own-ai|enterprise)/.test(location.pathname) ? "bg-[#111111] hover:bg-[#2e2e2e]" : "bg-[#1f5eff] hover:bg-[#1346d6]",
-                  )}
+                  className="flex h-10 items-center rounded-full bg-[#111111] px-[18px] text-[15px] font-medium text-white transition-colors hover:bg-[#2e2e2e]"
                 >
                   Get started
                 </a>
@@ -270,14 +275,10 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
           </div>
         </div>
 
-        {/* Mega menu: full width under the bar, Helena-style (list left, featured right). */}
-        <div
-          id="site-mega-menu"
-          hidden={!active}
-          className="absolute inset-x-0 top-full border-b border-[#e3e8ef] bg-white shadow-[0_24px_48px_-24px_rgba(20,20,18,0.18)]"
-        >
+        {/* The menu panel floats under the bar: list left, featured right. The top padding keeps the pointer inside. */}
+        <div id="site-mega-menu" hidden={!active} className="absolute inset-x-0 top-full pt-2.5">
           {active && (
-            <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-8 lg:grid-cols-[1fr_340px] lg:px-8">
+            <div className="mx-auto grid max-h-[calc(100dvh-6rem)] max-w-[1120px] gap-10 overflow-y-auto rounded-[28px] border border-[#e3e8ef] bg-white p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] lg:grid-cols-[1fr_320px] lg:p-7">
               <div className="min-w-0">
                 <div className="flex items-center gap-4">
                   <p className="shrink-0 text-[15px] text-[#8592a6]">{active.heading}</p>
@@ -350,7 +351,7 @@ function ProductMenu({ onClick }: { onClick: () => void }) {
     <>
       <ul className="mt-5 grid gap-3 md:grid-cols-2">
         {PRODUCTS.map((p) => (
-          <li key={p.label}>
+          <li key={p.label} className="md:first:col-span-2">
             <Link to={p.to} onClick={onClick} className="flex h-full items-center gap-4 rounded-[18px] border border-[#e3e8ef] p-4 transition-colors hover:border-[#c9d2de] hover:bg-[#f6f8fb]">
               <img src={p.img} alt="" width={64} height={64} className="size-16 shrink-0 rounded-[16px] object-contain" />
               <span className="min-w-0">
@@ -362,11 +363,11 @@ function ProductMenu({ onClick }: { onClick: () => void }) {
         ))}
       </ul>
       <p className="mt-6 text-[15px] text-[#8592a6]">On Lora's team</p>
-      <ul className="mt-2 grid gap-2 md:grid-cols-3">
+      <ul className="mt-2 grid gap-2 md:grid-cols-4">
         {SPECIALISTS.map((p) => (
           <li key={p.label}>
             <Link to={p.to} onClick={onClick} className="flex items-center gap-3 rounded-[14px] p-2 transition-colors hover:bg-[#f6f8fb]">
-              <img src={p.img} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full" />
+              <img src={p.img} alt="" width={40} height={40} className="size-11 shrink-0 object-contain" />
               <span className="min-w-0">
                 <span className="block text-[15px] font-medium text-[#0b1b33]">{p.label}</span>
                 <span className="block text-[13.5px] text-[#55657d]">{p.note}</span>

@@ -8,7 +8,7 @@ import type { PageMeta } from './pageMeta';
 export const ENTERPRISE = {
   h1Lead: 'One AI marketing team',
   h1Rest: 'for every brand you run.',
-  answer: 'Loraloop runs ads, social, search and email for each of your brands. You set the spend limits, the brand rules and who may approve.',
+  answer: 'Loraloop runs AI answers, SEO, ads, social and email for each of your brands. You set the spend limits, the brand rules and who may approve.',
 };
 
 /** The board at the top of the page. Example data. */
@@ -37,7 +37,7 @@ export const SCENES: { id: SceneId; title: string; text: string }[] = [
   { id: 'ads', title: 'Wasted ad spend stops early.', text: 'Loraloop checks Meta, Google and TikTok ads every day. It pauses and lowers on its own, and asks before it spends more.' },
   { id: 'plan', title: 'One plan, built from your numbers.', text: 'It reads your accounts, splits the budget and ranks what to do first, from ads to email.' },
   { id: 'social', title: 'A week of posts, in each brand’s voice.', text: 'Connect 55+ social apps. Posts are planned, written and scheduled in one calendar. New AI pictures wait for your OK.' },
-  { id: 'search', title: 'Found on Google and in AI answers.', text: 'It finds what buyers ask, writes the page and tracks which brands AI apps name. That is SEO, AEO and GEO in one job.' },
+  { id: 'search', title: 'Found on Google and in AI answers.', text: 'It finds what buyers ask, writes the page and tracks which brands AI apps name. That is AEO, SEO and GEO in one job.' },
   { id: 'rivals', title: 'See what competitors launch, that same week.', text: 'New products, offers and ads from the brands you track, with an answer drafted for you.' },
 ];
 
@@ -79,7 +79,7 @@ export const INCLUDED = [
 ];
 
 export const ENTERPRISE_FAQ: { q: string; a: string }[] = [
-  { q: 'What is an enterprise AI marketing platform?', a: 'Software that runs marketing work for many brands or teams, with roles, spend limits and a record of every change. Loraloop does this for ads, social, GEO, AEO, SEO and email.' },
+  { q: 'What is an enterprise AI marketing platform?', a: 'Software that runs marketing work for many brands or teams, with roles, spend limits and a record of every change. Loraloop does this for AEO, SEO, GEO, ads, social and email.' },
   { q: 'Can it spend money without approval?', a: 'It cannot add ad spend without approval. A higher budget or bid, a new keyword, a boosted post and a paused campaign going live again all wait for a person. It may pause ads or lower spend on its own.' },
   { q: 'What if something goes wrong?', a: 'An emergency stop holds all agents in a workspace. The log shows every change with who asked for it, so your team can see what to reverse.' },
   { q: 'Do we keep our own ad accounts?', a: 'Yes. Loraloop works inside your Meta, Google, TikTok and Klaviyo accounts. The accounts, history and billing stay yours.' },
@@ -90,7 +90,7 @@ export const ENTERPRISE_FAQ: { q: string; a: string }[] = [
 export const ENTERPRISE_META: PageMeta = {
   path: '/enterprise',
   title: 'Enterprise AI Marketing Platform',
-  description: 'Loraloop runs ads, social, search and email for every brand you own, with spend limits, roles, approvals and a record of every change. Book a demo.',
+  description: 'Loraloop runs AI answers, SEO, ads, social and email for every brand you own, with spend limits, roles, approvals and a full log. Book a demo.',
   h1: `${ENTERPRISE.h1Lead} ${ENTERPRISE.h1Rest}`,
   summary: ENTERPRISE.answer,
   faq: ENTERPRISE_FAQ,

@@ -1,3 +1,4 @@
+import { SPECIALISTS } from "../data/siteLinks";
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Check, X } from "lucide-react";
@@ -44,6 +45,7 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
   }, [agent]);
 
   const id = agent.key;
+  const portrait = SPECIALISTS.find((p) => p.to === agent.slug)?.img ?? "/mascots/lora.webp";
   const pro = id === "sophie" || id === "sam";
   // Show performance claims and quotes only when the supporting reference is recorded.
   const stats = agent.stats.filter(stat => stat.source);
@@ -51,11 +53,12 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
   const [viewA, viewB] = HERO_VIEWS[agent.key] ?? [<BriefingView key="a" />, <ApprovalView key="b" />];
 
   return (
-    <div className="lx">
+    <div className="lx lx-green">
       {/* Hero */}
       <section aria-labelledby={`${id}-hero`} className="relative overflow-hidden pt-16">
         <Container className="relative">
-          <div className="pb-14 pt-20 md:pb-20 md:pt-28">
+          <div className="pb-14 pt-14 md:pb-20 md:pt-16">
+              <img src={portrait} alt="" width={360} height={360} className="mb-5 size-28 object-contain" />
             <Kicker>{agent.hero.badge}</Kicker>
             <h1 id={`${id}-hero`} className="lx-display mt-6 max-w-[900px]">
               <span>Hi, I&apos;m {agent.name},</span> <span className="lx-soft">your {agent.hero.tagline}.</span>
@@ -269,7 +272,7 @@ export default function AgentLandingPage({ agent }: { agent: Agent }) {
             <li key={a.key}>
               <Link
                 to={a.slug}
-                className="group flex h-full flex-col rounded-[16px] bg-[var(--lx-mist)] p-5 transition-colors hover:bg-[#e9e8e2]"
+                className="group flex h-full flex-col rounded-[16px] bg-[var(--lx-mist)] p-5 transition-colors hover:bg-[var(--lx-mist-ink)]"
               >
                 <span className="text-[17px] font-medium">{a.name}</span>
                 <span className="text-[14px] text-[var(--lx-slate)]">{a.role}</span>

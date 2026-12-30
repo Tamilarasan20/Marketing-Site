@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, blogOffer, toolOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, toolOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -244,8 +244,8 @@ const everyLanguage = [inEnglish, ...translated];
 function buildPage({ in: { language, file } = inEnglish, path, title, fullTitle, description, bodyHtml, extraHead = '', ogType = 'website', ogImage = OG_IMAGE, ogImageWidth = OG_IMAGE_WIDTH, ogImageHeight = OG_IMAGE_HEIGHT, ogImageAlt, hideUntilMount = false, template: source = template, index = true }) {
   const url = `${SITE}${localPath(path, language)}`;
   const versions = index && isTranslatedPath(path) ? SITE_LANGUAGES : [ENGLISH];
-  const t = esc(fullTitle || `${title} | Loraloop`);
-  const d = esc(description);
+  const t = esc(fullTitle || pageTitle(title));
+  const d = esc(metaDescription(description));
   const img = esc(ogImage);
   let html = source
     .replace(/<html lang="[^"]*"/, `<html lang="${language.tag}"`)
@@ -279,7 +279,7 @@ function buildPage({ in: { language, file } = inEnglish, path, title, fullTitle,
   <meta property="og:image" content="${img}" />
   <meta property="og:image:width" content="${ogImageWidth}" />
   <meta property="og:image:height" content="${ogImageHeight}" />
-  <meta property="og:image:alt" content="${esc(ogImageAlt || fullTitle || `${title} | Loraloop`)}" />
+  <meta property="og:image:alt" content="${esc(ogImageAlt || fullTitle || pageTitle(title))}" />
   <meta property="og:locale" content="${language.ogLocale}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="${TWITTER_HANDLE}" />
@@ -393,10 +393,11 @@ ${related.length ? `\n## Related reading\n\n${related.map((r) => `- [${r.title}]
   };
   const html = buildPage({
     path: '/blog',
-    title: 'Blog: AI Marketing, Meta Ads Creative Testing, SEO and GEO Guides',
+    title: 'Blog: AI Marketing, AEO, SEO and Ads Guides',
     description: `${blogPosts.length} practical guides for marketers, founders, creators, sales teams and agencies: AI marketing agents, Meta and Google ads, SEO/GEO, reporting and automation.`,
     extraHead: `<link rel="alternate" type="application/rss+xml" title="Loraloop Blog" href="${SITE}/rss.xml" />
-  <script type="application/ld+json">${JSON.stringify(blogSchema)}</script>`,
+  <script type="application/ld+json">${JSON.stringify(blogSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` }] })}</script>`,
     bodyHtml: `<main><h1>Loraloop Blog</h1><p>Guides on ${categories.map(esc).join(', ')}.</p><ul>\n${listHtml}\n</ul></main>`,
   });
   writePage('/blog', html);
@@ -412,16 +413,48 @@ function writeMarkdown(path, parts) {
   mkdirSync(dirname(join(distDir, `${path}.md`)), { recursive: true });
   writeFileSync(join(distDir, `${path}.md`), `${markdown}\n`, 'utf8');
 }
+/** Breadcrumb schema: [name, path] from the page under Home to the page itself. */
+const crumbTag = (...trail) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', ''], ...trail].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })) })}</script>`;
+/** Links to articles by slug. A slug without an article stops the build. */
+const postLinks = (slugs) => slugs.map((slug) => {
+  const post = postBySlug(slug);
+  if (!post) throw new Error(`No article for the link /blog/${slug}`);
+  return { href: `/blog/${slug}`, label: post.title, text: post.description };
+});
 const mdAlternate = (path) => `<link rel="alternate" type="text/markdown" href="${SITE}${path}.md" />`;
 
 // ── 4b. Comparison pages (/compare, /compare/<slug>) ─────────────────────────
 {
+  const groups = COMPARE_HUB.groups.map((g) => ({
+    ...g,
+    links: [
+      ...g.compare.map((slug) => {
+        const c = comparisons.find((x) => x.slug === slug);
+        if (!c) throw new Error(`No comparison ${slug}`);
+        return { href: `/compare/${slug}`, label: c.title, text: c.description };
+      }),
+      ...postLinks(g.posts),
+    ],
+  }));
+  const links = groups.flatMap((g) => g.links);
+  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: COMPARE_HUB.faq.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+  const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: COMPARE_HUB.h1, itemListElement: links.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.label, url: `${SITE}${l.href}` })) };
   const indexHtml = buildPage({
     path: '/compare',
-    title: 'Compare Loraloop With Madgicx, AdCreative.ai and Other AI Ads Tools',
-    description: 'Side-by-side comparisons of Loraloop with the AI ads and marketing tools buyers evaluate alongside it. Neutral descriptions, honest fits.',
-    bodyHtml: `<main><h1>Compare Loraloop</h1><ul>${comparisons.map(c => `<li><a href="${SITE}/compare/${c.slug}">${esc(c.title)}</a>: ${esc(c.description)}</li>`).join('')}</ul></main>`,
+    title: COMPARE_HUB.title,
+    description: COMPARE_HUB.description,
+    extraHead: [mdAlternate('/compare'), crumbTag(['Compare', '/compare']), ...[list, faq].map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`)].join('\n  '),
+    bodyHtml: `<main><h1>${esc(COMPARE_HUB.h1)}</h1><p>${esc(COMPARE_HUB.lead)}</p>
+  <h2>${esc(COMPARE_HUB.quickTitle)}</h2><p>${esc(COMPARE_HUB.quick)}</p>
+  <table><thead><tr>${COMPARE_HUB.tableHeaders.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${COMPARE_HUB.tableRows.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  ${groups.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2><p>${esc(g.note)}</p><ul>${g.links.map((l) => `<li><a href="${SITE}${l.href}">${esc(l.label)}</a>: ${esc(l.text)}</li>`).join('')}</ul>`).join('\n  ')}
+  <h2>Frequently asked questions</h2>${COMPARE_HUB.faq.map((i) => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')}</main>`,
   });
+  writeMarkdown('/compare', [
+    `# ${COMPARE_HUB.h1}`, `> ${COMPARE_HUB.description}`, `Source: ${SITE}/compare`, COMPARE_HUB.lead, `## ${COMPARE_HUB.quickTitle}\n\n${COMPARE_HUB.quick}`,
+    mdTable(COMPARE_HUB.tableHeaders, COMPARE_HUB.tableRows),
+    ...groups.map((g) => `## ${g.title}\n\n${g.links.map((l) => `- [${l.label}](${SITE}${l.href}): ${l.text}`).join('\n')}`), mdFaq(COMPARE_HUB.faq),
+  ]);
   writePage('/compare', indexHtml);
 
   for (const c of comparisons) {
@@ -445,6 +478,7 @@ const mdAlternate = (path) => `<link rel="alternate" type="text/markdown" href="
   <h2>Choose Loraloop if</h2><ul>${c.chooseLoraloop.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   <h2>Frequently asked questions</h2>${c.faq.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')}
   <p>Long version: <a href="${SITE}/blog/${c.blogSlug}">${esc(postBySlug(c.blogSlug)?.title || c.title)}</a></p>
+  <h2>More comparisons</h2><ul>${otherComparisons(c).map((o) => `<li><a href="${SITE}/compare/${o.slug}">${esc(o.title)}</a></li>`).join('')}</ul>
   <p><a href="https://app.loraloop.com/signup">Get started: plans from $39 a month</a></p>
 </article>`,
     });
@@ -467,7 +501,7 @@ for (const calc of calculators) {
     path: `/tools/${calc.slug}`,
     title: `${calc.name} (Free)`,
     description: calc.description,
-    extraHead: `${mdAlternate(`/tools/${calc.slug}`)}\n  <script type="application/ld+json">${JSON.stringify(app)}</script>\n  <script type="application/ld+json">${JSON.stringify(howTo)}</script>\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>`,
+    extraHead: `${mdAlternate(`/tools/${calc.slug}`)}\n  ${crumbTag(['Free AI Tools', '/tools'], [calc.name, `/tools/${calc.slug}`])}\n  <script type="application/ld+json">${JSON.stringify(app)}</script>\n  <script type="application/ld+json">${JSON.stringify(howTo)}</script>\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>`,
     bodyHtml: `<main>
   <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Free AI Tools</a> › <span>${esc(calc.name)}</span></nav>
   <h1>${esc(calc.name)}</h1>
@@ -492,7 +526,8 @@ for (const calc of calculators) {
 const aiTools = tools.filter((t) => !calculators.some((c) => c.slug === t.slug));
 for (const tool of aiTools) {
   const offer = toolOffer(tool.slug);
-  const similar = aiTools.filter((t) => t.category === tool.category && t !== tool).slice(0, 10);
+  const similar = getSimilarTools(tool.slug, aiTools);
+  const guide = TOOL_GUIDES[tool.category];
   const description = `${tool.description}. Free AI tool from Loraloop, no sign-up needed.`;
   const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url: `${SITE}/tools/${tool.slug}`, description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Loraloop', url: SITE } };
   writePage(`/tools/${tool.slug}`, buildPage({
@@ -500,12 +535,15 @@ for (const tool of aiTools) {
     title: `${tool.name} (Free)`,
     description,
     hideUntilMount: true,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(app)}</script>`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify(app)}</script>\n  ${crumbTag(['Free AI Tools', '/tools'], [tool.name, `/tools/${tool.slug}`])}`,
     bodyHtml: `<main>
   <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Free AI Tools</a> › <span>${esc(tool.name)}</span></nav>
   <h1>${esc(tool.name)}</h1>
   <p>${esc(description)}</p>
   <h2>How to use it</h2><ol><li>Describe what you need: your product, your audience, the tone and any rules to follow.</li><li>Press Generate. The result appears on the page in seconds.</li><li>Copy it, edit it in your own words, or change your input and try again.</li></ol>
+  <h2>What to tell the tool</h2><ul>${guide.give.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Check before you use the result</h2><ul>${guide.check.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Guides for this job</h2><ul>${postLinks(guide.posts).map((l) => `<li><a href="${SITE}${l.href}">${esc(l.label)}</a></li>`).join('')}</ul>
   <h2>${esc(offer.title)}</h2><p>${esc(offer.body)} <a href="${SITE}/pricing">${esc(offer.price)}</a></p>
   <h2>More free ${esc(tool.category)} tools</h2><ul>${similar.map((t) => `<li><a href="${SITE}/tools/${t.slug}">${esc(t.name)}</a>: ${esc(t.description)}</li>`).join('')}</ul>
 </main>`,
@@ -518,10 +556,10 @@ for (const a of authors) {
   const schema = { '@context': 'https://schema.org', '@type': a.type, '@id': `${SITE}/authors/${a.slug}#author`, name: a.name, description: a.bio, url: `${SITE}/authors/${a.slug}`, ...(a.type === 'Person' ? { jobTitle: a.role, worksFor: { '@type': 'Organization', name: 'Loraloop', url: SITE } } : {}), ...(a.sameAs ? { sameAs: a.sameAs } : {}), ...(a.image ? { image: a.image } : {}) };
   const html = buildPage({
     path: `/authors/${a.slug}`,
-    title: `${a.name}: ${a.role}`,
+    title: `${a.name}: Articles and Guides`,
     description: a.bio.slice(0, 157).replace(/\s+\S*$/, '') + (a.bio.length > 157 ? '…' : ''),
     ogType: 'profile',
-    extraHead: `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
+    extraHead: `${crumbTag(['Blog', '/blog'], [a.name, `/authors/${a.slug}`])}\n  <script type="application/ld+json">${JSON.stringify(schema)}</script>`,
     bodyHtml: `<main><h1>${esc(a.name)}</h1><p>${esc(a.role)}</p><p>${esc(a.bio)}</p>${a.sameAs ? `<ul>${a.sameAs.map(u => `<li><a href="${esc(u)}" rel="me noopener">${esc(u)}</a></li>`).join('')}</ul>` : ''}<h2>${posts.length} articles</h2><ul>${posts.map(p => `<li><a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a></li>`).join('')}</ul></main>`,
   });
   writePage(`/authors/${a.slug}`, html);
@@ -577,13 +615,16 @@ export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(D
 const ORG_ID = `${SITE}/#organization`;
 const orgSchema = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: 'Loraloop', url: SITE,
-  logo: `${SITE}/favicon.svg`, sameAs: ['https://x.com/loraloop_ai'],
+  logo: `${SITE}/favicon.svg`, sameAs: ['https://x.com/loraloop_ai', 'https://www.linkedin.com/company/loraloop/', 'https://www.instagram.com/loraloop_ai'],
+  description: 'Loraloop makes an AI marketing team for AI answers, SEO, social, ads, email and creator campaigns.',
 };
 const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Loraloop', url: SITE, publisher: { '@id': ORG_ID } };
 const softwareSchema = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE,
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG_ID },
-  description: 'An AI marketing team that runs ads, social, GEO, AEO, SEO and email for creators, marketers, sales teams, founders, brands, agencies and local businesses of any size, with human approval on every change.',
+  description: 'An AI marketing team that runs AEO, GEO, SEO, social, ads, email and creator campaigns for creators, marketers, sales teams, founders, brands, agencies and local businesses of any size, with human approval on every change.',
+  applicationSubCategory: 'AI marketing software', image: OG_IMAGE,
+  featureList: ['AI answer checks in Claude, ChatGPT, Grok, Muse and Gemini', 'SEO articles and keyword research', 'Social posts for 55+ apps', 'Meta and Google ads checks and budget suggestions', 'Klaviyo and Mailchimp email', 'Creator search and follower checks', 'Competitor research', 'Approval before anything goes live'],
   audience: { '@type': 'Audience', audienceType: 'Creators, freelancers and social media managers; marketers; sales teams, SDRs and ADRs; developers and automation teams; eCommerce, DTC and CPG brands; B2B SaaS companies and startups; marketing and performance agencies; media buyers and growth leads; founders; lean in-house marketing teams; local and multi-location businesses' },
   offers: [
     { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD' },
@@ -603,6 +644,31 @@ const sectionsHtml = (sections = []) => sections.map((s) => {
 }).join('');
 const faqIn = (items = [], { t }) => items.map((f) => ({ q: t(f.q), a: t(f.a) }));
 
+/** One video of homeVideo.ts, told to search engines and AI tools for the page it is on. */
+function videoFacts(v, path) {
+  const page = `${SITE}${path}`, file = `${SITE}/video/${v.file}`;
+  const chapters = v.chapters.map((c, i) => ({ ...c, end: v.chapters[i + 1]?.start ?? v.durationSeconds }));
+  return {
+    schema: {
+      '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${page}#video`, url: page,
+      name: v.name, description: v.description, thumbnailUrl: [`${file}.jpg`], contentUrl: `${file}.mp4`,
+      uploadDate: v.uploadDate, duration: v.duration, inLanguage: 'en', width: v.width, height: v.height, isFamilyFriendly: true,
+      keywords: v.keywords.join(', '),
+      transcript: chapters.map(c => `${formatTime(c.start)} ${c.title}. ${c.text}`).join('\n'),
+      publisher: { '@id': ORG_ID }, creator: { '@id': ORG_ID },
+      about: { '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE },
+    },
+    // Key moments in Google results
+    moments: chapters.map(c => ({ '@type': 'Clip', name: c.title, startOffset: c.start, endOffset: c.end, url: `${page}?t=${c.start}` })),
+    tag: `<video controls playsinline preload="metadata" poster="${file}.jpg" width="${v.width}" height="${v.height}" title="${esc(v.name)}"><source src="${file}.webm" type="video/webm" /><source src="${file}.mp4" type="video/mp4" /></video>`,
+    list: ({ t }) => `<ol>${chapters.map(c => `<li><a href="${page}?t=${c.start}">${formatTime(c.start)} ${esc(t(c.title))}</a>: ${esc(t(c.text))}</li>`).join('')}</ol>`,
+    sitemap: `<video:video><video:thumbnail_loc>${file}.jpg</video:thumbnail_loc><video:title>${esc(v.name)}</video:title><video:description>${esc(v.description)}</video:description><video:content_loc>${file}.mp4</video:content_loc><video:duration>${v.durationSeconds}</video:duration><video:publication_date>${v.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly>${v.keywords.map(k => `<video:tag>${esc(k)}</video:tag>`).join('')}</video:video>`,
+  };
+}
+const TEAM_PATH = '/solution';
+const teamVideo = videoFacts(TEAM_VIDEO, TEAM_PATH);
+const teamVideoHtml = `<h2>${esc(TEAM_VIDEO.name)}</h2>${teamVideo.tag.replace('preload="metadata"', 'muted preload="none"')}<p>${esc(TEAM_VIDEO.description)}</p>${teamVideo.list(inEnglish)}`;
+
 for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLanguage : [inEnglish]) {
   const { language, t } = lang;
   const path = localPath(m.path, language);
@@ -610,7 +676,7 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
   const description = t(m.description);
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home'), item: `${SITE}${language.prefix}` }, ...(m.parent ? [{ '@type': 'ListItem', position: 2, name: m.parent.name, item: `${SITE}${m.parent.path}` }] : []), { '@type': 'ListItem', position: m.parent ? 3 : 2, name: title, item: `${SITE}${path}` }] };
   const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}${path}`, name: title, description, ...(language === ENGLISH ? {} : { inLanguage: language.tag }), isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG_ID } };
-  const schemas = [webPage, crumbs, ...(m.product ? [softwareIn(t)] : []), ...(m.faq?.length ? [faqPage(faqIn(m.faq, lang))] : [])];
+  const schemas = [webPage, crumbs, ...(m.product ? [softwareIn(t)] : []), ...(m.faq?.length ? [faqPage(faqIn(m.faq, lang))] : []), ...(m.path === TEAM_PATH && language === ENGLISH ? [{ ...teamVideo.schema, hasPart: teamVideo.moments }] : [])];
   const fullBody = language === ENGLISH ? fullBodies[m.path] : undefined;
   const links = m.path === '/tools' ? tools.map((tool) => ({ href: `/tools/${tool.slug}`, label: `${tool.name}: ${tool.description}` })) : m.links;
   writePage(path, buildPage({
@@ -624,12 +690,13 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
     extraHead: [...(language === ENGLISH && !fullBody ? [mdAlternate(m.path)] : []), ...schemas.map(ldTag)].join('\n  '),
     bodyHtml: fullBody
       ? `<main>${fullBody}</main>`
-      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${language === ENGLISH ? sectionsHtml(m.sections) : ''}${linkList(links, lang)}${faqHtml(m.faq, lang)}</main>`,
+      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${language === ENGLISH ? sectionsHtml(m.sections) : ''}${m.path === TEAM_PATH && language === ENGLISH ? teamVideoHtml : ''}${linkList(links, lang)}${faqHtml(m.faq, lang)}</main>`,
   }));
   // The legal pages, docs and contact have no data file: their full text is in the page itself.
   if (language === ENGLISH && !fullBody) writeMarkdown(m.path, [
     `# ${m.h1}`, `> ${m.description}`, `Source: ${SITE}${m.path}`, m.summary,
     ...(m.sections ?? []).map((s) => [`## ${s.heading}`, s.text, s.items && mdList(s.items, s.ordered)].filter(Boolean).join('\n\n')),
+    m.path === TEAM_PATH && `## ${TEAM_VIDEO.name}\n\n${TEAM_VIDEO.description}\n\n${mdList(TEAM_VIDEO.chapters.map((c) => `${formatTime(c.start)} ${c.title}: ${c.text}`))}`,
     m.faq?.length && mdFaq(m.faq),
     links?.length && `## ${m.path === '/tools' ? 'All tools' : 'Related pages'}\n\n${links.map((l) => `- [${l.label}](${SITE}${l.href})`).join('\n')}`,
   ]);
@@ -647,34 +714,16 @@ const HOME_VIDEO = {
   contentUrl: `${SITE}/video/home.mp4`,
   thumbnailUrl: `${SITE}/video/home.jpg`,
 };
-const videoChapters = HOME_VIDEO.chapters.map((c, i) => ({ ...c, end: HOME_VIDEO.chapters[i + 1]?.start ?? HOME_VIDEO.durationSeconds }));
-const homeVideoTranscript = videoChapters.map(c => `${formatTime(c.start)} ${c.title}. ${c.text}`).join('\n');
-const homeVideoSchema = {
-  '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${SITE}${DEMO_PAGE.path}#video`, url: `${SITE}${DEMO_PAGE.path}`,
-  name: HOME_VIDEO.name, description: HOME_VIDEO.description,
-  thumbnailUrl: [HOME_VIDEO.thumbnailUrl], contentUrl: HOME_VIDEO.contentUrl,
-  uploadDate: HOME_VIDEO.uploadDate, duration: HOME_VIDEO.duration, inLanguage: 'en',
-  width: HOME_VIDEO.width, height: HOME_VIDEO.height, isFamilyFriendly: true,
-  keywords: HOME_VIDEO.keywords.join(', '),
-  transcript: homeVideoTranscript,
-  publisher: { '@id': ORG_ID }, creator: { '@id': ORG_ID },
-  about: { '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE },
-};
+const homeVideo = videoFacts(HOME_VIDEO_DATA, DEMO_PAGE.path);
+const homeVideoSchema = homeVideo.schema;
 // Google lists a video only from a page where it is the main content: that page is /demo.
-const demoVideoSchema = {
-  ...homeVideoSchema,
-  mainEntityOfPage: `${SITE}${DEMO_PAGE.path}`,
-  // Key moments in Google results
-  hasPart: videoChapters.map(c => ({
-    '@type': 'Clip', name: c.title, startOffset: c.start, endOffset: c.end, url: `${SITE}${DEMO_PAGE.path}?t=${c.start}`,
-  })),
-};
-const videoTag = `<video controls playsinline preload="metadata" poster="${HOME_VIDEO.thumbnailUrl}" width="1280" height="720" title="${esc(HOME_VIDEO.name)}"><source src="${SITE}/video/home.webm" type="video/webm" /><source src="${HOME_VIDEO.contentUrl}" type="video/mp4" /></video>`;
-const chapterList = ({ t }) => `<ol>${videoChapters.map(c => `<li><a href="${SITE}${DEMO_PAGE.path}?t=${c.start}">${formatTime(c.start)} ${esc(t(c.title))}</a>: ${esc(t(c.text))}</li>`).join('')}</ol>`;
+const demoVideoSchema = { ...homeVideoSchema, mainEntityOfPage: `${SITE}${DEMO_PAGE.path}`, hasPart: homeVideo.moments };
+const videoTag = homeVideo.tag;
+const chapterList = homeVideo.list;
 
 {
-  const homeTitle = HOME === 2 ? 'Loraloop | AI Marketing for Ecommerce Brands and Agencies' : 'Loraloop: AI Marketing Team for Ads, Social, GEO, AEO, SEO, Email & Blogs';
-  const homeDescription = HOME === 2 ? 'Plan social posts, review ad spend and draft emails for Shopify and WooCommerce stores. Work in Claude, ChatGPT or Loraloop and approve changes before they go live.' : "Loraloop's AI agents run your Meta & Google ads, Klaviyo email, social, GEO, AEO, SEO and blogs on autopilot. Get cited by ChatGPT, Claude, Grok, Muse and more.";
+  const homeTitle = HOME === 2 ? 'AI Marketing Team: AEO, SEO, Social, Ads & Creators | Loraloop' : 'Loraloop: AI Marketing Team for Ads, Social, GEO, AEO, SEO, Email & Blogs';
+  const homeDescription = HOME === 2 ? 'Loraloop is an AI marketing team for online stores and agencies. It works on AI answers, SEO and social posts, cuts wasted ad spend and finds creators.' : "Loraloop's AI agents run your Meta & Google ads, Klaviyo email, social, GEO, AEO, SEO and blogs on autopilot. Get cited by ChatGPT, Claude, Grok, Muse and more.";
   // The home page and the Lora page share this outline; only the home page has the sections from `definition` on.
   const body = ({ h1, lead, definition, faq, lang = inEnglish }) => `<main>
   <h1>${esc(h1)}</h1>
@@ -719,9 +768,10 @@ const chapterList = ({ t }) => `<ol>${videoChapters.map(c => `<li><a href="${SIT
     fullTitle: t(homeTitle),
     description: t(homeDescription),
     // Social preview: the site-wide default, public/og-image.png (1200x630, product shot).
-    ogImageAlt: t('Loraloop: your AI marketing team for paid ads, GEO, AEO, SEO, email, social and analytics'),
+    ogImageAlt: t('Loraloop: your AI marketing team for AEO, SEO, social, paid ads, email, creators and analytics'),
     hideUntilMount: true,
     extraHead: [
+      ...(path === '/' && lang === inEnglish ? [mdAlternate('/index')] : []),
       `<meta property="og:video" content="${HOME_VIDEO.contentUrl}" />`,
       `<meta property="og:video:secure_url" content="${HOME_VIDEO.contentUrl}" />`,
       '<meta property="og:video:type" content="video/mp4" />',
@@ -762,11 +812,12 @@ const chapterList = ({ t }) => `<ol>${videoChapters.map(c => `<li><a href="${SIT
       '<meta property="og:video:height" content="720" />',
       ...[demoVideoSchema, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Product demo', item: `${SITE}${DEMO_PAGE.path}` }] }].map(ldTag),
     ].join('\n  '),
-    bodyHtml: `<main><h1>${esc(DEMO_PAGE.h1Lead)} ${esc(DEMO_PAGE.h1Rest)}</h1>${videoTag}<p>${esc(DEMO_PAGE.lead)}</p><p>${esc(HOME_VIDEO.description)}</p><h2>What the demo shows, step by step</h2>${chapterList(inEnglish)}<h2>See it for your kind of business</h2>${linkList([...DEMO_PAGE.links, { href: '/pricing', label: 'Pricing' }])}</main>`,
+    bodyHtml: `<main><h1>${esc(DEMO_PAGE.h1Lead)} ${esc(DEMO_PAGE.h1Rest)}</h1>${videoTag}<p>${esc(DEMO_PAGE.lead)}</p><p>${esc(HOME_VIDEO.description)}</p><h2>What the demo shows, step by step</h2>${chapterList(inEnglish)}<h2>See it for your kind of business</h2>${linkList([...DEMO_PAGE.links, { href: '/interactive-demo', label: 'Try the interactive demo' }, { href: '/pricing', label: 'Pricing' }])}</main>`,
   }));
   writePage('/home-1', homePage(1, '/home-1'));
   writePage('/home-2', homePage(2, '/home-2'));
   writePage('/', homePage(HOME, '/'));
+  writeFileSync(join(distDir, 'index.md'), [`# ${HOME_H1}`, `> ${homeDescription}`, `Source: ${SITE}/`, HOME_LEAD, `## ${HOME_DEFINITION.question}\n\n${HOME_DEFINITION.answer}\n\n${mdList(HOME_DEFINITION.roles)}`, mdFaq(homeFaq)].join('\n\n') + '\n', 'utf8');
   for (const lang of translated) writePage(lang.language.prefix, homePage(2, '/', lang));
   // Switched-off pages send visitors and crawlers home.
   if (!DESKTOP_AND_HOSTING) for (const path of ['/download', '/hosting']) writePage(path, `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Loraloop</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${SITE}/" /><meta http-equiv="refresh" content="0; url=/" /></head><body><a href="/">Loraloop</a></body></html>`);
@@ -776,8 +827,10 @@ const chapterList = ({ t }) => `<ol>${videoChapters.map(c => `<li><a href="${SIT
 const STATIC_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: DEMO_PAGE.path, priority: '0.8', changefreq: 'monthly' },
+  { path: '/interactive-demo', priority: '0.8', changefreq: 'monthly' },
   { path: '/lora', priority: '0.9', changefreq: 'monthly' },
   { path: '/market-intelligence', priority: '0.9', changefreq: 'monthly' },
+  ...['/creators', '/aeo', '/organic-marketing'].map((path) => ({ path, priority: '0.9', changefreq: 'monthly' })),
   { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
   ...pageMeta.filter((m) => /^\/(integrations|bring-your-own-ai|enterprise)/.test(m.path)).map((m) => ({ path: m.path, priority: '0.9', changefreq: 'monthly' })),
   { path: '/solution', priority: '0.8', changefreq: 'monthly' },
@@ -800,19 +853,18 @@ const today = new Date().toISOString().split('T')[0];
 const latestPostDate = blogPosts.map(p => parseIsoDate(p.date)).sort().at(-1) || today;
 
 {
-  const homeVideoXml = `<video:video><video:thumbnail_loc>${HOME_VIDEO.thumbnailUrl}</video:thumbnail_loc><video:title>${esc(HOME_VIDEO.name)}</video:title><video:description>${esc(HOME_VIDEO.description)}</video:description><video:content_loc>${HOME_VIDEO.contentUrl}</video:content_loc><video:duration>${HOME_VIDEO.durationSeconds}</video:duration><video:publication_date>${HOME_VIDEO.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly>${HOME_VIDEO.keywords.map(k => `<video:tag>${esc(k)}</video:tag>`).join('')}</video:video>`;
-  const staticUrls = STATIC_ROUTES.flatMap(r => (isTranslatedPath(r.path) ? SITE_LANGUAGES : [ENGLISH]).map(l => `  <url><loc>${SITE}${localPath(r.path, l)}</loc><lastmod>${r.path === '/blog' ? latestPostDate : today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority>${r.path === DEMO_PAGE.path ? homeVideoXml : ''}</url>`));
+  const staticUrls = STATIC_ROUTES.flatMap(r => (isTranslatedPath(r.path) ? SITE_LANGUAGES : [ENGLISH]).map(l => `  <url><loc>${SITE}${localPath(r.path, l)}</loc>${r.path === '/blog' ? `<lastmod>${latestPostDate}</lastmod>` : ''}<changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority>${{ [DEMO_PAGE.path]: homeVideo.sitemap, [TEAM_PATH]: l === ENGLISH ? teamVideo.sitemap : '' }[r.path] ?? ''}</url>`));
   const postUrls = blogPosts.map(p => {
     const hero = heroImage(p);
     const img = hero ? `<image:image><image:loc>${esc(hero.url)}</image:loc><image:title>${esc(p.title)}</image:title><image:caption>${esc(hero.alt)}</image:caption></image:image>` : '';
     return `  <url><loc>${SITE}/blog/${p.slug}</loc><lastmod>${parseIsoDate(p.updated || p.date)}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>${img}</url>`;
   });
   const extraUrls = [
-    `  <url><loc>${SITE}/compare</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
+    `  <url><loc>${SITE}/compare</loc><lastmod>${comparisons.map((c) => parseIsoDate(c.updated)).sort().at(-1)}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
     ...comparisons.map(c => `  <url><loc>${SITE}/compare/${c.slug}</loc><lastmod>${parseIsoDate(c.updated)}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`),
-    ...calculators.map(c => `  <url><loc>${SITE}/tools/${c.slug}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`),
+    ...calculators.map(c => `  <url><loc>${SITE}/tools/${c.slug}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`),
     // General writing and career tools stay reachable from /tools, but the sitemap is for marketing.
-    ...aiTools.filter(t => t.category !== 'Writing' && t.category !== 'Professional').map(t => `  <url><loc>${SITE}/tools/${t.slug}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`),
+    ...aiTools.filter(t => t.category !== 'Writing' && t.category !== 'Professional').map(t => `  <url><loc>${SITE}/tools/${t.slug}</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`),
     ...authors.map(a => `  <url><loc>${SITE}/authors/${a.slug}</loc><lastmod>${latestPostDate}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`),
   ];
   const all = [...staticUrls, ...extraUrls, ...postUrls];
@@ -930,7 +982,7 @@ Full page: ${SITE}/pricing`;
 
   const about = `# Loraloop
 
-> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads and email and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Sam, Meta and Google ads manager; Elliot, email marketer) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
+> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads, email and creator campaigns and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Sam, Meta and Google ads manager; Elliot, email marketer; Remy, creator marketing manager) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
 
 Site: ${SITE}
 Pricing: ${SITE}/pricing (Starter from $39/mo for social, email and market research, Pro from $99/mo with paid ads, SEO and AI search, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
@@ -968,12 +1020,14 @@ ${OWN_AI_GUIDE}
 
 ${PLAN_GUIDE}
 
-## Product demo video
+## Product videos
 
 - [${HOME_VIDEO.name}](${SITE}${DEMO_PAGE.path}) (1 min 26 s): ${HOME_VIDEO.description}
 
 Chapters:
-${videoChapters.map(c => `- ${formatTime(c.start)} ${c.title}: ${c.text}`).join('\n')}
+${HOME_VIDEO.chapters.map(c => `- ${formatTime(c.start)} ${c.title}: ${c.text}`).join('\n')}
+
+- [${TEAM_VIDEO.name}](${SITE}${TEAM_PATH}) (1 min 10 s): ${TEAM_VIDEO.description}
 
 ## Industry pages
 
@@ -985,10 +1039,13 @@ ${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) =>
 
 ## Product pages
 
-- [Lora, your AI marketer](${SITE}/lora): runs social, ads, AEO, SEO and email, and waits for your approval.
-- [Market Intelligence](${SITE}/market-intelligence): competitor ads, social posts, reviews, search, AI answers, people and company data inside your own AI.
-- [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
+- [AEO: your brand in AI answers](${SITE}/aeo): asks Claude, ChatGPT, Grok, Muse and Gemini your buyers' questions and shows who gets named.
 - [AI SEO and GEO Strategist (Sophie)](${SITE}/ai-seo-geo-strategist): keyword research, optimized articles, AI-search visibility.
+- [Lora, your AI marketer](${SITE}/lora): runs AEO, SEO, social, ads and email, and waits for your approval.
+- [Market Intelligence](${SITE}/market-intelligence): competitor ads, social posts, reviews, search, AI answers, people and company data inside your own AI.
+- [Creator campaigns (Remy)](${SITE}/creators): finds creators, checks their followers and writes the brief.
+- [Organic marketing](${SITE}/organic-marketing): one idea turned into an article, posts, a newsletter and a creator brief.
+- [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
 - [AI Ads Manager (Sam)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.
 - [AI Email Marketer (Elliot)](${SITE}/ai-email-marketer): Klaviyo and Mailchimp flows and campaigns.
 - [Free marketing tools](${SITE}/tools): ad copy, hooks, landing page copy, brand voice, content pillars and more.
@@ -999,6 +1056,7 @@ ${calculators.map(c => `- [${c.name}](${SITE}/tools/${c.slug}): ${c.shortDescrip
 
 ## Comparisons
 
+- [${COMPARE_HUB.h1}](${SITE}/compare): ${COMPARE_HUB.description}
 ${comparisons.map(c => `- [${c.title}](${SITE}/compare/${c.slug}): ${c.description}`).join('\n')}
 `;
   writeFileSync(join(distDir, 'llms.txt'), `${about}\n${sections}\n`, 'utf8');
@@ -1009,7 +1067,7 @@ ${comparisons.map(c => `- [${c.title}](${SITE}/compare/${c.slug}): ${c.descripti
 
   const skills = `---
 name: loraloop
-description: "Marketing work in Loraloop: social posts, Google, Meta, LinkedIn and TikTok ads, SEO and AI answers, email, and competitor research. Use when someone asks for marketing work and has a Loraloop account, or wants to connect Loraloop."
+description: "Marketing work in Loraloop: AI answers and SEO, social posts, Google, Meta, LinkedIn and TikTok ads, email, and competitor research. Use when someone asks for marketing work and has a Loraloop account, or wants to connect Loraloop."
 ---
 
 # Working with Loraloop

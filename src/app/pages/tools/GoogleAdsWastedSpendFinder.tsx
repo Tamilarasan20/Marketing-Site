@@ -131,12 +131,12 @@ export default function GoogleAdsWastedSpendFinder() {
           <label className="block">
             <span className="block text-sm font-semibold text-gray-800 mb-1">Paste the report (CSV or copied from Google Ads)</span>
             <textarea value={report} onChange={(e) => setReport(e.target.value)} rows={12} spellCheck={false}
-              className="w-full border border-gray-300 rounded-xl px-3 py-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-violet-500" />
-            <span className="block text-xs text-gray-400 mt-1 leading-relaxed">Needs columns for Search term, Cost and Conversions (Clicks optional). Sample data from a fictional plumber is loaded. Nothing leaves your browser.</span>
+              className="w-full border border-gray-300 rounded-xl px-3 py-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-gray-400" />
+            <span className="block text-xs text-gray-500 mt-1 leading-relaxed">Needs columns for Search term, Cost and Conversions (Clicks optional). Sample data from a fictional plumber is loaded. Nothing leaves your browser.</span>
           </label>
           <div className="flex gap-2">
             <button type="button" onClick={() => setReport('')} className="text-xs font-semibold text-gray-600 border border-gray-300 rounded-full px-3 py-1.5 hover:bg-gray-50">Clear</button>
-            <button type="button" onClick={() => setReport(SAMPLE)} className="text-xs font-semibold text-violet-700 border border-violet-200 bg-violet-50 rounded-full px-3 py-1.5 hover:bg-violet-100">Load sample</button>
+            <button type="button" onClick={() => setReport(SAMPLE)} className="text-xs font-semibold text-gray-900 border border-gray-300 bg-gray-100 rounded-full px-3 py-1.5 hover:bg-gray-200">Load sample</button>
           </div>
           <Field label="Target cost per conversion (CPA)" prefix="$" value={targetCpa} onChange={setTargetCpa} hint="A search term that spent at least this much with zero conversions is a negative keyword candidate. Half of it puts a term on the watch list." />
           {error && <p className="text-sm text-red-600">{error}</p>}
@@ -150,7 +150,7 @@ export default function GoogleAdsWastedSpendFinder() {
             <Stat label="Negative candidates" value={String(analysis.negatives.length)} note={`${fmtMoney(negSpend)} spent, 0 conversions`} band={analysis.negatives.length ? 'weak' : 'na'} />
           </div>
           <div className="bg-gray-900 text-white rounded-2xl p-6">
-            <div className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Before you add negatives</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Before you add negatives</div>
             <p className="text-sm leading-relaxed">Download the report for a range that ends at least 3 days ago so late conversions have time to arrive. Add negatives for the wrong intent (jobs, salary, free, DIY, courses), not for services you sell that simply have not converted yet. Use phrase match for words, exact match for single searches.</p>
           </div>
         </div>

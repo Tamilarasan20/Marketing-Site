@@ -124,7 +124,7 @@ export const OWN_AI_VS = {
     ['Who picks the AI model', 'The tool', 'You, for all agents or one by one'],
     ['What chat costs', 'The tool’s own AI credits', '0 Loraloop credits. It runs on your AI plan'],
     ['When the AI runs out', 'Buy more credits', 'Your AI plan’s limits apply. Switch to Loraloop credits any time'],
-    ['What the AI works on', 'Often one job: ads, posts or text', 'Social, email, ads, SEO and AI search in one place'],
+    ['What the AI works on', 'Often one job: ads, posts or text', 'AI search, SEO, ads, social and email in one place'],
   ] as [string, string, string][],
   note: 'A typical tool here means one that sells its own AI credits. Some tools accept an API key. Paid ads, SEO and AI search are on Loraloop’s Pro plan and up. Compared in December 2026; check each vendor for details.',
 };

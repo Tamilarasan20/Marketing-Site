@@ -18,16 +18,16 @@ export default function LandingPageCopy() {
   const update = (field: string, value: string) => setFormData((prev) => ({ ...prev, [field]: value }));
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <nav className="text-sm text-gray-400 mb-8 flex items-center gap-2">
-        <Link to="/" className="hover:text-violet-600">Home</Link><span>/</span>
-        <Link to="/tools" className="hover:text-violet-600">Free AI Tools</Link><span>/</span>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">
+      <nav className="text-sm text-gray-500 mb-8 flex items-center gap-2">
+        <Link to="/" className="hover:text-gray-900">Home</Link><span>/</span>
+        <Link to="/tools" className="hover:text-gray-900">Free AI Tools</Link><span>/</span>
         <span className="text-gray-700">Landing Page Copy Generator</span>
       </nav>
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-4">
           <span className="text-4xl">📄</span>
-          <span className="text-xs font-semibold text-violet-600 bg-violet-50 px-3 py-1 rounded-full">Free · No login required</span>
+          <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full">Free · No login required</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">Free AI Landing Page Copy Generator</h1>
         <p className="text-lg text-gray-500 leading-relaxed max-w-2xl">Generate complete, conversion-ready landing page copy — hero section, benefits, social proof, FAQ, and CTA — written to convert, not just impress.</p>
@@ -36,15 +36,15 @@ export default function LandingPageCopy() {
         <h2 className="text-lg font-bold text-gray-900 mb-6">Tell us about your offer</h2>
         <form onSubmit={(e) => { e.preventDefault(); generate('landing-page-copy', formData); }} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Product / service name *</label><input type="text" value={formData.product} onChange={(e) => update('product', e.target.value)} placeholder="e.g. ContentFlow" required className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" /></div>
-            <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Primary CTA goal *</label><select value={formData.ctaGoal} onChange={(e) => update('ctaGoal', e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-white"><option>Sign up / get started</option><option>Book a call / demo</option><option>Buy now</option><option>Download / get access</option><option>Join waitlist</option></select></div>
+            <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Product / service name *</label><input type="text" value={formData.product} onChange={(e) => update('product', e.target.value)} placeholder="e.g. ContentFlow" required className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400" /></div>
+            <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Primary CTA goal *</label><select value={formData.ctaGoal} onChange={(e) => update('ctaGoal', e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400 bg-white"><option>Sign up / get started</option><option>Book a call / demo</option><option>Buy now</option><option>Download / get access</option><option>Join waitlist</option></select></div>
           </div>
-          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">What does it do? *</label><textarea value={formData.description} onChange={(e) => update('description', e.target.value)} placeholder="e.g. AI-powered content scheduling tool that creates and schedules a month of social media content in 10 minutes" required rows={2} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none" /></div>
-          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Target audience *</label><input type="text" value={formData.audience} onChange={(e) => update('audience', e.target.value)} placeholder="e.g. Solopreneurs and freelancers who know they should post consistently but never have time" required className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" /></div>
-          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Main benefit / outcome customers get *</label><input type="text" value={formData.benefit} onChange={(e) => update('benefit', e.target.value)} placeholder="e.g. A full month of on-brand social content without spending hours writing captions" required className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" /></div>
-          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Price point *</label><select value={formData.price} onChange={(e) => update('price', e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-white"><option>Free</option><option>Under $50</option><option>$50–$200</option><option>$200–$1,000</option><option>$1,000+ / Enterprise</option></select></div>
+          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">What does it do? *</label><textarea value={formData.description} onChange={(e) => update('description', e.target.value)} placeholder="e.g. AI-powered content scheduling tool that creates and schedules a month of social media content in 10 minutes" required rows={2} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400 resize-none" /></div>
+          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Target audience *</label><input type="text" value={formData.audience} onChange={(e) => update('audience', e.target.value)} placeholder="e.g. Solopreneurs and freelancers who know they should post consistently but never have time" required className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400" /></div>
+          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Main benefit / outcome customers get *</label><input type="text" value={formData.benefit} onChange={(e) => update('benefit', e.target.value)} placeholder="e.g. A full month of on-brand social content without spending hours writing captions" required className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400" /></div>
+          <div><label className="block text-sm font-medium text-gray-700 mb-1.5">Price point *</label><select value={formData.price} onChange={(e) => update('price', e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400 bg-white"><option>Free</option><option>Under $50</option><option>$50–$200</option><option>$200–$1,000</option><option>$1,000+ / Enterprise</option></select></div>
           {error && <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">{error}</div>}
-          <button type="submit" disabled={isLoading} className="w-full py-3.5 bg-violet-600 text-white font-bold rounded-xl hover:bg-violet-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors text-sm">
+          <button type="submit" disabled={isLoading} className="w-full py-3.5 bg-gray-900 text-white font-bold rounded-full hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors text-sm">
             {isLoading ? <span className="flex items-center justify-center gap-2"><svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>Writing your landing page...</span> : 'Generate Landing Page Copy →'}
           </button>
         </form>
@@ -56,12 +56,12 @@ export default function LandingPageCopy() {
             {output && !isLoading && <CopyResult text={output} />}
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 lg:p-8 text-gray-800 whitespace-pre-wrap leading-7 text-sm min-h-[200px]">
-            {output}{isLoading && <span className="inline-block w-2 h-5 bg-violet-500 animate-pulse ml-0.5 align-text-bottom rounded-sm" />}
+            {output}{isLoading && <span className="inline-block w-2 h-5 bg-gray-1000 animate-pulse ml-0.5 align-text-bottom rounded-sm" />}
           </div>
         </div>
       )}
       <ToolNextStep slug="landing-page-copy" />
-      <div className="mt-12"><h3 className="text-xl font-bold text-gray-900 mb-6">Frequently asked questions</h3><div className="space-y-1">{ faqs.map((faq) => (<details key={faq.q} className="bg-white border border-gray-200 rounded-xl overflow-hidden group"><summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 text-sm flex items-center justify-between list-none">{faq.q}<span className="text-violet-500 text-lg group-open:rotate-45 transition-transform">+</span></summary><p className="px-6 pb-5 text-sm text-gray-600 leading-relaxed">{faq.a}</p></details>))}</div></div>
+      <div className="mt-12"><h3 className="text-xl font-bold text-gray-900 mb-6">Frequently asked questions</h3><div className="space-y-1">{ faqs.map((faq) => (<details key={faq.q} className="bg-white border border-gray-200 rounded-xl overflow-hidden group"><summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 text-sm flex items-center justify-between list-none">{faq.q}<span className="text-gray-500 text-lg group-open:rotate-45 transition-transform">+</span></summary><p className="px-6 pb-5 text-sm text-gray-600 leading-relaxed">{faq.a}</p></details>))}</div></div>
       <NextToolsSection currentSlug="landing-page-copy" />
       <ToolCtaSection />
     </div>

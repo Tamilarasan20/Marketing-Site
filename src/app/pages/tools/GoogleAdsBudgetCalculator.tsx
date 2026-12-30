@@ -57,7 +57,7 @@ export default function GoogleAdsBudgetCalculator() {
             <Stat label="Max CPC to hit target" value={fmtMoney(maxCpcAtTarget)} note="Target CPA × conversion rate" />
           </div>
           <div className="bg-gray-900 text-white rounded-2xl p-6">
-            <div className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">What this budget means</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">What this budget means</div>
             <p className="text-sm leading-relaxed">{note}</p>
           </div>
         </div>

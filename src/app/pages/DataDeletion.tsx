@@ -1,10 +1,10 @@
 export default function DataDeletion() {
   return (
     <div className="pt-20 md:pt-32 pb-20 px-4">
-      <div className="max-w-[860px] px-4 md:px-8 mx-auto">
+      <div className="max-w-[780px] px-4 md:px-8 mx-auto">
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-3">
-            <h1 className="font-['Satoshi',sans-serif] font-bold leading-tight text-[#101828] text-4xl md:text-5xl tracking-[-1.2px]">User Data Deletion</h1>
+            <h1 className="text-[#111111] font-semibold text-[44px] md:text-[64px] leading-[1.03] tracking-[-0.052em]">User Data Deletion</h1>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-base">
               Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: May 1, 2026
             </p>
@@ -50,7 +50,7 @@ export default function DataDeletion() {
               <p>You can submit a deletion request using either of these methods:</p>
 
               <p className="font-['Satoshi',sans-serif] font-bold text-[#101828] text-lg mt-2">Option A — Email Request (Recommended)</p>
-              <p>Send an email to <a href="mailto:loraloopai@gmail.com?subject=Data Deletion Request" className="text-[#1877f2] hover:underline">loraloopai@gmail.com</a> from the email address registered to your Loraloop account, including:</p>
+              <p>Send an email to <a href="mailto:loraloopai@gmail.com?subject=Data Deletion Request" className="text-[#111111] underline underline-offset-4">loraloopai@gmail.com</a> from the email address registered to your Loraloop account, including:</p>
               <ul className="list-disc pl-6 flex flex-col gap-1">
                 <li>Subject line: <span className="text-[#101828]">"Data Deletion Request"</span></li>
                 <li>Your registered email address</li>
@@ -113,7 +113,7 @@ export default function DataDeletion() {
               </p>
               <p>
                 To revoke Loraloop's access without contacting us, visit:{" "}
-                <a href="https://www.facebook.com/settings?tab=applications" target="_blank" rel="noopener noreferrer" className="text-[#1877f2] hover:underline">
+                <a href="https://www.facebook.com/settings?tab=applications" target="_blank" rel="noopener noreferrer" className="text-[#111111] underline underline-offset-4">
                   https://www.facebook.com/settings?tab=applications
                 </a>
               </p>
@@ -142,7 +142,7 @@ export default function DataDeletion() {
             <p className="font-['Satoshi',sans-serif] font-bold text-[#101828] text-2xl leading-8">8. Children's Data</p>
             <div className="flex flex-col gap-3 font-['General_Sans',sans-serif] font-medium text-[#374151] text-base leading-7">
               <p>
-                Loraloop is not intended for children under 13. If you believe a child has registered or that we have inadvertently collected personal data of a minor, please contact us at <a href="mailto:loraloopai@gmail.com" className="text-[#1877f2] hover:underline">loraloopai@gmail.com</a> and we will delete the data promptly.
+                Loraloop is not intended for children under 13. If you believe a child has registered or that we have inadvertently collected personal data of a minor, please contact us at <a href="mailto:loraloopai@gmail.com" className="text-[#111111] underline underline-offset-4">loraloopai@gmail.com</a> and we will delete the data promptly.
               </p>
             </div>
           </div>
@@ -156,14 +156,14 @@ export default function DataDeletion() {
                 <li>Company: Loraloop (Orimoretail Pvt. Ltd.)</li>
                 <li>
                   Email:{" "}
-                  <a href="mailto:loraloopai@gmail.com" className="text-[#1877f2] hover:underline">
+                  <a href="mailto:loraloopai@gmail.com" className="text-[#111111] underline underline-offset-4">
                     loraloopai@gmail.com
                   </a>
                 </li>
-                <li>Website: <a href="https://www.loraloop.com" className="text-[#1877f2] hover:underline">www.loraloop.com</a></li>
+                <li>Website: <a href="https://www.loraloop.com" className="text-[#111111] underline underline-offset-4">www.loraloop.com</a></li>
                 <li>Response time: within 72 hours on business days</li>
               </ul>
-              <p>For more on what data we collect and why, please review our <a href="/privacy-policy" className="text-[#1877f2] hover:underline">Privacy Policy</a>.</p>
+              <p>For more on what data we collect and why, please review our <a href="/privacy-policy" className="text-[#111111] underline underline-offset-4">Privacy Policy</a>.</p>
             </div>
           </div>
         </div>

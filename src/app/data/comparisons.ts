@@ -20,9 +20,141 @@ export interface Comparison {
   /** Long-form blog post for this comparison. */
   blogSlug: string;
   updated: string;
+  /** Line above the sign-up button. */
+  cta?: string;
 }
 
 export const comparisons: Comparison[] = [
+  {
+    slug: 'loraloop-vs-peec-ai',
+    competitor: 'Peec AI',
+    competitorUrl: 'https://peec.ai',
+    title: 'Loraloop vs Peec AI',
+    seoTitle: 'Loraloop vs Peec AI (2026): Which One Fits Your Team?',
+    description: 'Peec AI tracks many questions in AI answers every day. Loraloop checks fewer, and also does SEO, social, ads and email. See which one fits your team.',
+    intro: 'Peec AI and Loraloop both ask AI apps the questions your customers ask, and show who gets named. Peec AI is built for AI search: many questions, every day, with reports and an agent that helps you act on them. Loraloop is an AI marketing team. It checks a short list of questions, then drafts the page changes and does your other marketing work too.',
+    verdict: 'Choose Peec AI if AI search is a job of its own in your team and you need daily numbers on many questions. Choose Loraloop if eight questions are enough and you want one team for AI answers, articles, social posts, ads and email.',
+    table: {
+      headers: ['Compared on', 'Peec AI', 'Loraloop'],
+      rows: [
+        ['What it is', 'A tool for AI search: tracking, actions and an agent', 'An AI marketing team that also checks AI answers'],
+        ['AI apps it checks', 'Three models you choose on the listed plans; all models on Enterprise', 'Claude, ChatGPT, Grok, Muse and Gemini'],
+        ['Questions you can track', '50 to 350 on the listed plans; custom on Enterprise', 'Up to eight, which you can change any time'],
+        ['How often', 'Daily; daily or weekly on Enterprise', 'When you ask, or once a week'],
+        ['Help with fixes', 'Recommended actions, an agent that uses monthly credits, and connectors that send approved changes to your CMS', 'Sophie drafts short answers, FAQs and page changes for your approval'],
+        ['Other marketing work', 'AI search is the focus', 'SEO, social posts, ads, email and creators, in one place'],
+        ['Price (December 2026)', 'See peec.ai/pricing for current plans', 'Part of Pro, from $99 a month. A check uses credits from your plan, shown before it starts'],
+        ['Best for', 'Marketing teams and agencies that report on AI search', 'Small teams that want the check and the fixes in one place'],
+      ],
+    },
+    chooseCompetitor: [
+      'You want to follow dozens or hundreds of questions every day.',
+      'Several people need the reports. Peec AI lists unlimited users on every plan.',
+      'You report in Looker Studio, which comes with its Advanced plan.',
+      'You need an AI app that Loraloop does not check, such as Perplexity.',
+    ],
+    chooseLoraloop: [
+      'You want AI answers handled together with the rest of your marketing.',
+      'You also need SEO articles, social posts, ads or email.',
+      'You sell on Shopify, WooCommerce, BigCommerce or Wix and want your products used in the work.',
+      'You want to approve every change before it goes live.',
+    ],
+    faq: [
+      { q: 'Is Loraloop a Peec AI alternative?', a: 'For a small team, yes: both show if AI apps name your brand. For daily tracking of many questions, no: Loraloop checks up to eight questions, when you ask or once a week. Peec AI is the stronger tracker.' },
+      { q: 'Which one checks more AI apps?', a: 'Peec AI offers a longer list of models, though its listed plans include three that you choose. Loraloop checks five in every run: Claude, ChatGPT, Grok, Muse and Gemini.' },
+      { q: 'Can I use both?', a: 'Yes. Some teams track with one tool and use another to write. Loraloop can draft page changes from questions you bring from any tracker.' },
+      { q: 'Can either tool make ChatGPT recommend my brand?', a: 'No. AI apps write a new answer each time, so no tool can promise a mention. Both show where you stand and which websites the answers use, so you know what to improve.' },
+    ],
+    blogSlug: 'best-aeo-tools-online-stores',
+    updated: 'December 31, 2026',
+    cta: 'See who AI apps name when shoppers ask. AI answer checks come with Pro, from $99 a month.',
+  },
+  {
+    slug: 'loraloop-vs-otterly-ai',
+    competitor: 'OtterlyAI',
+    competitorUrl: 'https://otterly.ai',
+    title: 'Loraloop vs OtterlyAI',
+    seoTitle: 'Loraloop vs OtterlyAI (2026): Which AEO Tool Fits You?',
+    description: 'OtterlyAI lists 12 AI engines and daily checks. Loraloop checks five AI apps and drafts the fixes. Compare engines, credits and who each one suits.',
+    intro: 'OtterlyAI and Loraloop both show if AI apps name your brand and which websites they use. OtterlyAI gives you a long list of engines to choose from and daily checks. Loraloop checks five AI apps on a short list of questions, then drafts what to change, next to your SEO, social, ads and email.',
+    verdict: 'Choose OtterlyAI if you want to pick your engines and track them daily. Choose Loraloop if you want one run across five AI apps and someone to draft the fixes for your approval.',
+    table: {
+      headers: ['Compared on', 'OtterlyAI', 'Loraloop'],
+      rows: [
+        ['What it is', 'A tool for tracking brands across AI engines', 'An AI marketing team that also checks AI answers'],
+        ['AI apps it checks', '12 engines to choose from; plans differ in how many you can use, and each check uses credits', 'Claude, ChatGPT, Grok, Muse and Gemini'],
+        ['Questions you can track', 'Depends on your credits, engines and how often you check', 'Up to eight, which you can change any time'],
+        ['How often', 'Daily; daily or weekly on Premium and Enterprise', 'When you ask, or once a week'],
+        ['Help with fixes', 'Recommendations and website audits', 'Sophie drafts short answers, FAQs and page changes for your approval'],
+        ['Other marketing work', 'AI search is the focus', 'SEO, social posts, ads, email and creators, in one place'],
+        ['Price (December 2026)', 'See otterly.ai/pricing for current plans', 'Part of Pro, from $99 a month. A check uses credits from your plan, shown before it starts'],
+        ['Best for', 'Teams that want to choose their engines', 'Small teams that want the check and the fixes in one place'],
+      ],
+    },
+    chooseCompetitor: [
+      'You need Google AI Overviews, AI Mode, Perplexity or Bing.',
+      'You want daily tracking.',
+      'You run audits for clients before they sign.',
+    ],
+    chooseLoraloop: [
+      'You care about Grok and Muse as well as ChatGPT, Claude and Gemini, in every run.',
+      'You want page changes, FAQs and articles drafted for you.',
+      'You want AI answers, social posts, ads and email in one place.',
+      'You want to approve every change before it goes live.',
+    ],
+    faq: [
+      { q: 'Is Loraloop an OtterlyAI alternative?', a: 'Partly. Both check AI answers. OtterlyAI has more engines and daily checks. Loraloop has fewer questions and engines, but it also drafts the fixes and does your other marketing.' },
+      { q: 'How do OtterlyAI credits work?', a: 'One credit is one question checked once on one engine. When we checked its pricing page in December 2026, Claude and DeepSeek counted as 3 credits, Grok as 8 and Meta Muse as 16. Check the page for current numbers.' },
+      { q: 'Does Loraloop check Google AI Overviews?', a: 'Not in the AI answer check, which covers Claude, ChatGPT, Grok, Muse and Gemini. If AI Overviews matter most to you, OtterlyAI lists them.' },
+      { q: 'Can either tool make ChatGPT recommend my brand?', a: 'No. AI apps write a new answer each time, so no tool can promise a mention. Both show where you stand and which websites the answers use, so you know what to improve.' },
+    ],
+    blogSlug: 'best-aeo-tools-online-stores',
+    updated: 'December 31, 2026',
+    cta: 'See who AI apps name when shoppers ask. AI answer checks come with Pro, from $99 a month.',
+  },
+  {
+    slug: 'loraloop-vs-profound',
+    competitor: 'Profound',
+    competitorUrl: 'https://www.tryprofound.com',
+    title: 'Loraloop vs Profound',
+    seoTitle: 'Loraloop vs Profound (2026): Small Team or Enterprise AEO?',
+    description: 'Profound is an Enterprise platform for AI search. Loraloop is an AI marketing team for smaller brands. Compare AI apps, how often they check and who fits.',
+    intro: 'Profound and Loraloop both work on how AI apps talk about your brand, for very different teams. Profound sells an Enterprise platform with daily tracking on up to 11 answer engines and agents for marketing work. Loraloop is for small teams: it checks five AI apps, drafts the fixes and does the rest of your marketing too.',
+    verdict: 'Choose Profound if you are a large brand with people who work on AI search full time. Choose Loraloop if you are a store, start-up or agency that wants to start this week with a listed price.',
+    table: {
+      headers: ['Compared on', 'Profound', 'Loraloop'],
+      rows: [
+        ['What it is', 'An Enterprise platform for AI search', 'An AI marketing team that also checks AI answers'],
+        ['AI apps it checks', 'Up to 11 answer engines, and ChatGPT Shopping', 'Claude, ChatGPT, Grok, Muse and Gemini'],
+        ['Questions you can track', 'Set with their team; you can add, change or turn off questions', 'Up to eight, which you can change any time'],
+        ['How often', 'Daily', 'When you ask, or once a week'],
+        ['Help with fixes', 'Agents that run on credits', 'Sophie drafts short answers, FAQs and page changes for your approval'],
+        ['Other marketing work', 'AI search and agents for marketing work', 'SEO, social posts, ads, email and creators, in one place'],
+        ['Price (December 2026)', 'Custom; only an Enterprise plan was listed. See tryprofound.com/pricing', 'Part of Pro, from $99 a month. A check uses credits from your plan, shown before it starts'],
+        ['Best for', 'Large brands with a search team', 'Small teams that want the check and the fixes in one place'],
+      ],
+    },
+    chooseCompetitor: [
+      'You need tracking for many products, markets or brands every day.',
+      'You want to see how you appear in ChatGPT Shopping.',
+      'You have a budget for an Enterprise contract and a team to use it.',
+    ],
+    chooseLoraloop: [
+      'You want to see the price and sign up yourself.',
+      'You want fixes, articles, posts, ads and email drafted by one team of agents.',
+      'You run a Shopify, WooCommerce, BigCommerce or Wix store.',
+      'You are happy with a weekly check on your eight most important questions.',
+    ],
+    faq: [
+      { q: 'Is Loraloop a Profound alternative?', a: 'For small teams, yes. For a large brand that needs daily data on many questions, no: Profound tracks more engines, more often. Loraloop costs less to start and also does your other marketing work.' },
+      { q: 'Does Profound have a plan for small teams?', a: 'When we checked its pricing page in December 2026, only an Enterprise plan with a custom price was listed. Check the page, because plans change.' },
+      { q: 'Which one is better for an online store?', a: 'A small or medium store usually needs a few buying questions checked and its product pages improved, which is what Loraloop does. A large retailer with thousands of products will get more from Profound.' },
+      { q: 'Can either tool make ChatGPT recommend my brand?', a: 'No. AI apps write a new answer each time, so no tool can promise a mention. Both show where you stand and which websites the answers use, so you know what to improve.' },
+    ],
+    blogSlug: 'best-aeo-tools-online-stores',
+    updated: 'December 31, 2026',
+    cta: 'See who AI apps name when shoppers ask. AI answer checks come with Pro, from $99 a month.',
+  },
   {
     slug: 'loraloop-vs-ryze-ai',
     competitor: 'Ryze AI',
@@ -67,18 +199,19 @@ export const comparisons: Comparison[] = [
     ],
     blogSlug: 'best-ai-agents-meta-google-ads-ecommerce',
     updated: 'December 31, 2026',
+    cta: 'Ads, SEO, social and email in one place, with your yes before it spends. Ads start on Pro, from $99 a month.',
   },
   {
     slug: 'loraloop-vs-madgicx',
     competitor: 'Madgicx',
     competitorUrl: 'https://madgicx.com',
     title: 'Loraloop vs Madgicx',
-    seoTitle: 'Loraloop vs Madgicx (2026): AI Ads Manager or Meta Optimization Dashboard?',
-    description: 'Loraloop vs Madgicx compared: Madgicx gives hands-on media buyers automation rules and dashboards; Loraloop runs an AI ads manager agent with approvals. See which fits.',
+    seoTitle: 'Loraloop vs Madgicx (2026): Which Runs Your Meta Ads?',
+    description: 'Madgicx gives media buyers rules and dashboards for Meta ads. Loraloop is an AI ads manager that asks for your approval. See which one fits your team.',
     intro: 'Both products promise to make Meta ads less manual, but they expect a different relationship with your account. Madgicx is a control panel for people who want to stay in the account with better tools. Loraloop is an AI ads manager that drafts, launches and optimizes for you, with every meaningful change waiting for your approval.',
     verdict: 'Choose Madgicx if you have a media buyer who enjoys configuring rules, auditing dashboards and acting on recommendations inside a Meta-centric platform. Choose Loraloop if you want out of the account: an agent that generates creatives and copy, drafts campaigns, proposes daily budget moves and reports in a morning briefing, while nothing publishes or spends without your sign-off by default. You can let one ad platform run on its own inside your spend limits.',
     table: {
-      headers: ['Row', 'Madgicx', 'Loraloop'],
+      headers: ['Compared on', 'Madgicx', 'Loraloop'],
       rows: [
         ['What it is', 'All-in-one Meta ads optimization and analytics platform', 'Autonomous AI marketing platform with specialist agents'],
         ['Core job', 'Give media buyers automation, insights and reporting on top of Meta', 'Plan, create, launch and optimize marketing with human approval'],
@@ -119,12 +252,12 @@ export const comparisons: Comparison[] = [
     competitor: 'AdCreative.ai',
     competitorUrl: 'https://www.adcreative.ai',
     title: 'Loraloop vs AdCreative.ai',
-    seoTitle: 'Loraloop vs AdCreative.ai (2026): Creative Generator or Full AI Ads Manager?',
-    description: 'Loraloop vs AdCreative.ai compared: AdCreative.ai generates and scores ad creatives at volume; Loraloop generates creatives and runs Meta and Google campaigns with approvals.',
+    seoTitle: 'Loraloop vs AdCreative.ai (2026): Ads or Full Campaigns?',
+    description: 'AdCreative.ai makes and scores many ad pictures. Loraloop makes ads and runs Meta and Google campaigns with your approval. See which one fits your team.',
     intro: 'AdCreative.ai and Loraloop both generate ad creative with AI, which is where the overlap ends. AdCreative.ai is a generation engine: feed it a product and get scored variants to launch yourself. Loraloop treats the creative as one step in a campaign its ads agent drafts, launches and optimizes, pausing for your approval before anything goes live.',
     verdict: 'Choose AdCreative.ai if you have a media buyer and your bottleneck is raw creative volume. Choose Loraloop if your bottleneck is everything after the asset: campaign setup, daily optimization, budget pacing and reporting, especially if no one owns the ad account day to day.',
     table: {
-      headers: ['Row', 'AdCreative.ai', 'Loraloop'],
+      headers: ['Compared on', 'AdCreative.ai', 'Loraloop'],
       rows: [
         ['What it is', 'AI ad creative generation platform', 'Autonomous AI marketing platform with specialist agents'],
         ['Core job', 'Produce and score many ad creatives and copy variants quickly', 'Plan, create, launch and optimize marketing with human approval'],
@@ -158,6 +291,14 @@ export const comparisons: Comparison[] = [
     updated: 'December 29, 2026',
   },
 ];
+
+const AEO_POST = 'best-aeo-tools-online-stores';
+
+/** Comparisons to read next, the same kind of tool first. */
+export function otherComparisons(current: Comparison): Comparison[] {
+  const near = (c: Comparison) => Number((c.blogSlug === AEO_POST) === (current.blogSlug === AEO_POST));
+  return comparisons.filter((c) => c !== current).sort((a, b) => near(b) - near(a));
+}
 
 export function getComparison(slug: string): Comparison | undefined {
   return comparisons.find((c) => c.slug === slug);

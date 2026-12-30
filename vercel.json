@@ -5,7 +5,7 @@
     { "source": "/pt/:rest*", "destination": "/pt-br/:rest*", "permanent": false },
     { "source": "/for-founders", "destination": "/", "permanent": true },
     { "source": "/for-freelancers", "destination": "/for-agencies", "permanent": true },
-    { "source": "/for-creators", "destination": "/", "permanent": true },
+    { "source": "/for-creators", "destination": "/creators", "permanent": true },
     { "source": "/blog/ai-marketing-agents-vs-ai-content-tools-2026", "destination": "/blog/ai-marketing-assistant-vs-ai-marketing-agent", "permanent": true },
     { "source": "/blog/30-day-ai-marketing-calendar-small-business", "destination": "/blog/multi-channel-content-calendar-with-ai", "permanent": true },
     { "source": "/blog/geo-for-small-businesses-ai-search", "destination": "/blog/how-to-get-brand-mentioned-chatgpt-perplexity-gemini", "permanent": true },

@@ -5,6 +5,7 @@ import { Copy } from "../components/site/MarketConnect";
 import { CtaBand, FaqSection } from "../components/site/sections";
 import { Button, Container, Heading, Section, SIGNUP_URL } from "../components/site/ui";
 import { AI_ACCOUNTS, LORALOOP_CREDITS, OTHERS, OWN_AI, OWN_AI_FAQ, OWN_AI_FOR, OWN_AI_SAFETY, OWN_AI_VS, OWN_AI_WAYS } from "../data/ownAi";
+import { pageTitle } from "../data/pageTitle";
 
 import "../../styles/market.css";
 import "../../styles/integrations.css";
@@ -22,7 +23,7 @@ function ModelMenu() {
   return (
     <>
       <p className="ow-head">
-        <img src="/agents/lora.webp" alt="" width={28} height={28} />
+        <img src="/mascots/lora.webp" alt="" width={36} height={36} />
         <b>Lora</b>
         <span><i><Mark a={ai} size={14} /></i>{model}<ChevronDown aria-hidden="true" /></span>
       </p>
@@ -65,7 +66,7 @@ function OwnAiPicture() {
 /** /bring-your-own-ai. The texts are in data/ownAi.ts. */
 export default function OwnAi() {
   useEffect(() => {
-    document.title = `${OWN_AI.title} | Loraloop`;
+    document.title = pageTitle(OWN_AI.title);
   }, []);
   return (
     <div className="lx lx-green">

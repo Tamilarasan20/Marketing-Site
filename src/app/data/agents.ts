@@ -142,8 +142,8 @@ const lora: Agent = {
   newWayHeadline: "Lora executes while you sleep.",
   oldWay: [
     "Checking 10+ dashboards daily to track performance",
-    "Spending 12+ hours a week on manual marketing tasks",
-    "Paying $2,300+/month for tools and freelancers",
+    "Spending hours every week on manual marketing tasks",
+    "Paying for separate tools and freelancers",
     "Managing people instead of growing the business",
   ],
   newWay: [
@@ -230,7 +230,7 @@ const lora: Agent = {
     },
     {
       q: "What kind of results can I expect?",
-      a: "Results vary by business, but clients typically see 100–240% organic traffic growth within 6 months, meaningful lifts in social and email, and 25+ hours a week back. Lora's daily briefing keeps the trend in front of you.",
+      a: "It depends on your market, your budget and where you start, so we don't promise a number. Lora's daily briefing shows what changed, what worked and what to do next, so you can judge the results yourself.",
     },
   ],
   ctaSubhead:
@@ -362,7 +362,7 @@ const sophie: Agent = {
     },
     {
       q: "What kind of results can I expect?",
-      a: "Results depend on your starting point, but clients typically see 3–8× keyword-footprint expansion and 100–340% organic traffic growth within 6 months. The daily scorecard means you always know what's working — no guesswork.",
+      a: "It depends on your site, your market and how often you publish. SEO usually takes months, and nobody can promise a place on Google or in AI answers. The daily scorecard shows your rankings, clicks and mentions, so you can see what is working.",
     },
     {
       q: "Which platforms do you integrate with?",
@@ -639,7 +639,7 @@ const sam: Agent = {
     },
     {
       q: "How does the budget optimization work?",
-      a: "Every day Sam reviews performance and reallocates spend toward the ads and audiences with the best return, pausing underperformers. You set the total budget and guardrails; Sam manages within them.",
+      a: "Every day Sam checks performance and suggests moving budget toward the ads with the best return and pausing the weak ones. Nothing changes until you approve, unless you let Sam act alone inside limits you set.",
     },
     {
       q: "Can I control spend and approve campaigns?",
@@ -647,7 +647,7 @@ const sam: Agent = {
     },
     {
       q: "What results should I expect?",
-      a: "Most accounts see cost per acquisition fall and ROAS improve within the first few weeks as Sam tests creative and shifts budget to winners. The reporting shows spend, return, and CAC so the impact is clear.",
+      a: "It depends on your product, your offer and your budget, so we don't promise a number. Sam's reports show spend, return and cost per customer, so you can see what each change did.",
     },
     {
       q: "Which platforms do you integrate with?",

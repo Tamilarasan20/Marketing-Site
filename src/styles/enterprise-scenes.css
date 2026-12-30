@@ -31,7 +31,7 @@
 .sc-cap{margin-top:18px;font-size:12.5px;color:var(--lx-slate)}
 .sc-field{display:flex;align-items:center;gap:9px;min-height:40px;margin-top:6px;padding:8px 12px;border:1px solid var(--edge);border-radius:11px}
 .sc-from{display:flex;align-items:center;gap:10px}
-.sc-from>img,.sc-idea>img{flex:none;width:34px;height:34px;border-radius:99px;object-fit:cover}
+.sc-from>img,.sc-idea>img{flex:none;width:42px;height:42px;object-fit:contain}
 .sc-from b,.sc-from small{display:block}
 .sc-from .sc-swap{margin-left:auto;justify-items:end}
 .sc-ok,.sc-check{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

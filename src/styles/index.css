@@ -3,6 +3,7 @@
 @import './theme.css';
 @import './site.css';
 @import './dark.css';
+@import './backdrop.css';
 
 /* ─── Global smoothness & rendering ─────────────────────────────────────── */
 html {
