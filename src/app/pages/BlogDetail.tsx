@@ -414,7 +414,7 @@ function Article({ post }: { post: BlogPost }) {
 
             {relatedTools.length > 0 && (
               <section aria-labelledby="free-tools" className="mt-14">
-                <h2 id="free-tools" className={`${HEAD} text-2xl font-bold tracking-[-0.01em] text-[#111111]`}>Free tools for this topic</h2>
+                <h2 id="free-tools" className={`${HEAD} text-2xl font-bold tracking-[-0.01em] text-[#111111]`}>Tools for this topic</h2>
                 <ul className="mt-5 border-t border-[#e5e5e5]">
                   {relatedTools.map((t) => (
                     <li key={t.slug} className="border-b border-[#e5e5e5]">

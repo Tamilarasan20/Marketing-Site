@@ -176,7 +176,7 @@ export const tools: Tool[] = [
   // ── AI Analytics (Marketing Ops) ─────────────────────────────
   { name: 'AI Marketing Attribution Tracker', slug: 'marketing-attribution-tracker', description: 'Map attribution models to understand what drives revenue', category: 'AI Analytics', icon: '📍' },
   // The next three and customer-lifetime-value are calculators too (no AI call); their addresses predate that.
-  { name: 'Marketing ROI Calculator', slug: 'ai-roi-calculator', description: 'Work out campaign profit, ROI and the revenue you need to hit your target', category: 'Advertising', icon: '💹' },
+  { name: 'Marketing ROI Calculator', slug: 'ai-roi-calculator', description: 'See if a campaign made money after product and marketing costs', category: 'Advertising', icon: '💹' },
   { name: 'Marketing Budget Allocator', slug: 'marketing-budget-allocator', description: 'Split next month’s budget across channels by the revenue each one brought in', category: 'Advertising', icon: '💰' },
   { name: 'Ad Performance Benchmark Calculator', slug: 'performance-benchmark-tool', description: 'Compare CTR, CPC, CPA and ROAS with your own earlier results and see what slipped', category: 'Advertising', icon: '📊' },
 
@@ -228,20 +228,6 @@ export const tools: Tool[] = [
 
 export function getToolBySlug(slug: string): Tool | undefined {
   return tools.find((t) => t.slug === slug);
-}
-
-export function getToolIndex(slug: string): number {
-  return tools.findIndex((t) => t.slug === slug);
-}
-
-export function getNextTools(currentSlug: string, count = 10): Tool[] {
-  const idx = getToolIndex(currentSlug);
-  if (idx === -1) return tools.slice(0, count);
-  const next: Tool[] = [];
-  for (let i = 1; next.length < count; i++) {
-    next.push(tools[(idx + i) % tools.length]);
-  }
-  return next;
 }
 
 /** Tools of the same kind, starting after this one, so every tool gets links from its neighbours. */

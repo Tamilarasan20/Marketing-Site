@@ -4,7 +4,7 @@ import { offerPricing, setupLine, toolOffer, type TopicOffer } from "../data/off
 import { SIGNUP_URL } from "./site/ui";
 
 /** Copies `text`. Where the browser blocks copying, `blocked` selects the text so people can copy it themselves. */
-function useCopy(text: string, onCopy: () => void, blocked?: () => void) {
+export function useCopy(text: string, onCopy: () => void, blocked?: () => void) {
   const [said, setSaid] = useState<string>();
   const say = (word: string) => {
     setSaid(word);
@@ -36,19 +36,6 @@ export function CopyLine({ text, onCopy }: { text: string; onCopy: () => void })
     </div>
   );
 }
-
-/** Copies a tool's result. */
-export function CopyResult({ text }: { text: string }) {
-  const { said, copy } = useCopy(text, () => window.minilytics?.("goal", "tool_copy", { tool: currentTool() }));
-  return (
-    <button type="button" onClick={copy} className="min-h-10 rounded-lg border border-[#d4d4d4] px-3 text-sm font-medium text-[#111111] transition-colors hover:bg-[#f5f5f5]">
-      <span aria-live="polite">{said ?? "Copy to clipboard"}</span>
-    </button>
-  );
-}
-
-/** The tool in the address: /tools/hook-generator gives "hook-generator". */
-export const currentTool = () => window.location.pathname.split("/").filter(Boolean).pop() ?? "";
 
 /** What Loraloop does next with the topic of the page. `text` replaces the offer's own sentence. */
 export function NextStep({ offer, place, text }: { offer: TopicOffer; place: string; text?: string }) {

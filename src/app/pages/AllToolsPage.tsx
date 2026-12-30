@@ -1,6 +1,7 @@
 import { Mascot } from "../components/site/ui";
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
+import { aiTools, isCalculator } from '../data/aiTools';
 import { tools, ALL_CATEGORIES, type ToolCategory } from '../data/toolsData';
 
 export default function AllToolsPage() {
@@ -26,19 +27,16 @@ export default function AllToolsPage() {
           <nav className="text-sm text-gray-500 mb-6 flex items-center gap-2">
             <Link to="/" className="hover:text-gray-900">Home</Link>
             <span>/</span>
-            <span className="text-gray-700 font-medium">Free AI Tools</span>
+            <span className="text-gray-700 font-medium">Marketing tools</span>
           </nav>
           <div className="max-w-3xl">
               <Mascot name="leo" className="mb-4 -ml-2" />
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
-              {tools.length} Free AI Tools · No login required
-            </div>
+            <p className="text-sm font-medium text-gray-500 mb-4">{aiTools.length} AI tools and {tools.length - aiTools.length} free calculators</p>
             <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.05em] text-gray-900 leading-[1.04] mb-4">
-              Free AI Tools for <br className="hidden sm:block" />Marketing &amp; Content
+              AI tools for <br className="hidden sm:block" />your marketing
             </h1>
             <p className="text-gray-500 text-lg leading-relaxed">
-              Generate copy, content, ads, emails, and more — instantly. No account needed.
+              See a finished example, say what you need and create it in Loraloop. The calculators are free.
             </p>
           </div>
         </div>
@@ -128,7 +126,7 @@ export default function AllToolsPage() {
                     {tool.category}
                   </span>
                   <span className="text-xs text-gray-900 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                    Try free →
+                    {isCalculator(tool.slug) ? 'Use free →' : 'See example →'}
                   </span>
                 </div>
               </Link>

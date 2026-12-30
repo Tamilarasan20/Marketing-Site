@@ -225,10 +225,10 @@ export const pageMeta: PageMeta[] = [
   },
   {
     path: '/tools',
-    title: 'Free AI Marketing Tools and Calculators',
-    description: 'Free AI tools for ad copy, hooks, product descriptions, blog titles and more, plus ROAS, hook rate and Google Ads budget calculators.',
-    h1: 'Free AI marketing tools',
-    summary: 'Free generators for ad copy, hooks, captions, product descriptions and blog content, and calculators for break-even ROAS, hook rate, creative testing and Google Ads budgets.',
+    title: 'AI Marketing Tools and Free Calculators',
+    description: 'See finished examples of ad copy, hooks, product descriptions and more, then create yours in Loraloop. Plus free ROAS and ad budget calculators.',
+    h1: 'AI marketing tools and free calculators',
+    summary: 'Each tool shows a finished example. Say what you need, then create it in Loraloop on any plan. The calculators for ROAS, ROI, hook rate and ad budgets are free and run in your browser.',
     links: [{ href: '/tools/break-even-roas-calculator', label: 'Break-even ROAS calculator' }, { href: '/tools/hook-rate-calculator', label: 'Hook rate calculator' }, { href: '/tools/google-ads-budget-calculator', label: 'Google Ads budget calculator' }],
   },
   {

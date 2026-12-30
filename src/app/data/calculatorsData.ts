@@ -141,14 +141,14 @@ export const calculators: CalculatorInfo[] = [
   {
     slug: 'ai-roi-calculator',
     name: 'Marketing ROI Calculator',
-    shortDescription: 'Work out campaign profit, ROI, ROAS and the revenue you need to hit your target',
-    description: 'Free marketing ROI calculator: enter costs, revenue and gross margin to get campaign profit, ROI, ROAS, break-even revenue and the revenue your target needs.',
-    intro: 'Revenue alone does not tell you whether a campaign made money. This calculator takes off product costs and every marketing cost, then shows the profit, the return on what you spent, and the revenue you need to break even or reach your target.',
+    shortDescription: 'See if a campaign made money after product and marketing costs',
+    description: 'Free marketing ROI calculator: enter cost, revenue and gross margin to see campaign profit, ROI, break-even revenue and what you earn per dollar spent.',
+    intro: 'Revenue alone does not tell you whether a campaign made money. This calculator takes off product costs and every marketing cost, then shows the profit, the return on what you spent, and the revenue you need to break even.',
     howTo: [
       'Pick one campaign or channel and one date range, and use that range for every number.',
-      'Enter ad spend, then add other costs such as creative, tools and agency fees.',
+      'Add up everything it cost: ad spend, creative, tools and agency fees.',
       'Enter the revenue the campaign brought in and your gross margin.',
-      'Set the ROI you want. Compare the revenue you have with the revenue your target needs.',
+      'Read the ROI. Above zero, the campaign made money. Below zero, compare your revenue with the break-even figure.',
     ],
     faq: [
       { q: 'How do you calculate marketing ROI?', a: 'Multiply revenue by gross margin, subtract total marketing cost, then divide by total marketing cost. With $24,000 in revenue, a 50 percent margin and $6,000 in costs, profit is $6,000 and ROI is 100 percent.' },
@@ -161,7 +161,7 @@ export const calculators: CalculatorInfo[] = [
   {
     slug: 'customer-lifetime-value',
     name: 'Customer Lifetime Value Calculator',
-    shortDescription: 'Find what a customer is worth, your LTV to CAC ratio and the payback time',
+    shortDescription: 'Find what a customer is worth and how much you can pay to win one',
     description: 'Free customer lifetime value calculator: enter order value, orders per year, margin and CAC to get LTV, LTV to CAC ratio and payback time in months.',
     intro: 'Lifetime value tells you how much you can afford to pay for a customer. This calculator uses gross profit, not revenue, so the number is one you can safely compare with your acquisition cost.',
     howTo: [
@@ -184,19 +184,18 @@ export const calculators: CalculatorInfo[] = [
   {
     slug: 'marketing-budget-allocator',
     name: 'Marketing Budget Allocator',
-    shortDescription: 'Split next month’s budget across channels by the revenue each one brought in',
+    shortDescription: 'Split next month’s budget by what each channel earned',
     description: 'Free marketing budget allocator: enter last month’s spend and revenue by channel to split next month’s budget, with a test budget and a limit on growth.',
     intro: 'Most budgets are last month’s split with a small change. This tool starts from what each channel earned instead. It keeps some money for tests and limits how fast any channel can grow, so one good month does not take the whole budget.',
     howTo: [
-      'Enter next month’s total budget and the share you want to keep for tests.',
-      'Set the most any channel can grow in one month. Fifty percent is a moderate starting point.',
+      'Enter next month’s total budget. Ten percent is kept for tests.',
       'Enter last month’s spend and revenue for each channel. Set channels you do not use to 0.',
       'Compare the plan with last month’s spend, then make the changes in steps.',
     ],
     faq: [
-      { q: 'How does the allocator split the budget?', a: 'It takes out the test budget, then gives each channel a share equal to its share of revenue. No channel goes above the growth limit you set. Money a limited channel cannot take is shared among the others.' },
-      { q: 'Why is some of my budget not placed?', a: 'Every channel with revenue has reached its growth limit. You can hold the money back, use it for tests, or raise the limit.' },
-      { q: 'How much should I keep for testing?', a: 'It depends on how settled your channels are. Ten percent is a cautious start. Newer accounts often need more, because they have fewer proven winners.' },
+      { q: 'How does the allocator split the budget?', a: 'It takes out the test budget, then gives each channel a share equal to its share of revenue. No channel gets more than 50 percent above last month’s spend. Money a limited channel cannot take is shared among the others.' },
+      { q: 'Why is some of my budget held back?', a: 'Every channel with revenue has reached its limit of 50 percent growth. You can keep the money, or use it to test a new channel.' },
+      { q: 'Why is 10 percent kept for tests?', a: 'It is a cautious start for settled channels. Newer accounts often need more, because they have fewer proven winners.' },
       { q: 'Can I trust the revenue each platform reports?', a: 'Treat it with care. Two platforms can claim the same sale. Use one source for every channel, such as your store or analytics tool, so the comparison is fair.' },
     ],
     relatedPosts: ['how-to-scale-meta-ads-without-killing-roas', 'marketing-for-ecommerce-brands-under-1m-revenue', 'smart-bidding-target-cpa-vs-target-roas'],
@@ -204,14 +203,14 @@ export const calculators: CalculatorInfo[] = [
   {
     slug: 'performance-benchmark-tool',
     name: 'Ad Performance Benchmark Calculator',
-    shortDescription: 'Compare CTR, CPC, CPA and ROAS with your own earlier results and see what slipped',
+    shortDescription: 'Compare your ads with your own earlier results and see what slipped',
     description: 'Free ad performance benchmark calculator: compare CTR, conversion rate, CPC, CPA, CPM and ROAS with your own earlier period and see what to check first.',
     intro: 'Industry averages mix together businesses with different prices, countries and offers. Your own past results are a fairer test. Enter two periods to see which numbers improved, which slipped, and what to check first.',
     howTo: [
       'Choose two periods of the same length, such as the last 30 days and the 30 days before.',
       'Enter spend, impressions, link clicks, conversions and revenue for both.',
-      'Look for red results. They are more than 10 percent worse than your baseline.',
-      'Start with the metric named under What to check first, and change one thing at a time.',
+      'Read the change next to each number. Green is better than before and amber is worse.',
+      'Start with the metric named under the results, and change one thing at a time.',
     ],
     benchmarks: [
       { label: 'Change from your own baseline', weak: 'More than 10% worse', ok: 'Within 10%', strong: 'More than 10% better' },
