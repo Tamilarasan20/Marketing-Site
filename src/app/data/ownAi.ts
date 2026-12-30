@@ -24,7 +24,7 @@ export const OWN_AI = {
 
 export interface OwnAiApp {
   name: string;
-  /** In public/home-2/logos. Empty: the page shows the name's capital letters, or the word for OTHERS. */
+  /** In public/home-2/logos. Empty only for OTHERS, which the page shows as a word. */
   logo: string;
 }
 
@@ -39,7 +39,7 @@ export const AI_ACCOUNTS: (OwnAiApp & { by: string; keyPage: string; plan?: bool
   { name: 'Gemini', logo: 'gemini.svg', by: 'Google', keyPage: 'aistudio.google.com/api-keys', models: ['Gemini 4 Carbon', 'Gemini Helium', 'Gemini 3.8 Flash'] },
   { name: 'Grok', logo: 'grok.svg', by: 'xAI', keyPage: 'console.x.ai', models: ['Grok 4.7'] },
   { name: 'Muse', logo: 'muse.webp', by: 'Meta', keyPage: 'dev.meta.ai', models: ['Muse Spark 1.3', 'Muse Spark 1.2', 'Muse Ember 1.1'] },
-  { name: 'OpenRouter', logo: '', by: 'OpenRouter', keyPage: 'openrouter.ai/keys', models: ['DeepSeek V4.1 Flash', 'Qwen4 Max', 'Claude Sonnet 5.6', 'GPT-6.2 Sol'] },
+  { name: 'OpenRouter', logo: 'openrouter.png', by: 'OpenRouter', keyPage: 'openrouter.ai/keys', models: ['DeepSeek V4.1 Flash', 'Qwen4 Max', 'Claude Sonnet 5.6', 'GPT-6.2 Sol'] },
 ];
 /** Owner, 30 Dec 2026: "others" is a word, never a logo, and never means OpenRouter. */
 export const OTHERS: OwnAiApp = { name: 'Others', logo: '' };
@@ -75,7 +75,7 @@ export const OWN_AI_WAYS: OwnAiWay[] = [
   },
   {
     title: 'Or add an API key',
-    fits: 'For Gemini, Grok, Muse and others.',
+    fits: 'For Gemini, Grok, Muse, OpenRouter and others.',
     apps: [...AI_ACCOUNTS, OTHERS],
     steps: [
       { text: 'Make an API key at your AI company.' },

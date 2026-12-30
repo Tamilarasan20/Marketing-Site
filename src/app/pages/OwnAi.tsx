@@ -9,9 +9,7 @@ import { AI_ACCOUNTS, LORALOOP_CREDITS, OTHERS, OWN_AI, OWN_AI_FAQ, OWN_AI_FOR, 
 import "../../styles/market.css";
 import "../../styles/integrations.css";
 
-/** A logo, or the name's capital letters where the site has no logo file for it. */
-function Mark({ a, size, lazy }: { a: { name: string; logo: string }; size: number; lazy?: boolean }) {
-  if (!a.logo) return <b className="ow-mark" aria-hidden="true">{a.name.replace(/[^A-Z]/g, "")}</b>;
+function Mark({ a, size, lazy }: { a: { logo: string }; size: number; lazy?: boolean }) {
   return <img src={a.logo === "loraloop" ? "/loraloop-icon.svg" : `/home-2/logos/${a.logo}`} alt="" width={size} height={size} loading={lazy ? "lazy" : undefined} />;
 }
 
