@@ -131,19 +131,6 @@ const BY_CATEGORY: Partial<Record<ToolCategory, Topic>> = {
   Email: 'email',
 };
 
-/** Tools whose result leads somewhere more exact than their category does. */
-const BY_TOOL: Record<string, { topic: Topic; title: string }> = {
-  'hook-generator': { topic: 'new_ads', title: 'Let Loraloop turn your hooks into ads.' },
-  'blog-title-generator': { topic: 'search', title: 'Let Loraloop write the whole article.' },
-  'content-pillars': { topic: 'social', title: 'Let Loraloop turn your pillars into posts.' },
-  'social-calendar': { topic: 'social', title: 'Let Loraloop fill your calendar.' },
-  'bio-generator': { topic: 'social', title: 'Let Loraloop post for you in the same voice.' },
-  'brand-voice': { topic: 'general', title: 'Get every post, email and ad in your brand voice.' },
-  'marketing-strategy': { topic: 'general', title: 'Let Loraloop do the work in your plan.' },
-  'landing-page-copy': { topic: 'general', title: 'Let Loraloop bring people to your page.' },
-  'product-description': { topic: 'general', title: 'Turn your product into ads, posts and emails.' },
-};
-
 const matching = (slug: string) => BY_SLUG.find(([pattern]) => pattern.test(slug))?.[1];
 
 export function blogOffer(slug: string): TopicOffer {
@@ -152,10 +139,9 @@ export function blogOffer(slug: string): TopicOffer {
 }
 
 export function toolOffer(slug: string): TopicOffer {
-  const exact = BY_TOOL[slug];
   const category = getToolBySlug(slug)?.category;
-  const topic = exact?.topic ?? matching(slug) ?? (category && BY_CATEGORY[category]) ?? 'general';
-  return { topic, ...OFFERS[topic], ...(exact && { title: exact.title }) };
+  const topic = matching(slug) ?? (category && BY_CATEGORY[category]) ?? 'general';
+  return { topic, ...OFFERS[topic] };
 }
 
 /** The same line as in "Pick your AI" on the home page. */

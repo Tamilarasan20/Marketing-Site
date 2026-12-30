@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, toolOffer, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, aiTools, toolDescription, toolFaq, TOOL_EXAMPLES, TOOL_PRICE, TOOL_STEPS, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -328,7 +328,7 @@ for (const post of blogPosts) {
   const relatedHtml = (related.length || relTools.length) ? `
   <aside aria-label="Related reading">
     ${related.length ? `<h2>Related reading</h2><ul>${related.map(r => `<li><a href="${SITE}/blog/${r.slug}">${esc(r.title)}</a></li>`).join('')}</ul>` : ''}
-    ${relTools.length ? `<h2>Free tools for this topic</h2><ul>${relTools.map(tl => `<li><a href="${SITE}/tools/${tl.slug}">${esc(tl.name)}</a></li>`).join('')}</ul>` : ''}
+    ${relTools.length ? `<h2>Tools for this topic</h2><ul>${relTools.map(tl => `<li><a href="${SITE}/tools/${tl.slug}">${esc(tl.name)}</a></li>`).join('')}</ul>` : ''}
   </aside>` : '';
   const html = buildPage({
     path: url,
@@ -501,9 +501,9 @@ for (const calc of calculators) {
     path: `/tools/${calc.slug}`,
     title: `${calc.name} (Free)`,
     description: calc.description,
-    extraHead: `${mdAlternate(`/tools/${calc.slug}`)}\n  ${crumbTag(['Free AI Tools', '/tools'], [calc.name, `/tools/${calc.slug}`])}\n  <script type="application/ld+json">${JSON.stringify(app)}</script>\n  <script type="application/ld+json">${JSON.stringify(howTo)}</script>\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>`,
+    extraHead: `${mdAlternate(`/tools/${calc.slug}`)}\n  ${crumbTag(['Marketing tools', '/tools'], [calc.name, `/tools/${calc.slug}`])}\n  <script type="application/ld+json">${JSON.stringify(app)}</script>\n  <script type="application/ld+json">${JSON.stringify(howTo)}</script>\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>`,
     bodyHtml: `<main>
-  <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Free AI Tools</a> › <span>${esc(calc.name)}</span></nav>
+  <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Marketing tools</a> › <span>${esc(calc.name)}</span></nav>
   <h1>${esc(calc.name)}</h1>
   <p>${esc(calc.intro)}</p>
   <p><em>The interactive calculator loads here. Enable JavaScript to use it.</em></p>
@@ -522,30 +522,30 @@ for (const calc of calculators) {
 }
 
 // ── 4c-2. AI tool pages (/tools/<slug>) ───────────────────────────────────────
-// A tool needs JavaScript to run, so crawlers get what it does, how to use it and what is related.
-const aiTools = tools.filter((t) => !calculators.some((c) => c.slug === t.slug));
+// They run no AI: an example, then sign-up. Crawlers get the same words as AiToolPage.tsx.
 for (const tool of aiTools) {
-  const offer = toolOffer(tool.slug);
   const similar = getSimilarTools(tool.slug, aiTools);
   const guide = TOOL_GUIDES[tool.category];
-  const description = `${tool.description}. Free AI tool from Loraloop, no sign-up needed.`;
-  const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url: `${SITE}/tools/${tool.slug}`, description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Loraloop', url: SITE } };
+  const description = toolDescription(tool);
+  const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url: `${SITE}/tools/${tool.slug}`, description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '39', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Loraloop', url: SITE } };
   writePage(`/tools/${tool.slug}`, buildPage({
     path: `/tools/${tool.slug}`,
-    title: `${tool.name} (Free)`,
+    title: tool.name,
     description,
     hideUntilMount: true,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(app)}</script>\n  ${crumbTag(['Free AI Tools', '/tools'], [tool.name, `/tools/${tool.slug}`])}`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify(app)}</script>\n  ${crumbTag(['Marketing tools', '/tools'], [tool.name, `/tools/${tool.slug}`])}`,
     bodyHtml: `<main>
-  <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Free AI Tools</a> › <span>${esc(tool.name)}</span></nav>
+  <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Marketing tools</a> › <span>${esc(tool.name)}</span></nav>
   <h1>${esc(tool.name)}</h1>
   <p>${esc(description)}</p>
-  <h2>How to use it</h2><ol><li>Describe what you need: your product, your audience, the tone and any rules to follow.</li><li>Press Generate. The result appears on the page in seconds.</li><li>Copy it, edit it in your own words, or change your input and try again.</li></ol>
-  <h2>What to tell the tool</h2><ul>${guide.give.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Example for a made-up coffee shop</h2><p>${esc(TOOL_EXAMPLES[tool.slug]).replace(/\n/g, '<br>')}</p>
+  <h2>How it works</h2><ol>${TOOL_STEPS.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+  <p><a href="https://app.loraloop.com/signup">Create it in Loraloop</a> <a href="${SITE}/pricing">${esc(TOOL_PRICE)}</a></p>
+  <h2>Good to include</h2><ul>${guide.give.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   <h2>Check before you use the result</h2><ul>${guide.check.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   <h2>Guides for this job</h2><ul>${postLinks(guide.posts).map((l) => `<li><a href="${SITE}${l.href}">${esc(l.label)}</a></li>`).join('')}</ul>
-  <h2>${esc(offer.title)}</h2><p>${esc(offer.body)} <a href="${SITE}/pricing">${esc(offer.price)}</a></p>
-  <h2>More free ${esc(tool.category)} tools</h2><ul>${similar.map((t) => `<li><a href="${SITE}/tools/${t.slug}">${esc(t.name)}</a>: ${esc(t.description)}</li>`).join('')}</ul>
+  <h2>Questions</h2>${toolFaq(tool).map((i) => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')}
+  <h2>More ${esc(tool.category)} tools</h2><ul>${similar.map((t) => `<li><a href="${SITE}/tools/${t.slug}">${esc(t.name)}</a>: ${esc(t.description)}</li>`).join('')}</ul>
 </main>`,
   }));
 }
@@ -1048,7 +1048,7 @@ ${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) =>
 - [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
 - [AI Ads Manager (Sam)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.
 - [AI Email Marketer (Elliot)](${SITE}/ai-email-marketer): Klaviyo and Mailchimp flows and campaigns.
-- [Free marketing tools](${SITE}/tools): ad copy, hooks, landing page copy, brand voice, content pillars and more.
+- [Marketing tools](${SITE}/tools): finished examples of ad copy, hooks, landing page copy, brand voice and more, to create in Loraloop on a paid plan.
 
 ## Free calculators
 

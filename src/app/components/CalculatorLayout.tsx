@@ -1,130 +1,158 @@
 import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { getBlogSummary } from '../data/blogList';
-import { getCalculator } from '../data/calculatorsData';
+import { calculators, getCalculator } from '../data/calculatorsData';
 import { ToolNextStep } from './NextStep';
-import NextToolsSection from './NextToolsSection';
-import ToolCtaSection from './ToolCtaSection';
+import { FaqSection } from './site/sections';
+import { Container, Kicker } from './site/ui';
 
 interface Props {
   slug: string;
   children: ReactNode;
 }
 
-/** Shared chrome for the interactive calculators: header, how-to, benchmarks, FAQ, related posts. */
+const LINK = 'block rounded-[16px] bg-[var(--lx-mist)] p-4 text-[15px] font-medium transition-colors hover:bg-[var(--lx-mist-ink)]';
+
+/** Shared page for the calculators: title, the calculator itself, then how it works, FAQ and links. */
 export default function CalculatorLayout({ slug, children }: Props) {
   const used = useRef(false);
   const info = getCalculator(slug);
   if (!info) return null;
-  const related = info.relatedPosts.map((s) => getBlogSummary(s)).filter(Boolean);
+  const related = info.relatedPosts.map((s) => getBlogSummary(s)).filter((p) => p !== undefined);
+  const others = calculators.filter((c) => c.slug !== slug);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">
-      <nav className="text-sm text-gray-500 mb-6 flex items-center gap-2">
-        <Link to="/" className="hover:text-gray-900">Home</Link>
-        <span>/</span>
-        <Link to="/tools" className="hover:text-gray-900">Free AI Tools</Link>
-        <span>/</span>
-        <span className="text-gray-700">{info.name}</span>
-      </nav>
+    <div className="lx lx-green">
+      <Container>
+        <header className="mx-auto max-w-[760px] pb-10 pt-28 text-center md:pb-14 md:pt-36">
+          <Kicker><Link to="/tools">Free calculator</Link></Kicker>
+          <h1 className="lx-h2 mt-4">{info.name}</h1>
+          <p className="lx-lead mx-auto mt-5 max-w-[560px]">{info.shortDescription}</p>
+        </header>
 
-      <div className="mb-8">
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          <Link to="/tools" className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full hover:bg-emerald-100 transition-colors">FREE CALCULATOR</Link>
-          <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full">Runs in your browser · Nothing stored</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">{info.name}</h1>
-        <p className="text-lg text-gray-500 leading-relaxed max-w-2xl">{info.intro}</p>
-      </div>
+        {/* The first number typed counts as using the calculator. */}
+        <div className="mx-auto max-w-[1000px]" onChange={() => { if (!used.current) window.minilytics?.('goal', 'tool_used', { tool: slug }); used.current = true; }}>{children}</div>
+        <p className="mt-4 text-center text-[13.5px] text-[var(--lx-mute)]">Runs in your browser. Nothing is stored.</p>
 
-      {/* The first number typed counts as using the calculator. */}
-      <div onChange={() => { if (!used.current) window.minilytics?.('goal', 'tool_used', { tool: slug }); used.current = true; }}>{children}</div>
-
-      <ToolNextStep slug={slug} />
-
-      <div className="mt-12 space-y-8">
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">How to use the {info.name.toLowerCase()}</h2>
-          <ol className="space-y-3 text-sm text-gray-600">
-            {info.howTo.map((step, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center mt-0.5">{i + 1}</span>
-                <span className="leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        {info.benchmarks && (
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 overflow-x-auto">
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Benchmarks practitioners use</h2>
-            <p className="text-sm text-gray-500 mb-4">Rules of thumb from media buyers, not platform figures. Your own account average is the better baseline.</p>
-            <table className="w-full text-sm text-left min-w-[520px]">
-              <thead>
-                <tr className="text-gray-900 border-b border-gray-200">
-                  <th className="py-2 pr-4 font-bold">Metric</th><th className="py-2 pr-4 font-bold text-red-600">Weak</th><th className="py-2 pr-4 font-bold text-amber-600">Acceptable</th><th className="py-2 font-bold text-emerald-600">Strong</th>
-                </tr>
-              </thead>
-              <tbody>
-                {info.benchmarks.map((b, i) => (
-                  <tr key={i} className="border-b border-gray-100 last:border-0 text-gray-600">
-                    <td className="py-2 pr-4 font-medium text-gray-800">{b.label}</td><td className="py-2 pr-4">{b.weak}</td><td className="py-2 pr-4">{b.ok}</td><td className="py-2">{b.strong}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
-          <div className="flex flex-col gap-3">
-            {info.faq.map((item, i) => (
-              <details key={i} className="border border-gray-200 rounded-xl overflow-hidden group">
-                <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none bg-gray-50 hover:bg-gray-100 transition-colors">
-                  <span className="font-semibold text-gray-900 text-sm">{item.q}</span>
-                  <span className="text-gray-900 text-lg font-bold shrink-0 group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="px-5 py-4 text-sm text-gray-600 leading-relaxed border-t border-gray-200">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-
-        {related.length > 0 && (
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Go deeper</h2>
-            <ul className="space-y-2">
-              {related.map((p) => p && (
-                <li key={p.slug}>
-                  <Link to={`/blog/${p.slug}`} className="text-sm font-semibold text-gray-900 hover:underline">{p.title}</Link>
-                  <p className="text-sm text-gray-500 leading-relaxed">{p.description}</p>
+        <div className="mx-auto max-w-[780px]">
+          <section aria-labelledby="calc-how" className="pt-20 md:pt-28">
+            <h2 id="calc-how" className="text-[26px] font-semibold tracking-[-0.03em]">How it works</h2>
+            <p className="mt-3 text-[16px] leading-[1.65] text-[var(--lx-slate)]">{info.intro}</p>
+            <ol className="mt-6 border-t border-[var(--lx-line)]">
+              {info.howTo.map((step, i) => (
+                <li key={step} className="grid grid-cols-[28px_1fr] border-b border-[var(--lx-line)] py-4 text-[15.5px] leading-[1.6]">
+                  <span className="text-[var(--lx-mute)]">{i + 1}</span>
+                  <span>{step}</span>
                 </li>
               ))}
-            </ul>
-          </div>
-        )}
-      </div>
+            </ol>
+          </section>
 
-      <NextToolsSection guide={false} currentSlug={slug} />
-      <ToolCtaSection />
+          {info.benchmarks && (
+            <section aria-labelledby="calc-ranges" className="pt-14">
+              <h2 id="calc-ranges" className="text-[26px] font-semibold tracking-[-0.03em]">What is a good result?</h2>
+              <p className="mt-3 text-[16px] leading-[1.65] text-[var(--lx-slate)]">These are rules of thumb. Your own average is the better guide.</p>
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full min-w-[520px] text-left text-[15px]">
+                  <thead className="text-[13.5px] text-[var(--lx-slate)]">
+                    <tr className="border-b border-[var(--lx-line)]">
+                      {['Metric', 'Weak', 'Acceptable', 'Strong'].map((h) => <th key={h} className="py-3 pr-4 font-medium">{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {info.benchmarks.map((b) => (
+                      <tr key={b.label} className="border-b border-[var(--lx-line)] text-[var(--lx-slate)]">
+                        <td className="py-3 pr-4 text-[var(--lx-ink)]">{b.label}</td><td className="py-3 pr-4">{b.weak}</td><td className="py-3 pr-4">{b.ok}</td><td className="py-3">{b.strong}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          <div className="pt-14"><ToolNextStep slug={slug} /></div>
+        </div>
+      </Container>
+
+      <FaqSection items={info.faq} id="calc-faq" />
+
+      <Container>
+        <div className="mx-auto grid max-w-[1000px] gap-10 pb-28 md:grid-cols-2">
+          <section aria-labelledby="calc-others">
+            <h2 id="calc-others" className="text-[20px] font-semibold tracking-[-0.02em]">More calculators</h2>
+            <ul className="mt-4 grid gap-2">
+              {others.map((c) => <li key={c.slug}><Link to={`/tools/${c.slug}`} className={LINK}>{c.name}</Link></li>)}
+            </ul>
+            <Link to="/tools" className="mt-4 inline-block py-2 text-[15px] underline underline-offset-4">See all free tools</Link>
+          </section>
+          {related.length > 0 && (
+            <section aria-labelledby="calc-guides">
+              <h2 id="calc-guides" className="text-[20px] font-semibold tracking-[-0.02em]">Guides</h2>
+              <ul className="mt-4 grid gap-2">
+                {related.map((p) => <li key={p.slug}><Link to={`/blog/${p.slug}`} className={LINK}>{p.title}</Link></li>)}
+              </ul>
+            </section>
+          )}
+        </div>
+      </Container>
     </div>
   );
 }
 
-/** Small presentational helpers shared by the calculators. */
-export function Field({ label, hint, value, onChange, prefix, suffix, step = 'any', min = 0 }: {
-  label: string; hint?: string; value: string; onChange: (v: string) => void; prefix?: string; suffix?: string; step?: string; min?: number;
+/** Inputs on one side, one main answer on the other. */
+export function Calculator({ children, label, value, tag, rows, note }: {
+  children: ReactNode; label: string; value: string; tag?: ReactNode; rows: { label: string; value: string; tag?: ReactNode }[]; note: string;
 }) {
   return (
-    <label className="block">
-      <span className="block text-sm font-semibold text-gray-800 mb-1">{label}</span>
-      <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-gray-400 bg-white">
-        {prefix && <span className="px-3 text-gray-500 text-sm">{prefix}</span>}
-        <input type="number" inputMode="decimal" min={min} step={step} value={value} onChange={(e) => onChange(e.target.value)} className="flex-1 min-w-0 px-3 py-3 text-sm focus:outline-none" />
-        {suffix && <span className="px-3 text-gray-500 text-sm">{suffix}</span>}
+    <div className="grid rounded-[28px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-2 lg:grid-cols-2">
+      <div className="grid min-w-0 content-start gap-5 p-4 sm:p-7">{children}</div>
+      <div className="min-w-0 rounded-[22px] bg-[var(--lx-ground)] p-5 sm:p-7">
+        <p className="text-[15px] text-[var(--lx-slate)]">{label}</p>
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[44px] font-semibold leading-[1.1] tracking-[-0.045em] tabular-nums sm:text-[56px]">{value}{tag}</p>
+        <dl className="mt-7 border-t border-[var(--lx-line)]">
+          {rows.map((r) => (
+            <div key={r.label} className="flex items-baseline justify-between gap-4 border-b border-[var(--lx-line)] py-3.5 text-[15px]">
+              <dt className="text-[var(--lx-slate)]">{r.label}</dt>
+              <dd className="flex items-baseline gap-2.5 text-right font-medium tabular-nums">{r.tag}{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-[15px] leading-[1.6] text-[var(--lx-slate)]">{note}</p>
       </div>
-      {hint && <span className="block text-xs text-gray-500 mt-1 leading-relaxed">{hint}</span>}
+    </div>
+  );
+}
+
+/** A small change next to a number, such as +12%. Without `better` it stays grey: neither good nor bad. */
+export function Change({ value, better }: { value: number; better?: boolean }) {
+  if (!Number.isFinite(value)) return null;
+  const color = better === undefined ? 'text-[var(--lx-mute)]' : better ? 'text-[var(--lx-green)]' : 'text-[var(--lx-amber)]';
+  return <span className={`text-[13.5px] font-medium tracking-normal ${color}`}>{value >= 0 ? '+' : ''}{(value * 100).toFixed(0)}%</span>;
+}
+
+interface InputProps {
+  value: string; onChange: (v: string) => void; prefix?: string; suffix?: string; step?: string; min?: number;
+}
+
+/** The number box itself. Pass `label` where no visible label wraps it, as in a table. */
+export function NumberInput({ value, onChange, prefix, suffix, step = 'any', min = 0, label }: InputProps & { label?: string }) {
+  return (
+    <span className="flex h-12 items-center rounded-[14px] border border-[var(--lx-line)] bg-[var(--lx-ground)] px-3 text-[16px] transition-colors focus-within:border-[var(--lx-mute)]">
+      {prefix && <span className="mr-1 text-[var(--lx-mute)]">{prefix}</span>}
+      <input type="number" inputMode="decimal" aria-label={label} min={min} step={step} value={value} onChange={(e) => onChange(e.target.value)}
+        className="w-full min-w-0 flex-1 bg-transparent tabular-nums !outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
+      {suffix && <span className="ml-2 text-[var(--lx-mute)]">{suffix}</span>}
+    </span>
+  );
+}
+
+export function Field({ label, hint, ...input }: InputProps & { label: string; hint?: string }) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-[15px] font-medium">{label}</span>
+      <NumberInput {...input} />
+      {hint && <span className="mt-1.5 block text-[13.5px] leading-[1.5] text-[var(--lx-slate)]">{hint}</span>}
     </label>
   );
 }
@@ -132,18 +160,23 @@ export function Field({ label, hint, value, onChange, prefix, suffix, step = 'an
 export type Band = 'weak' | 'ok' | 'strong' | 'na';
 
 export function Stat({ label, value, band = 'na', note }: { label: string; value: string; band?: Band; note?: string }) {
-  const color = band === 'weak' ? 'text-red-600 bg-red-50 border-red-100' : band === 'ok' ? 'text-amber-700 bg-amber-50 border-amber-100' : band === 'strong' ? 'text-emerald-700 bg-emerald-50 border-emerald-100' : 'text-gray-900 bg-gray-50 border-gray-200';
   const tag = band === 'weak' ? 'Weak' : band === 'ok' ? 'Acceptable' : band === 'strong' ? 'Strong' : null;
+  const color = band === 'weak' ? 'text-[var(--lx-amber)]' : band === 'strong' ? 'text-[var(--lx-green)]' : 'text-[var(--lx-slate)]';
   return (
-    <div className={`rounded-xl border p-4 ${color}`}>
-      <div className="text-xs font-semibold uppercase tracking-wide opacity-70">{label}</div>
-      <div className="text-2xl font-extrabold mt-1">{value}</div>
-      {tag && <div className="text-xs font-bold mt-1">{tag}</div>}
-      {note && <div className="text-xs mt-2 leading-relaxed opacity-80">{note}</div>}
+    <div className="rounded-[16px] bg-[var(--lx-mist)] p-4">
+      <div className="text-[13.5px] text-[var(--lx-slate)]">{label}</div>
+      <div className="mt-1 text-2xl font-semibold tracking-[-0.03em] tabular-nums">{value}</div>
+      {tag && <div className={`mt-1 text-[13px] font-medium ${color}`}>{tag}</div>}
+      {note && <div className="mt-2 text-[13px] leading-relaxed text-[var(--lx-slate)]">{note}</div>}
     </div>
   );
 }
 
 export const fmtPct = (n: number) => (Number.isFinite(n) ? `${(n * 100).toFixed(1)}%` : '–');
 export const fmtMoney = (n: number) => (Number.isFinite(n) ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }) : '–');
+/** Whole dollars from $1,000 up and for round amounts, cents otherwise. */
+export const fmtShort = (n: number) => {
+  const digits = Math.abs(n) >= 1000 || Number.isInteger(n) ? 0 : 2;
+  return Number.isFinite(n) ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }) : '–';
+};
 export const num = (s: string) => { const n = parseFloat(s); return Number.isFinite(n) ? n : NaN; };

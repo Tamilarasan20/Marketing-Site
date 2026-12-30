@@ -1,18 +1,6 @@
 import type { ComponentType } from 'react';
 import { useParams } from 'react-router';
-import BrandVoice from './tools/BrandVoice';
-import SocialCalendar from './tools/SocialCalendar';
-import ContentPillars from './tools/ContentPillars';
-import HookGenerator from './tools/HookGenerator';
-import AdCopy from './tools/AdCopy';
-import MarketingStrategy from './tools/MarketingStrategy';
-import LandingPageCopy from './tools/LandingPageCopy';
-import ProductDescription from './tools/ProductDescription';
-import CompetitorAudit from './tools/CompetitorAudit';
-import BioGenerator from './tools/BioGenerator';
-import BlogTitleGenerator from './tools/BlogTitleGenerator';
-import InstagramCaption from './tools/InstagramCaption';
-import GenericTool from './tools/GenericTool';
+import AiToolPage from './tools/AiToolPage';
 import HookRateCalculator from './tools/HookRateCalculator';
 import CreativeTestingCalculator from './tools/CreativeTestingCalculator';
 import BreakEvenRoasCalculator from './tools/BreakEvenRoasCalculator';
@@ -24,7 +12,7 @@ import BudgetAllocator from './tools/BudgetAllocator';
 import PerformanceBenchmark from './tools/PerformanceBenchmark';
 import { getToolBySlug } from '../data/toolsData';
 
-const toolComponents: Record<string, ComponentType> = {
+const calculatorPages: Record<string, ComponentType> = {
   'ai-roi-calculator': MarketingRoiCalculator,
   'customer-lifetime-value': LifetimeValueCalculator,
   'marketing-budget-allocator': BudgetAllocator,
@@ -34,34 +22,22 @@ const toolComponents: Record<string, ComponentType> = {
   'break-even-roas-calculator': BreakEvenRoasCalculator,
   'google-ads-wasted-spend-finder': GoogleAdsWastedSpendFinder,
   'google-ads-budget-calculator': GoogleAdsBudgetCalculator,
-  'brand-voice': BrandVoice,
-  'social-calendar': SocialCalendar,
-  'content-pillars': ContentPillars,
-  'hook-generator': HookGenerator,
-  'ad-copy': AdCopy,
-  'marketing-strategy': MarketingStrategy,
-  'landing-page-copy': LandingPageCopy,
-  'product-description': ProductDescription,
-  'competitor-audit': CompetitorAudit,
-  'bio-generator': BioGenerator,
-  'blog-title-generator': BlogTitleGenerator,
-  'instagram-caption': InstagramCaption,
 };
 
+/** Calculators run in the browser. Every other tool shares one page that leads to Loraloop. */
 export default function ToolEmbed() {
-  const { slug } = useParams<{ slug: string }>();
-  const ToolComponent = toolComponents[slug ?? ''];
+  const { slug = '' } = useParams<{ slug: string }>();
+  const Calculator = calculatorPages[slug];
+  if (Calculator) return <Calculator />;
 
-  if (ToolComponent) return <ToolComponent />;
-
-  // For known tools not yet fully implemented, use GenericTool
-  const knownTool = getToolBySlug(slug ?? '');
-  if (knownTool) return <GenericTool />;
+  const tool = getToolBySlug(slug);
+  // The key clears what was typed when people move on to another tool.
+  if (tool) return <AiToolPage key={slug} tool={tool} />;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-20 text-center">
       <p className="text-gray-500 text-lg mb-4">Tool not found.</p>
-      <a href="/tools" className="text-gray-900 hover:underline text-sm">Browse all free tools →</a>
+      <a href="/tools" className="text-gray-900 hover:underline text-sm">See all tools →</a>
     </div>
   );
 }
