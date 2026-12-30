@@ -184,7 +184,7 @@
 .ow-rail button[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border:2px solid var(--lx-ink);border-radius:16px}
 .ow-rail img{width:21px;height:21px;object-fit:contain}
 .ow-rail small{grid-column:1/-1;font-size:12.5px;line-height:1;text-align:center;color:var(--lx-slate)}
-:is(.ow-head i,.ow-logos,.ow-keys) img{object-fit:contain}
+:is(.ow-rail,.ow-head i,.ow-logos,.ow-keys) img[src*=openrouter]{border-radius:24%}
 .ow-others{align-self:center;padding:0 4px;font-size:15px;white-space:nowrap;color:var(--lx-slate)}
 .ow-rail svg{position:absolute;right:-4px;bottom:-4px;z-index:1;width:17px;height:17px;padding:3.5px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--lx-line);color:var(--lx-slate)}
 .ow-models{min-width:0;min-height:264px;padding:16px 10px 10px}
