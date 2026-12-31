@@ -89,7 +89,8 @@ export function searchDocs(query: string, limit = 8): SearchHit[] {
     const count = seen.get(part.page) ?? 0;
     if (count >= 2) return [];
     seen.set(part.page, count + 1);
-    const at = Math.max(0, part.text.toLowerCase().indexOf(words[0]!) - 40);
+    const found = part.text.toLowerCase().indexOf(words[0]!);
+    const at = found > 40 ? part.text.indexOf(" ", found - 40) + 1 : 0;
     return [{ page: part.page, heading: part.heading, text: plain(part.text.slice(at, at + 130).trim()) }];
   }).slice(0, limit);
 }

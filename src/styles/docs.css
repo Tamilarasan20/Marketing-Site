@@ -47,7 +47,7 @@
 .docs-side a[aria-current=page]{background:var(--lx-mist);color:var(--lx-ink);font-weight:500}
 .docs-side .docs-home-link{margin-bottom:8px;padding-left:12px}
 .docs-side details{margin-bottom:10px}
-.docs-side summary{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 10px 0 8px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;list-style:none}
+.docs-side summary{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 10px 0 8px;border-radius:10px;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;list-style:none}
 .docs-side summary::-webkit-details-marker{display:none}
 .docs-side summary .lx-mascot{width:27px;height:27px}
 .docs-side summary>svg{width:15px;height:15px;margin-left:auto;color:var(--lx-mute);transition:rotate .2s}
@@ -162,6 +162,7 @@
 .docs-home h2{font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15;letter-spacing:-.036em}
 .docs-home h2+p{margin-top:8px;color:var(--lx-slate)}
 .docs-home .docs-shot{margin-top:36px}
+@media (min-width:900px){.docs-home .docs-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .docs-start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;counter-reset:step}
 .docs-start li{counter-increment:step}
 .docs-start a{display:flex;flex-direction:column;height:100%;padding:18px 20px 22px;border:1px solid var(--lx-line);border-radius:20px;transition:border-color .2s}
@@ -190,6 +191,7 @@
 .docs-search label{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 20px;border-bottom:1px solid var(--lx-line)}
 .docs-search label svg{width:19px;height:19px;flex:none;color:var(--lx-mute)}
 .docs-search input{flex:1;min-width:0;height:50px;border:0;background:none;font-size:17px;outline:none}
+.lx.docs .docs-search input:focus-visible{outline:none;box-shadow:none}
 .docs-search input::-webkit-search-cancel-button{display:none}
 .docs-search p{padding:14px 22px 4px;font-size:14px;color:var(--lx-mute)}
 .docs-search p:last-child{padding-bottom:20px}
@@ -246,4 +248,5 @@
   .docs-code pre{padding-top:48px;padding-right:18px}
 }
 body:has(.docs[data-menu]){overflow:hidden}
+html:has(.docs){scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){.docs *{transition:none!important}}

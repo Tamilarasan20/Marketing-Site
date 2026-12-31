@@ -58,7 +58,7 @@ export default function DocsLayout() {
       <div className="docs-frame">
         <aside className="docs-side" id="docs-menu">
           <nav className="docs-side-tabs" aria-label="Parts of the docs">
-            {DOCS_TABS.map((t) => <Link key={t.id} to={firstPage(t)} aria-current={t === tab ? "true" : undefined}>{t.title}</Link>)}
+            {DOCS_TABS.map((t) => <Link key={t.id} to={firstPage(t)} aria-current={t === tab ? "true" : undefined}>{t.title}{t.soon && " (soon)"}</Link>)}
           </nav>
           <Pages tab={tab} slug={slug} />
         </aside>

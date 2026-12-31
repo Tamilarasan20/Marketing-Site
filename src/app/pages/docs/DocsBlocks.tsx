@@ -59,7 +59,7 @@ export function Cards({ cards }: { cards: { title: string; text: string; href: s
 }
 
 export function Shot({ src, alt, eager = false }: { src: string; alt: string; eager?: boolean }) {
-  return <figure className="docs-shot"><div><img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" /></div></figure>;
+  return <figure className="docs-shot"><div><img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} width={2160} height={1350} /></div></figure>;
 }
 
 export default function DocsBlocks({ blocks }: { blocks: Block[] }) {

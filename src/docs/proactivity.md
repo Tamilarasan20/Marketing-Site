@@ -1,6 +1,6 @@
 ---
 title: Let the team write first
-seo: Proactivity: When Your AI Team Should Message You First
+seo: Proactivity: When Your AI Team Messages You First
 description: Choose what your team watches and when it can write to you.
 ---
 With Proactivity on, your team can message you first with a question, an update or a draft. For example: "A customer asked about pricing. Want a draft?" Replies are never sent for you.

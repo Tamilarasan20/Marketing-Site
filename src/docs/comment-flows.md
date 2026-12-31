@@ -1,6 +1,6 @@
 ---
 title: Answer comments by itself
-seo: Comment Flows: Automatic Replies and Messages on Social
+seo: Comment Flows: Automatic Replies on Social Media
 description: Reply in public or send a message when someone comments, on Instagram, Facebook and X.
 ---
 You post "Comment MENU and we send it to you". A comment flow does the sending.
