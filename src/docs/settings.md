@@ -28,6 +28,8 @@ Choose **All**, **Important** or **None**. "Important" keeps things that wait fo
 
 ## Get updates where you work
 
+See [Choose your notifications](/docs/notifications) for emails, browser messages, Slack and Discord.
+
 You can get updates in Slack or Discord, and link WhatsApp with a code.
 
 ## Technical view

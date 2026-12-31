@@ -44,6 +44,8 @@ What usually helps:
 - Questions and answers of 40 to 60 words at the end of a page
 - Being named on sites the AI apps already read
 
+See the whole job in [Get named in AI answers](/docs/example-ai-answers).
+
 ## Check every week
 
 Turn on **Weekly AEO check**. One answer can change by luck, so look at the trend over several weeks, not at one day.

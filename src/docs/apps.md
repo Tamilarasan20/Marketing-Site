@@ -27,6 +27,16 @@ A teammate can only see and do what you connect. Start with the one account you 
 
 Many more apps are in the list. Use the search.
 
+## Step by step
+
+```cards
+Google | Search Console, Analytics and Google Ads | /docs/connect-google | sophie
+Instagram and Facebook | Posts, comments and Meta Ads | /docs/connect-meta | buzz
+Your shop | Shopify and payments | /docs/connect-shop | nora
+Your email tool | Klaviyo, Mailchimp or Resend | /docs/connect-email | elliot
+Other social accounts | LinkedIn, X, TikTok, YouTube and more | /docs/connect-social | buzz
+```
+
 ## What the labels mean
 
 - **Connected**: it works.

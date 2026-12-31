@@ -54,6 +54,29 @@ import connectAiApps from "./connect-ai-apps.md?raw";
 import mcp from "./mcp.md?raw";
 import ownTools from "./own-tools.md?raw";
 import docsForAi from "./docs-for-ai.md?raw";
+import connectGoogle from "./connect-google.md?raw";
+import connectMeta from "./connect-meta.md?raw";
+import connectShop from "./connect-shop.md?raw";
+import connectEmail from "./connect-email.md?raw";
+import connectSocial from "./connect-social.md?raw";
+import notifications from "./notifications.md?raw";
+import exampleAiAnswers from "./example-ai-answers.md?raw";
+import exampleBuyingQuestions from "./example-buying-questions.md?raw";
+import examplePageFix from "./example-page-fix.md?raw";
+import exampleWeekOfPosts from "./example-week-of-posts.md?raw";
+import exampleArticleToPosts from "./example-article-to-posts.md?raw";
+import exampleProductPictures from "./example-product-pictures.md?raw";
+import exampleVideoOpenings from "./example-video-openings.md?raw";
+import exampleAdWaste from "./example-ad-waste.md?raw";
+import exampleCartEmail from "./example-cart-email.md?raw";
+import exampleCreatorList from "./example-creator-list.md?raw";
+import exampleWeeklyReport from "./example-weekly-report.md?raw";
+import exampleLaunch from "./example-launch.md?raw";
+import whoSeesWhat from "./who-sees-what.md?raw";
+import workTogether from "./work-together.md?raw";
+import teamApps from "./team-apps.md?raw";
+import teamRules from "./team-rules.md?raw";
+import slackAndDiscord from "./slack-and-discord.md?raw";
 
 /** Every docs file by its name. */
 export const SOURCES: Record<string, string> = {
@@ -113,4 +136,27 @@ export const SOURCES: Record<string, string> = {
   mcp,
   "own-tools": ownTools,
   "docs-for-ai": docsForAi,
+  "connect-google": connectGoogle,
+  "connect-meta": connectMeta,
+  "connect-shop": connectShop,
+  "connect-email": connectEmail,
+  "connect-social": connectSocial,
+  notifications,
+  "example-ai-answers": exampleAiAnswers,
+  "example-buying-questions": exampleBuyingQuestions,
+  "example-page-fix": examplePageFix,
+  "example-week-of-posts": exampleWeekOfPosts,
+  "example-article-to-posts": exampleArticleToPosts,
+  "example-product-pictures": exampleProductPictures,
+  "example-video-openings": exampleVideoOpenings,
+  "example-ad-waste": exampleAdWaste,
+  "example-cart-email": exampleCartEmail,
+  "example-creator-list": exampleCreatorList,
+  "example-weekly-report": exampleWeeklyReport,
+  "example-launch": exampleLaunch,
+  "who-sees-what": whoSeesWhat,
+  "work-together": workTogether,
+  "team-apps": teamApps,
+  "team-rules": teamRules,
+  "slack-and-discord": slackAndDiscord,
 };

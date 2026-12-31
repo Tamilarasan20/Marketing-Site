@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import type { Block } from "../../../docs";
-import { readInline } from "../../../docs/markdown";
+import { readInline, type ChatLine } from "../../../docs/markdown";
 import { Mascot, type MascotName } from "../../components/site/ui";
 
 export const Soon = () => <span className="docs-soon">Coming soon</span>;
@@ -41,7 +41,7 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
 
 export function Ask({ who, text }: { who: string; text: string }) {
   return (
-    <div className="docs-ask">
+    <div className="docs-ask" data-who={who.toLowerCase()}>
       <div><Mascot name={who.toLowerCase() as MascotName} /><span>Send to <b>{who}</b></span><CopyButton text={text} /></div>
       <p>{text}</p>
     </div>
@@ -52,9 +52,36 @@ export function Cards({ cards }: { cards: { title: string; text: string; href: s
   return (
     <ul className="docs-cards">
       {cards.map((card) => (
-        <li key={card.href}><DocsLink href={card.href}>{card.who && <Mascot name={card.who} />}<b>{card.title}<ArrowRight aria-hidden="true" /></b><span>{card.text}</span></DocsLink></li>
+        <li key={card.href} data-who={card.who}><DocsLink href={card.href}>{card.who && <Mascot name={card.who} />}<b>{card.title}<ArrowRight aria-hidden="true" /></b><span>{card.text}</span></DocsLink></li>
       ))}
     </ul>
+  );
+}
+
+const PARTS: Record<ChatLine["kind"], string> = { you: "docs-chat-you", doing: "docs-chat-doing", say: "docs-chat-say", card: "", row: "", button: "" };
+
+/** A sample chat. The lines from "card:" on form one result card. */
+export function SampleChat({ who, lines }: { who: string; lines: ChatLine[] }) {
+  const name = who.toLowerCase() as MascotName;
+  const cut = lines.findIndex((l) => l.kind === "card");
+  const talk = cut < 0 ? lines : lines.slice(0, cut), result = cut < 0 ? [] : lines.slice(cut);
+  return (
+    <figure className="docs-chat" data-who={name}>
+      <div>
+        <p className="docs-chat-top"><Mascot name={name} /><b>{who}</b></p>
+        {talk.map((line, i) => <p key={i} className={PARTS[line.kind]} style={{ "--n": i } as CSSProperties}>{line.text}</p>)}
+        {result.length > 0 && (
+          <div className="docs-chat-card" style={{ "--n": talk.length } as CSSProperties}>
+            {result.map((line, i) => {
+              if (line.kind === "card") return <b key={i}>{line.text}</b>;
+              if (line.kind === "button") return <span key={i} className="docs-chat-button">{line.text}</span>;
+              return <p key={i}><span>{line.text}</span>{line.value && <strong>{line.value}</strong>}{line.bar !== undefined && <i style={{ width: `${line.bar}%` }} />}</p>;
+            })}
+          </div>
+        )}
+      </div>
+      <figcaption>Sample chat with made-up numbers</figcaption>
+    </figure>
   );
 }
 
@@ -74,7 +101,7 @@ export default function DocsBlocks({ blocks }: { blocks: Block[] }) {
           case "text": return <p key={i}><Text>{block.text}</Text></p>;
           case "list": {
             const Tag = block.ordered ? "ol" : "ul";
-            return <Tag key={i}>{block.items.map((item, n) => <li key={n}><div><Text>{item}</Text></div></li>)}</Tag>;
+            return <Tag key={i} {...(block.start > 1 ? { start: block.start, style: { "--from": block.start - 1 } as CSSProperties } : {})}>{block.items.map((item, n) => <li key={n}><div><Text>{item}</Text></div></li>)}</Tag>;
           }
           case "table":
             return (
@@ -87,7 +114,8 @@ export default function DocsBlocks({ blocks }: { blocks: Block[] }) {
             );
           case "code": return <div key={i} className="docs-code"><CopyButton text={block.text} /><pre tabIndex={0}><code translate="no">{block.text}</code></pre></div>;
           case "ask": return <Ask key={i} who={block.who} text={block.text} />;
-          case "cards": return <Cards key={i} cards={block.cards} />;
+          case "cards": return <Cards key={i} cards={block.cards.map((card) => ({ ...card, who: card.who as MascotName | undefined }))} />;
+          case "chat": return <SampleChat key={i} who={block.who} lines={block.lines} />;
           case "note": return <aside key={i} className="docs-note"><p><Text>{block.text}</Text></p></aside>;
           case "image": return <Shot key={i} src={block.src} alt={block.alt} eager={i < 3} />;
         }
