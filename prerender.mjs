@@ -253,6 +253,7 @@ function buildPage({ in: { language, file } = inEnglish, path, title, fullTitle,
   const t = esc(fullTitle || pageTitle(title));
   const d = esc(metaDescription(description));
   const img = esc(ogImage);
+  const imgAlt = esc(ogImageAlt || fullTitle || pageTitle(title));
   let html = source
     .replace(/<html lang="[^"]*"/, `<html lang="${language.tag}"`)
     .replace('<script type="module"', file ? `<script defer src="${file}"></script>\n    $&` : '$&')
@@ -270,8 +271,9 @@ function buildPage({ in: { language, file } = inEnglish, path, title, fullTitle,
     .replace(/\s*<meta name="twitter:(card|title|description)"[^>]*\/>/g, '')
     .replace(/\s*<!-- Twitter \/ X [^>]*-->/, '')
     .replace(/\s*<meta name="theme-color"[^>]*\/>/, '')
-    .replace('</head>',
-      `  <meta name="description" content="${d}" />
+    // Right after the title: link readers such as Slack stop after the first 32 KB, and the inline styles are longer.
+    .replace('</title>', () => `</title>
+  <meta name="description" content="${d}" />
   <meta name="robots" content="${index ? 'index' : 'noindex'}, follow" />
   <meta name="author" content="Loraloop" />
   <link rel="canonical" href="${url}" />
@@ -285,15 +287,16 @@ function buildPage({ in: { language, file } = inEnglish, path, title, fullTitle,
   <meta property="og:image" content="${img}" />
   <meta property="og:image:width" content="${ogImageWidth}" />
   <meta property="og:image:height" content="${ogImageHeight}" />
-  <meta property="og:image:alt" content="${esc(ogImageAlt || fullTitle || pageTitle(title))}" />
+  <meta property="og:image:alt" content="${imgAlt}" />
   <meta property="og:locale" content="${language.ogLocale}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="${TWITTER_HANDLE}" />
   <meta name="twitter:title" content="${t}" />
   <meta name="twitter:description" content="${d}" />
   <meta name="twitter:image" content="${img}" />
-  <meta name="theme-color" content="${THEME_COLOR}" />
-  ${extraHead}
+  <meta name="twitter:image:alt" content="${imgAlt}" />
+  <meta name="theme-color" content="${THEME_COLOR}" />`)
+    .replace('</head>', () => `  ${extraHead}
 </head>`)
     .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
   return html;
