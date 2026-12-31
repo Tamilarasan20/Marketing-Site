@@ -886,6 +886,7 @@ const STATIC_ROUTES = [
   { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
   ...pageMeta.filter((m) => /^\/(integrations|bring-your-own-ai|enterprise)/.test(m.path)).map((m) => ({ path: m.path, priority: '0.9', changefreq: 'monthly' })),
   { path: '/solution', priority: '0.8', changefreq: 'monthly' },
+  { path: '/solutions', priority: '0.9', changefreq: 'monthly' },
   { path: '/blog', priority: '0.9', changefreq: 'daily' },
   { path: '/tools', priority: '0.8', changefreq: 'monthly' },
   { path: '/partners', priority: '0.7', changefreq: 'monthly' },
@@ -1093,6 +1094,7 @@ ${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) =>
 
 ## Product pages
 
+- [Solutions](${SITE}/solutions): every marketing job Loraloop does, and every kind of team it is set up for.
 - [AEO: your brand in AI answers](${SITE}/aeo): asks Claude, ChatGPT, Grok, Muse and Gemini your buyers' questions and shows who gets named.
 - [AI SEO and GEO Strategist (Sophie)](${SITE}/ai-seo-geo-strategist): keyword research, optimized articles, AI-search visibility.
 - [Lora, your AI marketer](${SITE}/lora): runs AEO, SEO, social, ads and email, and waits for your approval.

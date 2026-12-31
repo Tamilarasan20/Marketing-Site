@@ -18,7 +18,7 @@ import appLogo from "../../assets/loraloop-icon.svg";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import { cn } from "./ui/utils";
 import { DESKTOP_AND_HOSTING } from "../data/features";
-import { CONNECT, PRODUCTS, RESOURCES, SPECIALISTS } from "../data/siteLinks";
+import { CONNECT, PRODUCTS, RESOURCES, SOLUTION_JOBS, SPECIALISTS, type Product } from "../data/siteLinks";
 import { segments } from "../data/segments";
 
 function truncateName(name: string, max = 24): string {
@@ -29,7 +29,7 @@ export type HeaderVariant = "default" | "light";
 
 export type MenuKey = "product" | "solutions" | "resources" | "app";
 
-const SEGMENT_ICONS: Record<string, LucideIcon> = {
+export const SEGMENT_ICONS: Record<string, LucideIcon> = {
   "/for-ecommerce": ShoppingBag,
   "/for-saas": LayoutGrid,
   "/for-agencies": Users,
@@ -50,6 +50,8 @@ interface MenuDef {
   key: MenuKey;
   label: string;
   heading: string;
+  /** Optional row of characters above the items (Solutions). */
+  jobs?: { heading: string; items: Product[] };
   items: MenuItem[];
   /** Optional second column of plain links (Resources). */
   links?: { heading: string; items: { to: string; label: string }[] }[];
@@ -74,6 +76,7 @@ export const MENUS: MenuDef[] = [
     key: "solutions",
     label: "Solutions",
     heading: "By team",
+    jobs: { heading: "By job", items: SOLUTION_JOBS },
     items: segments.map((seg) => ({ to: seg.slug, label: seg.menuLabel, note: seg.menuNote, icon: SEGMENT_ICONS[seg.slug] })),
     featured: [
       { title: "Meta ads audit", note: "Find wasted spend, tracking and creative problems in your account", to: "/free-meta-ads-audit" },
@@ -280,10 +283,13 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
           {active && (
             <div className="mx-auto grid max-h-[calc(100dvh-6rem)] max-w-[1120px] gap-10 overflow-y-auto rounded-[28px] border border-[#e3e8ef] bg-white p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] lg:grid-cols-[1fr_320px] lg:p-7">
               <div className="min-w-0">
-                <div className="flex items-center gap-4">
-                  <p className="shrink-0 text-[15px] text-[#8592a6]">{active.heading}</p>
-                  <span className="h-px flex-1 bg-[#e3e8ef]" aria-hidden="true" />
-                </div>
+                {active.jobs && (
+                  <div className="mb-6">
+                    <MenuHeading>{active.jobs.heading}</MenuHeading>
+                    <div className="mt-3"><Teammates items={active.jobs.items} onClick={closeAll} /></div>
+                  </div>
+                )}
+                <MenuHeading>{active.heading}</MenuHeading>
                 {active.key === "product" ? <ProductMenu onClick={closeAll} /> : <div className={cn("mt-5 grid gap-x-8 gap-y-2", active.links ? "md:grid-cols-[1fr_1fr]" : "md:grid-cols-2")}>
                   <ul className={cn("grid gap-2", !active.links && "md:col-span-2 md:grid-cols-2")}>
                     {active.items.map((item) => {
@@ -345,6 +351,29 @@ export default function Header(_props: { variant?: HeaderVariant } = {}) {
   );
 }
 
+const MenuHeading = ({ children }: { children: string }) => (
+  <div className="flex items-center gap-4">
+    <p className="shrink-0 text-[15px] text-[#8592a6]">{children}</p>
+    <span className="h-px flex-1 bg-[#e3e8ef]" aria-hidden="true" />
+  </div>
+);
+
+const Teammates = ({ items, onClick }: { items: Product[]; onClick: () => void }) => (
+  <ul className="grid gap-2 md:grid-cols-4">
+    {items.map((p) => (
+      <li key={p.label}>
+        <Link to={p.to} onClick={onClick} className="flex items-center gap-3 rounded-[14px] p-2 transition-colors hover:bg-[#f6f8fb]">
+          <img src={p.img} alt="" width={40} height={40} className="size-11 shrink-0 object-contain" />
+          <span className="min-w-0">
+            <span className="block text-[15px] font-medium text-[#0b1b33]">{p.label}</span>
+            <span className="block text-[13.5px] text-[#55657d]">{p.note}</span>
+          </span>
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
+
 /** The two products as large cards, with Lora's specialists in a row below. */
 function ProductMenu({ onClick }: { onClick: () => void }) {
   return (
@@ -363,19 +392,7 @@ function ProductMenu({ onClick }: { onClick: () => void }) {
         ))}
       </ul>
       <p className="mt-6 text-[15px] text-[#8592a6]">On Lora's team</p>
-      <ul className="mt-2 grid gap-2 md:grid-cols-4">
-        {SPECIALISTS.map((p) => (
-          <li key={p.label}>
-            <Link to={p.to} onClick={onClick} className="flex items-center gap-3 rounded-[14px] p-2 transition-colors hover:bg-[#f6f8fb]">
-              <img src={p.img} alt="" width={40} height={40} className="size-11 shrink-0 object-contain" />
-              <span className="min-w-0">
-                <span className="block text-[15px] font-medium text-[#0b1b33]">{p.label}</span>
-                <span className="block text-[13.5px] text-[#55657d]">{p.note}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-2"><Teammates items={SPECIALISTS} onClick={onClick} /></div>
     </>
   );
 }

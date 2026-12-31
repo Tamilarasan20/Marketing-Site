@@ -18,6 +18,7 @@ import { DEMO_CHATS, LIVE_DEMO } from './liveDemo';
 import { MARKET_FAQ, MARKET_GROUPS } from './marketData';
 import { OWN_AI_META } from './ownAi';
 import { PARTNER_META, PARTNER_TERMS_META } from './partnerProgram';
+import { SOLUTIONS_META } from './solutions';
 import { ENTERPRISE_FEATURES, PLANS, PRICING_FAQ, PRICING_H1 } from './pricingPlans';
 import { META_AUDIT_ANSWER, META_AUDIT_CHECKS, META_AUDIT_OUTPUT, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
 import {
@@ -111,6 +112,7 @@ export const pageMeta: PageMeta[] = [
   ENTERPRISE_META,
   CREATORS_META,
   ...GROWTH_META,
+  SOLUTIONS_META,
   PARTNER_META,
   PARTNER_TERMS_META,
   {

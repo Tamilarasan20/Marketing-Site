@@ -1,0 +1,97 @@
+/* The /solutions page. Colours come from .lx-green in site.css; --tone is the teammate's own colour. */
+.sol-crew{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:44px}
+.sol-crew a{display:flex;flex-direction:column;align-items:center;gap:8px;width:112px;padding:14px 6px 12px;border-radius:20px;font-size:15px;color:var(--lx-slate);transition:background .2s,color .2s}
+.sol-crew a:hover{background:color-mix(in srgb,var(--tone) 14%,transparent);color:var(--lx-ink)}
+.sol-crew .lx-mascot{width:72px;height:72px}
+
+.sol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.sol-job{scroll-margin-top:96px}
+.sol-job>a{display:flex;flex-direction:column;height:100%;border:1px solid var(--lx-line);border-radius:26px;background:var(--lx-mist);overflow:hidden;transition:border-color .2s}
+.sol-job>a:hover{border-color:var(--lx-mute)}
+.sol-wide,.sol-wide>a{grid-column:1/-1}
+.sol-wide>a{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+
+.sol-stage{display:flex;flex-direction:column;align-items:center;padding:28px 18px 24px;
+  background:radial-gradient(24rem 13rem at 50% 108%,color-mix(in srgb,var(--tone) 46%,transparent),transparent 74%),radial-gradient(var(--bd-dot) 1px,transparent 1.3px) 50% 0/18px 18px}
+.sol-ask,.sol-result{display:flex;align-items:center;gap:8px;max-width:100%;padding:10px 16px;border:1px solid var(--lx-line);font-size:14.5px;line-height:1.35;color:var(--lx-ink)}
+.sol-ask{border-radius:16px 16px 4px 16px;background:var(--lx-ground)}
+.sol-line{position:relative;width:1px;height:26px;background:color-mix(in srgb,var(--lx-ink) 26%,transparent)}
+.sol-line::after{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:9px;background:var(--tone)}
+.sol-who{position:relative;display:grid;place-items:center;width:100%;height:112px}
+.sol-who .lx-mascot{width:104px;height:104px}
+.sol-logo{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#f7f7f7;box-shadow:0 0 0 1px rgba(17,17,17,.07),0 10px 16px -12px rgba(0,0,0,.45)}
+[data-theme=dark] .sol-logo{background:#f2f2f2}
+.sol-logo img{width:22px;height:22px;object-fit:contain}
+.sol-who .sol-logo{position:absolute}
+.sol-who .sol-logo:nth-child(1){left:calc(50% - 116px);top:18px;rotate:-7deg}
+.sol-who .sol-logo:nth-child(2){left:calc(50% + 74px);top:8px;rotate:6deg}
+.sol-who .sol-logo:nth-child(3){left:calc(50% + 92px);top:62px;rotate:-4deg}
+.sol-result{margin-top:12px;border-radius:99px;background:var(--lx-ground);font-weight:500}
+.sol-result svg{flex:none;color:var(--lx-green)}
+
+.sol-text{display:flex;flex-direction:column;flex:1;padding:26px 26px 24px;border-top:1px solid var(--lx-line)}
+.sol-job h3{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.sol-job h3+p{margin-top:10px;font-size:16px;line-height:1.55;color:var(--lx-slate);text-wrap:pretty}
+.sol-tags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px}
+.sol-tags li{padding:4px 10px;border:1px solid var(--lx-line);border-radius:9px;font-size:13.5px;color:var(--lx-slate)}
+.sol-more{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;font-size:16px;font-weight:500}
+.sol-more svg{flex:none;transition:translate .2s}
+.sol-job>a:hover .sol-more svg{translate:2px -2px}
+.sol-early{align-self:flex-start;margin-bottom:10px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--lx-amber) 15%,transparent);font-size:13.5px;font-weight:500;color:var(--lx-amber)}
+
+.sol-wide .sol-stage{padding:34px 28px 30px;background-size:auto,18px 18px}
+.sol-wide .sol-who{height:128px}
+.sol-wide .sol-who .lx-mascot{width:120px;height:120px}
+.sol-wide .sol-text{justify-content:center;padding:36px 40px;border-top:0;border-left:1px solid var(--lx-line)}
+.sol-wide h3{font-size:clamp(28px,3vw,36px)}
+.sol-wide h3+p{font-size:18px}
+.sol-wide .sol-more{margin-top:8px}
+.sol-ais{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:600px;margin-top:16px}
+.sol-ais li{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border:1px solid var(--lx-line);border-radius:16px;background:var(--lx-ground);font-size:14px;color:var(--lx-slate)}
+.sol-ais b{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--lx-ink)}
+.sol-ais small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--lx-slate)}
+
+.sol-other{grid-column:span 2}
+.sol-other>a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 32px;padding:32px 48px 32px 40px;border-style:dashed;border-color:color-mix(in srgb,var(--lx-ink) 24%,transparent);background:none}
+.sol-other h3{font-size:clamp(26px,2.6vw,32px)}
+.sol-other p{max-width:420px}
+.sol-other .lx-mascot{width:clamp(120px,15vw,200px);height:auto;aspect-ratio:1}
+.sol-other .sol-more{justify-content:flex-start;margin-top:22px}
+
+.sol-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin-top:44px}
+.sol-teams a{display:flex;align-items:center;gap:16px;min-height:88px;padding:14px 4px;border-bottom:1px solid var(--lx-line)}
+.sol-teams a>svg{color:var(--lx-mute);transition:translate .2s,color .2s}
+.sol-teams a:hover>svg{translate:4px 0;color:var(--lx-ink)}
+.sol-teams :is(b,small){display:block}
+.sol-teams b{font-size:18px;font-weight:500;letter-spacing:-.015em}
+.sol-teams small{margin-top:2px;font-size:15px;color:var(--lx-slate)}
+.sol-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--lx-mist)}
+
+@media(prefers-reduced-motion:no-preference){
+  .sol-line::after{animation:sol-drop 2.6s cubic-bezier(.5,0,.3,1) infinite}
+}
+@keyframes sol-drop{0%{top:0;opacity:0}20%{opacity:1}70%{top:20px;opacity:1}100%{top:20px;opacity:0}}
+
+@media(max-width:1023px){
+  .sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sol-wide>a{grid-template-columns:minmax(0,1fr)}
+  .sol-wide .sol-text{border-top:1px solid var(--lx-line);border-left:0}
+  .sol-other{grid-column:auto}
+  .sol-other>a{grid-template-columns:minmax(0,1fr);align-content:center;padding:32px 28px}
+  .sol-other .lx-mascot{order:-1}
+}
+@media(max-width:767px){
+  .sol-crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px}
+  .sol-crew a{width:auto;padding:10px 0;font-size:14px}
+  .sol-crew .lx-mascot{width:58px;height:58px}
+  .sol-grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:32px}
+  .sol-job>a{border-radius:22px}
+  .sol-wide .sol-stage{padding:26px 12px 20px}
+  .sol-text,.sol-wide .sol-text{padding:22px 20px}
+  .sol-other>a{padding:28px 22px}
+  .sol-ais{gap:5px}
+  .sol-ais li{padding:10px 2px;font-size:12px}
+  .sol-ais b{font-size:16px}
+  .sol-ais small{font-size:12px}
+  .sol-teams{grid-template-columns:minmax(0,1fr);margin-top:28px}
+}

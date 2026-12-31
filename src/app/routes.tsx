@@ -23,6 +23,7 @@ const OrganicMarketing = lazy(() => import("./pages/GrowthPage").then((m) => ({ 
 const Enterprise = lazy(() => import("./pages/Enterprise"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
+const Solutions = lazy(() => import("./pages/Solutions"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogDetail = lazy(() => import("./pages/BlogDetailWithAdditional"));
 const About = lazy(() => import("./pages/About"));
@@ -78,6 +79,7 @@ export const routes: RouteObject[] = [
       { path: "interactive-demo", Component: InteractiveDemo },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
+      { path: "solutions", Component: Solutions },
       { path: "blog", Component: Blog },
       { path: "blog/:slug", Component: BlogDetail },
       { path: "tools", Component: AllToolsPage },
