@@ -644,11 +644,11 @@ const ldTag = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)
 const faqPage = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const linkList = (links = [], { language, t } = inEnglish) => links.length ? `<ul>${links.map(l => `<li><a href="${SITE}${localHref(l.href, language)}">${esc(t(l.label))}</a></li>`).join('')}</ul>` : '';
 const faqHtml = (items = [], { t } = inEnglish) => items.length ? `<h2>${esc(t('Frequently asked questions'))}</h2>${items.map(f => `<h3>${esc(t(f.q))}</h3><p>${esc(t(f.a))}</p>`).join('')}` : '';
-// Sections are for the English page only, so they need no translation.
-const tableHtml = ({ columns, rows }) => `<table><thead><tr>${columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const sectionsHtml = (sections = []) => sections.map((s) => {
+const tableHtml = ({ columns, rows }, { t } = inEnglish) => `<table><thead><tr>${columns.map((c) => `<th scope="col">${c && esc(t(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(t(label))}</th>${cells.map((c) => `<td>${esc(t(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sectionsHtml = (sections = [], lang = inEnglish) => sections.map((s) => {
+  const { t } = lang;
   const tag = s.ordered ? 'ol' : 'ul';
-  return `<h2>${esc(s.heading)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<${tag}>${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}${s.table ? tableHtml(s.table) : ''}${s.source ? `<p>${esc(s.source.text)} <a href="${s.source.href}" rel="noopener">${esc(s.source.label)}</a></p>` : ''}`;
+  return `<h2>${esc(t(s.heading))}</h2>${s.text ? `<p>${esc(t(s.text))}</p>` : ''}${s.items ? `<${tag}>${s.items.map((i) => `<li>${esc(t(i))}</li>`).join('')}</${tag}>` : ''}${s.table ? tableHtml(s.table, lang) : ''}${s.source ? `<p>${esc(t(s.source.text))} <a href="${s.source.href}" rel="noopener">${esc(t(s.source.label))}</a></p>` : ''}`;
 }).join('');
 const faqIn = (items = [], { t }) => items.map((f) => ({ q: t(f.q), a: t(f.a) }));
 
@@ -675,7 +675,7 @@ function videoFacts(v, path) {
 }
 const TEAM_PATH = '/solution';
 const teamVideo = videoFacts(TEAM_VIDEO, TEAM_PATH);
-const teamVideoHtml = `<h2>${esc(TEAM_VIDEO.name)}</h2>${teamVideo.tag.replace('preload="metadata"', 'muted preload="none"')}<p>${esc(TEAM_VIDEO.description)}</p>${teamVideo.list(inEnglish)}`;
+const teamVideoHtml = (lang) => `<h2>${esc(lang.t(TEAM_VIDEO.name))}</h2>${teamVideo.tag.replace('preload="metadata"', 'muted preload="none"')}<p>${esc(lang.t(TEAM_VIDEO.description))}</p>${teamVideo.list(lang)}`;
 
 for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLanguage : [inEnglish]) {
   const { language, t } = lang;
@@ -685,7 +685,7 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home'), item: `${SITE}${language.prefix}` }, ...(m.parent ? [{ '@type': 'ListItem', position: 2, name: m.parent.name, item: `${SITE}${m.parent.path}` }] : []), { '@type': 'ListItem', position: m.parent ? 3 : 2, name: title, item: `${SITE}${path}` }] };
   const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}${path}`, name: title, description, ...(language === ENGLISH ? {} : { inLanguage: language.tag }), isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG_ID } };
   const schemas = [webPage, crumbs, ...(m.product ? [softwareIn(t)] : []), ...(m.faq?.length ? [faqPage(faqIn(m.faq, lang))] : []), ...(m.path === TEAM_PATH && language === ENGLISH ? [{ ...teamVideo.schema, hasPart: teamVideo.moments }] : [])];
-  const fullBody = language === ENGLISH ? fullBodies[m.path] : undefined;
+  const fullBody = fullBodies[m.path] && (language === ENGLISH ? fullBodies[m.path] : translateHtml(fullBodies[m.path].replaceAll('&#x27;', "'"), language, lang.find));
   const links = m.path === '/tools' ? tools.map((tool) => ({ href: `/tools/${tool.slug}`, label: `${tool.name}: ${tool.description}` })) : m.links;
   writePage(path, buildPage({
     in: lang,
@@ -694,11 +694,11 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
     fullTitle: m.fullTitle && t(m.fullTitle),
     description,
     // Legal pages show their full text at once (readable without JavaScript); designed pages stay hidden until React mounts.
-    hideUntilMount: !fullBody,
+    hideUntilMount: !fullBody || language !== ENGLISH,
     extraHead: [...(language === ENGLISH && !fullBody ? [mdAlternate(m.path)] : []), ...schemas.map(ldTag)].join('\n  '),
     bodyHtml: fullBody
       ? `<main>${fullBody}</main>`
-      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${language === ENGLISH ? sectionsHtml(m.sections) : ''}${m.path === TEAM_PATH && language === ENGLISH ? teamVideoHtml : ''}${linkList(links, lang)}${faqHtml(m.faq, lang)}</main>`,
+      : `<main><h1>${esc(t(m.h1))}</h1><p>${esc(t(m.summary))}</p>${sectionsHtml(m.sections, lang)}${m.path === TEAM_PATH ? teamVideoHtml(lang) : ''}${linkList(links, lang)}${faqHtml(m.faq, lang)}</main>`,
   }));
   // The legal pages, docs and contact have no data file: their full text is in the page itself.
   if (language === ENGLISH && !fullBody) writeMarkdown(m.path, [
