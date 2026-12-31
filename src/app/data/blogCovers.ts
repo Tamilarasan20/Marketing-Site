@@ -15,6 +15,12 @@ export interface BlogCover {
 }
 
 export const blogCovers: Record<string, BlogCover> = {
+  "agentic-commerce-guide-online-stores": { src: "/blog/covers/what-is-ai-marketing-team.jpg", alt: "Man working with an AI chat assistant on a laptop", width: 1200, height: 675, source: "https://www.pexels.com/photo/16094040/", license: "Pexels License" },
+  "shopify-seo-checklist": { src: "/blog/covers/marketing-for-ecommerce-brands-under-1m-revenue.jpg", alt: "Paper shopping bags lined up against a wall", width: 1200, height: 675, source: "https://www.pexels.com/photo/749353/", license: "Pexels License" },
+  "ecommerce-seo-guide": { src: "/blog/covers/ai-marketing-ecommerce-guide-2026.jpg", alt: "Person packing an online order into a shipping box", width: 1200, height: 675, source: "https://www.pexels.com/photo/4440841/", license: "Pexels License" },
+  "abandoned-cart-email-examples": { src: "/blog/covers/ai-marketing-automation-ecommerce-2026.jpg", alt: "Cardboard delivery box in a shopping cart", width: 1200, height: 675, source: "https://www.pexels.com/photo/6214474/", license: "Pexels License" },
+  "what-is-a-good-roas": { src: "/blog/covers/how-to-measure-roi-of-ai-marketing-tools.jpg", alt: "Office desk with a calculator and a financial report", width: 1200, height: 675, source: "https://www.pexels.com/photo/33175669/", license: "Pexels License" },
+  "utm-parameters-guide": { src: "/blog/covers/ai-content-velocity-scale-seo-quality.jpg", alt: "Laptop with a marketing analytics dashboard", width: 1200, height: 675, source: "https://www.pexels.com/photo/577195/", license: "Pexels License" },
   "ad-creative-production-pipeline-dtc": { src: "/blog/covers/ad-creative-production-pipeline-dtc.jpg", alt: "Online order delivery boxes", width: 1200, height: 675, source: "https://www.pexels.com/photo/4061560/", license: "Pexels License" },
   "ad-to-landing-page-message-match": { src: "/blog/covers/ad-to-landing-page-message-match.jpg", alt: "Creative office team collaborating on a project", width: 1200, height: 675, source: "https://www.pexels.com/photo/39190470/", license: "Pexels License" },
   "advantage-plus-shopping-campaigns-creative-testing": { src: "/blog/covers/advantage-plus-shopping-campaigns-creative-testing.jpg", alt: "Laptop and phone on a desk with Facebook open", width: 1200, height: 675, source: "https://www.pexels.com/photo/927629/", license: "Pexels License" },

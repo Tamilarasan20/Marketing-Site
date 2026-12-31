@@ -77,6 +77,12 @@ const OFFERS = {
     price: STARTER,
     ask: 'write a win-back email for my customers',
   },
+  email_flows: {
+    title: 'Let Loraloop build your cart emails.',
+    body: 'Cart reminders, welcome and win-back flows in your brand voice, with Klaviyo, Mailchimp or our own newsletter. Nothing is sent until you turn it on.',
+    price: PRO,
+    ask: 'build an abandoned cart email flow for my store',
+  },
   social: {
     title: 'Let Loraloop write and schedule your posts.',
     body: 'Connect 55+ social apps. Posts are written in your brand voice and planned in one calendar. You approve them first.',
@@ -118,8 +124,9 @@ const BY_SLUG: [RegExp, Topic][] = [
   [/creative|ugc|ad-copy|facebook-ad-|ad-to-landing/, 'new_ads'],
   [/meta-ad|facebook|instagram-ads|media-buyer|performance-marketing|roas|madgicx/, 'meta_ads'],
   [/(^|-)local-|google-reviews|business-profile|cleaning-business|real-estate|appointments/, 'local'],
+  [/abandoned-cart/, 'email_flows'],
   [/email|retention|churn|trial-to-paid|annual-plan/, 'email'],
-  [/(^|-)(seo|geo|aeo)(-|$)|generative-engine|answer-engine|ai-(search|overviews|visibility|citations)|llms-txt|schema-markup|by-chatgpt|(chatgpt|for)-(search|perplexity)|zero-click|content-(clusters|velocity|refresh|brief)|internal-linking|google-ranking|blog-writing|keyword/, 'search'],
+  [/(^|-)(seo|geo|aeo)(-|$)|generative-engine|answer-engine|ai-(search|overviews|visibility|citations)|agentic-commerce|llms-txt|schema-markup|by-chatgpt|(chatgpt|for)-(search|perplexity)|zero-click|content-(clusters|velocity|refresh|brief)|internal-linking|google-ranking|blog-writing|keyword/, 'search'],
   [/report|benchmark|attribution|^utm-|(^|-)roi(-|$)/, 'reports'],
   [/social|buffer|hootsuite|postiz|post-bridge|tiktok|repurpos|content-(calendar|marketing)/, 'social'],
 ];
