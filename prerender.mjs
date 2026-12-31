@@ -622,7 +622,7 @@ export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(D
 const ORG_ID = `${SITE}/#organization`;
 const orgSchema = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: 'Loraloop', url: SITE,
-  logo: `${SITE}/favicon.svg`, sameAs: ['https://x.com/loraloop_ai', 'https://www.linkedin.com/company/loraloop/', 'https://www.instagram.com/loraloop_ai'],
+  logo: `${SITE}/logo.svg`, sameAs: ['https://x.com/loraloop_ai', 'https://www.linkedin.com/company/loraloop/', 'https://www.instagram.com/loraloop_ai'],
   description: 'Loraloop makes an AI marketing team for AI answers, SEO, social, ads, email and creator campaigns.',
 };
 const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Loraloop', url: SITE, publisher: { '@id': ORG_ID } };
