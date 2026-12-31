@@ -1,5 +1,6 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { Navigate, type RouteObject } from "react-router";
+import { useAnalyticsPageviews } from "./hooks/useAnalyticsPageviews";
 import Layout from "./components/Layout";
 import Home, { Home1, Home2 } from "./pages/Home";
 import { DESKTOP_AND_HOSTING } from "./data/features";
@@ -32,7 +33,7 @@ const DataDeletion = lazy(() => import("./pages/DataDeletion"));
 const ToolEmbed = lazy(() => import("./pages/ToolEmbed"));
 const AllToolsPage = lazy(() => import("./pages/AllToolsPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const McpDocs = lazy(() => import("./pages/McpDocs"));
+const DocsLayout = lazy(() => import("./pages/docs/DocsLayout"));
 const SegmentPage = lazy(() => import("./pages/SegmentPage"));
 const AiMarketingLead = lazy(() => import("./pages/AiMarketingLead"));
 const AiSeoGeoStrategist = lazy(() => import("./pages/AiSeoGeoStrategist"));
@@ -44,9 +45,17 @@ const AuthorPage = lazy(() => import("./pages/AuthorPage"));
 const FreeMetaAdsAudit = lazy(() => import("./pages/FreeMetaAdsAudit"));
 const Download = lazy(() => import("./pages/Download"));
 const Hosting = lazy(() => import("./pages/Hosting"));
+// A docs page arrives as finished HTML. It stays on screen until its code has loaded.
+const firstHtml = typeof document === "undefined" ? "" : document.getElementById("root")?.innerHTML ?? "";
+const Prerendered = () => (location.pathname.startsWith("/docs") ? <div dangerouslySetInnerHTML={{ __html: firstHtml }} /> : null);
+function Docs() {
+  useAnalyticsPageviews();
+  return <Suspense fallback={<Prerendered />}><DocsLayout /></Suspense>;
+}
 const ToHome = () => <Navigate to="/" replace />;
 
 export const routes: RouteObject[] = [
+  { path: "/docs/*", Component: Docs },
   {
     path: "/",
     Component: Layout,
@@ -73,7 +82,6 @@ export const routes: RouteObject[] = [
       { path: "tools/:slug", Component: ToolEmbed },
       { path: "about", Component: About },
       { path: "contact", Component: Contact },
-      { path: "docs", Component: McpDocs },
       { path: "privacy-policy", Component: PrivacyPolicy },
       { path: "terms", Component: Terms },
       { path: "data-deletion", Component: DataDeletion },
