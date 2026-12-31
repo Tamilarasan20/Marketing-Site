@@ -1,5 +1,6 @@
 import { isTranslatedPath, localPath, SITE_LANGUAGES } from '../../i18n/site/languages';
 import { segments } from './segments';
+import { SOLUTIONS } from './solutions';
 
 /**
  * The Product menu and the footer, shared by the React pages (Header, MobileNav, Footer) and the
@@ -29,6 +30,12 @@ export const SPECIALISTS: Product[] = [
   { label: 'Sophie', note: 'SEO and AI answers', to: '/ai-seo-geo-strategist', img: '/mascots/sophie.webp' },
   { label: 'Elliot', note: 'Email', to: '/ai-email-marketer', img: '/mascots/elliot.webp' },
   { label: 'Remy', note: 'Creators', to: '/creators', img: '/mascots/remy.webp' },
+];
+
+/** "By job" in the Solutions menu, in the order of the /solutions page. */
+export const SOLUTION_JOBS: Product[] = [
+  ...SOLUTIONS.filter((s) => !s.early).map((s) => ({ label: s.short, note: s.who[0]!.toUpperCase() + s.who.slice(1), to: s.to, img: `/mascots/${s.who}.webp` })),
+  { label: 'All solutions', note: 'Every job', to: '/solutions', img: '/mascots/lora.webp' },
 ];
 
 /** "Connect your AI" in the Resources menu: every integration, then a page for each AI app. */
@@ -63,7 +70,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
       { label: 'Enterprise', to: '/enterprise' },
     ],
   },
-  { heading: 'Solutions', links: segments.map((s) => ({ label: s.menuLabel, to: s.slug })) },
+  { heading: 'Solutions', links: [{ label: 'All solutions', to: '/solutions' }, ...segments.map((s) => ({ label: s.menuLabel, to: s.slug }))] },
   {
     heading: 'Resources',
     links: [
@@ -144,7 +151,7 @@ export const productsHtml = () =>
 
 /** The Solutions menu as HTML for Home 2. */
 export const solutionsHtml = () =>
-  segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('');
+  `<div class="jobs"><p>By job</p>${SOLUTION_JOBS.map(withImage).join('')}</div><p>By team</p>${segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('')}`;
 
 /** The Resources menu as HTML for Home 2: the AI apps, then the plain links. */
 export const resourcesHtml = () =>
