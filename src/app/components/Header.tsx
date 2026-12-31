@@ -79,7 +79,7 @@ export const MENUS: MenuDef[] = [
     jobs: { heading: "By job", items: SOLUTION_JOBS },
     items: segments.map((seg) => ({ to: seg.slug, label: seg.menuLabel, note: seg.menuNote, icon: SEGMENT_ICONS[seg.slug] })),
     featured: [
-      { title: "Meta ads audit", note: "Find wasted spend, tracking and creative problems in your account", to: "/free-meta-ads-audit" },
+      { title: "Free Meta ads audit", note: "Find wasted spend, tracking and creative problems in your account", to: "/free-meta-ads-audit" },
       { title: "Shopify and your AI", note: "Ask about sales and stock, then turn the answer into ads and emails", to: "/integrations/shopify" },
     ],
     featuredLink: { to: "/integrations/woocommerce", label: "WooCommerce and your AI" },

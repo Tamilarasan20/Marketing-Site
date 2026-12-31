@@ -8,9 +8,10 @@ export const DEMO_X_URL = "https://x.com/TKtamilarasan2";
 /**
  * A demo request: one work email, saved through api/book-demo.ts. Then the visitor can message
  * us on X (DEMO_X_URL) to set a time; without X, the team answers by email.
+ * The free Meta ads audit uses it too, with its own plan and goal.
  * The form needs a hidden "website" field: people never see it, bots fill it in.
  */
-export function useDemoRequest(location: string, plan = "enterprise") {
+export function useDemoRequest(location: string, plan = "enterprise", goal = "book_demo_submit") {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"form" | "saving" | "done">("form");
   const [error, setError] = useState("");
@@ -32,7 +33,7 @@ export function useDemoRequest(location: string, plan = "enterprise") {
         body: JSON.stringify({ email: value, plan, page: window.location.pathname, lang: document.documentElement.lang || navigator.language, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      window.minilytics?.("goal", "book_demo_submit", { location });
+      window.minilytics?.("goal", goal, { location });
       setStatus("done");
     } catch {
       setError("Something went wrong. Please try again.");

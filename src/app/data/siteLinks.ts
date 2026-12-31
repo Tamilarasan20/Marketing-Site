@@ -54,7 +54,7 @@ export const RESOURCES: SiteLink[] = [
   { label: 'Blog', to: '/blog' },
   { label: 'Marketing tools', to: '/tools' },
   { label: 'Comparisons', to: '/compare' },
-  { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+  { label: 'Free Meta ads audit', to: '/free-meta-ads-audit' },
   { label: 'Product demo', to: '/demo' },
 ];
 
@@ -81,7 +81,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
       { label: 'Blog', to: '/blog' },
       { label: 'Marketing tools', to: '/tools' },
       { label: 'Comparisons', to: '/compare' },
-      { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+      { label: 'Free Meta ads audit', to: '/free-meta-ads-audit' },
       { label: 'Product demo', to: '/demo' },
       { label: 'Docs', to: '/docs' },
     ],

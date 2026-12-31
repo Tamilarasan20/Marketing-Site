@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { Link } from "react-router";
 import { Check } from "lucide-react";
 import { CopyLine } from "../components/NextStep";
-import { Button, Container, Heading, Kicker, Section, SIGNUP_URL, Tile } from "../components/site/ui";
+import { Button, Container, Heading, Kicker, Section, Tile } from "../components/site/ui";
 import { ControlsSection, FaqSection } from "../components/site/sections";
 import {
   META_AUDIT_ANSWER,
@@ -11,12 +11,15 @@ import {
   META_AUDIT_H1,
   META_AUDIT_LEAD,
   META_AUDIT_OUTPUT,
+  META_AUDIT_PLAN,
   META_AUDIT_PROMPT,
   META_AUDIT_STEPS,
   META_AUDIT_TITLE,
   type AuditCheck,
 } from "../data/metaAudit";
+import { useDemoRequest } from "../hooks/useDemoRequest";
 import { translate } from "../../i18n/site/text";
+import "../../styles/integrations.css";
 
 const REQUEST = translate(META_AUDIT_PROMPT);
 
@@ -30,11 +33,41 @@ const SAMPLE_FINDINGS = [
   { what: "9 ad sets under $10 a day", fix: "Consolidate into 2", usd: "$390" },
 ];
 
-function AuditCta({ location, label = "Get my audit" }: { location: string; label?: string }) {
+/** Asks for the free audit: one work email, saved and sent to the team like a demo request. */
+function AuditForm({ location }: { location: string }) {
+  const { email, setEmail, status, error, submit } = useDemoRequest(location, META_AUDIT_PLAN, "audit_request");
+  const id = useId();
+  if (status === "done") {
+    return (
+      <div className="en-sent" role="status">
+        <Check aria-hidden="true" />
+        <p>
+          Thanks, we have your request.
+          <small>We’ll email you within one working day with the steps to give us view-only access.</small>
+        </p>
+      </div>
+    );
+  }
   return (
-    <Button href={SIGNUP_URL} arrow data-ml-goal="meta_audit_start" data-ml-goal-location={location}>
-      {label}
-    </Button>
+    <form onSubmit={submit} noValidate className="en-form en-form-stack">
+      <label htmlFor={id} className="sr-only">Work email</label>
+      <input
+        id={id}
+        type="email"
+        name="email"
+        autoComplete="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@company.com"
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+      />
+      {/* Hidden from people, filled by bots. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <button type="submit" disabled={status === "saving"}>{status === "saving" ? "Sending…" : "Get my free audit"}</button>
+      {error && <p id={`${id}-error`} role="alert">{error}</p>}
+    </form>
   );
 }
 
@@ -82,15 +115,14 @@ export default function FreeMetaAdsAudit() {
       <section aria-labelledby="audit-hero" className="relative overflow-hidden pt-16">
         <Container>
           <div className="grid gap-12 pb-20 pt-20 md:pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div>
+            <div className="min-w-0">
               <Kicker>For Meta advertisers</Kicker>
               <h1 id="audit-hero" className="lx-display mt-6">{META_AUDIT_H1}</h1>
               <p className="lx-lead mt-6 max-w-[580px]">{META_AUDIT_LEAD}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <AuditCta location="audit_hero" />
-                <Button href="#checks" variant="secondary">See the 11 checks</Button>
+              <div id="audit-request" className="scroll-mt-28">
+                <AuditForm location="audit_hero" />
               </div>
-              <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]"><a className="underline underline-offset-4" href="/pricing#pro">Pro from $99/month</a> · <span>Included in Scale</span></p>
+              <p className="mt-9 text-[13.5px] text-[var(--lx-slate)]"><span>First audit free. No plan, no card, view-only access.</span> <a className="underline underline-offset-4" href="#checks">See the 11 checks</a></p>
             </div>
             <div aria-hidden="true">
               <SampleReport />
@@ -156,9 +188,9 @@ export default function FreeMetaAdsAudit() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <Kicker>How it works</Kicker>
-            <Heading id="audit-steps" className="mt-4" lead="Three steps," rest="then the audit runs on its own." />
+            <Heading id="audit-steps" className="mt-4" lead="Three steps," rest="then the report is yours." />
             <div className="mt-8">
-              <AuditCta location="audit_steps" label="Start my audit" />
+              <Button href="#audit-request" arrow data-ml-goal="meta_audit_start" data-ml-goal-location="audit_steps">Get my free audit</Button>
             </div>
           </div>
           <ol className="border-t border-[var(--lx-line)]">
@@ -168,15 +200,17 @@ export default function FreeMetaAdsAudit() {
                 <div className="min-w-0">
                   <span className="block text-[17px] font-medium">{s.title}</span>
                   <span className="mt-1 block text-[15px] leading-[1.6] text-[var(--lx-slate)]">{s.body}</span>
-                  {i === META_AUDIT_STEPS.length - 1 && (
-                    <div className="mt-4">
-                      <CopyLine text={REQUEST} onCopy={() => window.minilytics?.("goal", "offer_copy", { location: "audit_steps", topic: "meta_ads" })} />
-                    </div>
-                  )}
                 </div>
               </li>
             ))}
           </ol>
+        </div>
+        <div className="mt-12 rounded-[20px] bg-[var(--lx-mist)] p-6 md:p-8">
+          <p className="text-[17px] font-medium">Already on Pro or Scale?</p>
+          <p className="mt-1 text-[15px] leading-[1.6] text-[var(--lx-slate)]">Connect your ad account, then paste this into the Lora chat to run the audit yourself, as often as you like.</p>
+          <div className="mt-4">
+            <CopyLine text={REQUEST} onCopy={() => window.minilytics?.("goal", "offer_copy", { location: "audit_steps", topic: "meta_ads" })} />
+          </div>
         </div>
       </Section>
 
@@ -207,11 +241,9 @@ export default function FreeMetaAdsAudit() {
 
       <section aria-labelledby="audit-final" className="pb-28 pt-24 md:pb-36 md:pt-32">
         <div className="mx-auto flex max-w-[860px] flex-col items-center px-5 text-center">
-          <Heading id="audit-final" display lead="How much of your Meta budget is working?" rest="Find out today." />
-          <div className="mt-9">
-            <AuditCta location="audit_final_cta" />
-          </div>
-          <p className="mt-4 text-[13.5px] text-[var(--lx-slate)]">4,000+ integrations · Live data from 1,000+ vendors like ad scrapers, Ahrefs, OpenSEO and more</p>
+          <Heading id="audit-final" display lead="How much of your Meta budget is working?" rest="Find out for free." />
+          <AuditForm location="audit_final_cta" />
+          <p className="mt-9 text-[13.5px] text-[var(--lx-slate)]">First audit free. No plan, no card, view-only access.</p>
         </div>
       </section>
     </div>

@@ -748,8 +748,8 @@ const chapterList = homeVideo.list;
   <p>${esc(definition.contrast)}</p>
   <h2>You stay in control</h2>
   ${HOME_GUARDRAILS.map(g => `<h3>${esc(g.title)}</h3><p>${esc(g.body)}</p>`).join('')}
-  <h2>Meta ads audit</h2>
-  <p>Connect your Meta ad account and get a score, the spend at stake each month and a ranked list of fixes. <a href="${SITE}/free-meta-ads-audit">Get a Meta ads audit</a>.</p>
+  <h2>Free Meta ads audit</h2>
+  <p>Our team checks your Meta ad account and sends a score, the spend at stake each month and a ranked list of fixes. <a href="${SITE}/free-meta-ads-audit">Get a free Meta ads audit</a>.</p>
   <h2>Who it's for</h2>
   ${linkList([...pageMeta.filter(m => m.path.startsWith('/for-')).map(m => ({ href: m.path, label: m.title })), { href: '/pricing', label: 'Pricing' }, { href: '/blog', label: 'Guides and playbooks' }])}` : ''}
   ${faqHtml(faq, lang)}

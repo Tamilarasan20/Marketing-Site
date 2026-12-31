@@ -270,11 +270,11 @@ function AuditBand() {
     <Section aria-labelledby="audit-band-heading">
       <div className="grid gap-10 rounded-[24px] bg-[var(--lx-mist)] p-6 md:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
         <div>
-          <Kicker>Meta ads audit</Kicker>
+          <Kicker>Free Meta ads audit</Kicker>
           <Heading id="audit-band-heading" className="mt-4" lead="See what your Meta budget is wasting." rest="Before you change anything." />
-          <p className="lx-lead mt-5 max-w-[520px]">Connect your ad account and get a score, the spend at stake each month and a ranked list of fixes. Included in the Pro and Scale plans.</p>
+          <p className="lx-lead mt-5 max-w-[520px]">Our team checks your ad account and sends a score, the spend at stake each month and a ranked list of fixes. First audit free, no card.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location={`${id}_band`}>Get an audit</Button>
+            <Button to="/free-meta-ads-audit" arrow data-ml-goal="meta_audit_cta" data-ml-goal-location={`${id}_band`}>Get my free audit</Button>
           </div>
         </div>
         <ul className="border-t border-[var(--lx-line)]">

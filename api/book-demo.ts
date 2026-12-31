@@ -1,4 +1,5 @@
-// Stores "Book a demo" requests from the pricing page in Supabase (public.demo_requests).
+// Stores "Book a demo" requests from the pricing page in Supabase (public.demo_requests), and free audit
+// requests from /free-meta-ads-audit, which carry the plan AUDIT_PLAN.
 // Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY set in Vercel (the same pair as api/notify.ts).
 // Each saved request is also emailed to the team through Resend. That needs RESEND_API_KEY in Vercel;
 // without it, or when Resend fails, the request is still saved. No key ever reaches the browser.
@@ -27,6 +28,9 @@ const clip = (v: unknown, max: number) =>
 const esc = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** The same word as META_AUDIT_PLAN in src/app/data/metaAudit.ts. */
+const AUDIT_PLAN = 'free-meta-audit';
+
 type DemoRow = { email: string; plan: string | null; source_page: string | null; language: string | null };
 
 /** The email the team gets. Pressing Reply writes to the visitor. */
@@ -38,7 +42,11 @@ export function alertEmail(row: DemoRow, at = new Date()) {
     ['Language', row.language ?? 'Not known'],
     ['Time', `${time} (India)`],
   ];
-  const next = 'Press Reply to write to them. The website promised an answer within one working day.';
+  const audit = row.plan === AUDIT_PLAN;
+  const asked = audit ? 'Someone asked for a free Meta ads audit' : 'Someone asked for a demo';
+  const next = audit
+    ? 'Press Reply to send them the steps for view-only access to their Meta ad account. The website promised an answer within one working day.'
+    : 'Press Reply to write to them. The website promised an answer within one working day.';
   const rows = facts
     .map(
       ([k, v]) =>
@@ -50,12 +58,12 @@ export function alertEmail(row: DemoRow, at = new Date()) {
     from: ALERT_FROM,
     to: [ALERT_TO],
     reply_to: row.email,
-    subject: `New demo request: ${row.email}`,
-    text: `Someone asked for a demo.\n\n${facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${next}`,
+    subject: `${audit ? 'New free audit request' : 'New demo request'}: ${row.email}`,
+    text: `${asked}.\n\n${facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${next}`,
     html:
       '<div style="background:#f5f5f5;padding:32px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5">' +
       '<div style="max-width:480px;margin:0 auto;padding:28px;border:1px solid #e5e5e5;border-radius:16px;background:#fff">' +
-      '<h1 style="margin:0 0 12px;font-size:21px;line-height:1.3;font-weight:600;color:#111">Someone asked for a demo</h1>' +
+      `<h1 style="margin:0 0 12px;font-size:21px;line-height:1.3;font-weight:600;color:#111">${asked}</h1>` +
       `<table style="width:100%;border-collapse:collapse;font-size:15px">${rows}</table>` +
       `<p style="margin:16px 0 0;padding-top:16px;border-top:1px solid #e5e5e5;color:#444">${next}</p>` +
       '</div></div>',
