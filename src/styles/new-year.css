@@ -1,0 +1,144 @@
+/* The New Year offer page. Rules that start with [data-theme] keep their colours in light and dark. */
+@font-face{font-family:"Geist Pixel";src:url(/home-2/GeistPixel-400.woff2) format("woff2");font-display:swap}
+
+.ny{--ny-card:#fff;--ny-edge:rgba(17,17,17,.1);--ny-soft:rgba(17,17,17,.06);--ny-ok:#dff5e7;--ny-ok-ink:#0a5f2a;--ny-wait:#fff0d8;--ny-wait-ink:#8a4b00;--ny-pixel:"Geist Pixel","Geist Mono",monospace}
+[data-theme=dark] .ny{--ny-card:#171717;--ny-edge:rgba(255,255,255,.12);--ny-soft:rgba(255,255,255,.08);--ny-ok:#173323;--ny-ok-ink:#8fe3ad;--ny-wait:#33270f;--ny-wait-ink:#f6c069}
+.ny h1,.ny h2,.ny h3{font-weight:600;text-wrap:balance}
+.ny h2{font-size:clamp(34px,4.9vw,68px);line-height:1.04;letter-spacing:-.05em}
+.ny .lx-h2{font-size:clamp(32px,4.4vw,60px)}
+.ny h2 em{font-style:normal;color:var(--lx-mute)}
+.ny-mono{color:var(--lx-mute);font:13px/1.4 "Geist Mono",ui-monospace,monospace}
+.ny-land{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.ny-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:1px solid var(--ny-edge);border-radius:99px;background:var(--ny-card);color:var(--lx-ink);font-size:16px;font-weight:500;white-space:nowrap;transition:border-color .2s,background-color .2s}
+.ny-btn:hover{border-color:var(--lx-mute)}.ny-btn svg,.ny-more svg{width:18px;height:18px}
+[data-theme] .ny-btn.mint{border-color:#a8f0c6;background:#a8f0c6;color:#0c2a19}[data-theme] .ny-btn.mint:hover{background:#c0f6d6}
+[data-theme] .ny-btn.white{border-color:#fff;background:#fff;color:#111}[data-theme] .ny-btn.white:hover{background:#ececf2}
+[data-theme] .ny-copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#17171c;color:#fff;font-size:15px;font-weight:500;white-space:nowrap}
+[data-theme] .ny-copy:hover{background:#34343d}.ny-copy svg{width:17px;height:17px}
+.ny-tag{padding:4px 11px;border-radius:99px;background:var(--ny-ok);color:var(--ny-ok-ink);font-size:13.5px;font-weight:500;line-height:1.5;white-space:nowrap}
+.ny-tag.wait{background:var(--ny-wait);color:var(--ny-wait-ink)}.ny-tag.plain{background:var(--ny-soft);color:var(--lx-ink)}
+
+/* New Year's Eve. */
+.ny-hero{padding:clamp(100px,13vh,128px) 24px 0}
+.ny-pitch{display:flex;flex-direction:column;align-items:center;max-width:1160px;margin:0 auto;text-align:center}
+.ny-kicker{color:var(--lx-green);font-size:16px;font-weight:500}
+.ny h1{margin-top:12px;font-size:clamp(44px,min(6.3vw,11vh),92px);line-height:.98;letter-spacing:-.058em}.ny h1 span{display:block;color:var(--lx-mute)}
+.ny-lead{max-width:41em;margin-top:20px;color:var(--lx-slate);font-size:clamp(17px,1.4vw,20px);line-height:1.45;text-wrap:balance}
+.ny-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.ny-terms{margin-top:14px;color:var(--lx-slate);font-size:15.5px}
+[data-theme] .ny-night{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1240px;min-height:600px;margin:36px auto 0;padding:150px 28px 28px;border-radius:34px;overflow:hidden;background:#141a45;color:#fff;box-shadow:0 0 0 8px rgba(130,130,150,.12)}
+.ny-sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+[data-theme] .ny-ticket{--hole:radial-gradient(circle 13px at var(--cut) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at var(--cut) 100%,transparent 98%,#000) bottom/100% 51% no-repeat;--cut:calc(100% - 252px);position:relative;display:flex;width:min(820px,100%);color:#17171c;filter:drop-shadow(0 30px 34px rgba(4,6,30,.55))}
+[data-theme] .ny-ticket::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:26px;background:#fdfcf8;-webkit-mask:var(--hole);mask:var(--hole)}
+.ny-ticket>.lx-mascot{position:absolute;left:26px;top:-96px;width:132px;height:132px}
+.ny-ticket-main{flex:1;padding:52px 28px 28px 32px}
+.ny-ticket small{display:block;font-size:14.5px}[data-theme] .ny-ticket small,[data-theme] .ny-ticket-main span{color:#5b5b63}
+.ny-ticket-main b{display:block;margin:4px 0 8px;font-size:clamp(34px,4.6vw,58px);font-weight:600;line-height:1;letter-spacing:-.05em}
+.ny-ticket-main span{font-size:17px}
+[data-theme] .ny-ticket-code{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:252px;border-left:2px dashed #cfcdc4}
+.ny-ticket-code code{font:400 36px/1 var(--ny-pixel);letter-spacing:-.01em}
+.ny-steps{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:16.5px;text-shadow:0 1px 12px rgba(5,8,40,.9)}
+.ny-steps li{display:flex;align-items:center;gap:10px}
+[data-theme] .ny-steps i{display:grid;flex:none;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#17171c;font:400 15px/1 var(--ny-pixel);text-shadow:none}
+
+[data-theme] .ny-ticket[data-stage=list]{--cut:calc(100% - 340px);width:min(940px,100%)}
+[data-theme] .ny-ticket[data-stage=list] .ny-ticket-code{width:340px;padding:22px 26px}
+.ny-ticket[data-stage=list] .ny-ticket-main{align-self:center}
+[data-theme] .ny-form{display:grid;gap:5px;width:100%;color:#17171c;text-align:left}
+[data-theme] .ny-form label{color:#5b5b63;font-size:14.5px}
+[data-theme] .ny-form :is(input,select){width:100%;height:46px;margin-bottom:6px;padding:0 14px;border:1px solid #c9c7be;border-radius:14px;background:#fff;color:#17171c;font-size:16px;scroll-margin-top:220px}
+[data-theme] .ny-form input::placeholder{color:#767680}
+[data-theme] .ny-form input[aria-invalid=true]{border-color:#b42318}
+[data-theme] .ny-form button{min-height:48px;margin-top:4px;border-radius:99px;background:#17171c;color:#fff;font-size:16px;font-weight:500}[data-theme] .ny-form button:hover{background:#34343d}.ny-form button:disabled{opacity:.7}
+[data-theme] .ny-form [role=alert]{color:#b42318;font-size:14.5px}
+[data-theme] .ny-form small{margin-top:4px;color:#5b5b63;font-size:13.5px;line-height:1.4}.ny-form small a{text-decoration:underline;text-underline-offset:3px}
+[data-theme] .ny-saved{display:flex;align-items:flex-start;gap:12px;color:#17171c;font-size:17px;line-height:1.45;text-align:left}
+[data-theme] .ny-saved svg{flex:none;width:26px;height:26px;padding:5px;border-radius:50%;background:#14a148;color:#fff}.ny-saved b{display:block;font-weight:600}
+[data-theme] .ny-last{width:min(380px,100%);padding:22px 26px;border-radius:26px;background:#fdfcf8;box-shadow:0 30px 50px -28px rgba(30,16,60,.7)}
+
+/* Calm sections. */
+.ny-plain{max-width:1200px;margin:0 auto;padding:clamp(80px,9vw,128px) 24px}
+.ny-plain>h2,.ny-plain>.ny-sub{margin-inline:auto;text-align:center}
+.ny-sub{max-width:33em;margin-top:18px;color:var(--lx-slate);font-size:clamp(17px,1.4vw,20px);line-height:1.45;text-wrap:balance}
+.ny-crowd{display:grid;grid-template-columns:1fr 1fr;row-gap:10px;max-width:1040px;margin:52px auto 0}
+.ny-crowd span{aspect-ratio:10/1;background-size:10% 100%;background-repeat:repeat-x}
+.ny-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(36px,5vw,76px);align-items:center}
+.ny .ny-two h2{font-size:clamp(34px,4.2vw,58px)}
+.ny-ais{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ny-ais button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid var(--ny-edge);border-radius:99px;background:var(--ny-card);font-size:15.5px;font-weight:500}
+.ny-ais img,.ny-bill img{width:22px;height:22px;object-fit:contain}
+.ny-ais button[aria-pressed=true]{border-color:var(--lx-green);box-shadow:0 0 0 1px var(--lx-green)}
+.ny-safe{margin-top:26px;color:var(--lx-slate);font-size:16px;line-height:1.5}.ny-safe li+li{margin-top:10px}.ny-safe b{color:var(--lx-ink);font-weight:500}
+.ny-more{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:14px;font-size:16px;font-weight:500}
+.ny-card{padding:clamp(18px,2vw,28px);border:1px solid var(--ny-edge);border-radius:28px;background:var(--ny-card)}
+.ny-msg{width:max-content;max-width:100%;margin-bottom:22px;padding:11px 17px;border-radius:14px 14px 14px 4px;background:var(--ny-soft);font-size:16px}
+.ny-card-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:13px;border-bottom:1px solid var(--ny-edge)}
+.ny-card-top :is(h3,b){font-size:20px;font-weight:600;letter-spacing:-.02em}
+.ny-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ny-soft);line-height:1.35}
+.ny-row>img{width:52px;height:52px;object-fit:contain}
+.ny-row b{display:block;font-size:16.5px;font-weight:500}.ny-row small{display:block;color:var(--lx-slate);font-size:14.5px}
+.ny-bill{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:18px;font-size:16px}
+.ny-bill span{display:flex;align-items:center;gap:10px}.ny-bill b{color:var(--lx-green);font-weight:500}
+
+/* The dates, over the town by day. */
+[data-theme] .ny-day{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;padding:clamp(84px,9vw,124px) 24px clamp(64px,7vw,104px);overflow:hidden;color:#0c2233}
+.ny .ny-day>h2{max-width:14em;text-align:center}
+.ny-day-sub{margin:16px 0 30px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;text-align:center;text-wrap:balance}
+[data-theme] .ny-tabs{display:flex;gap:4px;max-width:100%;padding:6px;border-radius:99px;background:rgba(18,18,20,.94);overflow-x:auto;scrollbar-width:none}
+[data-theme] .ny-tabs button{flex:none;min-height:46px;padding:0 19px;border-radius:99px;color:#f2f2f2;font-size:16px;font-weight:500;transition:background-color .25s,color .25s}
+[data-theme] .ny-tabs button[aria-selected=true]{background:#fff;color:#111}
+[data-theme] .ny .ny-tabs :focus-visible{outline-color:#a8f0c6;outline-offset:-3px}
+[data-theme] .ny-date{--lx-ink:#17171c;--lx-slate:#55565e;--lx-mute:#6b6c74;--ny-edge:rgba(17,17,17,.12);--ny-soft:rgba(17,17,17,.07);position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);width:min(1020px,100%);margin-top:84px;border-radius:30px;background:#fdfcfa;color:#17171c;box-shadow:0 44px 70px -34px rgba(8,40,30,.65)}
+[data-theme] .ny-date[hidden]{display:none}
+.ny-date>.lx-mascot{position:absolute;right:34px;top:-92px;width:124px;height:124px}
+.ny-date-say,.ny-date-plan{padding:clamp(20px,3vw,36px)}
+[data-theme] .ny-date-plan{border-left:1px solid #e8e6df}
+.ny-date small{color:var(--lx-slate);font-size:15px}
+.ny-date h3{margin-top:4px;font-size:clamp(28px,3vw,40px);line-height:1.06;letter-spacing:-.045em}
+.ny-date-say p{margin-top:12px;font-size:17px;line-height:1.5}
+[data-theme] .ny-date blockquote{margin:18px 0 16px;padding:15px 18px;border-radius:18px 18px 18px 5px;background:#eef0ea;font-size:16.5px;line-height:1.5}
+.ny-date-plan li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--ny-soft)}
+.ny-date-plan li:last-child{border-bottom:0}.ny-date-plan li b{grid-column:1;font-size:17px;font-weight:500;line-height:1.35}.ny-date-plan .ny-tag{grid-area:1/2/3/3}
+.ny-next{padding:0 24px clamp(80px,9vw,120px)}.ny-next ul{justify-content:center;margin-top:0}
+
+/* The first morning. */
+[data-theme] .ny-morning{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;min-height:min(92vh,860px);padding:clamp(100px,14vh,150px) 24px 40px;overflow:hidden;color:#fff;text-align:center}
+.ny-morning::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(40,24,80,.5),rgba(40,20,64,.44) 55%,rgba(34,20,58,.2))}
+.ny .ny-morning h2{font-size:clamp(46px,7.4vw,108px);line-height:1;letter-spacing:-.058em;text-shadow:0 2px 26px rgba(40,24,80,.5)}
+.ny-morning>p{margin:18px 0 26px;font-size:clamp(18px,1.6vw,22px);text-shadow:0 1px 14px rgba(40,24,80,.8)}
+.ny-morning>small{margin-top:14px;font-size:15.5px;text-shadow:0 1px 12px rgba(40,24,80,.9)}
+.ny-crew{display:flex;justify-content:center;gap:clamp(0px,1.4vw,20px);width:min(1000px,100%);margin-top:auto;padding-top:56px}
+.ny-crew .lx-mascot{flex:0 1 auto;width:min(17%,150px);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 16px rgba(40,20,60,.35))}
+
+@media(prefers-reduced-motion:no-preference){
+  .ny-date{animation:ny-up .5s cubic-bezier(.2,.8,.2,1) both}
+  .ny-crew .lx-mascot:nth-child(even){animation-delay:-2.5s}
+}
+@keyframes ny-up{from{opacity:0;transform:translateY(20px)}}
+
+@media(max-width:1020px){
+  .ny-two{grid-template-columns:minmax(0,1fr)}
+  [data-theme] .ny-tabs{justify-content:flex-start}
+  [data-theme] .ny-date{grid-template-columns:minmax(0,1fr)}
+  [data-theme] .ny-date-plan{border-top:1px solid #e8e6df;border-left:0}
+}
+@media(max-width:700px){
+  .ny-hero{padding:88px 14px 0}
+  .ny h1{font-size:min(12.2vw,60px)}
+  .ny-lead{margin-top:14px;font-size:16.5px}
+  .ny-cta{width:100%;gap:9px;margin-top:18px}.ny-cta .ny-btn{flex:1;padding:0 14px;font-size:15.5px}
+  [data-theme] .ny-night{gap:20px;min-height:0;margin-top:28px;padding:190px 14px 20px;border-radius:26px}
+  [data-theme] .ny-ticket{--hole:radial-gradient(circle 12px at 0 var(--cut),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--cut),transparent 98%,#000) right/51% 100% no-repeat;--cut:calc(100% - 156px);flex-direction:column}
+  .ny-ticket-main{padding:46px 22px 24px}.ny-ticket-main b{font-size:40px}.ny-ticket-main span{font-size:16px}
+  [data-theme] .ny-ticket-code{width:100%;height:156px;border-top:2px dashed #cfcdc4;border-left:0}
+  [data-theme] .ny-ticket[data-stage=list]{--cut:calc(100% - 330px)}[data-theme] .ny-ticket[data-stage=list] .ny-ticket-code{width:100%;height:330px;padding:18px 22px}
+  .ny-steps{flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding:0 6px}
+  .ny-plain{padding-inline:16px}.ny-crowd{grid-template-columns:1fr;row-gap:6px;margin-top:36px}
+  [data-theme] .ny-day{padding-inline:14px}
+  [data-theme] .ny-tabs button{padding:0 14px;font-size:15px}
+  .ny-date>.lx-mascot{right:14px;top:-76px;width:98px;height:98px}
+  .ny-row{grid-template-columns:46px minmax(0,1fr);gap:4px 12px}.ny-row>img{grid-row:1/3;width:46px;height:46px}.ny-row .ny-tag{grid-column:2;justify-self:start}
+  .ny h2 em{display:block}
+  .ny-crew{gap:0}.ny-crew .lx-mascot{width:15.4%}
+  [data-theme] .ny-morning{min-height:0;padding:92px 14px 26px}
+}

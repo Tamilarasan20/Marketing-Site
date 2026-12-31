@@ -13,7 +13,7 @@ const CRAWLER =
   /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|perplexity|-User\b|-ai\b|GoogleOther|Google-Extended|GoogleAgent|Gemini|NotebookLM|ExternalFetcher|ExternalAgent|cohere/i;
 
 /** Addresses that prerender.mjs also writes as <address>.md. */
-const HAS_MARKDOWN = /^\/((blog|compare)\/[a-z][\w-]+|integrations(\/[a-z]+)?|(for|ai)-[a-z-]+|lora|solution|about|tools|pricing|enterprise|market-intelligence|bring-your-own-ai|free-meta-ads-audit)$/;
+const HAS_MARKDOWN = /^\/((blog|compare)\/[a-z][\w-]+|integrations(\/[a-z]+)?|(for|ai)-[a-z-]+|lora|solution|about|tools|pricing|enterprise|market-intelligence|bring-your-own-ai|new-year|free-meta-ads-audit)$/;
 
 export default function middleware(request: Request) {
   const ua = request.headers.get('user-agent') ?? '';

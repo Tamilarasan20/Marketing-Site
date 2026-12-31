@@ -19,7 +19,7 @@ export default function Layout() {
 
   // Blog articles bring their own pill (BlogDetail.tsx). The live demo, the audit form, the connect pages and the legal pages have none.
   useEffect(() => {
-    if (/^\/(blog\/.|interactive-demo|for-agencies|for-media-buyers|pricing|free-meta-ads-audit|integrations|bring-your-own-ai|enterprise|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
+    if (/^\/(blog\/.|interactive-demo|for-agencies|for-media-buyers|pricing|free-meta-ads-audit|integrations|bring-your-own-ai|new-year|enterprise|privacy-policy|terms|data-deletion)/.test(location.pathname)) return;
     return mountAiPill({
       place: "site",
       label: translate("Use Loraloop in"),
@@ -33,7 +33,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <ScrollToTop />
-      <LaunchBanner />
+      {!location.pathname.startsWith("/new-year") && <LaunchBanner />}
       <div className="hidden md:block">
         <Header variant={chrome} />
       </div>

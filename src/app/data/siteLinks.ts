@@ -74,6 +74,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
   {
     heading: 'Resources',
     links: [
+      { label: 'New Year offer', to: '/new-year' },
       { label: 'Integrations', to: '/integrations' },
       { label: 'Bring your own AI', to: '/bring-your-own-ai' },
       { label: 'Shopify and your AI', to: '/integrations/shopify' },
