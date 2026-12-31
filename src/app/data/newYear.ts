@@ -2,27 +2,63 @@ import type { MascotName } from '../components/site/ui';
 import type { PageMeta } from './pageMeta';
 import { OWN_AI_SAFETY } from './ownAi';
 
-/** The New Year offer. Change the code and close the offer here: the page, its text for AI apps and the banner follow. */
+type Stage = 'list' | 'open' | 'closed';
+
+/** The New Year offer. The page and its text for AI apps follow the stage. The banner's words are in LaunchBanner.tsx. */
 export const OFFER = {
   path: '/new-year',
   code: 'LORA2027',
   places: 100,
-  /** Set to false when every place is taken. */
-  open: true as boolean,
+  /** list: people leave their email. open: the code works in the app. closed: every place is taken. */
+  stage: 'list' as Stage,
 };
+
+/** The start of the plan a sign-up is saved with, in demo_requests. api/book-demo.ts has the same word. */
+export const NEW_YEAR_PLAN = 'new-year-2027';
+
+const pick = <T,>(words: Record<Stage, T>): T => words[OFFER.stage];
 
 export const NEW_YEAR = {
   title: 'New Year Offer 2027: Free AI Marketing Plan',
-  description: 'The first 100 people get a free Loraloop plan. Connect your own Claude, ChatGPT or other AI, and plan posts and emails with 0 Loraloop credits.',
-  kicker: 'New Year offer 2027',
+  description: pick({
+    list: 'Save your place for a free Loraloop plan. Use your own Claude, ChatGPT or other AI to plan posts and emails. The first 100 on the list go first.',
+    open: 'The first 100 people get a free Loraloop plan. Connect your own Claude, ChatGPT or other AI, and plan posts and emails with 0 Loraloop credits.',
+    closed: 'All 100 free places are taken. See which dates to market in January and February 2027, with a prompt for each, and use your own AI on a paid plan.',
+  }),
+  kicker: pick({ list: 'New Year offer 2027, sign-ups are open', open: 'New Year offer 2027', closed: 'New Year offer 2027' }),
   h1Lead: 'Your 2027 marketing team.',
   h1Rest: 'Free for the first 100.',
   lead: 'Bring the Claude, ChatGPT or other AI you already use. Loraloop turns it into a team that plans your posts, writes your emails and waits for your yes.',
-  terms: 'Free for 1 month. Your AI plan’s own limits apply.',
-  closed: 'All 100 places are taken. Paid plans start at $39 a month.',
+  terms: pick({
+    list: 'Not open yet. Free for 1 month once it opens.',
+    open: 'Free for 1 month. Your AI plan’s own limits apply.',
+    closed: 'All 100 places are taken. Paid plans start at $39 a month.',
+  }),
+  button: pick({ list: 'Save my place', open: 'Claim my free plan', closed: 'See all plans' }),
+  ticket: pick({
+    list: { title: 'Save your place', text: 'The first 100 on the list go first. Bring your own AI.' },
+    open: { title: 'One free plan', text: 'For the first 100 people. Bring your own AI.' },
+    closed: { title: 'All places are taken', text: 'Paid plans start at $39 a month.' },
+  }),
+  places: pick({
+    list: 'The first 100 people on the list go first. If enough people join, we open the free plan and email you.',
+    open: 'When they are taken, the offer closes. Every place comes with the full free month.',
+    closed: 'They are all taken. You can still use your own AI on every paid plan.',
+  }),
+  closing: pick({
+    list: 'Your team could start this month. Save one of the 100 places.',
+    open: 'Your team is ready. Take one of the 100 places.',
+    closed: 'All 100 places are taken. Paid plans start at $39 a month.',
+  }),
 };
 
-export const CLAIM_STEPS = ['Copy the code.', 'Create your account and enter it.', 'Sign in to your own AI and ask for your first job.'];
+export const SAVED = { title: 'You are on the list.', text: 'We will email you when the free plan opens.' };
+
+export const CLAIM_STEPS = pick({
+  list: ['Leave your email.', 'We email you when it opens.', 'Connect your own AI and start.'],
+  open: ['Copy the code.', 'Create your account and enter it.', 'Sign in to your own AI and ask for your first job.'],
+  closed: [],
+});
 
 export const TEAM_WORK: { who: MascotName; name: string; job: string; note: string; tag: string }[] = [
   { who: 'lora', name: 'Lora', job: 'Splits the week between the team', note: 'One plan, from your brand and your shop', tag: 'Done' },
@@ -116,14 +152,23 @@ export const PLAN_TABLE = {
   ],
 };
 
-export const NEW_YEAR_FAQ = [
+const WAITING = [
+  { q: 'Can I use the free plan today?', a: 'Not yet. We are collecting sign-ups first. If enough people join, we open the free plan and email everyone on the list, starting with the first 100.' },
+  { q: 'What does it cost to save a place?', a: 'Nothing. We only ask for your email and which AI you use. You do not need a card, and you can ignore the email if you change your mind.' },
+  { q: 'Is the New Year plan really free?', a: 'Yes. When it opens, you pay Loraloop nothing for 1 month. The chat and writing run on your own AI account, so that company’s price and limits apply there.' },
+];
+const OPEN = [
   { q: 'Is the New Year plan really free?', a: 'Yes. The first 100 people who sign up with the code pay Loraloop nothing for 1 month. The chat and writing run on your own AI account, so that company’s price and limits apply there.' },
+];
+
+export const NEW_YEAR_FAQ = [
+  ...(OFFER.stage === 'list' ? WAITING : OPEN),
   { q: 'What happens after the free month?', a: 'The free plan ends. To keep going, choose a paid plan. Starter is from $39 a month. If you do not want one, you can stop there.' },
   { q: 'Which AI can I use with it?', a: 'Sign in with a Claude, ChatGPT or Kimi subscription, or add an API key from Claude, ChatGPT, Gemini, Grok, Kimi, Muse, OpenRouter and others.' },
   { q: 'What can I do without Loraloop credits?', a: 'You can chat with your marketing team, plan a week, write posts and emails, and schedule them on one calendar. Pictures, videos, web research and automatic weekly plans use Loraloop credits, so they are not part of the free plan.' },
   { q: 'Can I run ads or check AI answers and SEO on the free plan?', a: 'No. The free plan has the Starter features. Paid ads, SEO and AI answers start on the Pro plan, from $99 a month.' },
   { q: 'Will anything be posted without me?', a: 'You choose. A draft can wait for your yes before it goes out, and you can change or stop it at any time.' },
-  { q: 'What if all 100 places are gone?', a: 'Then the offer closes and the code stops working. You can still use your own AI on every paid Loraloop plan, from $39 a month.' },
+  { q: 'What if all 100 places are gone?', a: 'Then the offer closes. You can still use your own AI on every paid Loraloop plan, from $39 a month.' },
 ];
 
 export const NEW_YEAR_LINKS = [
@@ -139,12 +184,14 @@ export const NEW_YEAR_META: PageMeta = {
   description: NEW_YEAR.description,
   image: { src: '/new-year-share.png', alt: 'Loraloop New Year offer: a free marketing plan for the first 100 people, with your own AI' },
   h1: `${NEW_YEAR.h1Lead} ${NEW_YEAR.h1Rest}`,
-  summary: OFFER.open
-    ? `Loraloop is an AI marketing team. For New Year 2027, the first ${OFFER.places} people who sign up with the code ${OFFER.code} get a free plan for 1 month. It has the Starter features and runs on your own Claude, ChatGPT or other AI, with 0 Loraloop credits.`
-    : NEW_YEAR.closed,
+  summary: pick({
+    list: `Loraloop is an AI marketing team. For New Year 2027 it is planning a free plan for the first ${OFFER.places} people: 1 month, with the Starter features, on your own Claude, ChatGPT or other AI and with 0 Loraloop credits. It is not open yet. You can save a place with your email.`,
+    open: `Loraloop is an AI marketing team. For New Year 2027, the first ${OFFER.places} people who sign up with the code ${OFFER.code} get a free plan for 1 month. It has the Starter features and runs on your own Claude, ChatGPT or other AI, with 0 Loraloop credits.`,
+    closed: NEW_YEAR.terms,
+  }),
   faq: NEW_YEAR_FAQ,
   sections: [
-    { heading: 'How to claim a place', ordered: true, items: CLAIM_STEPS },
+    ...(CLAIM_STEPS.length ? [{ heading: 'How to get a place', ordered: true, items: CLAIM_STEPS }] : []),
     { heading: 'What is free and what is not', table: { columns: ['', ...PLAN_TABLE.columns], rows: PLAN_TABLE.rows.map((r) => [r.label, ...r.cells]) } },
     { heading: 'What to market in January and February 2027', items: DATES.map((d) => `${d.day}: ${d.title} ${d.body} Ask your team: “${d.ask}”`) },
     { heading: 'Your AI account stays yours', items: OWN_AI_SAFETY.map((x) => `${x.title} ${x.text}`) },

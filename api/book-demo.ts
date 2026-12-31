@@ -1,5 +1,6 @@
 // Stores "Book a demo" requests from the pricing page in Supabase (public.demo_requests), and free audit
-// requests from /free-meta-ads-audit, which carry the plan AUDIT_PLAN.
+// requests from /free-meta-ads-audit, which carry the plan AUDIT_PLAN. The New Year list (/new-year) uses NEW_YEAR_PLAN,
+// with the visitor's AI after it.
 // Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY set in Vercel (the same pair as api/notify.ts).
 // Each saved request is also emailed to the team through Resend. That needs RESEND_API_KEY in Vercel;
 // without it, or when Resend fails, the request is still saved. No key ever reaches the browser.
@@ -30,6 +31,8 @@ const esc = (v: string) =>
 
 /** The same word as META_AUDIT_PLAN in src/app/data/metaAudit.ts. */
 const AUDIT_PLAN = 'free-meta-audit';
+/** The same word as NEW_YEAR_PLAN in src/app/data/newYear.ts. */
+const NEW_YEAR_PLAN = 'new-year-2027';
 
 type DemoRow = { email: string; plan: string | null; source_page: string | null; language: string | null };
 
@@ -43,8 +46,12 @@ export function alertEmail(row: DemoRow, at = new Date()) {
     ['Time', `${time} (India)`],
   ];
   const audit = row.plan === AUDIT_PLAN;
-  const asked = audit ? 'Someone asked for a free Meta ads audit' : 'Someone asked for a demo';
-  const next = audit
+  const newYear = row.plan?.startsWith(NEW_YEAR_PLAN) ?? false;
+  if (newYear) facts.splice(1, 0, ['Their AI', row.plan?.slice(NEW_YEAR_PLAN.length + 2) || 'Not given']);
+  const asked = newYear ? 'Someone joined the New Year free plan list' : audit ? 'Someone asked for a free Meta ads audit' : 'Someone asked for a demo';
+  const next = newYear
+    ? 'They are waiting for an email when the free plan opens. Press Reply to write to them now.'
+    : audit
     ? 'Press Reply to send them the steps for view-only access to their Meta ad account. The website promised an answer within one working day.'
     : 'Press Reply to write to them. The website promised an answer within one working day.';
   const rows = facts
@@ -58,7 +65,7 @@ export function alertEmail(row: DemoRow, at = new Date()) {
     from: ALERT_FROM,
     to: [ALERT_TO],
     reply_to: row.email,
-    subject: `${audit ? 'New free audit request' : 'New demo request'}: ${row.email}`,
+    subject: `${newYear ? 'New Year list' : audit ? 'New free audit request' : 'New demo request'}: ${row.email}`,
     text: `${asked}.\n\n${facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${next}`,
     html:
       '<div style="background:#f5f5f5;padding:32px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5">' +

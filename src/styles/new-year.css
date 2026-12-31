@@ -41,6 +41,21 @@
 .ny-steps li{display:flex;align-items:center;gap:10px}
 [data-theme] .ny-steps i{display:grid;flex:none;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#17171c;font:400 15px/1 var(--ny-pixel);text-shadow:none}
 
+[data-theme] .ny-ticket[data-stage=list]{--cut:calc(100% - 340px);width:min(940px,100%)}
+[data-theme] .ny-ticket[data-stage=list] .ny-ticket-code{width:340px;padding:22px 26px}
+.ny-ticket[data-stage=list] .ny-ticket-main{align-self:center}
+[data-theme] .ny-form{display:grid;gap:5px;width:100%;color:#17171c;text-align:left}
+[data-theme] .ny-form label{color:#5b5b63;font-size:14.5px}
+[data-theme] .ny-form :is(input,select){width:100%;height:46px;margin-bottom:6px;padding:0 14px;border:1px solid #c9c7be;border-radius:14px;background:#fff;color:#17171c;font-size:16px;scroll-margin-top:220px}
+[data-theme] .ny-form input::placeholder{color:#767680}
+[data-theme] .ny-form input[aria-invalid=true]{border-color:#b42318}
+[data-theme] .ny-form button{min-height:48px;margin-top:4px;border-radius:99px;background:#17171c;color:#fff;font-size:16px;font-weight:500}[data-theme] .ny-form button:hover{background:#34343d}.ny-form button:disabled{opacity:.7}
+[data-theme] .ny-form [role=alert]{color:#b42318;font-size:14.5px}
+[data-theme] .ny-form small{margin-top:4px;color:#5b5b63;font-size:13.5px;line-height:1.4}.ny-form small a{text-decoration:underline;text-underline-offset:3px}
+[data-theme] .ny-saved{display:flex;align-items:flex-start;gap:12px;color:#17171c;font-size:17px;line-height:1.45;text-align:left}
+[data-theme] .ny-saved svg{flex:none;width:26px;height:26px;padding:5px;border-radius:50%;background:#14a148;color:#fff}.ny-saved b{display:block;font-weight:600}
+[data-theme] .ny-last{width:min(380px,100%);padding:22px 26px;border-radius:26px;background:#fdfcf8;box-shadow:0 30px 50px -28px rgba(30,16,60,.7)}
+
 /* Calm sections. */
 .ny-plain{max-width:1200px;margin:0 auto;padding:clamp(80px,9vw,128px) 24px}
 .ny-plain>h2,.ny-plain>.ny-sub{margin-inline:auto;text-align:center}
@@ -116,6 +131,7 @@
   [data-theme] .ny-ticket{--hole:radial-gradient(circle 12px at 0 var(--cut),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--cut),transparent 98%,#000) right/51% 100% no-repeat;--cut:calc(100% - 156px);flex-direction:column}
   .ny-ticket-main{padding:46px 22px 24px}.ny-ticket-main b{font-size:40px}.ny-ticket-main span{font-size:16px}
   [data-theme] .ny-ticket-code{width:100%;height:156px;border-top:2px dashed #cfcdc4;border-left:0}
+  [data-theme] .ny-ticket[data-stage=list]{--cut:calc(100% - 330px)}[data-theme] .ny-ticket[data-stage=list] .ny-ticket-code{width:100%;height:330px;padding:18px 22px}
   .ny-steps{flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding:0 6px}
   .ny-plain{padding-inline:16px}.ny-crowd{grid-template-columns:1fr;row-gap:6px;margin-top:36px}
   [data-theme] .ny-day{padding-inline:14px}

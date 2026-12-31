@@ -3,9 +3,10 @@ import { Link } from "react-router";
 import { ArrowRight, Check, Copy as CopyIcon } from "lucide-react";
 import { FaqSection, ReadNext, TableSection } from "../components/site/sections";
 import { Mascot, SIGNUP_URL, type MascotName } from "../components/site/ui";
-import { CLAIM_STEPS, DATES, NEW_YEAR, NEW_YEAR_FAQ, NEW_YEAR_LINKS, OFFER, PLAN_TABLE, TEAM_WORK } from "../data/newYear";
+import { CLAIM_STEPS, DATES, NEW_YEAR, NEW_YEAR_FAQ, NEW_YEAR_LINKS, NEW_YEAR_PLAN, OFFER, PLAN_TABLE, SAVED, TEAM_WORK } from "../data/newYear";
 import { AI_ACCOUNTS, OWN_AI_SAFETY } from "../data/ownAi";
 import { pageTitle } from "../data/pageTitle";
+import { useDemoRequest } from "../hooks/useDemoRequest";
 import { cn } from "../components/ui/utils";
 import "../../styles/new-year.css";
 
@@ -124,23 +125,49 @@ function CopyButton({ text, label, className }: { text: string; label: string; c
 }
 
 function ClaimButton({ location, className }: { location: string; className?: string }) {
-  return OFFER.open ? (
-    <a href={SIGNUP_URL} className={cn("ny-btn", className)} data-ml-goal="signup_click" data-ml-goal-location={location}>Claim my free plan<ArrowRight aria-hidden="true" /></a>
-  ) : (
-    <Link to="/pricing" className={cn("ny-btn", className)} data-ml-goal="pricing_click" data-ml-goal-location={location}>See all plans<ArrowRight aria-hidden="true" /></Link>
+  const look = cn("ny-btn", className);
+  const inside = <>{NEW_YEAR.button}<ArrowRight aria-hidden="true" /></>;
+  if (OFFER.stage === "list") return <a href="#ny-email" className={look}>{inside}</a>;
+  if (OFFER.stage === "open") return <a href={SIGNUP_URL} className={look} data-ml-goal="signup_click" data-ml-goal-location={location}>{inside}</a>;
+  return <Link to="/pricing" className={look} data-ml-goal="pricing_click" data-ml-goal-location={location}>{inside}</Link>;
+}
+
+/** Saves an email and the AI a visitor uses, on the same route as the demo and audit forms. */
+function SaveForm({ id, location }: { id: string; location: string }) {
+  const [ai, setAi] = useState("");
+  const { email, setEmail, status, error, submit } = useDemoRequest(location, ai ? `${NEW_YEAR_PLAN}: ${ai}` : NEW_YEAR_PLAN, "new_year_signup");
+  if (status === "done") {
+    return <div className="ny-saved" role="status"><Check aria-hidden="true" /><p><b>{SAVED.title}</b> {SAVED.text}</p></div>;
+  }
+  return (
+    <form className="ny-form" onSubmit={submit} noValidate>
+      <label htmlFor={id}>Your email</label>
+      <input id={id} type="email" name="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} />
+      <label htmlFor={`${id}-ai`}>The AI you use</label>
+      <select id={`${id}-ai`} value={ai} onChange={(e) => setAi(e.target.value)}>
+        <option value="">Choose one, or skip</option>
+        {[...AI_ACCOUNTS.map((a) => a.name), "Another AI", "None yet"].map((name) => <option key={name}>{name}</option>)}
+      </select>
+      {/* Hidden from people, filled by bots. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <button type="submit" disabled={status === "saving"}>{status === "saving" ? "Saving…" : NEW_YEAR.button}</button>
+      {error && <p id={`${id}-error`} role="alert">{error}</p>}
+      <small>We use it to email you about this offer. <Link to="/privacy-policy">Privacy</Link></small>
+    </form>
   );
 }
 
 function Ticket() {
   return (
-    <div className="ny-ticket">
+    <div className="ny-ticket" data-stage={OFFER.stage}>
       <Mascot name="lora" />
       <div className="ny-ticket-main">
         <small>Loraloop, New Year 2027</small>
-        <b>{OFFER.open ? "One free plan" : "All places are taken"}</b>
-        <span>{OFFER.open ? "For the first 100 people. Bring your own AI." : "Paid plans start at $39 a month."}</span>
+        <b>{NEW_YEAR.ticket.title}</b>
+        <span>{NEW_YEAR.ticket.text}</span>
       </div>
-      {OFFER.open && (
+      {OFFER.stage === "list" && <div className="ny-ticket-code"><SaveForm id="ny-email" location="new_year_ticket" /></div>}
+      {OFFER.stage === "open" && (
         <div className="ny-ticket-code">
           <small>Your code</small>
           <code>{OFFER.code}</code>
@@ -162,7 +189,7 @@ function Hero() {
           <ClaimButton location="new_year_hero" className="mint" />
           <a href="#ny-plan" className="ny-btn">See what is free</a>
         </div>
-        <p className="ny-terms">{OFFER.open ? NEW_YEAR.terms : NEW_YEAR.closed}</p>
+        <p className="ny-terms">{NEW_YEAR.terms}</p>
       </div>
       <div className="ny-night">
         <img className="ny-land" src="/home-2/town-dusk.webp" alt="" width={1920} height={1280} />
@@ -180,7 +207,7 @@ function Places() {
   return (
     <section className="ny-plain" aria-labelledby="ny-places">
       <h2 id="ny-places">100 places. <em>That is all of them.</em></h2>
-      <p className="ny-sub">When they are taken, the offer closes. Every place comes with the full free month.</p>
+      <p className="ny-sub">{NEW_YEAR.places}</p>
       <div className="ny-crowd" aria-hidden="true">{CROWD.map((who, i) => <span key={i} style={{ backgroundImage: `url(/mascots/${who}.webp)` }} />)}</div>
     </section>
   );
@@ -277,9 +304,9 @@ function Morning() {
     <section className="ny-morning" aria-labelledby="ny-start">
       <img className="ny-land" src="/home-2/town-dawn.webp" alt="" width={1920} height={1280} loading="lazy" />
       <h2 id="ny-start">Good morning, <span>2027.</span></h2>
-      <p>{OFFER.open ? "Your team is ready. Take one of the 100 places." : NEW_YEAR.closed}</p>
-      <ClaimButton location="new_year_closing" className="white" />
-      {OFFER.open && <small>Code {OFFER.code}. Free for 1 month.</small>}
+      <p>{NEW_YEAR.closing}</p>
+      {OFFER.stage === "list" ? <div className="ny-last"><SaveForm id="ny-email-last" location="new_year_closing" /></div> : <ClaimButton location="new_year_closing" className="white" />}
+      {OFFER.stage === "open" && <small>Code {OFFER.code}. Free for 1 month.</small>}
       <div className="ny-crew" aria-hidden="true">{CREW.map((who) => <Mascot key={who} name={who} />)}</div>
     </section>
   );
