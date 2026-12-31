@@ -2,7 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { getBlogSummary } from '../data/blogList';
 import { calculators, getCalculator } from '../data/calculatorsData';
-import { ToolNextStep } from './NextStep';
+import { ToolFinish, ToolNextStep } from './NextStep';
 import { FaqSection } from './site/sections';
 import { Container, Kicker } from './site/ui';
 
@@ -13,28 +13,29 @@ interface Props {
 
 const LINK = 'block rounded-[16px] bg-[var(--lx-mist)] p-4 text-[15px] font-medium transition-colors hover:bg-[var(--lx-mist-ink)]';
 
-/** Shared page for the calculators: title, the calculator itself, then how it works, FAQ and links. */
+/** Shared page for the free tools: title, the tool itself, then how it works, FAQ and links. */
 export default function CalculatorLayout({ slug, children }: Props) {
   const used = useRef(false);
   const info = getCalculator(slug);
   if (!info) return null;
   const related = info.relatedPosts.map((s) => getBlogSummary(s)).filter((p) => p !== undefined);
-  const others = calculators.filter((c) => c.slug !== slug);
+  const others = calculators.filter((c) => c.slug !== slug).sort((a, b) => Number(b.group === info.group) - Number(a.group === info.group)).slice(0, 8);
 
   return (
     <div className="lx lx-green">
       <Container>
         <header className="mx-auto max-w-[760px] pb-10 pt-28 text-center md:pb-14 md:pt-36">
-          <Kicker><Link to="/tools">Free calculator</Link></Kicker>
+          <Kicker><Link to="/tools">Free tool</Link></Kicker>
           <h1 className="lx-h2 mt-4">{info.name}</h1>
           <p className="lx-lead mx-auto mt-5 max-w-[560px]">{info.shortDescription}</p>
         </header>
 
-        {/* The first number typed counts as using the calculator. */}
+        {/* The first thing typed counts as using the tool. */}
         <div className="mx-auto max-w-[1000px]" onChange={() => { if (!used.current) window.minilytics?.('goal', 'tool_used', { tool: slug }); used.current = true; }}>{children}</div>
-        <p className="mt-4 text-center text-[13.5px] text-[var(--lx-mute)]">Runs in your browser. Nothing is stored.</p>
+        <p className="mt-4 text-center text-[13.5px] text-[var(--lx-mute)]">{info.privacy ?? 'Runs in your browser. Nothing is stored.'}</p>
 
         <div className="mx-auto max-w-[780px]">
+          <ToolFinish slug={slug} />
           <section aria-labelledby="calc-how" className="pt-20 md:pt-28">
             <h2 id="calc-how" className="text-[26px] font-semibold tracking-[-0.03em]">How it works</h2>
             <p className="mt-3 text-[16px] leading-[1.65] text-[var(--lx-slate)]">{info.intro}</p>
@@ -80,11 +81,11 @@ export default function CalculatorLayout({ slug, children }: Props) {
       <Container>
         <div className="mx-auto grid max-w-[1000px] gap-10 pb-28 md:grid-cols-2">
           <section aria-labelledby="calc-others">
-            <h2 id="calc-others" className="text-[20px] font-semibold tracking-[-0.02em]">More calculators</h2>
+            <h2 id="calc-others" className="text-[20px] font-semibold tracking-[-0.02em]">More free tools</h2>
             <ul className="mt-4 grid gap-2">
               {others.map((c) => <li key={c.slug}><Link to={`/tools/${c.slug}`} className={LINK}>{c.name}</Link></li>)}
             </ul>
-            <Link to="/tools" className="mt-4 inline-block py-2 text-[15px] underline underline-offset-4">See all free tools</Link>
+            <Link to="/tools" className="mt-4 inline-block py-2 text-[15px] underline underline-offset-4">See all tools</Link>
           </section>
           {related.length > 0 && (
             <section aria-labelledby="calc-guides">

@@ -120,7 +120,7 @@ const BY_SLUG: [RegExp, Topic][] = [
   [/(^|-)local-|google-reviews|business-profile|cleaning-business|real-estate|appointments/, 'local'],
   [/email|retention|churn|trial-to-paid|annual-plan/, 'email'],
   [/(^|-)(seo|geo|aeo)(-|$)|generative-engine|answer-engine|ai-(search|overviews|visibility|citations)|llms-txt|schema-markup|by-chatgpt|(chatgpt|for)-(search|perplexity)|zero-click|content-(clusters|velocity|refresh|brief)|internal-linking|google-ranking|blog-writing|keyword/, 'search'],
-  [/report|benchmark|attribution|(^|-)roi(-|$)/, 'reports'],
+  [/report|benchmark|attribution|^utm-|(^|-)roi(-|$)/, 'reports'],
   [/social|buffer|hootsuite|postiz|post-bridge|tiktok|repurpos|content-(calendar|marketing)/, 'social'],
 ];
 
@@ -190,6 +190,32 @@ const EARLY_STEPS: Record<string, EarlyStep> = {
 };
 
 export const earlyStep = (slug: string): EarlyStep | undefined => EARLY_STEPS[slug];
+
+/** Right under a free tool's result: what Loraloop does next, on a paid plan. The price comes from toolOffer. */
+const FINISH_STEPS: Record<string, EarlyStep> = {
+  'aeo-checker': {
+    title: 'Now give AI something to quote.',
+    body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
+    button: 'Get my articles written',
+  },
+  'schema-markup-generator': {
+    title: 'Markup helps. Good answers get quoted.',
+    body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
+    button: 'Get my articles written',
+  },
+  'robots-txt-tester': {
+    title: 'Let the bots in, then give them something to quote.',
+    body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
+    button: 'Get my articles written',
+  },
+  'utm-builder': {
+    title: 'Let Loraloop read the results for you.',
+    body: 'Connect your channels. Lora sends a short briefing every day: what changed, why, and what to do next.',
+    button: 'Get my daily briefing',
+  },
+};
+
+export const finishStep = (slug: string): EarlyStep | undefined => FINISH_STEPS[slug];
 
 export function toolOffer(slug: string): TopicOffer {
   const category = getToolBySlug(slug)?.category;

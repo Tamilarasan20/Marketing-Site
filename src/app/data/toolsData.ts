@@ -34,6 +34,12 @@ export const tools: Tool[] = [
   { name: 'Google Ads Wasted Spend Finder', slug: 'google-ads-wasted-spend-finder', description: 'Paste a search terms report to find zero-conversion spend and negative keyword candidates', category: 'Advertising', icon: '🧹' },
   { name: 'Google Ads Budget Calculator', slug: 'google-ads-budget-calculator', description: 'Monthly and daily Google Ads budget from your conversion goal, CPC and target CPA', category: 'Advertising', icon: '🧮' },
 
+  // ── Free search tools (no AI call; page copy in calculatorsData.ts too) ──
+  { name: 'AEO Checker', slug: 'aeo-checker', description: 'See if ChatGPT, Claude, Google AI and others can read and quote your page', category: 'SEO', icon: '✅' },
+  { name: 'Schema Markup Generator', slug: 'schema-markup-generator', description: 'Make FAQ, product and article schema by filling in a form', category: 'SEO', icon: '🧩' },
+  { name: 'Robots.txt Tester and Generator', slug: 'robots-txt-tester', description: 'See which search and AI bots your robots.txt blocks, or make a new file', category: 'SEO', icon: '🤖' },
+  { name: 'UTM Link Builder', slug: 'utm-builder', description: 'Make campaign links that show which ad, email or post brought each visitor', category: 'Advertising', icon: '🔗' },
+
   // ── Writing ──────────────────────────────────────────────────
   { name: 'AI Resume Builder', slug: 'ai-resume-builder', description: 'Build a professional, ATS-optimized resume in minutes', category: 'Professional', icon: '📄' },
   { name: 'Essay Writer', slug: 'essay-writer', description: 'Generate well-structured essays on any topic instantly', category: 'Writing', icon: '✍️' },

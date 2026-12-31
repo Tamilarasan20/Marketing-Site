@@ -226,10 +226,10 @@ export const pageMeta: PageMeta[] = [
   {
     path: '/tools',
     title: 'AI Marketing Tools and Free Calculators',
-    description: 'See finished examples of ad copy, hooks, product descriptions and more, then create yours in Loraloop. Plus free ROAS and ad budget calculators.',
+    description: 'See finished examples of ad copy, hooks, product descriptions and more, then create yours in Loraloop. Plus free ROAS, AEO and schema tools.',
     h1: 'AI marketing tools and free calculators',
-    summary: 'Each tool shows a finished example. Say what you need, then create it in Loraloop on any plan. The calculators for ROAS, ROI, hook rate and ad budgets are free and run in your browser.',
-    links: [{ href: '/tools/break-even-roas-calculator', label: 'Break-even ROAS calculator' }, { href: '/tools/hook-rate-calculator', label: 'Hook rate calculator' }, { href: '/tools/google-ads-budget-calculator', label: 'Google Ads budget calculator' }],
+    summary: 'Each tool shows a finished example. Say what you need, then create it in Loraloop on any plan. The calculators for ROAS, ROI, hook rate and ad budgets are free, and so are the AEO checker, schema markup generator, robots.txt tester and UTM link builder.',
+    links: [{ href: '/tools/aeo-checker', label: 'AEO checker' }, { href: '/tools/schema-markup-generator', label: 'Schema markup generator' }, { href: '/tools/robots-txt-tester', label: 'Robots.txt tester' }, { href: '/tools/utm-builder', label: 'UTM link builder' }, { href: '/tools/break-even-roas-calculator', label: 'Break-even ROAS calculator' }, { href: '/tools/hook-rate-calculator', label: 'Hook rate calculator' }, { href: '/tools/google-ads-budget-calculator', label: 'Google Ads budget calculator' }],
   },
   {
     path: '/about',

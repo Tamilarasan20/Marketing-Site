@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, earlyStep, aiTools, toolDescription, toolFaq, TOOL_EXAMPLES, TOOL_PRICE, TOOL_STEPS, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, earlyStep, finishStep, toolOffer, aiTools, toolDescription, toolFaq, TOOL_EXAMPLES, TOOL_PRICE, TOOL_STEPS, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -500,6 +500,7 @@ for (const calc of calculators) {
   const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: calc.name, url: `${SITE}/tools/${calc.slug}`, description: calc.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Loraloop', url: SITE } };
   const howTo = { '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use the ${calc.name}`, step: calc.howTo.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) };
   const related = calc.relatedPosts.map(postBySlug).filter(Boolean);
+  const finish = finishStep(calc.slug);
   const html = buildPage({
     path: `/tools/${calc.slug}`,
     title: `${calc.name} (Free)`,
@@ -509,7 +510,8 @@ for (const calc of calculators) {
   <nav aria-label="Breadcrumb"><a href="${SITE}">Home</a> › <a href="${SITE}/tools">Marketing tools</a> › <span>${esc(calc.name)}</span></nav>
   <h1>${esc(calc.name)}</h1>
   <p>${esc(calc.intro)}</p>
-  <p><em>The interactive calculator loads here. Enable JavaScript to use it.</em></p>
+  <p><em>The interactive tool loads here. Enable JavaScript to use it.</em></p>
+  ${finish ? `<aside><p><strong>${esc(finish.title)}</strong> ${esc(finish.body)} <a href="https://app.loraloop.com/signup">${esc(finish.button)}</a></p><p><a href="${SITE}/pricing">${esc(toolOffer(calc.slug).price)}</a></p></aside>` : ''}
   <h2>How to use the ${esc(calc.name.toLowerCase())}</h2><ol>${calc.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
   ${calc.benchmarks ? `<h2>Benchmarks practitioners use</h2><table><thead><tr><th>Metric</th><th>Weak</th><th>Acceptable</th><th>Strong</th></tr></thead><tbody>${calc.benchmarks.map(b => `<tr><td>${esc(b.label)}</td><td>${esc(b.weak)}</td><td>${esc(b.ok)}</td><td>${esc(b.strong)}</td></tr>`).join('')}</tbody></table>` : ''}
   <h2>Frequently asked questions</h2>${calc.faq.map(i => `<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')}
@@ -1103,7 +1105,7 @@ Step-by-step help for every part of Loraloop: ${SITE}/docs
 
 ${docsIndex}
 
-## Free calculators
+## Free tools and calculators
 
 ${calculators.map(c => `- [${c.name}](${SITE}/tools/${c.slug}): ${c.shortDescription}.`).join('\n')}
 

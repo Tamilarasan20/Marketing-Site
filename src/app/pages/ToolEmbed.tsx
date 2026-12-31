@@ -10,6 +10,10 @@ import MarketingRoiCalculator from './tools/MarketingRoiCalculator';
 import LifetimeValueCalculator from './tools/LifetimeValueCalculator';
 import BudgetAllocator from './tools/BudgetAllocator';
 import PerformanceBenchmark from './tools/PerformanceBenchmark';
+import AeoChecker from './tools/AeoChecker';
+import RobotsTester from './tools/RobotsTester';
+import SchemaGenerator from './tools/SchemaGenerator';
+import UtmBuilder from './tools/UtmBuilder';
 import { getToolBySlug } from '../data/toolsData';
 
 const calculatorPages: Record<string, ComponentType> = {
@@ -22,9 +26,13 @@ const calculatorPages: Record<string, ComponentType> = {
   'break-even-roas-calculator': BreakEvenRoasCalculator,
   'google-ads-wasted-spend-finder': GoogleAdsWastedSpendFinder,
   'google-ads-budget-calculator': GoogleAdsBudgetCalculator,
+  'aeo-checker': AeoChecker,
+  'schema-markup-generator': SchemaGenerator,
+  'robots-txt-tester': RobotsTester,
+  'utm-builder': UtmBuilder,
 };
 
-/** Calculators run in the browser. Every other tool shares one page that leads to Loraloop. */
+/** Free tools use no AI. Every other tool shares one page that leads to Loraloop. */
 export default function ToolEmbed() {
   const { slug = '' } = useParams<{ slug: string }>();
   const Calculator = calculatorPages[slug];

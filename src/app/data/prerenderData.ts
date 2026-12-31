@@ -10,7 +10,7 @@ export { TOOL_EXAMPLES } from './toolExamples';
 export { TOOL_GUIDES } from './toolGuides';
 export { COMPARE_HUB } from './compareHub';
 export { pageTitle, metaDescription } from './pageTitle';
-export { blogOffer, earlyStep, setupLine } from './offers';
+export { blogOffer, earlyStep, finishStep, toolOffer, setupLine } from './offers';
 export { pageMeta } from './pageMeta';
 export { DEMO_PAGE, HOME_VIDEO, TEAM_VIDEO, formatTime } from './homeVideo';
 export { LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ } from './loraContent';
