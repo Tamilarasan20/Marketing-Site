@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { CREATOR_ASKS, CREATOR_FAQ, CREATOR_SHORTLIST, CREATOR_STEPS, CREATORS } from "../data/creatorCampaigns";
-import { CtaBand, FaqSection } from "../components/site/sections";
+import { CREATOR_ASKS, CREATOR_DEFINITION, CREATOR_FAQ, CREATOR_LINKS, CREATOR_SHORTLIST, CREATOR_STEPS, CREATORS } from "../data/creatorCampaigns";
+import { CtaBand, DefinitionSection, FaqSection, GuideSection, ReadNext } from "../components/site/sections";
 import { Button, Heading, Section, SIGNUP_URL } from "../components/site/ui";
 import { translate } from "../../i18n/site/text";
 
@@ -11,7 +11,7 @@ function Shortlist() {
     <div className={`${CARD} mx-auto mt-14 max-w-[860px] p-3 text-left sm:p-5`}>
       <div className="flex items-baseline justify-between gap-4 px-3 pb-4 pt-2">
         <p className="text-[18px] font-semibold tracking-[-0.02em]">Creator shortlist</p>
-        <p className="lx-mono text-[13px] text-[var(--lx-mute)]">Example data</p>
+        <p className="lx-mono whitespace-nowrap text-[13px] text-[var(--lx-mute)]">Example data</p>
       </div>
       <ul className="grid gap-2">
         {CREATOR_SHORTLIST.map((c) => (
@@ -43,7 +43,7 @@ export default function Creators() {
     <div className="lx lx-green">
       <Section aria-labelledby="creators-title">
         <div className="mx-auto max-w-[940px] text-center">
-          <img src="/mascots/remy.webp" alt="Remy, the creator marketing manager" width={360} height={360} className="mx-auto mb-5 size-28 object-contain" />
+          <img src="/mascots/remy.webp" alt="Remy, the creator marketing manager" width={360} height={360} className="mx-auto mb-5 size-28 object-contain max-sm:mt-10" />
           <Heading as="h1" id="creators-title" display lead={CREATORS.h1Lead} rest={CREATORS.h1Rest} />
           <p className="lx-lead mx-auto mt-6 max-w-[640px]">{CREATORS.lead}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -53,6 +53,9 @@ export default function Creators() {
         </div>
         <Shortlist />
       </Section>
+
+      <DefinitionSection id="creators-what" {...CREATOR_DEFINITION} />
+      <GuideSection path={CREATORS.path} />
 
       <Section aria-labelledby="creators-how">
         <Heading id="creators-how" lead="One campaign," rest="from search to results." />
@@ -82,6 +85,7 @@ export default function Creators() {
             <li key={ask} className={`${CARD} p-6 text-[19px] font-medium leading-[1.35] tracking-[-0.02em]`}>{ask}</li>
           ))}
         </ul>
+        <ReadNext links={CREATOR_LINKS} />
       </Section>
 
       <FaqSection items={CREATOR_FAQ} />

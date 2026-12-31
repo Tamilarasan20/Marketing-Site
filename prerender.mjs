@@ -629,9 +629,9 @@ const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@
 const softwareSchema = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Loraloop', url: SITE,
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG_ID },
-  description: 'An AI marketing team that runs AEO, GEO, SEO, social, ads, email and creator campaigns for creators, marketers, sales teams, founders, brands, agencies and local businesses of any size, with human approval on every change.',
+  description: 'An AI marketing team that runs AEO, GEO, SEO, social, ads, email and creator campaigns for creators, marketers, sales teams, founders, brands, agencies and local businesses of any size. Posts, emails and anything that adds ad spend wait for your approval.',
   applicationSubCategory: 'AI marketing software', image: OG_IMAGE,
-  featureList: ['AI answer checks in Claude, ChatGPT, Grok, Muse and Gemini', 'SEO articles and keyword research', 'Social posts for 55+ apps', 'Meta and Google ads checks and budget suggestions', 'Klaviyo and Mailchimp email', 'Creator search and follower checks', 'Competitor research', 'Approval before anything goes live'],
+  featureList: ['AI answer checks in Claude, ChatGPT, Grok, Muse and Gemini', 'SEO articles and keyword research', 'Social posts for 55+ apps', 'Meta, Google and TikTok ads checks and budget suggestions', 'Klaviyo and Mailchimp email', 'Creator search and follower checks', 'Competitor research', 'Approval before anything goes live'],
   audience: { '@type': 'Audience', audienceType: 'Creators, freelancers and social media managers; marketers; sales teams, SDRs and ADRs; developers and automation teams; eCommerce, DTC and CPG brands; B2B SaaS companies and startups; marketing and performance agencies; media buyers and growth leads; founders; lean in-house marketing teams; local and multi-location businesses' },
   offers: [
     { '@type': 'Offer', name: 'Starter', price: '39', priceCurrency: 'USD' },
@@ -645,9 +645,10 @@ const faqPage = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPag
 const linkList = (links = [], { language, t } = inEnglish) => links.length ? `<ul>${links.map(l => `<li><a href="${SITE}${localHref(l.href, language)}">${esc(t(l.label))}</a></li>`).join('')}</ul>` : '';
 const faqHtml = (items = [], { t } = inEnglish) => items.length ? `<h2>${esc(t('Frequently asked questions'))}</h2>${items.map(f => `<h3>${esc(t(f.q))}</h3><p>${esc(t(f.a))}</p>`).join('')}` : '';
 // Sections are for the English page only, so they need no translation.
+const tableHtml = ({ columns, rows }) => `<table><thead><tr>${columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const sectionsHtml = (sections = []) => sections.map((s) => {
   const tag = s.ordered ? 'ol' : 'ul';
-  return `<h2>${esc(s.heading)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<${tag}>${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}`;
+  return `<h2>${esc(s.heading)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ''}${s.items ? `<${tag}>${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}${s.table ? tableHtml(s.table) : ''}${s.source ? `<p>${esc(s.source.text)} <a href="${s.source.href}" rel="noopener">${esc(s.source.label)}</a></p>` : ''}`;
 }).join('');
 const faqIn = (items = [], { t }) => items.map((f) => ({ q: t(f.q), a: t(f.a) }));
 
@@ -702,7 +703,7 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
   // The legal pages, docs and contact have no data file: their full text is in the page itself.
   if (language === ENGLISH && !fullBody) writeMarkdown(m.path, [
     `# ${m.h1}`, `> ${m.description}`, `Source: ${SITE}${m.path}`, m.summary,
-    ...(m.sections ?? []).map((s) => [`## ${s.heading}`, s.text, s.items && mdList(s.items, s.ordered)].filter(Boolean).join('\n\n')),
+    ...(m.sections ?? []).map((s) => [`## ${s.heading}`, s.text, s.items && mdList(s.items, s.ordered), s.table && mdTable(s.table.columns, s.table.rows), s.source && `${s.source.text} [${s.source.label}](${s.source.href})`].filter(Boolean).join('\n\n')),
     m.path === TEAM_PATH && `## ${TEAM_VIDEO.name}\n\n${TEAM_VIDEO.description}\n\n${mdList(TEAM_VIDEO.chapters.map((c) => `${formatTime(c.start)} ${c.title}: ${c.text}`))}`,
     m.faq?.length && mdFaq(m.faq),
     links?.length && `## ${m.path === '/tools' ? 'All tools' : 'Related pages'}\n\n${links.map((l) => `- [${l.label}](${SITE}${l.href})`).join('\n')}`,
@@ -1037,7 +1038,7 @@ Full page: ${SITE}/pricing`;
 
   const about = `# Loraloop
 
-> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads, email and creator campaigns and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Sam, Meta and Google ads manager; Elliot, email marketer; Remy, creator marketing manager) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Nothing publishes or changes budget without human approval.
+> Loraloop is an autonomous AI marketing team for anyone who does marketing or sales, from one person to a large team: creators, freelancers, founders, marketers, media buyers, sales and SDR teams, people who work with AI agents, brands, startups, agencies and local businesses. There is no minimum company size. It runs AEO, GEO, SEO, social, ads, email and creator campaigns and looks up market, people and company data from one place, in the Loraloop app or inside the AI assistant you already use, such as Claude or ChatGPT. It replaces the agency retainer and the ten-dashboard stack. Its AI agents (Lora, the marketing lead and analyst; Sophie, SEO and GEO strategist; Sam, Meta and Google ads manager; Elliot, email marketer; Remy, creator marketing manager) plan and execute marketing (ad creatives and campaigns, SEO/GEO articles, social content, email) and send a daily performance briefing. Posts, emails, articles, new ads and anything that adds ad spend wait for a person's approval; Autopilot for posts is off until you turn it on.
 
 Site: ${SITE}
 Pricing: ${SITE}/pricing (Starter from $39/mo for social, email and market research, Pro from $99/mo with paid ads, SEO and AI search, Scale from $199/mo, Enterprise custom; 25% off annual; paid plans only, no free plan or trial)
@@ -1096,15 +1097,15 @@ ${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) =>
 
 - [Solutions](${SITE}/solutions): every marketing job Loraloop does, and every kind of team it is set up for.
 - [AEO: your brand in AI answers](${SITE}/aeo): asks Claude, ChatGPT, Grok, Muse and Gemini your buyers' questions and shows who gets named.
-- [AI SEO and GEO Strategist (Sophie)](${SITE}/ai-seo-geo-strategist): keyword research, optimized articles, AI-search visibility.
+- [AI SEO and GEO Strategist (Sophie)](${SITE}/ai-seo-geo-strategist): finds pages that lost visitors and searches within reach, and writes articles for Google and AI answers.
 - [Lora, your AI marketer](${SITE}/lora): runs AEO, SEO, social, ads and email, and waits for your approval.
 - [Market Intelligence](${SITE}/market-intelligence): competitor ads, social posts, reviews, search, AI answers, people and company data inside your own AI.
-- [Creator campaigns (Remy)](${SITE}/creators): finds creators, checks their followers and writes the brief.
+- [Creator campaigns (Remy)](${SITE}/creators): finds creators on Instagram, TikTok and YouTube, checks their followers and writes the brief.
 - [Organic marketing](${SITE}/organic-marketing): one idea turned into an article, posts, a newsletter and a creator brief.
 - [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
-- [AI Ads Manager (Sam)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.
+- [AI Ads Manager (Sam)](${SITE}/ai-ads-manager): daily checks of Meta, Google and TikTok ads, wasted spend and new ads that start paused until you say yes.
 - [Partner program](${SITE}/partners): earn 20% of what new customers pay on their plan for 12 months, as cash or AI credits.
-- [AI Email Marketer (Elliot)](${SITE}/ai-email-marketer): Klaviyo and Mailchimp flows and campaigns.
+- [AI Email Marketer (Elliot)](${SITE}/ai-email-marketer): campaigns, flows and newsletters for Klaviyo, Mailchimp or your own list. Nothing is sent without your yes.
 - [Marketing tools](${SITE}/tools): finished examples of ad copy, hooks, landing page copy, brand voice and more, to create in Loraloop on a paid plan.
 
 ## Docs

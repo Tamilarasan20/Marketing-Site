@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { Check, Plus } from "lucide-react";
 import { Button, Heading, Kicker, Section, SIGNUP_URL, Tile, Mascot } from "./ui";
 import { ApprovalView } from "./views";
 import { HOME_GUARDRAILS } from "../../data/homeContent";
+import { GUIDES, type Guide } from "../../data/guides";
 import { cn } from "../ui/utils";
 /** General signup stays plan-neutral. Only the pricing screen initiates checkout. */
 export function SignupActions({ location, pricing = "/pricing" }: { location: string; pricing?: string }) {
@@ -60,6 +62,76 @@ export function ControlsSection({ id = "guardrails" }: { id?: string }) {
         </div>
       </div>
     </Section>
+  );
+}
+
+/** The short answer to "What is …?", for people and for AI tools that quote it. */
+export function DefinitionSection({ q, a, id }: { q: string; a: string; id: string }) {
+  return (
+    <Section aria-labelledby={id}>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-16">
+        <Heading id={id} lead={q} />
+        <p className="text-[19px] leading-[1.65] text-[var(--lx-slate)] md:text-[21px]">{a}</p>
+      </div>
+    </Section>
+  );
+}
+
+/**
+ * A table on wide screens. On phones each row becomes a card, so nothing scrolls sideways.
+ * Without `first` the table compares options, and the first column of cells (Loraloop) stands out.
+ */
+export function TableSection({ id, lead, rest, first, columns, rows, source }: Omit<Guide, "first"> & { id: string; first?: string }) {
+  return (
+    <Section aria-labelledby={id}>
+      <Heading id={id} lead={lead} rest={rest} />
+      <div className="mt-12 rounded-[24px] border border-[var(--lx-line)] bg-[var(--lx-mist)] p-3 sm:px-8 sm:py-3">
+        <table className="w-full text-left text-[15.5px] leading-[1.55] max-sm:block">
+          <thead className="max-sm:sr-only">
+            <tr>
+              <th scope="col" className={cn("py-5", first ? "w-[32%] font-semibold" : "w-[24%] font-normal")}>{first ?? <span className="sr-only">What you compare</span>}</th>
+              {columns.map((column) => <th key={column} scope="col" className="py-5 pl-6 font-semibold">{column}</th>)}
+            </tr>
+          </thead>
+          <tbody className="max-sm:grid max-sm:gap-2">
+            {rows.map((row) => (
+              <tr key={row.label} className="border-t border-[var(--lx-line)] max-sm:block max-sm:rounded-[16px] max-sm:border-0 max-sm:bg-white max-sm:p-4">
+                <th scope="row" className="py-5 align-top font-medium max-sm:block max-sm:pb-2 max-sm:pt-0">{row.label}</th>
+                {row.cells.map((cell, i) => (
+                  <td key={columns[i]} className={cn("py-5 pl-6 align-top max-sm:py-1 max-sm:pl-0", first ? "max-sm:block" : "max-sm:flex max-sm:justify-between max-sm:gap-6", !first && (i ? "text-[var(--lx-slate)]" : "font-medium"))}>
+                    <span aria-hidden="true" className={cn("shrink-0 font-normal text-[var(--lx-slate)] sm:hidden", first && "block text-[13.5px]")}>{columns[i]}</span>
+                    <span className={first ? undefined : "max-sm:text-right"}>{cell}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {source && (
+        <p className="mt-5 text-[14.5px] leading-[1.6] text-[var(--lx-slate)]">
+          <span>{source.text}</span>{" "}
+          <a href={source.href} target="_blank" rel="noopener" className="underline decoration-[var(--lx-line)] underline-offset-4 hover:text-[var(--lx-ink)]">{source.label}</a>
+        </p>
+      )}
+    </Section>
+  );
+}
+
+/** The practical table of a job page or team page (data/guides.ts). */
+export function GuideSection({ path }: { path: string }) {
+  return <TableSection id="page-guide" {...GUIDES[path]} />;
+}
+
+export function ReadNext({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <ul aria-label="Read next" className="mt-10 flex flex-wrap gap-x-8 gap-y-1">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link to={link.href} className="inline-flex min-h-11 items-center text-[16px] text-[var(--lx-slate)] underline decoration-[var(--lx-line)] underline-offset-4 hover:text-[var(--lx-ink)]">{link.label}</Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

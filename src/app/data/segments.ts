@@ -4,8 +4,13 @@
  * Elliot email, Lora planning and briefing, approvals, workspaces, competitor ads, market data).
  * No customer numbers: add real ones when the owner supplies them.
  */
+import type { MascotName } from '../components/site/ui';
+
 export interface SegmentJob {
   tag: string;
+  /** The teammate who does this job, and the page that explains it. */
+  who: MascotName;
+  to: keyof typeof JOB_PAGES;
   title: string;
   body: string;
   tools: string[];
@@ -34,14 +39,32 @@ export interface Segment {
   guides?: { to: string; title: string; note: string }[];
 }
 
+/** Pages that explain one job, with the link text on the job cards. */
+export const JOB_PAGES = {
+  '/aeo': 'See how AI answers work',
+  '/ai-seo-geo-strategist': 'See how SEO works',
+  '/organic-marketing': 'See how social works',
+  '/ai-ads-manager': 'See how ads work',
+  '/ai-email-marketer': 'See how email works',
+  '/market-intelligence': 'See how research works',
+  '/lora': 'Meet Lora',
+};
+
+/** The job pages one team page links to, each once. */
+export const jobPagesOf = (segment: Segment) => [...new Set(segment.jobs.map((job) => job.to))].map((href) => ({ href, label: JOB_PAGES[href] }));
+
 export const SHARED_FAQ: { q: string; a: string }[] = [
+  {
+    q: 'How much does Loraloop cost?',
+    a: 'Plans start at $39 a month for Starter, $99 for Pro and $199 for Scale, with 25% off annual billing. No contracts; cancel anytime.',
+  },
   {
     q: 'How is Loraloop different from ChatGPT or Claude?',
     a: 'ChatGPT and Claude answer questions and draft text when you ask. Loraloop is connected to your store, ad, email and analytics accounts, plans the work every week, produces it, launches it after approval and reports the results each morning. It also works inside Claude and ChatGPT if your team lives there.',
   },
   {
     q: 'Will it publish or spend money without us?',
-    a: 'Only if you allow it. You set the autonomy level per area: observe, suggest, approve every change (the default), or act inside spend limits you set. Every change is logged with the before-state so it can be undone, and the AI can ask for approval but never grant it.',
+    a: 'No. Posts, emails, articles, new ads and anything that adds ad spend wait for your yes. You can turn on Autopilot for posts, one platform at a time. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards. You can make those ask first too.',
   },
 ];
 
@@ -58,12 +81,12 @@ export const segments: Segment[] = [
     lead: 'Fresh ad creative, Klaviyo flows that bring customers back, product content and buyer-intent SEO, planned from your store and ad data and shipped after your OK.',
     answer: 'Loraloop is an AI marketing team for online stores, DTC, CPG and retail brands on Shopify, WooCommerce, BigCommerce or Wix. It connects to your store, Klaviyo, Meta Ads, Google Ads and Google Analytics, keeps ad creative fresh, builds email flows, writes product and buying-guide content, and reports revenue each morning.',
     jobs: [
-      { tag: 'Paid social', title: 'Creative refreshed before it fatigues', body: 'Sam watches frequency and click-through every day, drafts new hooks and variations, and proposes moving budget to the winners.', tools: ['Meta Ads', 'TikTok Ads'] },
-      { tag: 'Search ads', title: 'Wasted Google spend found weekly', body: 'Search terms that spend without converting become negative keywords, with each change and its reason waiting for your OK.', tools: ['Google Ads'] },
-      { tag: 'Email', title: 'Flows that earn the second order', body: 'Elliot writes welcome, post-purchase, replenishment and win-back flows in your voice and schedules campaigns around your launches.', tools: ['Klaviyo', 'Mailchimp'] },
-      { tag: 'Content', title: 'Product content from your real catalogue', body: 'Posts, captions and launch assets built from your products, offers and reviews, not invented details.', tools: ['Shopify', 'Instagram', 'TikTok'] },
-      { tag: 'SEO and GEO', title: 'Found when shoppers search or ask AI', body: 'Sophie picks buying-guide topics from real search volume and writes articles that rank on Google and get cited by AI assistants.', tools: ['Search Console', 'WordPress', 'Webflow'] },
-      { tag: 'Reporting', title: 'Revenue, ROAS and email in one briefing', body: 'Every morning Lora reports what sold, what each channel returned and what needs your decision.', tools: ['Google Analytics', 'Shopify'] },
+      { tag: 'AI answers and SEO', who: 'sophie', to: '/aeo', title: 'Found when shoppers search or ask AI', body: 'Sophie checks if AI apps name your store, picks buying-guide topics from real searches and writes articles made for both.', tools: ['Search Console', 'WordPress', 'Webflow'] },
+      { tag: 'Paid social', who: 'sam', to: '/ai-ads-manager', title: 'Creative refreshed before it fatigues', body: 'Sam watches frequency and click-through every day, drafts new hooks and variations, and proposes moving budget to the winners.', tools: ['Meta Ads', 'TikTok Ads'] },
+      { tag: 'Search ads', who: 'sam', to: '/ai-ads-manager', title: 'Wasted Google spend found weekly', body: 'Search terms that spend without converting become negative keywords, with each change and its reason waiting for your OK.', tools: ['Google Ads'] },
+      { tag: 'Email', who: 'elliot', to: '/ai-email-marketer', title: 'Flows that earn the second order', body: 'Elliot writes welcome, post-purchase, replenishment and win-back flows in your voice and schedules campaigns around your launches.', tools: ['Klaviyo', 'Mailchimp'] },
+      { tag: 'Content', who: 'buzz', to: '/organic-marketing', title: 'Product content from your real catalogue', body: 'Posts, captions and launch assets built from your products, offers and reviews, not invented details.', tools: ['Shopify', 'Instagram', 'TikTok'] },
+      { tag: 'Reporting', who: 'lora', to: '/lora', title: 'Revenue, ROAS and email in one briefing', body: 'Every morning Lora reports what sold, what each channel returned and what needs your decision.', tools: ['Google Analytics', 'Shopify'] },
     ],
     week: [
       { day: 'Mon', task: 'Briefing: weekend revenue, ROAS by campaign, 3 drafts waiting' },
@@ -76,7 +99,7 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Does Loraloop work with Shopify and Klaviyo?', a: 'Yes. It reads products and orders from Shopify and writes and schedules campaigns and flows in Klaviyo or Mailchimp once you approve them.' },
       { q: 'Does Loraloop work with WooCommerce?', a: 'Yes. It reads your WooCommerce orders, products and customers, uses them to plan ads, emails, posts and search content, and compares Meta and Google with the orders in your store. It changes the store only when you ask.' },
-      { q: 'Will it change our ad budgets without asking?', a: 'Not by default. Budget changes are proposed with the reason and wait for your media buyer or marketing manager. You can allow small automatic changes inside spend limits if you want.' },
+      { q: 'Will it change our ad budgets without asking?', a: 'It never raises them without asking. More spend always waits for your yes. By default Sam may lower a budget or pause an ad that loses money, and tells you afterwards. You can make those ask first too.' },
       { q: 'Can it run email, social, blog and ads from one place?', a: 'Yes. Loraloop connects to Shopify, Klaviyo, Meta Ads, Google Ads, your social accounts and your blog, so one person can plan, approve and track all of it without hiring a specialist for each channel.' },
       { q: 'Does it help with ad fatigue and rising acquisition costs?', a: 'Yes. It checks frequency, click-through and cost every day, drafts new hooks and variations when an ad starts to tire, and proposes moving budget to the ads that are working.' },
       { q: 'Can it turn raw footage into video ads?', a: 'Yes. Give it raw footage, product shots or an idea, and it makes image, UGC-style and video ad variations for you to review before anything launches.' },
@@ -103,14 +126,14 @@ export const segments: Segment[] = [
     h1Lead: 'Catch wasted ad spend',
     h1Rest: 'before the next budget increase.',
     lead: 'Loraloop checks Meta and Google Ads daily. Review campaigns above your target cost per acquisition, compare budget changes and approve the ones you want.',
-    answer: 'Loraloop is an AI media buyer for Meta and Google Ads. It monitors accounts daily, flags creative fatigue and wasted spend, generates new ad variations, tracks competitor ads and proposes budget changes that apply only within limits you set.',
+    answer: 'Loraloop is an AI media buyer for Meta and Google Ads. It monitors accounts daily, flags creative fatigue and wasted spend, generates new ad variations, tracks competitor ads and proposes budget changes. More spend always waits for your approval.',
     jobs: [
-      { tag: 'Monitoring', title: 'A daily check of every account', body: 'CPA, ROAS, CTR and frequency compared with your targets, with anything off flagged in the morning briefing.', tools: ['Meta Ads', 'Google Ads'] },
-      { tag: 'Creative', title: 'Fatigue caught early, variations ready', body: 'When an ad starts to tire, new hooks and variations are drafted from what is working for you and for competitors.', tools: ['Meta Ads', 'TikTok Ads'] },
-      { tag: 'Budget', title: 'Budget moves with the reason attached', body: 'Scale winners and pause losers as proposals with the numbers behind them, or let small changes run inside your limits.', tools: ['Meta Ads', 'Google Ads'] },
-      { tag: 'Search', title: 'Wasted spend turned into negatives', body: 'Search terms that spend without converting are listed weekly with suggested negative keywords.', tools: ['Google Ads'] },
-      { tag: 'Competitors', title: 'Competitor hooks, every week', body: 'New ads, offers and the angles competitors are scaling, pulled from the Meta Ad Library.', tools: ['Meta Ad Library'] },
-      { tag: 'Control', title: 'Spend caps, quiet hours, undo', body: 'Limits are checked again when a change runs, nothing runs in quiet hours, and every change can be reversed.', tools: ['Slack'] },
+      { tag: 'Monitoring', who: 'sam', to: '/ai-ads-manager', title: 'A daily check of every account', body: 'CPA, ROAS, CTR and frequency compared with your targets, with anything off flagged in the morning briefing.', tools: ['Meta Ads', 'Google Ads'] },
+      { tag: 'Creative', who: 'sam', to: '/ai-ads-manager', title: 'Fatigue caught early, variations ready', body: 'When an ad starts to tire, new hooks and variations are drafted from what is working for you and for competitors.', tools: ['Meta Ads', 'TikTok Ads'] },
+      { tag: 'Budget', who: 'sam', to: '/ai-ads-manager', title: 'Budget moves with the reason attached', body: 'More spend comes as a proposal with the numbers behind it. An ad that loses money can be paused right away, and you hear why.', tools: ['Meta Ads', 'Google Ads'] },
+      { tag: 'Search', who: 'sam', to: '/ai-ads-manager', title: 'Wasted spend turned into negatives', body: 'Search terms that spend without converting are listed weekly with suggested negative keywords.', tools: ['Google Ads'] },
+      { tag: 'Competitors', who: 'nora', to: '/market-intelligence', title: 'Competitor hooks, every week', body: 'New ads, offers and the angles competitors are scaling, pulled from the Meta Ad Library.', tools: ['Meta Ad Library'] },
+      { tag: 'Control', who: 'sam', to: '/ai-ads-manager', title: 'Spend caps, quiet hours, undo', body: 'Limits are checked again when a change runs, nothing runs in quiet hours, and every change can be reversed.', tools: ['Slack'] },
     ],
     week: [
       { day: 'Mon', task: 'Weekend check: 2 ad sets above target CPA' },
@@ -121,7 +144,7 @@ export const segments: Segment[] = [
     ],
     stack: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'Meta Ad Library', 'Google Analytics', 'Shopify', 'Slack'],
     faq: [
-      { q: 'Can Loraloop change budgets on its own?', a: 'Only if you allow it. The default is that every budget change waits for approval. You can let small changes run inside spend caps you set, and every change records the before-state so it can be undone.' },
+      { q: 'Can Loraloop change budgets on its own?', a: 'It can lower them, but it never raises them on its own. More spend always waits for your approval. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards. You can make those ask first too.' },
       { q: 'Can I approve changes from Slack?', a: 'Yes. Ad change proposals and alerts can go to Slack, where you approve or reject them.' },
       { q: 'I am a founder without a media buyer. Is this for me?', a: 'Yes, if you already have a product that sells. Connect your store and ad accounts, and Loraloop checks them daily, drafts new ads and proposes budget changes for you to approve. Plans with ads start at $99 a month.' },
       { q: 'Does it make new ad creative?', a: 'Yes. It drafts hooks, copy and image variations from your brand knowledge, your winning ads and competitor angles, and turns raw footage into video ads. You review everything before launch.' },
@@ -145,12 +168,12 @@ export const segments: Segment[] = [
     lead: 'Keep each client’s ads, content and approvals in a separate workspace. Review weekly reports across clients before sending them out.',
     answer: 'Loraloop is an AI marketing team for agencies and fractional CMOs. Each client has a separate workspace with its own brand knowledge, connected accounts and approvals, so one team can run content, SEO, paid media and reporting across many clients.',
     jobs: [
-      { tag: 'Workspaces', title: 'One workspace per client', body: 'Separate brand knowledge, connections, calendars and team access for every client, so nothing crosses over.', tools: ['Workspaces'] },
-      { tag: 'Reporting', title: 'Client reports that write themselves', body: 'A weekly report per client with what shipped, what it returned and what needs a decision.', tools: ['Google Analytics', 'Meta Ads', 'Google Ads'] },
-      { tag: 'Content', title: 'Daily production across every client', body: 'Posts, articles and emails drafted in each client\'s voice and sent to the right approver.', tools: ['Instagram', 'LinkedIn', 'WordPress'] },
-      { tag: 'Paid media', title: 'More accounts per media buyer', body: 'Sam checks every client\'s Meta and Google accounts daily and queues the fixes, so buyers review instead of digging.', tools: ['Meta Ads', 'Google Ads'] },
-      { tag: 'Approvals', title: 'Client sign-off built in', body: 'Route drafts to the client or to your team lead, and approve from the app, email or Slack.', tools: ['Slack'] },
-      { tag: 'Intelligence', title: 'Competitor tracking for every client', body: 'New ads and offers from each client\'s competitors, plus market data on the keywords they win, ready for your next strategy call.', tools: ['Meta Ad Library', 'Market data'] },
+      { tag: 'Workspaces', who: 'lora', to: '/lora', title: 'One workspace per client', body: 'Separate brand knowledge, connections, calendars and team access for every client, so nothing crosses over.', tools: ['Workspaces'] },
+      { tag: 'Reporting', who: 'lora', to: '/lora', title: 'Client reports that write themselves', body: 'A weekly report per client with what shipped, what it returned and what needs a decision.', tools: ['Google Analytics', 'Meta Ads', 'Google Ads'] },
+      { tag: 'Content', who: 'buzz', to: '/organic-marketing', title: 'Daily production across every client', body: 'Posts, articles and emails drafted in each client\'s voice and sent to the right approver.', tools: ['Instagram', 'LinkedIn', 'WordPress'] },
+      { tag: 'Paid media', who: 'sam', to: '/ai-ads-manager', title: 'More accounts per media buyer', body: 'Sam checks every client\'s Meta and Google accounts daily and queues the fixes, so buyers review instead of digging.', tools: ['Meta Ads', 'Google Ads'] },
+      { tag: 'Approvals', who: 'lora', to: '/lora', title: 'Client sign-off built in', body: 'Route drafts to the client or to your team lead, and approve from the app, email or Slack.', tools: ['Slack'] },
+      { tag: 'Intelligence', who: 'nora', to: '/market-intelligence', title: 'Competitor tracking for every client', body: 'New ads and offers from each client\'s competitors, plus market data on the keywords they win, ready for your next strategy call.', tools: ['Meta Ad Library', 'Market data'] },
     ],
     week: [
       { day: 'Mon', task: 'Client reports drafted for all accounts, ready to send' },
@@ -185,15 +208,15 @@ export const segments: Segment[] = [
     kicker: 'Loraloop for local businesses',
     h1Lead: 'Customers search nearby.',
     h1Rest: 'Make sure they find you first.',
-    lead: 'Location pages and local articles that rank, steady social posts for every location, replies to comments and messages, and local search ads that stay on budget.',
+    lead: 'Pages for every service and area, steady social posts for every location, replies to comments and messages, and local ads that are checked every day.',
     answer: 'Loraloop is an AI marketing team for local and multi-location businesses such as clinics, home services and franchises. It writes local SEO content, posts for each location, drafts replies to comments and messages, and manages local Google and Meta ads within your budget.',
     jobs: [
-      { tag: 'Local SEO', title: 'Pages for every service and area', body: 'Service and location pages plus local articles chosen from real search data for each area you serve.', tools: ['Search Console', 'WordPress', 'Webflow'] },
-      { tag: 'Social', title: 'Every location stays active', body: 'Offers, seasonal posts and updates scheduled for each location from one calendar.', tools: ['Instagram', 'Facebook'] },
-      { tag: 'Engagement', title: 'Comments and messages answered', body: 'Reply drafts for comments and DMs, with sensitive ones always held for a person to approve.', tools: ['Instagram', 'Facebook'] },
-      { tag: 'Local ads', title: 'Local search ads on budget', body: 'Google and Meta campaigns by area, checked daily, with budget changes proposed for approval.', tools: ['Google Ads', 'Meta Ads'] },
-      { tag: 'Compliance', title: 'Your rules on every post', body: 'Claims to avoid, required disclaimers and tone live in the brand knowledge base and apply to every draft.', tools: ['Brand knowledge base'] },
-      { tag: 'Reporting', title: 'Results by location', body: 'Traffic, leads and ad results by location in one weekly report.', tools: ['Google Analytics'] },
+      { tag: 'Local SEO', who: 'sophie', to: '/ai-seo-geo-strategist', title: 'Pages for every service and area', body: 'Service and location pages plus local articles chosen from real search data for each area you serve.', tools: ['Search Console', 'WordPress', 'Webflow'] },
+      { tag: 'Social', who: 'buzz', to: '/organic-marketing', title: 'Every location stays active', body: 'Offers, seasonal posts and updates scheduled for each location from one calendar.', tools: ['Instagram', 'Facebook'] },
+      { tag: 'Engagement', who: 'buzz', to: '/organic-marketing', title: 'Comments and messages answered', body: 'Reply drafts for comments and DMs, with sensitive ones always held for a person to approve.', tools: ['Instagram', 'Facebook'] },
+      { tag: 'Local ads', who: 'sam', to: '/ai-ads-manager', title: 'Local search ads on budget', body: 'Google and Meta campaigns by area, checked daily, with budget changes proposed for approval.', tools: ['Google Ads', 'Meta Ads'] },
+      { tag: 'Compliance', who: 'lora', to: '/lora', title: 'Your rules on every post', body: 'Claims to avoid, required disclaimers and tone live in the brand knowledge base and apply to every draft.', tools: ['Brand knowledge base'] },
+      { tag: 'Reporting', who: 'lora', to: '/lora', title: 'Results by location', body: 'Traffic, leads and ad results by location in one weekly report.', tools: ['Google Analytics'] },
     ],
     week: [
       { day: 'Mon', task: 'Briefing: leads by location, 2 replies waiting' },
@@ -230,12 +253,12 @@ export const segments: Segment[] = [
     lead: 'Content scheduling, routine ad changes, email campaigns and reporting, run every day by an AI team that waits for your approval before anything goes live.',
     answer: 'Loraloop is an AI marketing team for lean in-house teams and solo marketers. It plans the week from your goals, produces content, emails and ad changes, routes them for approval and sends one briefing each morning.',
     jobs: [
-      { tag: 'Planning', title: 'A weekly plan from your goals', body: 'Lora turns goals such as pipeline, repeat revenue or lower CPA into priorities grounded in your data.', tools: ['Google Analytics'] },
-      { tag: 'Content', title: 'A calendar that fills itself', body: 'Posts, captions and articles drafted for every channel and scheduled after approval.', tools: ['Instagram', 'LinkedIn', 'TikTok', 'YouTube'] },
-      { tag: 'Email', title: 'Campaigns without the blank page', body: 'Newsletters, launches and promotions written in your voice and scheduled in your email tool.', tools: ['Klaviyo', 'Mailchimp'] },
-      { tag: 'Ads', title: 'Routine budget changes handled', body: 'Daily checks on Meta and Google with proposed budget moves and new creative.', tools: ['Meta Ads', 'Google Ads'] },
-      { tag: 'Engagement', title: 'Comments and messages answered', body: 'Replies drafted for comments and DMs across your social accounts, held for review when needed.', tools: ['Instagram', 'Facebook'] },
-      { tag: 'Reporting', title: 'One briefing for your boss', body: 'What shipped, what it returned and what needs a decision, every morning.', tools: ['Google Analytics', 'Search Console'] },
+      { tag: 'Planning', who: 'lora', to: '/lora', title: 'A weekly plan from your goals', body: 'Lora turns goals such as pipeline, repeat revenue or lower CPA into priorities grounded in your data.', tools: ['Google Analytics'] },
+      { tag: 'Content', who: 'buzz', to: '/organic-marketing', title: 'A calendar that fills itself', body: 'Posts, captions and articles drafted for every channel and scheduled after approval.', tools: ['Instagram', 'LinkedIn', 'TikTok', 'YouTube'] },
+      { tag: 'Email', who: 'elliot', to: '/ai-email-marketer', title: 'Campaigns without the blank page', body: 'Newsletters, launches and promotions written in your voice and scheduled in your email tool.', tools: ['Klaviyo', 'Mailchimp'] },
+      { tag: 'Ads', who: 'sam', to: '/ai-ads-manager', title: 'Routine budget changes handled', body: 'Daily checks on Meta and Google with proposed budget moves and new creative.', tools: ['Meta Ads', 'Google Ads'] },
+      { tag: 'Engagement', who: 'buzz', to: '/organic-marketing', title: 'Comments and messages answered', body: 'Replies drafted for comments and DMs across your social accounts, held for review when needed.', tools: ['Instagram', 'Facebook'] },
+      { tag: 'Reporting', who: 'lora', to: '/lora', title: 'One briefing for your boss', body: 'What shipped, what it returned and what needs a decision, every morning.', tools: ['Google Analytics', 'Search Console'] },
     ],
     week: [
       { day: 'Mon', task: 'Weekly plan and briefing ready before standup' },
@@ -262,15 +285,15 @@ export const segments: Segment[] = [
     kicker: 'Loraloop for B2B SaaS',
     h1Lead: 'Two marketers cannot be a demand-gen team.',
     h1Rest: 'With Loraloop, they can.',
-    lead: 'Search content that ranks and gets cited by AI, a steady LinkedIn presence, competitor tracking and a weekly report leadership can read, run by an AI team your marketers direct.',
+    lead: 'Articles for Google and AI answers, a steady LinkedIn presence, competitor tracking and a weekly report leadership can read, run by an AI team your marketers direct.',
     answer: 'Loraloop is an AI marketing team for B2B SaaS. It researches keywords from real search data, writes SEO and GEO articles, drafts LinkedIn posts in your founder\'s voice, tracks competitors and reports traffic and conversions every week.',
     jobs: [
-      { tag: 'SEO', title: 'Articles that rank for buyer searches', body: 'Sophie picks topics from real keyword volume and difficulty, writes the article and publishes it to your CMS after review.', tools: ['Search Console', 'WordPress', 'Webflow'] },
-      { tag: 'GEO', title: 'Cited when buyers ask ChatGPT', body: 'Answer-first sections, definitions and comparisons structured so AI assistants quote and recommend you.', tools: ['Google AI Overviews', 'ChatGPT', 'Perplexity'] },
-      { tag: 'Social', title: 'LinkedIn that never goes quiet', body: 'Founder and company posts drafted weekly from your product news, customer wins and articles.', tools: ['LinkedIn', 'X'] },
-      { tag: 'Paid', title: 'Search and social ads kept efficient', body: 'Sam monitors Google and Meta campaigns and proposes budget and keyword changes with the reason.', tools: ['Google Ads', 'Meta Ads'] },
-      { tag: 'Intelligence', title: 'Competitors tracked every week', body: 'New ads, offers and messaging from competitors, plus market data on the keywords and backlinks they win.', tools: ['Meta Ad Library', 'Market data'] },
-      { tag: 'Reporting', title: 'A weekly report leadership reads', body: 'Traffic, signups, content shipped and paid performance in one briefing instead of five dashboards.', tools: ['Google Analytics', 'Search Console'] },
+      { tag: 'AI answers', who: 'sophie', to: '/aeo', title: 'Know if ChatGPT names you', body: 'Sophie asks five AI apps what your buyers ask, shows who gets named and improves the pages that should answer.', tools: ['ChatGPT', 'Claude', 'Gemini'] },
+      { tag: 'SEO', who: 'sophie', to: '/ai-seo-geo-strategist', title: 'Articles for the searches buyers make', body: 'Sophie picks topics from real keyword volume and difficulty, writes the article and publishes it to your CMS after review.', tools: ['Search Console', 'WordPress', 'Webflow'] },
+      { tag: 'Social', who: 'buzz', to: '/organic-marketing', title: 'LinkedIn that never goes quiet', body: 'Founder and company posts drafted weekly from your product news, customer wins and articles.', tools: ['LinkedIn', 'X'] },
+      { tag: 'Paid', who: 'sam', to: '/ai-ads-manager', title: 'Search and social ads kept efficient', body: 'Sam monitors Google and Meta campaigns and proposes budget and keyword changes with the reason.', tools: ['Google Ads', 'Meta Ads'] },
+      { tag: 'Intelligence', who: 'nora', to: '/market-intelligence', title: 'Competitors tracked every week', body: 'New ads, offers and messaging from competitors, plus market data on the keywords and backlinks they win.', tools: ['Meta Ad Library', 'Market data'] },
+      { tag: 'Reporting', who: 'lora', to: '/lora', title: 'A weekly report leadership reads', body: 'Traffic, signups, content shipped and paid performance in one briefing instead of five dashboards.', tools: ['Google Analytics', 'Search Console'] },
     ],
     week: [
       { day: 'Mon', task: 'Briefing: organic signups up, 2 articles waiting for review' },
@@ -281,8 +304,8 @@ export const segments: Segment[] = [
     ],
     stack: ['Google Analytics', 'Search Console', 'LinkedIn', 'Google Ads', 'WordPress', 'Webflow', 'Slack'],
     faq: [
-      { q: 'Does Loraloop write content that ranks?', a: 'It starts from real search data: volume, difficulty and what already ranks. Articles are structured for Google and for AI answers, and nothing publishes until someone on your team approves it.' },
-      { q: 'Does it cover AEO and GEO as well as SEO?', a: 'Yes. Articles are written to rank on Google and to be quoted in AI answers from ChatGPT, Claude, Perplexity and Google, with clear definitions, comparisons and direct answers.' },
+      { q: 'Does Loraloop write content that ranks?', a: 'It starts from real search data: volume, difficulty and what already ranks. Articles are structured for Google and for AI answers, and nothing publishes until someone on your team approves it. Nobody can promise you a place on Google.' },
+      { q: 'Does it cover AEO and GEO as well as SEO?', a: 'Yes. It checks if Claude, ChatGPT, Grok, Muse and Gemini name your brand, and writes articles with clear definitions, comparisons and direct answers that Google and AI apps can use.' },
       { q: 'Is it a fit for an early-stage startup?', a: 'Yes. A founder or first marketer can start with social and email from $39 a month, then move to the $99 plan when ads and SEO matter.' },
       { q: 'Can it post on LinkedIn for our founder?', a: 'Yes. It drafts posts in the founder\'s voice from your brand knowledge base and schedules them after approval.' },
       { q: 'Can it track competitors?', a: 'Yes. It watches competitor ads each week and uses market data to show the keywords and backlinks they win.' },

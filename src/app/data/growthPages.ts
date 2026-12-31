@@ -1,4 +1,13 @@
-/** The /aeo and /organic-marketing pages. The names and numbers in the examples are made up. */
+/** The job pages: /aeo and /organic-marketing here, ads, SEO and email in jobPages.ts. The names and numbers in the examples are made up. */
+import { guideSection } from './guides';
+import { ADS_PAGE, EMAIL_PAGE, SEO_PAGE } from './jobPages';
+
+/** An example of what the teammate hands over: a few figures, then one line for each finding. */
+export interface ResultBoard {
+  title: string;
+  figures: { name: string; value: string }[];
+  rows: { logo?: string; when?: string; what: string; note: string; status: string; done: boolean }[];
+}
 
 export interface GrowthPage {
   path: string;
@@ -12,6 +21,10 @@ export interface GrowthPage {
   location: string;
   /** The short answer to "What is …?", for people and for AI tools that quote it. */
   definition: { q: string; a: string };
+  board?: ResultBoard;
+  tools?: { name: string; logo: string }[];
+  /** The teammate next to the other ways to get the job done. The teammate's column comes first. */
+  compare?: { lead: string; rest: string; columns: string[]; rows: { label: string; cells: string[] }[] };
   stepsLead: string;
   stepsRest: string;
   steps: { title: string; body: string }[];
@@ -89,6 +102,7 @@ export const AEO_PAGE: GrowthPage = {
   links: [
     { href: '/ai-seo-geo-strategist', label: 'Sophie, the AI SEO agent' },
     { href: '/organic-marketing', label: 'Organic marketing with Loraloop' },
+    { href: '/docs/ai-answers', label: 'How to check AI answers, step by step' },
     { href: '/blog/how-to-measure-geo-ai-citations-referral-traffic', label: 'How to measure AI citations and traffic' },
     { href: '/blog/how-to-get-brand-mentioned-chatgpt-perplexity-gemini', label: 'How to get your brand mentioned by AI tools' },
     { href: '/blog/geo-vs-seo-2026', label: 'GEO and SEO compared' },
@@ -137,13 +151,15 @@ export const ORGANIC_PAGE: GrowthPage = {
     { href: '/creators', label: 'Creator campaigns' },
     { href: '/ai-seo-geo-strategist', label: 'Sophie, the AI SEO agent' },
     { href: '/ai-email-marketer', label: 'Elliot, the AI email marketer' },
+    { href: '/ai-ads-manager', label: 'Sam, the AI ads manager' },
+    { href: '/solutions', label: 'Every job Loraloop does' },
     { href: '/blog/multi-channel-content-calendar-with-ai', label: 'Plan a content calendar for every channel' },
     { href: '/pricing', label: 'Pricing' },
   ],
   closing: { lead: 'Start with one idea.', rest: 'Share it everywhere.' },
 };
 
-export const GROWTH_META = [AEO_PAGE, ORGANIC_PAGE].map((page) => ({
+export const GROWTH_META = [AEO_PAGE, ORGANIC_PAGE, ADS_PAGE, SEO_PAGE, EMAIL_PAGE].map((page) => ({
   path: page.path,
   title: page.title,
   description: page.description,
@@ -153,8 +169,11 @@ export const GROWTH_META = [AEO_PAGE, ORGANIC_PAGE].map((page) => ({
   faq: page.faq,
   sections: [
     { heading: page.definition.q, text: page.definition.a },
+    guideSection(page.path),
     { heading: `${page.stepsLead} ${page.stepsRest}`, items: page.steps.map((step) => `${step.title}. ${step.body}`), ordered: true },
     { heading: 'Things to ask', items: page.asks },
+    ...(page.compare ? [{ heading: `${page.compare.lead} ${page.compare.rest}`, table: { columns: ['', ...page.compare.columns], rows: page.compare.rows.map((row) => [row.label, ...row.cells]) } }] : []),
+    ...(page.tools ? [{ heading: 'Works with', text: page.tools.map((t) => t.name).join(', ') }] : []),
   ],
   links: page.links,
 }));

@@ -22,7 +22,7 @@ const offers = {
   performance: {
     action: "Review my ad accounts",
     next: "Connect Meta or Google Ads and set your target cost per acquisition.",
-    trust: "Budget changes wait for approval by default. Ad spend is separate.",
+    trust: "More ad spend always waits for your approval. You pay the ad platforms directly.",
     close: "Start with one ad account.",
   },
   agency: {

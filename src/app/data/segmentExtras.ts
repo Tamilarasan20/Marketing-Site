@@ -29,11 +29,11 @@ const TEAMMATE_POINTS = [
 export const segmentExtras: Record<string, SegmentExtras> = {
   '/for-ecommerce': {
     examples: [
+      { head: 'Buying guide · cold brew', rows: [{ k: 'Search volume', v: '8.9K / mo' }, { k: 'Difficulty', v: '18 · easy', tone: 'ok' }, { k: 'AI Overview', v: 'Cited', tone: 'up' }] },
       { head: 'Ad set · Morning roast UGC', rows: [{ k: 'Frequency', v: '4.6', tone: 'warn' }, { k: 'CTR, last 7 days', v: '−38%', tone: 'down' }, { k: 'New variations drafted', v: '6', tone: 'ok' }] },
       { head: 'Search terms review', rows: [{ k: 'Terms with spend, no sales', v: '23' }, { k: 'Spend on them, 30 days', v: '$412', tone: 'down' }, { k: 'Negatives proposed', v: '23', tone: 'ok' }] },
       { head: 'Post-purchase flow', rows: [{ k: 'Emails in flow', v: '3' }, { k: 'Reorder reminder', v: 'Day 25' }, { k: 'Status', v: 'Waiting for OK', tone: 'warn' }] },
       { head: 'This week from your catalogue', rows: [{ k: 'Products featured', v: '8' }, { k: 'Posts drafted', v: '12' }, { k: 'Launch assets', v: '1 kit', tone: 'ok' }] },
-      { head: 'Buying guide · cold brew', rows: [{ k: 'Search volume', v: '8.9K / mo' }, { k: 'Difficulty', v: '18 · easy', tone: 'ok' }, { k: 'AI Overview', v: 'Cited', tone: 'up' }] },
       { head: 'Morning briefing · Mon', rows: [{ k: 'Revenue', v: '$4,820', tone: 'up' }, { k: 'Blended ROAS', v: '3.1x', tone: 'up' }, { k: 'Decisions waiting', v: '3', tone: 'warn' }] },
     ],
     why: {
@@ -58,8 +58,8 @@ export const segmentExtras: Record<string, SegmentExtras> = {
   },
   '/for-saas': {
     examples: [
-      { head: 'Article · competitor comparison', rows: [{ k: 'Target keyword volume', v: '1.6K / mo' }, { k: 'Draft score', v: '92 / 100', tone: 'ok' }, { k: 'Status', v: 'Waiting for OK', tone: 'warn' }] },
       { head: 'AI search check', rows: [{ k: 'Prompts tracked', v: '24' }, { k: 'Cited in answers', v: '9', tone: 'up' }, { k: 'Pages to restructure', v: '3', tone: 'warn' }] },
+      { head: 'Article · competitor comparison', rows: [{ k: 'Target keyword volume', v: '1.6K / mo' }, { k: 'Draft score', v: '92 / 100', tone: 'ok' }, { k: 'Status', v: 'Waiting for OK', tone: 'warn' }] },
       { head: 'LinkedIn this week', rows: [{ k: 'Founder posts drafted', v: '3' }, { k: 'Company posts', v: '2' }, { k: 'Source', v: 'Changelog + blog' }] },
       { head: 'Google Ads · signup campaign', rows: [{ k: 'Keyword with no signups', v: '"free crm"', tone: 'down' }, { k: 'Spend, 14 days', v: '$268', tone: 'down' }, { k: 'Proposal', v: 'Pause', tone: 'warn' }] },
       { head: 'Competitor scan', rows: [{ k: 'New ads this week', v: '11' }, { k: 'New pricing page', v: '1', tone: 'warn' }, { k: 'Keywords they gained', v: '37' }] },

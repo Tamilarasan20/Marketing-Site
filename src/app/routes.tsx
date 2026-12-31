@@ -20,6 +20,9 @@ const InteractiveDemo = lazy(() => import("./pages/InteractiveDemo"));
 const Creators = lazy(() => import("./pages/Creators"));
 const Aeo = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Aeo })));
 const OrganicMarketing = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.OrganicMarketing })));
+const Ads = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Ads })));
+const Seo = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Seo })));
+const Email = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Email })));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
@@ -39,9 +42,6 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const DocsLayout = lazy(() => import("./pages/docs/DocsLayout"));
 const SegmentPage = lazy(() => import("./pages/SegmentPage"));
 const AiMarketingLead = lazy(() => import("./pages/AiMarketingLead"));
-const AiSeoGeoStrategist = lazy(() => import("./pages/AiSeoGeoStrategist"));
-const AiEmailMarketer = lazy(() => import("./pages/AiEmailMarketer"));
-const AiAdsManager = lazy(() => import("./pages/AiAdsManager"));
 const Compare = lazy(() => import("./pages/Compare"));
 const CompareIndex = lazy(() => import("./pages/Compare").then((m) => ({ default: m.CompareIndex })));
 const AuthorPage = lazy(() => import("./pages/AuthorPage"));
@@ -98,9 +98,9 @@ export const routes: RouteObject[] = [
       { path: "for-marketing-teams", Component: SegmentPage },
       { path: "for-local-businesses", Component: SegmentPage },
       { path: "ai-marketing-lead", Component: AiMarketingLead },
-      { path: "ai-seo-geo-strategist", Component: AiSeoGeoStrategist },
-      { path: "ai-email-marketer", Component: AiEmailMarketer },
-      { path: "ai-ads-manager", Component: AiAdsManager },
+      { path: "ai-seo-geo-strategist", Component: Seo },
+      { path: "ai-email-marketer", Component: Email },
+      { path: "ai-ads-manager", Component: Ads },
       { path: "compare", Component: CompareIndex },
       { path: "compare/:slug", Component: Compare },
       { path: "authors/:slug", Component: AuthorPage },
