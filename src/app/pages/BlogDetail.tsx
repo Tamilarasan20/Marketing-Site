@@ -1,14 +1,14 @@
 import { pageTitle } from '../data/pageTitle';
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, Check, ChevronDown, Link as LinkIcon, X } from "lucide-react";
 import { getBlogSummary, getRelatedPosts, type BlogSummary } from "../data/blogList";
 import type { BlogPost, ContentSection } from "../data/blogData";
 import { getAuthor } from "../data/authors";
-import { blogOffer, SETUP_PROMPT, type TopicOffer } from "../data/offers";
+import { blogOffer, earlyStep, SETUP_PROMPT, type TopicOffer } from "../data/offers";
 import { getToolBySlug } from "../data/toolsData";
 import { BlogThumbnail } from "../components/BlogThumbnail";
-import { NextStep } from "../components/NextStep";
+import { EarlyNextStep, NextStep } from "../components/NextStep";
 import { SIGNUP_URL } from "../components/site/ui";
 import { isLateInArticle, mountAiPill, mountCopyMenu } from "../../lib/aiPill";
 
@@ -273,6 +273,8 @@ function Article({ post }: { post: BlogPost }) {
   const { hero, readTime } = getBlogSummary(post.slug)!;
   const author = getAuthor(post.author);
   const offer = blogOffer(post.slug);
+  const early = earlyStep(post.slug);
+  const quickAnswer = post.content.findIndex((s) => s.type === "callout");
   const contents = getContents(post.content);
   const active = useActiveSection(contents);
   const sideNav = useRef<HTMLElement>(null);
@@ -406,7 +408,12 @@ function Article({ post }: { post: BlogPost }) {
             </details>
 
             <article className="[&>:first-child]:mt-0">
-              {post.content.map((section, index) => renderSection(section, index, offer))}
+              {post.content.map((section, index) => (
+                <Fragment key={index}>
+                  {renderSection(section, index, offer)}
+                  {early && index === quickAnswer && <EarlyNextStep step={early} offer={offer} />}
+                </Fragment>
+              ))}
               {!post.content.some((s) => s.type === "cta") && <div className="mt-12"><NextStep offer={offer} place="blog_article" /></div>}
             </article>
 

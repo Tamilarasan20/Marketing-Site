@@ -110,7 +110,9 @@ export function offerPricing(offer: Offer) {
 /** First match wins, so the narrow topics come before the wide ones. */
 const BY_SLUG: [RegExp, Topic][] = [
   [/client-report|post-mortem/, 'client_reports'],
-  [/creative-(fatigue|testing|diversity)|creatives-to-test|hook-rate|winners-stop/, 'tired_ads'],
+  [/creative-testing-tools|creatives-to-test/, 'new_ads'],
+  [/google-ads-competitor/, 'google_ads'],
+  [/creative-(fatigue|testing|diversity)|hook-rate|winners-stop/, 'tired_ads'],
   [/competitor/, 'competitors'],
   [/google-ads|performance-max|smart-bidding|ai-max-for/, 'google_ads'],
   [/creative|ugc|ad-copy|facebook-ad-|ad-to-landing/, 'new_ads'],
@@ -137,6 +139,57 @@ export function blogOffer(slug: string): TopicOffer {
   const topic = matching(slug) ?? 'general';
   return { topic, ...OFFERS[topic] };
 }
+
+/** A small box near the top of a post, right after its quick answer. Without `to`, the button opens sign-up and the offer's price shows. */
+export interface EarlyStep {
+  title: string;
+  body: string;
+  button: string;
+  to?: string;
+}
+
+const EARLY_STEPS: Record<string, EarlyStep> = {
+  'best-ai-for-google-ads-2026': {
+    title: 'Find the searches wasting your money.',
+    body: 'Paste your search terms report into our free tool. It runs in your browser, with no sign-up.',
+    button: 'Check my search terms',
+    to: '/tools/google-ads-wasted-spend-finder',
+  },
+  'ai-marketing-agents-multi-agent-campaigns': {
+    title: 'See the agents do a real job.',
+    body: 'Watch how Loraloop goes from one request to finished work that waits for your approval.',
+    button: 'Watch the demo',
+    to: '/demo',
+  },
+  'best-ai-tools-for-meta-ads-2026': {
+    title: 'No media buyer? Let Loraloop check your ads every day.',
+    body: 'It ranks what to fix in your Meta ads. Nothing changes until you approve it.',
+    button: 'Check my Meta ads',
+  },
+  'best-ad-creative-testing-tools-dtc': {
+    title: 'Get your next test ads made for you.',
+    body: 'Loraloop makes image and video ads for your brand. Only the ones you approve go live.',
+    button: 'Make my test ads',
+  },
+  'creative-fatigue-meta-ads-detect-and-fix': {
+    title: 'See which of your ads are wearing out.',
+    body: 'Connect your Meta ad account. Loraloop finds tired ads and drafts the replacements for you to approve.',
+    button: 'Find my tired ads',
+  },
+  'google-ads-competitor-research': {
+    title: 'Get your own Google Ads checked too.',
+    body: 'Loraloop finds wasted spend and the searches where other ads outrank yours, then ranks the fixes.',
+    button: 'Check my Google Ads',
+  },
+  'how-many-ad-creatives-to-test-per-week': {
+    title: 'Work out your own number.',
+    body: 'Enter your spend and cost per sale in our free calculator to see how many ads you can test.',
+    button: 'Open the calculator',
+    to: '/tools/creative-testing-calculator',
+  },
+};
+
+export const earlyStep = (slug: string): EarlyStep | undefined => EARLY_STEPS[slug];
 
 export function toolOffer(slug: string): TopicOffer {
   const category = getToolBySlug(slug)?.category;

@@ -26,7 +26,7 @@ await build({
   outfile: tmpOut,
   logLevel: 'silent',
 });
-const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, aiTools, toolDescription, toolFaq, TOOL_EXAMPLES, TOOL_PRICE, TOOL_STEPS, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
+const { blogPosts, blogCovers, calculators, comparisons, otherComparisons, authors, getAuthor, DEFAULT_AUTHOR, tools, getSimilarTools, TOOL_GUIDES, COMPARE_HUB, pageTitle, metaDescription, blogOffer, earlyStep, aiTools, toolDescription, toolFaq, TOOL_EXAMPLES, TOOL_PRICE, TOOL_STEPS, setupLine, pageMeta, HOME_H1, HOME_LEAD, HOME_STACK, HOME_GUARDRAILS, HOME_DEFINITION, HOME_FAQ, LORA_PATH, LORA_TITLE, LORA_DESCRIPTION, LORA_H1, LORA_LEAD, LORA_FAQ, HOME_VIDEO: HOME_VIDEO_DATA, TEAM_VIDEO, DEMO_PAGE, formatTime, ENGLISH, SITE_LANGUAGES, TRANSLATIONS, isTranslatedPath, localHref, localPath, keyOf, finder, translateHtml } = await import(tmpOut + '?t=' + Date.now());
 const toolBySlug = (slug) => tools.find(t => t.slug === slug);
 const postBySlug = (slug) => blogPosts.find(p => p.slug === slug);
 
@@ -64,13 +64,16 @@ function getReadTime(content) {
   return Math.max(1, Math.ceil(words / 230));
 }
 
-function renderContentToHtml(content, offer) {
+/** The early box goes right after the quick answer, as in BlogDetail.tsx. */
+const isQuickAnswer = (content, s) => s === content.find((x) => x.type === 'callout');
+
+function renderContentToHtml(content, offer, early) {
   return content.map(s => {
     switch (s.type) {
       case 'heading':      return `<h2>${esc(s.text)}</h2>`;
       case 'subheading':   return `<h3>${esc(s.text)}</h3>`;
       case 'paragraph':    return `<p>${esc(s.text)}</p>`;
-      case 'callout':      return `<blockquote><p>${esc(s.text)}</p></blockquote>`;
+      case 'callout':      return `<blockquote><p>${esc(s.text)}</p></blockquote>${early && isQuickAnswer(content, s) ? `<aside><p><strong>${esc(early.title)}</strong> ${esc(early.body)} <a href="${early.to ? SITE + early.to : 'https://app.loraloop.com/signup'}">${esc(early.button)}</a></p>${early.to ? '' : `<p><a href="${SITE}/pricing">${esc(offer.price)}</a></p>`}</aside>` : ''}`;
       case 'list':         return `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
       case 'numbered-list':return `<ol>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
       case 'sources':      return `<ul>${s.items.map(i => `<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a></li>`).join('')}</ul>`;
@@ -356,7 +359,7 @@ for (const post of blogPosts) {
     <a itemprop="author" rel="author" href="${SITE}/authors/${author.slug}">${esc(author.name)}</a>
   </header>
   <section itemprop="articleBody">
-${renderContentToHtml(post.content, blogOffer(post.slug))}
+${renderContentToHtml(post.content, blogOffer(post.slug), earlyStep(post.slug))}
   </section>${relatedHtml}
 </article>`,
   });
