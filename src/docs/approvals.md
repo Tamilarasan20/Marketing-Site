@@ -40,9 +40,9 @@ The activity log shows who asked, who approved, what changed and when.
 
 ## Questions
 
-### Who can approve?
+### Who decides what needs an approval?
 
-Owners and admins can, and they decide what needs an approval. Viewers can only look. See [Roles](/docs/roles).
+Owners and admins set the rules. Viewers can only look. See [Roles](/docs/roles).
 
 ### What happens if I do not answer?
 
