@@ -14,6 +14,7 @@ import { guideBlogPostsC } from './guideBlogDataC';
 import { guideBlogPostsD } from './guideBlogDataD';
 import { guideBlogPostsE } from './guideBlogDataE';
 import { guideBlogPostsF } from './guideBlogDataF';
+import { withToolLink } from './blogToolLinks';
 
 // Every article. Used when building only (prerender.mjs and blog-data.ts): pages import blogList.ts instead.
 // The first post to claim an id or slug wins.
@@ -25,4 +26,4 @@ const uniqueAdditionalPosts = [...additionalBlogPosts, ...sintraInspiredBlogPost
   return true;
 });
 
-export const blogPosts = [...baseBlogPosts, ...uniqueAdditionalPosts];
+export const blogPosts = [...baseBlogPosts, ...uniqueAdditionalPosts].map(withToolLink);

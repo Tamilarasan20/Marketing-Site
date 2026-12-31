@@ -127,6 +127,16 @@ function renderSection(section: ContentSection, index: number, offer: TopicOffer
       return <h3 key={index} className={`${HEAD} mb-3 mt-9 text-xl font-bold leading-[1.4] tracking-[-0.01em] text-[#111111]`}>{section.text}</h3>;
     case "paragraph":
       return <p key={index} className={`${TEXT} my-5`}>{section.text}</p>;
+    case "tool": {
+      const [before, after] = section.text.split(section.link);
+      return (
+        <p key={index} className={`${TEXT} my-5`}>
+          {before}
+          <Link to={`/tools/${section.slug}`} data-ml-goal="tool_link" data-ml-goal-location="blog_article" data-ml-goal-topic={section.slug} className={`font-medium text-[#111111] ${SOURCE_LINK}`}>{section.link}</Link>
+          {after}
+        </p>
+      );
+    }
     case "callout":
       return (
         <div key={index} className="my-7 rounded-2xl border border-[#e5e5e5] bg-[#fafafa] px-5 py-5 sm:px-6">
