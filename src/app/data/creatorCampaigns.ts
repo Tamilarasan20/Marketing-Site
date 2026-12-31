@@ -1,13 +1,29 @@
 /** The /creators page. The names and numbers in the examples are made up. */
+import { guideSection } from './guides';
 
 export const CREATORS = {
   path: '/creators',
-  title: 'AI Creator Campaigns',
+  title: 'AI Creator Marketing: Find and Check Creators',
   description: 'Find Instagram, TikTok and YouTube creators who fit your brand, check that their followers are real, and see what each campaign brought.',
   h1Lead: 'Find creators.',
   h1Rest: 'Know who really follows them.',
   lead: 'Remy finds creators who fit your brand, checks their followers, writes the brief and tracks the results. You decide who to contact and what to pay.',
 };
+
+export const CREATOR_DEFINITION = {
+  q: 'What is creator marketing?',
+  a: 'Creator marketing means working with people who make content, so they show your product to their followers. It works best when those followers are real, live where you sell and care about your topic. A small creator with a loyal audience is often a better fit than a famous one.',
+};
+
+export const CREATOR_LINKS = [
+  { href: '/organic-marketing', label: 'Organic marketing with Loraloop' },
+  { href: '/market-intelligence', label: 'See what works in your market' },
+  { href: '/ai-ads-manager', label: 'Sam, the AI ads manager' },
+  { href: '/for-ecommerce', label: 'Loraloop for online stores' },
+  { href: '/docs/creators', label: 'How to work with creators, step by step' },
+  { href: '/blog/creator-ugc-partnerships-dtc-brands', label: 'How to pick and pay creators' },
+  { href: '/pricing', label: 'Pricing' },
+];
 
 export const CREATOR_SHORTLIST = [
   { name: 'Home barista', note: 'Instagram, 42K followers', tone: '#7c3aed', real: 91, why: 'Strong engagement, and most followers are in the US.' },
@@ -58,10 +74,13 @@ export const CREATORS_META = {
   description: CREATORS.description,
   h1: `${CREATORS.h1Lead} ${CREATORS.h1Rest}`,
   summary: CREATORS.lead,
+  product: true,
   faq: CREATOR_FAQ,
   sections: [
+    { heading: CREATOR_DEFINITION.q, text: CREATOR_DEFINITION.a },
+    guideSection(CREATORS.path),
     { heading: 'How a creator campaign works', items: CREATOR_STEPS.map((s) => `${s.title}. ${s.body}`), ordered: true },
     { heading: 'Things to ask', items: CREATOR_ASKS },
   ],
-  links: [{ href: '/lora', label: 'Lora, the AI marketer' }, { href: '/market-intelligence', label: 'Market Intelligence' }, { href: '/pricing', label: 'Pricing' }],
+  links: CREATOR_LINKS,
 };

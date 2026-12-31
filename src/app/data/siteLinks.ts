@@ -1,5 +1,6 @@
 import { isTranslatedPath, localPath, SITE_LANGUAGES } from '../../i18n/site/languages';
 import { segments } from './segments';
+import { SOLUTIONS } from './solutions';
 
 /**
  * The Product menu and the footer, shared by the React pages (Header, MobileNav, Footer) and the
@@ -31,6 +32,12 @@ export const SPECIALISTS: Product[] = [
   { label: 'Remy', note: 'Creators', to: '/creators', img: '/mascots/remy.webp' },
 ];
 
+/** "By job" in the Solutions menu, in the order of the /solutions page. */
+export const SOLUTION_JOBS: Product[] = [
+  ...SOLUTIONS.filter((s) => !s.early).map((s) => ({ label: s.short, note: s.who[0]!.toUpperCase() + s.who.slice(1), to: s.to, img: `/mascots/${s.who}.webp` })),
+  { label: 'All solutions', note: 'Every job', to: '/solutions', img: '/mascots/lora.webp' },
+];
+
 /** "Connect your AI" in the Resources menu: every integration, then a page for each AI app. */
 export const CONNECT: Product[] = [
   { label: 'MCP', note: 'Every app and tool, one address', to: '/integrations', img: '/home-2/favicon.svg' },
@@ -47,7 +54,7 @@ export const RESOURCES: SiteLink[] = [
   { label: 'Blog', to: '/blog' },
   { label: 'Marketing tools', to: '/tools' },
   { label: 'Comparisons', to: '/compare' },
-  { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+  { label: 'Free Meta ads audit', to: '/free-meta-ads-audit' },
   { label: 'Product demo', to: '/demo' },
 ];
 
@@ -63,7 +70,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
       { label: 'Enterprise', to: '/enterprise' },
     ],
   },
-  { heading: 'Solutions', links: segments.map((s) => ({ label: s.menuLabel, to: s.slug })) },
+  { heading: 'Solutions', links: [{ label: 'All solutions', to: '/solutions' }, ...segments.map((s) => ({ label: s.menuLabel, to: s.slug }))] },
   {
     heading: 'Resources',
     links: [
@@ -74,7 +81,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
       { label: 'Blog', to: '/blog' },
       { label: 'Marketing tools', to: '/tools' },
       { label: 'Comparisons', to: '/compare' },
-      { label: 'Meta ads audit', to: '/free-meta-ads-audit' },
+      { label: 'Free Meta ads audit', to: '/free-meta-ads-audit' },
       { label: 'Product demo', to: '/demo' },
       { label: 'Docs', to: '/docs' },
     ],
@@ -84,6 +91,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
     links: [
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
+      { label: 'Partner program', to: '/partners' },
       { label: 'LinkedIn', to: 'https://www.linkedin.com/company/loraloop/' },
       { label: 'Instagram', to: 'https://www.instagram.com/loraloop_ai' },
       { label: 'X', to: 'https://x.com/TKtamilarasan2' },
@@ -143,7 +151,7 @@ export const productsHtml = () =>
 
 /** The Solutions menu as HTML for Home 2. */
 export const solutionsHtml = () =>
-  segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('');
+  `<div class="jobs"><p>By job</p>${SOLUTION_JOBS.map(withImage).join('')}</div><p>By team</p>${segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('')}`;
 
 /** The Resources menu as HTML for Home 2: the AI apps, then the plain links. */
 export const resourcesHtml = () =>

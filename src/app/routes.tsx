@@ -20,9 +20,13 @@ const InteractiveDemo = lazy(() => import("./pages/InteractiveDemo"));
 const Creators = lazy(() => import("./pages/Creators"));
 const Aeo = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Aeo })));
 const OrganicMarketing = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.OrganicMarketing })));
+const Ads = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Ads })));
+const Seo = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Seo })));
+const Email = lazy(() => import("./pages/GrowthPage").then((m) => ({ default: m.Email })));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solution = lazy(() => import("./pages/Solution"));
+const Solutions = lazy(() => import("./pages/Solutions"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogDetail = lazy(() => import("./pages/BlogDetailWithAdditional"));
 const About = lazy(() => import("./pages/About"));
@@ -32,13 +36,12 @@ const Terms = lazy(() => import("./pages/Terms"));
 const DataDeletion = lazy(() => import("./pages/DataDeletion"));
 const ToolEmbed = lazy(() => import("./pages/ToolEmbed"));
 const AllToolsPage = lazy(() => import("./pages/AllToolsPage"));
+const Partners = lazy(() => import("./pages/Partners"));
+const PartnerTerms = lazy(() => import("./pages/PartnerTerms"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const DocsLayout = lazy(() => import("./pages/docs/DocsLayout"));
 const SegmentPage = lazy(() => import("./pages/SegmentPage"));
 const AiMarketingLead = lazy(() => import("./pages/AiMarketingLead"));
-const AiSeoGeoStrategist = lazy(() => import("./pages/AiSeoGeoStrategist"));
-const AiEmailMarketer = lazy(() => import("./pages/AiEmailMarketer"));
-const AiAdsManager = lazy(() => import("./pages/AiAdsManager"));
 const Compare = lazy(() => import("./pages/Compare"));
 const CompareIndex = lazy(() => import("./pages/Compare").then((m) => ({ default: m.CompareIndex })));
 const AuthorPage = lazy(() => import("./pages/AuthorPage"));
@@ -76,6 +79,7 @@ export const routes: RouteObject[] = [
       { path: "interactive-demo", Component: InteractiveDemo },
       { path: "pricing", Component: Pricing },
       { path: "solution", Component: Solution },
+      { path: "solutions", Component: Solutions },
       { path: "blog", Component: Blog },
       { path: "blog/:slug", Component: BlogDetail },
       { path: "tools", Component: AllToolsPage },
@@ -85,6 +89,8 @@ export const routes: RouteObject[] = [
       { path: "privacy-policy", Component: PrivacyPolicy },
       { path: "terms", Component: Terms },
       { path: "data-deletion", Component: DataDeletion },
+      { path: "partners", Component: Partners },
+      { path: "partner-terms", Component: PartnerTerms },
       { path: "for-ecommerce", Component: SegmentPage },
       { path: "for-saas", Component: SegmentPage },
       { path: "for-agencies", Component: SegmentPage },
@@ -92,9 +98,9 @@ export const routes: RouteObject[] = [
       { path: "for-marketing-teams", Component: SegmentPage },
       { path: "for-local-businesses", Component: SegmentPage },
       { path: "ai-marketing-lead", Component: AiMarketingLead },
-      { path: "ai-seo-geo-strategist", Component: AiSeoGeoStrategist },
-      { path: "ai-email-marketer", Component: AiEmailMarketer },
-      { path: "ai-ads-manager", Component: AiAdsManager },
+      { path: "ai-seo-geo-strategist", Component: Seo },
+      { path: "ai-email-marketer", Component: Email },
+      { path: "ai-ads-manager", Component: Ads },
       { path: "compare", Component: CompareIndex },
       { path: "compare/:slug", Component: Compare },
       { path: "authors/:slug", Component: AuthorPage },

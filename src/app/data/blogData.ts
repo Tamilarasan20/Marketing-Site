@@ -7,6 +7,8 @@ export type ContentSection =
   | { type: 'callout'; text: string }
   | { type: 'faq'; items: { q: string; a: string }[] }
   | { type: 'cta'; text: string }
+  /** A line with a link to one of our free tools; `link` is the part of `text` that is linked. Added by blogToolLinks.ts. */
+  | { type: 'tool'; text: string; link: string; slug: string }
   /** Outside pages the post relies on, as real links that readers, search engines and AI tools can check. */
   | { type: 'sources'; items: { title: string; url: string }[] }
   | { type: 'video'; src: string; poster?: string; caption: string; captionLink?: string; title?: string }
@@ -1410,12 +1412,12 @@ export const blogPosts: BlogPost[] = [
       ]},
       { type: 'heading', text: 'What Is Loraloop?' },
       { type: 'paragraph', text: 'Loraloop is an AI marketing team. Lora leads, and specialist agents do the work: Sam runs Google, Meta and TikTok ads, Sophie works on SEO and AI answers, and others handle social posts, email and creators. They share what they know about your brand. It connects to Shopify, WooCommerce, BigCommerce and Wix, and you can use it in its own app or inside Claude, ChatGPT, Grok, Muse and Manus.' },
-      { type: 'paragraph', text: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+      { type: 'paragraph', text: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
       { type: 'heading', text: 'Loraloop vs Sintra AI Side by Side' },
       { type: 'table', headers: ['Compared on', 'Sintra AI', 'Loraloop'], rows: [
         ['Main focus', 'Many business jobs', 'Marketing only'],
         ['Shared brand memory', 'Yes, Brain AI', 'Yes, brand knowledge used by every agent'],
-        ['Approval', 'You set approval levels', 'Asks by default; you can let one channel run on its own inside your limits'],
+        ['Approval', 'You set approval levels', 'Asks by default; you can let posts run on their own, one channel at a time'],
         ['Ads', 'Writes ad copy; check its site for account management', 'Google, Meta and TikTok, checked daily (Pro and up)'],
         ['AI answers', 'Not listed on the pages we read', 'Checks who Claude, ChatGPT, Grok, Muse and Gemini name, then drafts the fixes'],
         ['SEO', 'SEO and blog posts', 'Finds pages that slipped in Search Console, then drafts articles and page changes'],
@@ -1443,8 +1445,8 @@ export const blogPosts: BlogPost[] = [
       { type: 'faq', items: [
         { q: 'What is the difference between Loraloop and Sintra AI?', a: 'Sintra AI covers many business jobs with named AI employees. Loraloop covers marketing only and connects to your ad accounts, store, Search Console and email tool, so it can find problems, draft the fix and measure the result.' },
         { q: 'Does Sintra AI have a brand knowledge base?', a: 'Yes. It calls it Brain AI, one memory shared by its AI employees, with a brand kit for voice, colors and images. Loraloop has shared brand knowledge too, so this is not a reason to pick one over the other.' },
-        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It moves budgets within the limits you set, and asks before any change that adds spend unless you have let that platform run on its own.' },
-        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It can lower a budget on its own, and it asks before any change that adds spend.' },
+        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
         { q: 'Can I use both?', a: 'Yes. Some founders use a general assistant for support and admin, and Loraloop for marketing.' },
       ]},
       { type: 'heading', text: 'Sources' },
@@ -1489,12 +1491,12 @@ export const blogPosts: BlogPost[] = [
       ]},
       { type: 'heading', text: 'What Is Loraloop?' },
       { type: 'paragraph', text: 'Loraloop is an AI marketing team. Lora leads, and specialist agents do the work: Sam runs Google, Meta and TikTok ads, Sophie works on SEO and AI answers, and others handle social posts, email and creators. They share what they know about your brand. It connects to Shopify, WooCommerce, BigCommerce and Wix, and you can use it in its own app or inside Claude, ChatGPT, Grok, Muse and Manus.' },
-      { type: 'paragraph', text: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+      { type: 'paragraph', text: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
       { type: 'heading', text: 'Loraloop vs Blaze AI Side by Side' },
       { type: 'table', headers: ['Compared on', 'Blaze AI', 'Loraloop'], rows: [
         ['Main focus', 'Content, social and being found locally', 'All marketing channels, with a focus on online stores'],
         ['Brand memory', 'Yes, a brand kit', 'Yes, brand knowledge used by every agent'],
-        ['Approval', 'Drafts wait for your approval', 'Asks by default; you can let one channel run on its own inside your limits'],
+        ['Approval', 'Drafts wait for your approval', 'Asks by default; you can let posts run on their own, one channel at a time'],
         ['Ads', 'Not listed in the plans we read', 'Google, Meta and TikTok, checked daily (Pro and up)'],
         ['AI answers', 'SEO and AEO strategy, and pages that answer questions', 'Checks who Claude, ChatGPT, Grok, Muse and Gemini name, then drafts the fixes'],
         ['Google listing and reviews', 'Yes', 'Not a main feature'],
@@ -1523,8 +1525,8 @@ export const blogPosts: BlogPost[] = [
       { type: 'faq', items: [
         { q: 'What is the difference between Loraloop and Blaze AI?', a: 'Blaze AI focuses on content, social and local search, with a free plan. Loraloop also covers ads, email and creators, and connects to your store, so it can link marketing to orders.' },
         { q: 'Does Blaze AI help with AI answers (AEO)?', a: 'Yes. Its site lists SEO and AEO. Loraloop does too: it asks five AI apps the questions your customers ask, shows who they name and drafts the page changes.' },
-        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It moves budgets within the limits you set, and asks before any change that adds spend unless you have let that platform run on its own.' },
-        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It can lower a budget on its own, and it asks before any change that adds spend.' },
+        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
         { q: 'Which is better for a local business?', a: 'Blaze AI, if maps, calls and reviews matter most. Loraloop fits better when you run ads or sell online.' },
       ]},
       { type: 'heading', text: 'Sources' },
@@ -1569,11 +1571,11 @@ export const blogPosts: BlogPost[] = [
       ]},
       { type: 'heading', text: 'What Is Loraloop?' },
       { type: 'paragraph', text: 'Loraloop is an AI marketing team. Lora leads, and specialist agents do the work: Sam runs Google, Meta and TikTok ads, Sophie works on SEO and AI answers, and others handle social posts, email and creators. They share what they know about your brand. It connects to Shopify, WooCommerce, BigCommerce and Wix, and you can use it in its own app or inside Claude, ChatGPT, Grok, Muse and Manus.' },
-      { type: 'paragraph', text: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+      { type: 'paragraph', text: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
       { type: 'heading', text: 'Loraloop vs Enrich Labs Side by Side' },
       { type: 'table', headers: ['Compared on', 'Enrich Labs', 'Loraloop'], rows: [
         ['How it is set up', 'One AI marketer, Helena; specialist agents on Enterprise', 'A lead agent and specialists on every plan that includes their channel'],
-        ['Approval', 'Drafts every change for your approval', 'Asks by default; you can let one channel run on its own inside your limits'],
+        ['Approval', 'Drafts every change for your approval', 'Asks by default; you can let posts run on their own, one channel at a time'],
         ['Ads', 'Google and Meta, from Pro', 'Google, Meta and TikTok, checked daily (Pro and up)'],
         ['AI answers', 'Optimization in its plans; live checks on ChatGPT and Gemini; shopping agents tracked in a separate product', 'Checks who Claude, ChatGPT, Grok, Muse and Gemini name, then drafts the fixes'],
         ['Email', 'Builds and sends campaigns and flows', 'Campaigns and flows in Klaviyo or Mailchimp'],
@@ -1603,8 +1605,8 @@ export const blogPosts: BlogPost[] = [
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
         { q: 'What is the difference between Loraloop and Enrich Labs?', a: 'Enrich Labs offers one AI marketer, Helena, with a free trial and a managed service. Loraloop is a team of agents that share your brand knowledge, connect to four store platforms, and cover TikTok ads and creators as well. Both ask for approval.' },
-        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It moves budgets within the limits you set, and asks before any change that adds spend unless you have let that platform run on its own.' },
-        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It can lower a budget on its own, and it asks before any change that adds spend.' },
+        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
         { q: 'Is Enrich Labs fully autonomous?', a: 'Its site describes autonomous work, and its pricing page says Helena drafts every change for your approval before anything goes live. So approval is part of both products. An earlier version of this article got that wrong.' },
         { q: 'Which is better for a small online store?', a: 'If you sell on Shopify, WooCommerce, BigCommerce or Wix and want ads, social, email and AI answers in one place, Loraloop is built for that. If you want a free trial or mostly need local search, start with Enrich Labs.' },
       ]},
@@ -1821,7 +1823,7 @@ export const blogPosts: BlogPost[] = [
       { type: 'list', items: [
         'Best for: online stores, agencies and small teams that want every channel run together',
         'What stands out: TikTok ads next to Google and Meta, four store platforms, creator campaigns, and checks on who five AI apps recommend',
-        'Control: it asks before it publishes or adds ad spend. You can let one channel run on its own inside limits you set',
+        'Control: it asks before it publishes or adds ad spend. You can let posts run on their own, one channel at a time',
         'Watch out for: no free trial, fewer public reviews because it is newer, and ads and SEO start on Pro, from $99 a month',
       ]},
       { type: 'subheading', text: '2. Sintra AI — Best for Multi-Function AI Agents' },
@@ -1870,8 +1872,8 @@ export const blogPosts: BlogPost[] = [
       ]},
       { type: 'faq', items: [
         { q: 'What is the best Enrich Labs alternative for an online store?', a: 'Loraloop, if you want ads, social, SEO, AI answers, email and creators in one place and sell on Shopify, WooCommerce, BigCommerce or Wix. It asks before it publishes or adds ad spend.' },
-        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It moves budgets within the limits you set, and asks before any change that adds spend unless you have let that platform run on its own.' },
-        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
+        { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It can lower a budget on its own, and it asks before any change that adds spend.' },
+        { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
         { q: 'Does Loraloop reply to comments?', a: 'It collects comments on your posts and drafts replies in your brand voice. You approve a reply before it is sent.' },
         { q: 'When is Enrich Labs the better choice?', a: 'When you want a free trial, Google Business Profile management, or a team that runs the tool for you. See the full Loraloop vs Enrich Labs comparison on this blog.' },
       ]},

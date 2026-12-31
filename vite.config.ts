@@ -45,6 +45,19 @@ const home2: Plugin = {
         res.end(await answer.text())
       }).catch(next)
     })
+    // The AEO checker, in the same way.
+    server.middlewares.use('/api/aeo-check', (req, res, next) => {
+      const parts: Buffer[] = []
+      req.on('data', (part) => parts.push(part)).on('end', () => {
+        server.ssrLoadModule('/api/aeo-check.ts').then(async (check) => {
+          const body = req.method === 'POST' ? Buffer.concat(parts) : undefined
+          const answer: Response = await check.default(new Request('http://localhost/api/aeo-check', { method: req.method, body }))
+          res.statusCode = answer.status
+          res.setHeader('Content-Type', 'application/json')
+          res.end(await answer.text())
+        }).catch(next)
+      })
+    })
   },
 }
 

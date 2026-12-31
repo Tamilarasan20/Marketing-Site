@@ -293,7 +293,7 @@ export const guideBlogPostsB: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Sam, Loraloop's ads specialist, drafts new ad variations from your brand knowledge and best performers, tracks which angles competitors are scaling in the Meta Ad Library and spots fatigued ads early. Every new ad and budget change waits for your approval before it runs." },
+      { type: 'paragraph', text: "Sam, Loraloop's ads specialist, drafts new ad variations from your brand knowledge and best performers, tracks which angles competitors are scaling in the Meta Ad Library and spots fatigued ads early. Every new ad and budget increase waits for your approval before it runs." },
 
       { type: 'faq', items: [
         { q: 'What does an ad look like on Facebook?', a: 'Primary text above an image, video or carousel, a headline below, a call-to-action button and a destination such as a website, form or Messenger.' },
@@ -432,7 +432,7 @@ export const guideBlogPostsB: BlogPost[] = [
       { type: 'paragraph', text: "Consider a freelancer, agency or platform when you have product-market fit but no time to test creative weekly, when spend grows beyond what you can monitor, or when tracking problems keep coming back. Keep the ad account and business portfolio in your name, agree a target cost per result, and ask for reports that include decisions, not just numbers." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop reads your Meta ads every day, flags fatigued ads and tracking problems, drafts new ad variations, and proposes budget moves. Every change waits for your approval before it goes live. The Meta ads audit shows where your current account is wasting budget." },
+      { type: 'paragraph', text: "Loraloop reads your Meta ads every day, flags fatigued ads and tracking problems, drafts new ad variations, and proposes budget moves. New ads and budget increases wait for your approval. The Meta ads audit shows where your current account is wasting budget." },
 
       { type: 'faq', items: [
         { q: 'Are Facebook ads worth it for a small business?', a: 'Yes, when your profit per customer can cover your cost per customer and you can track results. Without tracking, it is hard to know whether ads pay.' },
@@ -871,7 +871,7 @@ export const guideBlogPostsB: BlogPost[] = [
       { type: 'callout', text: "Worked example with made-up numbers for illustration only: a cleaner who earns $120 per visit and wants $100,000 a year needs about 833 visits a year, or 16 visits a week. Clients cleaned biweekly account for 26 visits a year each, so about 32 biweekly clients would cover it, before costs. Running the same math with your prices tells you how many recurring clients to aim for." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop keeps your Google Business Profile and social posts current with before-and-after work, drafts review requests and replies, writes service and area pages, and runs local search ads by area. Every post, reply and budget change waits for your approval." },
+      { type: 'paragraph', text: "Loraloop keeps your Google Business Profile and social posts current with before-and-after work, drafts review requests and replies, writes service and area pages, and runs local search ads by area. Every post, reply and budget increase waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'How can I get cleaning clients fast?', a: 'Tell your network, reply quickly to recommendation requests in local groups, set up a Google Business Profile, ask first clients for reviews and contact property managers and realtors.' },

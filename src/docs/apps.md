@@ -19,7 +19,7 @@ A teammate can only see and do what you connect. Start with the one account you 
 | You want to | Connect |
 | --- | --- |
 | Publish posts | Instagram, Facebook, LinkedIn, TikTok, YouTube, X |
-| Improve ads | Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads |
+| Improve ads | Meta Ads, Google Ads, TikTok Ads |
 | Be found on Google | Google Search Console, Google Analytics |
 | Publish articles | WordPress or Webflow |
 | Send email | Klaviyo or Mailchimp |

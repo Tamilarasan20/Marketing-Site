@@ -14,15 +14,17 @@ import { guideBlogPostsC } from './guideBlogDataC';
 import { guideBlogPostsD } from './guideBlogDataD';
 import { guideBlogPostsE } from './guideBlogDataE';
 import { guideBlogPostsF } from './guideBlogDataF';
+import { storeGuidePosts } from './storeGuidesBlogData';
+import { withToolLink } from './blogToolLinks';
 
 // Every article. Used when building only (prerender.mjs and blog-data.ts): pages import blogList.ts instead.
 // The first post to claim an id or slug wins.
 const seenKeys = new Set(baseBlogPosts.flatMap((post) => [String(post.id), post.slug]));
-const uniqueAdditionalPosts = [...additionalBlogPosts, ...sintraInspiredBlogPosts, ...seoGeoBlogPosts, ...loraloopTrendingBlogPosts, ...jevBlogPosts, ...loraloopGrowthBlogPosts, ...googleAdsBlogPosts, ...decemberBlogPostsB, ...demandBlogPosts, ...guideBlogPosts, ...guideBlogPostsB, ...guideBlogPostsC, ...guideBlogPostsD, ...guideBlogPostsE, ...guideBlogPostsF].filter((post) => {
+const uniqueAdditionalPosts = [...additionalBlogPosts, ...sintraInspiredBlogPosts, ...seoGeoBlogPosts, ...loraloopTrendingBlogPosts, ...jevBlogPosts, ...loraloopGrowthBlogPosts, ...googleAdsBlogPosts, ...decemberBlogPostsB, ...demandBlogPosts, ...guideBlogPosts, ...guideBlogPostsB, ...guideBlogPostsC, ...guideBlogPostsD, ...guideBlogPostsE, ...guideBlogPostsF, ...storeGuidePosts].filter((post) => {
   if (seenKeys.has(String(post.id)) || seenKeys.has(post.slug)) return false;
   seenKeys.add(String(post.id));
   seenKeys.add(post.slug);
   return true;
 });
 
-export const blogPosts = [...baseBlogPosts, ...uniqueAdditionalPosts];
+export const blogPosts = [...baseBlogPosts, ...uniqueAdditionalPosts].map(withToolLink);

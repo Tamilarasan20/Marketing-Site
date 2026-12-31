@@ -22,7 +22,7 @@ const offers = {
   performance: {
     action: "Review my ad accounts",
     next: "Connect Meta or Google Ads and set your target cost per acquisition.",
-    trust: "Budget changes wait for approval by default. Ad spend is separate.",
+    trust: "More ad spend always waits for your approval. You pay the ad platforms directly.",
     close: "Start with one ad account.",
   },
   agency: {
@@ -55,7 +55,7 @@ export function BuyerActions({ buyer, closing = false }: { buyer: Buyer; closing
           {offer.action}
         </Button>
         {closing ? <Button variant="secondary" to="/pricing">Compare plans</Button> :
-          buyer === "performance" ? <Button variant="secondary" to="/free-meta-ads-audit" data-ml-goal="audit_click" data-ml-goal-location={place}>Meta ads audit</Button> :
+          buyer === "performance" ? <Button variant="secondary" to="/free-meta-ads-audit" data-ml-goal="audit_click" data-ml-goal-location={place}>Free Meta ads audit</Button> :
           buyer === "agency" ? <Button variant="secondary" to="/pricing#pro" data-ml-goal="agency_pro_click">Up to 5 brands? See Pro</Button> :
           <Button variant="secondary" href="#steps" data-ml-goal="store_steps_click" data-ml-goal-location={place}>See setup steps</Button>}
       </div>

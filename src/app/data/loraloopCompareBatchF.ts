@@ -368,7 +368,7 @@ export const loraloopCompareBatchF: BlogPost[] = [
       { type: 'paragraph', text: "Loraloop's Scale plan is built for agencies and teams running many brands. The agents do the planning and first drafts for every client, and the agency team reviews and approves." },
       { type: 'list', items: [
         'Unlimited brands on Scale, each in its own workspace with its own brand knowledge base, so every client\'s voice, offers and rules stay separate.',
-        'Approval by default for posts, articles, emails, ads and budget changes, with Autopilot per channel when a client is happy to let Lora publish.',
+        'Approval by default for posts, articles, emails, ads and budget increases, with Autopilot per channel when a client is happy to let Lora publish.',
         'Four agents per client: Lora for the plan and social, Sophie for SEO and GEO articles, Clara for Klaviyo and Mailchimp email, and Sam for Google, Meta and TikTok ads.',
         'An all-client ads view, so you can see every client\'s ad accounts in one place.',
         'Scheduled client reports, sent straight to clients.',

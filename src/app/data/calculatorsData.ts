@@ -1,5 +1,5 @@
 /**
- * Static SEO content for the interactive calculators under /tools. The React component does
+ * Static SEO content for the free tools under /tools: calculators, and the search tools that check or write code. The React component does
  * the math; this file feeds the page copy, FAQ schema and the prerendered HTML so the pages
  * rank and get cited without JavaScript.
  */
@@ -14,6 +14,10 @@ export interface CalculatorInfo {
   howTo: string[];
   benchmarks?: { label: string; weak: string; ok: string; strong: string }[];
   faq: { q: string; a: string }[];
+  /** Tools of one group link to each other first. */
+  group?: 'search';
+  /** Replaces "Runs in your browser. Nothing is stored." where a server helps. */
+  privacy?: string;
   relatedPosts: string[];
 }
 
@@ -88,7 +92,7 @@ export const calculators: CalculatorInfo[] = [
       { q: 'What is a good ROAS for Meta ads?', a: 'There is no universal good ROAS. A brand with 70 percent gross margin can profit at 1.8 while a brand with 35 percent margin loses money at 2.5. Calculate your own break-even first, then set a target above it that leaves the profit you need. Platform-reported ROAS also over-credits ads, so compare against blended revenue divided by total spend too.' },
       { q: 'What is the difference between break-even ROAS and target ROAS?', a: 'Break-even ROAS is the point where an order neither makes nor loses money after ad spend. Target ROAS adds the profit margin you want per order. Scale campaigns that beat target ROAS, hold campaigns between break-even and target, and cut campaigns below break-even once they have enough data.' },
       { q: 'Should I include repeat purchases or lifetime value?', a: 'For first-order break-even, no. For a scaling threshold you can lower the target by the expected contribution from repeat orders within a fixed window such as 60 or 90 days, but only if you have the retention data to back it up.' },
-      { q: 'Can Loraloop apply these thresholds automatically?', a: 'Loraloop\'s ads agent uses your targets to propose daily budget moves: shifting spend toward ad sets above target, pausing those below break-even, and flagging anything in between. Changes wait for your approval until you decide to loosen the rules.' },
+      { q: 'Can Loraloop apply these thresholds automatically?', a: 'Loraloop\'s ads agent uses your targets to propose daily budget moves: shifting spend toward ad sets above target, pausing those below break-even, and flagging anything in between. New ads and budget increases wait for your approval.' },
     ],
     relatedPosts: ['how-to-scale-meta-ads-without-killing-roas', 'meta-ads-cpm-rising-how-to-lower-cost-per-result', 'marketing-for-ecommerce-brands-under-1m-revenue', 'meta-ads-glossary'],
   },
@@ -134,7 +138,7 @@ export const calculators: CalculatorInfo[] = [
       { q: 'How is a Google Ads daily budget charged?', a: 'Google can spend up to twice your average daily budget on a busy day, but across a month you are not charged more than the average daily budget multiplied by 30.4. That is why this calculator divides the monthly figure by 30.4.' },
       { q: 'What is a good conversion rate for Google Ads?', a: 'It depends on the industry, the offer and the landing page, so your own account is the best benchmark. Treat any published average as a rough reference only, and measure your rate on at least a few hundred clicks before using it to set budgets.' },
       { q: 'How many conversions does Smart Bidding need?', a: 'Smart Bidding learns faster with more conversions. Many practitioners like about 30 conversions a month per campaign before setting a strict target CPA or target ROAS. With fewer, consolidate campaigns or start with Maximize conversions without a target.' },
-      { q: 'Can Loraloop keep my Google Ads inside this budget?', a: "Loraloop checks daily, monthly and per-campaign spend caps at the moment any change runs, and its nightly optimizer only tightens targets or lowers bids and unspendable budgets. Raising a budget always waits for a person." },
+      { q: 'Can Loraloop keep my Google Ads inside this budget?', a: "Loraloop checks daily, monthly and per-campaign spend caps at the moment any change runs, and it can lower a budget that a campaign cannot spend. Raising a budget and changing a bid or target always wait for a person." },
     ],
     relatedPosts: ['smart-bidding-target-cpa-vs-target-roas', 'google-ads-conversion-tracking-checklist', 'who-should-manage-google-ads-small-business', 'best-ai-for-google-ads-2026'],
   },
@@ -222,6 +226,95 @@ export const calculators: CalculatorInfo[] = [
       { q: 'Which metric matters most?', a: 'Cost per conversion and ROAS show the result. Click-through rate, cost per click, CPM and conversion rate help explain why it changed.' },
     ],
     relatedPosts: ['meta-ads-cpm-rising-how-to-lower-cost-per-result', 'creative-fatigue-meta-ads-detect-and-fix', 'google-ads-audit-checklist-2026', 'meta-ads-glossary'],
+  },
+  {
+    slug: 'aeo-checker',
+    name: 'AEO Checker',
+    group: 'search',
+    shortDescription: 'See if ChatGPT, Claude, Google AI and others can read and quote your page',
+    description: 'Free AEO checker: enter a website link to see if ChatGPT, Claude, Google AI and others can read and quote it, with a score and a list of what to fix.',
+    privacy: 'We open the page once to check it. Nothing is stored.',
+    intro: 'AEO means answer engine optimization: making a page easy for AI to find, understand and quote. This checker reads your page the way a simple bot does, without running JavaScript, and scores nine things that decide whether AI answers can use it. It uses fixed rules, not AI, so the same page always gets the same score.',
+    howTo: [
+      'Enter the website link of one public page, such as a product, a guide or your home page.',
+      'Read the score. Above 85, AI can read and quote the page well. Below 60, something important is in the way.',
+      'Start with the items marked Fix. Blocked bots, hidden pages and text that needs JavaScript matter most.',
+      'Make the changes, publish the page and check it again.',
+    ],
+    faq: [
+      { q: 'What does an AEO checker do?', a: 'It checks whether answer engines such as ChatGPT, Claude, Perplexity, Google AI and others can open a page, understand it and quote it. This one looks at robots.txt, noindex and nosnippet tags, text without JavaScript, title and description, headings, schema markup, questions, author and date.' },
+      { q: 'Does this show if ChatGPT mentions my brand?', a: 'No. It shows whether your page is ready to be used in answers. To see real mentions, you have to ask the AI tools the questions your buyers ask and note which brands they name.' },
+      { q: 'What is a good AEO score?', a: 'Aim for 85 or more on pages you want quoted. The score is our own guide, not a number from Google or OpenAI, and a high score does not promise a mention. What the page says still matters most.' },
+      { q: 'Why does text without JavaScript matter?', a: 'Google can run JavaScript, but many AI bots read only the first HTML they get. If your text appears later, they may see an almost empty page.' },
+      { q: 'What is the difference between AEO, GEO and SEO?', a: 'SEO helps a page rank in search results. AEO helps it become the direct answer. GEO, generative engine optimization, helps AI tools mention and cite it. The groundwork is the same: a page that is open, clear and trustworthy.' },
+    ],
+    relatedPosts: ['answer-engine-optimization-aeo-guide', 'ai-visibility-audit-how-to', 'optimize-for-chatgpt-search-2026', 'best-aeo-tools-online-stores'],
+  },
+  {
+    slug: 'schema-markup-generator',
+    name: 'Schema Markup Generator',
+    group: 'search',
+    shortDescription: 'Make FAQ, product and article schema by filling in a form',
+    description: 'Free schema markup generator: fill in a form to get FAQ, product or article JSON-LD to paste into your page, with a note on anything that is missing.',
+    intro: 'Schema markup is a small block of code that tells search engines and AI what a page is about: this is a product, this is its price, this is a question and its answer. Fill in the form and copy the code. You do not need to write any of it yourself.',
+    howTo: [
+      'Choose what is on the page: questions, a product or an article.',
+      'Fill in the form with the same facts people see on the page.',
+      'Copy the code and paste it into the HTML of that page. In most website builders this is a custom code or header box.',
+      'Test the live page with Google’s Rich Results Test.',
+    ],
+    faq: [
+      { q: 'What is schema markup?', a: 'It is code in a shared format from schema.org that describes a page to machines. The usual form is JSON-LD, a script tag that visitors never see.' },
+      { q: 'Does schema markup help with AI answers?', a: 'It helps machines understand your facts, such as a price or an author. No AI company promises more mentions because of it, so treat it as support for a clear page, not a replacement.' },
+      { q: 'Does FAQ schema still show in Google?', a: 'Rarely. Since 2023 Google has limited FAQ boxes mostly to well-known government and health websites. The markup is still valid and still describes your questions and answers.' },
+      { q: 'Where do I paste the code?', a: 'Into the HTML of the page it describes, in the head or the body. Put it only on that page, not on the whole site.' },
+      { q: 'Can I add star ratings?', a: 'Only if real customer reviews are shown on the same page. This tool leaves ratings out, because made-up ratings break Google’s rules.' },
+    ],
+    relatedPosts: ['schema-markup-for-ai-search-guide', 'entity-seo-topical-authority-ai-search', 'geo-for-ecommerce-ai-shopping-assistants', 'google-ai-overviews-optimization-2026'],
+  },
+  {
+    slug: 'robots-txt-tester',
+    name: 'Robots.txt Tester and Generator',
+    group: 'search',
+    shortDescription: 'See which search and AI bots your robots.txt blocks, or make a new file',
+    description: 'Free robots.txt tester and generator: see which search and AI bots can read a page, find the line that blocks them, or make a new robots.txt file.',
+    intro: 'Your robots.txt file tells bots which pages they may read. One wrong line can keep you out of Google, ChatGPT and others. Paste your file to see what each bot may do and which line decides it, or make a new file with a few choices.',
+    howTo: [
+      'Open yoursite.com/robots.txt, copy everything and paste it into the box.',
+      'Enter the website link you want to test.',
+      'Read the list. Each blocked bot shows the line that blocks it.',
+      'To start from nothing, choose Make a file, pick what to allow and copy the result.',
+    ],
+    faq: [
+      { q: 'How do I know if my robots.txt blocks ChatGPT?', a: 'Look for OAI-SearchBot, which finds pages for ChatGPT search. GPTBot is a different bot that collects text for training. You can block GPTBot and still allow OAI-SearchBot.' },
+      { q: 'Should I block AI bots?', a: 'If you want AI tools to recommend you, let the answer bots in. Blocking training bots is your choice and does not remove you from Google Search. Blocking answer bots can remove you from AI answers.' },
+      { q: 'Does blocking Google-Extended hurt my Google ranking?', a: 'No. Google says Google-Extended does not affect Google Search. It controls whether your content helps Gemini.' },
+      { q: 'Does robots.txt keep a page private?', a: 'No. It is a request that well-behaved bots follow. Anyone can still open the page, and it can still appear in search without a description. Use a password for private pages.' },
+      { q: 'Which rule wins when two rules match?', a: 'The longest matching path wins. When two are the same length, Allow wins. A bot that is named in the file follows only its own group and ignores the group for all bots.' },
+    ],
+    relatedPosts: ['llms-txt-explained-2026', 'optimize-for-chatgpt-search-2026', 'perplexity-seo-get-cited-recommended', 'ai-visibility-audit-how-to'],
+  },
+  {
+    slug: 'utm-builder',
+    name: 'UTM Link Builder',
+    group: 'search',
+    shortDescription: 'Make campaign links that show which ad, email or post brought each visitor',
+    description: 'Free UTM link builder: add source, medium and campaign to any link so your analytics shows which ad, email or post brought each visitor and sale.',
+    intro: 'UTM tags are short labels at the end of a link. They tell your analytics tool where a visitor came from, so you can see which ad, email or post brings sales. Fill in the boxes and copy the link.',
+    howTo: [
+      'Enter the website link you want people to land on.',
+      'Pick where the link will be used, or type your own source and medium.',
+      'Name the campaign, and use the same name in every channel.',
+      'Copy the link, open it once to check it, then use it in your ad, email or post.',
+    ],
+    faq: [
+      { q: 'What are UTM parameters?', a: 'They are five labels you can add to a link: utm_source, utm_medium, utm_campaign, utm_term and utm_content. Analytics tools such as Google Analytics read them to group your visits.' },
+      { q: 'What is the difference between source and medium?', a: 'Source is the place, such as facebook or newsletter. Medium is the kind of traffic, such as paid_social or email.' },
+      { q: 'Do I need UTM tags for Google Ads?', a: 'Often not. When Google Ads is linked to Google Analytics, auto-tagging sends the details for you. UTM tags help when you use another analytics tool.' },
+      { q: 'Do UTM tags hurt SEO?', a: 'Not in ads, emails and posts, as long as the page has a normal canonical link. Do not use them on links between your own pages, because each click can hide where the visitor first came from.' },
+      { q: 'Are capital letters a problem?', a: 'Yes. Most tools count Facebook and facebook as two sources. This builder uses small letters unless you turn that off.' },
+    ],
+    relatedPosts: ['how-to-measure-geo-ai-citations-referral-traffic', 'google-ads-conversion-tracking-checklist', 'how-to-measure-roi-of-ai-marketing-tools'],
   },
 ];
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import appLogo from "../../assets/loraloop-icon.svg";
-import { PRODUCTS, SPECIALISTS } from "../data/siteLinks";
+import { PRODUCTS, SPECIALISTS, type Product } from "../data/siteLinks";
 import { FeaturedLink, MENUS, type MenuItem, type MenuKey } from "./Header";
 import { cn } from "./ui/utils";
 
@@ -37,6 +37,20 @@ function Items({ items }: { items: MenuItem[] }) {
     </ul>
   );
 }
+
+const Teammates = ({ items }: { items: Product[] }) => (
+  <ul className="mt-2.5 grid grid-cols-4 gap-3">
+    {items.map((p) => (
+      <li key={p.label}>
+        <Link to={p.to} className="block">
+          <img src={p.img} alt="" width={44} height={44} className="size-12 object-contain" />
+          <span className="mt-2 block text-[15px] font-medium leading-[1.25] text-[#0b1b33]">{p.label}</span>
+          <span className="block text-[13.5px] leading-[1.35] text-[#55657d]">{p.note}</span>
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
 
 /** Phone header: a bar plus a full-height sheet. The sheet has the desktop menus (MENUS in Header.tsx), one open at a time. */
 export default function MobileNav() {
@@ -135,22 +149,18 @@ export default function MobileNav() {
                 <ChevronDown className={cn("size-5 text-[#8592a6] transition-transform duration-200", on && "rotate-180")} strokeWidth={1.6} aria-hidden="true" />
               </button>
               <div id={`menu-${m.key}`} hidden={!on} className="pb-5 motion-safe:transition-opacity motion-safe:duration-200 starting:opacity-0">
-                {m.links && <p className={cn(HEADING, "mb-1")}>{m.heading}</p>}
+                {m.jobs && (
+                  <div className="mb-5">
+                    <p className={HEADING}>{m.jobs.heading}</p>
+                    <Teammates items={m.jobs.items} />
+                  </div>
+                )}
+                {(m.links || m.jobs) && <p className={cn(HEADING, "mb-1")}>{m.heading}</p>}
                 <Items items={m.key === "product" ? PRODUCTS : m.items} />
                 {m.key === "product" && (
                   <>
                     <p className={cn(HEADING, "mt-3")}>On Lora's team</p>
-                    <ul className="mt-2.5 grid grid-cols-4 gap-3">
-                      {SPECIALISTS.map((p) => (
-                        <li key={p.to}>
-                          <Link to={p.to} className="block">
-                            <img src={p.img} alt="" width={44} height={44} className="size-12 object-contain" />
-                            <span className="mt-2 block text-[15px] font-medium text-[#0b1b33]">{p.label}</span>
-                            <span className="block text-[13.5px] leading-[1.35] text-[#55657d]">{p.note}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    <Teammates items={SPECIALISTS} />
                   </>
                 )}
                 {m.links?.map((group) => (

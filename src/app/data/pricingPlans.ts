@@ -122,7 +122,7 @@ export const PLANS: Plan[] = [
       { title: "Ad spend control", features: [
         "Ads go live only after you approve",
         "Audit that finds wasted ad spend",
-        "Budget adjusted nightly across Google, Meta and TikTok",
+        "Budgets checked nightly across Google, Meta and TikTok",
         "Spend caps and tired-ad alerts",
       ] },
       { title: "AEO, SEO", logos: ["google.svg", "search-console.svg", "wordpress.png", "web.svg"], note: SEARCH_CONSOLE_NOTE, features: [
@@ -227,7 +227,7 @@ export const COMPARE: { title: string; note?: string; rows: CompareRow[] }[] = [
     { label: "Product videos and AI presenter ads", cells: FROM_PRO },
     { label: "Ads go live only after you approve", cells: FROM_PRO },
     { label: "Audit that finds wasted ad spend", cells: FROM_PRO },
-    { label: "Budget adjusted nightly across Google, Meta and TikTok", cells: FROM_PRO },
+    { label: "Budgets checked nightly across Google, Meta and TikTok", cells: FROM_PRO },
     { label: "Spend caps and tired-ad alerts", cells: FROM_PRO },
     { label: "A/B tests and automatic pausing", cells: FROM_PRO },
     { label: "Daily ads report", cells: FROM_PRO },

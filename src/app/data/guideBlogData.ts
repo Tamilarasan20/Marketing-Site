@@ -155,7 +155,7 @@ export const guideBlogPosts: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects to your Meta Ads account, tracks CPM, CTR, conversion rate and cost per result against the targets you set, spots fatigued ads early and drafts new variations from your brand knowledge. It proposes fixes and budget moves; every change waits for your approval before it goes live. Start with the Meta ads audit to see what your current account is wasting." },
+      { type: 'paragraph', text: "Loraloop connects to your Meta Ads account, tracks CPM, CTR, conversion rate and cost per result against the targets you set, spots fatigued ads early and drafts new variations from your brand knowledge. It proposes fixes and budget moves; new ads and budget increases wait for your approval before they go live. Start with the Meta ads audit to see what your current account is wasting." },
 
       { type: 'faq', items: [
         { q: 'How much do Facebook ads cost per month?', a: 'As much as you choose to spend. A practical starting point is a weekly budget of about 50 times your target cost per result for each ad set, which is what Meta says an ad set needs to learn.' },
@@ -263,7 +263,7 @@ export const guideBlogPosts: BlogPost[] = [
       { type: 'paragraph', text: "If you pay someone to run Instagram ads, the fee is separate from ad spend. Freelancers often charge hourly or a fixed monthly fee; agencies tend to charge a monthly retainer or a percentage of spend, sometimes with a minimum. If you are the freelancer or agency, price by the outcome and workload (number of campaigns, creative production, reporting) rather than ad spend alone, and keep ad accounts owned by the client." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop monitors your Meta ads across Instagram and Facebook daily, compares placements by cost per result, flags fatigued ads, drafts new vertical variations from your brand knowledge and your best organic posts, and proposes budget moves. Every new ad and change waits for your approval before it goes live." },
+      { type: 'paragraph', text: "Loraloop monitors your Meta ads across Instagram and Facebook daily, compares placements by cost per result, flags fatigued ads, drafts new vertical variations from your brand knowledge and your best organic posts, and proposes budget moves. Every new ad and budget increase waits for your approval before it goes live." },
 
       { type: 'faq', items: [
         { q: 'How much do Instagram ads cost per day?', a: 'You set the daily budget. Meta shows the minimum when you enter a budget in Ads Manager; it depends on your currency and bid type.' },
@@ -274,7 +274,7 @@ export const guideBlogPosts: BlogPost[] = [
         { q: 'Why do Instagram boosts cost more on iPhone?', a: 'Instagram\'s help center notes Apple\'s service charge on boosts paid through the iOS app. Pay on the web or in Ads Manager to avoid it.' },
         { q: 'Are Reels ads cheaper than Feed ads?', a: 'Vertical placements are often cheaper per impression, but compare cost per result, not CPM. Give every ad a 9:16 version and let Meta test placements.' },
       ]},
-      { type: 'cta', text: 'Loraloop watches your Instagram and Facebook ads every day and proposes fixes, and nothing changes until you approve it.' },
+      { type: 'cta', text: 'Loraloop watches your Instagram and Facebook ads every day and proposes fixes, and no new ad or budget increase goes live until you approve it.' },
     ],
     relatedSlugs: ['how-much-do-facebook-ads-cost', 'ugc-vs-static-vs-video-ads-meta', 'creator-ugc-partnerships-dtc-brands', 'meta-ads-cpm-rising-how-to-lower-cost-per-result'],
   },
@@ -408,7 +408,7 @@ export const guideBlogPosts: BlogPost[] = [
       { type: 'paragraph', text: "Look at results by day and hour once you have a few weeks of data. Nevo's Sunday result is a reminder that some days convert far better than others for some businesses; your ad schedule can follow your own data." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects to your Google Ads account, checks search terms, conversion tracking and cost per conversion every day, and proposes negative keywords, budget moves, schedule changes and new ads. Every change waits for your approval before it goes live in your account." },
+      { type: 'paragraph', text: "Loraloop connects to your Google Ads account, checks search terms, conversion tracking and cost per conversion every day, and proposes negative keywords, budget moves, schedule changes and new ads. New ads, bid changes and budget increases wait for your approval." },
 
       { type: 'faq', items: [
         { q: 'Are Google Ads worth it for a small business?', a: 'Yes, when people search for what you sell, a customer is worth several clicks and you can track conversions. Without tracking and a weekly check, it is easy to waste budget.' },
@@ -419,7 +419,7 @@ export const guideBlogPosts: BlogPost[] = [
         { q: 'Can I run Google Ads for free?', a: 'Ads cost money, but Google Business Profile is free and shows your business in Search and Maps. Get that right first.' },
         { q: 'Should beginners use Performance Max?', a: 'Most small businesses learn more by starting with Search, then adding Performance Max once conversion tracking and volume are solid.' },
       ]},
-      { type: 'cta', text: 'Loraloop checks your Google Ads every day and proposes fixes, and nothing changes in your account until you approve it.' },
+      { type: 'cta', text: 'Loraloop checks your Google Ads every day and proposes fixes, and no new ad or budget increase goes live until you approve it.' },
     ],
     relatedSlugs: ['google-ads-audit-checklist-2026', 'google-ads-search-terms-negative-keywords', 'google-ads-conversion-tracking-checklist', 'who-should-manage-google-ads-small-business'],
   },

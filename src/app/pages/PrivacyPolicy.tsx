@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
           <div className="flex flex-col gap-3">
             <h1 className="text-[#111111] font-semibold text-[44px] md:text-[64px] leading-[1.03] tracking-[-0.052em]">Privacy Policy</h1>
             <p className="font-['General_Sans',sans-serif] font-medium text-[#6b7280] text-base">
-              Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: December 24, 2026
+              Effective Date: May 1, 2026 &nbsp;|&nbsp; Last Updated: December 31, 2026
             </p>
           </div>
 
@@ -74,6 +74,13 @@ export default function PrivacyPolicy() {
                 <li>Marketplace data (Amazon, Walmart, etc.)</li>
                 <li>Social media data (TikTok, Instagram, etc.)</li>
                 <li>Analytics and advertising data</li>
+              </ul>
+            </SubSection>
+            <SubSection title="3.6 Partner Program Data">
+              <ul>
+                <li>If you are a partner, we store the date you joined, what you earned and redeemed, and the PayPal or Wise email you give us for cash payouts. We use that email only to pay you, and we share it with the payment service that sends the money.</li>
+                <li>If you sign up through a partner's link, that partner can see part of your email address, the date you joined and what they earned from your plan payments. They cannot see your full email address, your payment details or your work in Loraloop.</li>
+                <li>When you open a partner's link, our website keeps the partner's code in your browser for 60 days, so we know who sent you.</li>
               </ul>
             </SubSection>
           </Section>

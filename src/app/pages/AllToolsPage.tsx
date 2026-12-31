@@ -31,12 +31,12 @@ export default function AllToolsPage() {
           </nav>
           <div className="max-w-3xl">
               <Mascot name="leo" className="mb-4 -ml-2" />
-            <p className="text-sm font-medium text-gray-500 mb-4">{aiTools.length} AI tools and {tools.length - aiTools.length} free calculators</p>
+            <p className="text-sm font-medium text-gray-500 mb-4">{aiTools.length} AI tools and {tools.length - aiTools.length} free tools</p>
             <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.05em] text-gray-900 leading-[1.04] mb-4">
               AI tools for <br className="hidden sm:block" />your marketing
             </h1>
             <p className="text-gray-500 text-lg leading-relaxed">
-              See a finished example, say what you need and create it in Loraloop. The calculators are free.
+              See a finished example, say what you need and create it in Loraloop. The calculators and the AEO, schema, robots.txt and UTM tools are free.
             </p>
           </div>
         </div>

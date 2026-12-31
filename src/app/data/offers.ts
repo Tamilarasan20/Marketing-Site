@@ -77,6 +77,12 @@ const OFFERS = {
     price: STARTER,
     ask: 'write a win-back email for my customers',
   },
+  email_flows: {
+    title: 'Let Loraloop build your cart emails.',
+    body: 'Cart reminders, welcome and win-back flows in your brand voice, with Klaviyo, Mailchimp or our own newsletter. Nothing is sent until you turn it on.',
+    price: PRO,
+    ask: 'build an abandoned cart email flow for my store',
+  },
   social: {
     title: 'Let Loraloop write and schedule your posts.',
     body: 'Connect 55+ social apps. Posts are written in your brand voice and planned in one calendar. You approve them first.',
@@ -118,9 +124,10 @@ const BY_SLUG: [RegExp, Topic][] = [
   [/creative|ugc|ad-copy|facebook-ad-|ad-to-landing/, 'new_ads'],
   [/meta-ad|facebook|instagram-ads|media-buyer|performance-marketing|roas|madgicx/, 'meta_ads'],
   [/(^|-)local-|google-reviews|business-profile|cleaning-business|real-estate|appointments/, 'local'],
+  [/abandoned-cart/, 'email_flows'],
   [/email|retention|churn|trial-to-paid|annual-plan/, 'email'],
-  [/(^|-)(seo|geo|aeo)(-|$)|generative-engine|answer-engine|ai-(search|overviews|visibility|citations)|llms-txt|schema-markup|by-chatgpt|(chatgpt|for)-(search|perplexity)|zero-click|content-(clusters|velocity|refresh|brief)|internal-linking|google-ranking|blog-writing|keyword/, 'search'],
-  [/report|benchmark|attribution|(^|-)roi(-|$)/, 'reports'],
+  [/(^|-)(seo|geo|aeo)(-|$)|generative-engine|answer-engine|ai-(search|overviews|visibility|citations)|agentic-commerce|llms-txt|schema-markup|by-chatgpt|(chatgpt|for)-(search|perplexity)|zero-click|content-(clusters|velocity|refresh|brief)|internal-linking|google-ranking|blog-writing|keyword/, 'search'],
+  [/report|benchmark|attribution|^utm-|(^|-)roi(-|$)/, 'reports'],
   [/social|buffer|hootsuite|postiz|post-bridge|tiktok|repurpos|content-(calendar|marketing)/, 'social'],
 ];
 
@@ -190,6 +197,32 @@ const EARLY_STEPS: Record<string, EarlyStep> = {
 };
 
 export const earlyStep = (slug: string): EarlyStep | undefined => EARLY_STEPS[slug];
+
+/** Right under a free tool's result: what Loraloop does next, on a paid plan. The price comes from toolOffer. */
+const FINISH_STEPS: Record<string, EarlyStep> = {
+  'aeo-checker': {
+    title: 'Now give AI something to quote.',
+    body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
+    button: 'Get my articles written',
+  },
+  'schema-markup-generator': {
+    title: 'Markup helps. Good answers get quoted.',
+    body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
+    button: 'Get my articles written',
+  },
+  'robots-txt-tester': {
+    title: 'Let the bots in, then give them something to quote.',
+    body: 'Loraloop finds the questions your buyers ask and writes the articles that answer them. You approve each one first.',
+    button: 'Get my articles written',
+  },
+  'utm-builder': {
+    title: 'Let Loraloop read the results for you.',
+    body: 'Connect your channels. Lora sends a short briefing every day: what changed, why, and what to do next.',
+    button: 'Get my daily briefing',
+  },
+};
+
+export const finishStep = (slug: string): EarlyStep | undefined => FINISH_STEPS[slug];
 
 export function toolOffer(slug: string): TopicOffer {
   const category = getToolBySlug(slug)?.category;

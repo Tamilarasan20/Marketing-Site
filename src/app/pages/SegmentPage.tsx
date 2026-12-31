@@ -1,11 +1,11 @@
 import { BuyerActions, BuyerClose, ClientPreview } from "../components/site/BuyerOffer";
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { Container, Heading, Kicker, Section, Tile, Mascot, type MascotName } from "../components/site/ui";
-import { AdsView, ApprovalView, BriefingView, CompetitorView, EmailView, FunnelView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "../components/site/views";
-import { ControlsSection, CtaBand, FaqSection, StackMarquee, SignupActions } from "../components/site/sections";
+import { Container, Heading, Kicker, Section, SWIPE_ROW, Tile, Mascot, type MascotName } from "../components/site/ui";
+import { AdsView, ApprovalView, BriefingView, CompetitorView, EmailView, GradesView, QueueView, SeoView, SocialView, StrategyView, TaskFeedView } from "../components/site/views";
+import { CtaBand, DefinitionSection, FaqSection, GuideSection, SignupActions } from "../components/site/sections";
 import { ShopExamples } from "../components/site/ShopExamples";
-import { SHARED_FAQ, segmentBySlug, segments } from "../data/segments";
+import { JOB_PAGES, SHARED_FAQ, segmentBySlug, segments } from "../data/segments";
 import { segmentExtras, type Tone } from "../data/segmentExtras";
 import { cn } from "../components/ui/utils";
 import { translate } from "../../i18n/site/text";
@@ -22,7 +22,7 @@ import NotFound from "./NotFound";
 /** The two product views shown under each hero, picked for what that buyer cares about. */
 const HERO_VIEWS: Record<string, [ReactNode, ReactNode]> = {
   "/for-ecommerce": [<BriefingView key="a" />, <EmailView key="b" />],
-  "/for-saas": [<SeoView key="a" />, <FunnelView key="b" />],
+  "/for-saas": [<SeoView key="a" />, <GradesView key="b" />],
   "/for-agencies": [<ApprovalView key="a" />, <GradesView key="b" />],
   "/for-media-buyers": [<AdsView key="a" />, <CompetitorView key="b" />],
   "/for-marketing-teams": [<StrategyView key="a" />, <SocialView key="b" />],
@@ -41,6 +41,8 @@ const BAND_VIEW: Record<string, ReactNode> = {
 const MASCOTS: Record<string, MascotName> = {
   "/for-ecommerce": "elliot",
   "/for-saas": "sophie",
+  "/for-agencies": "lora",
+  "/for-media-buyers": "sam",
   "/for-marketing-teams": "buzz",
   "/for-local-businesses": "sam",
 };
@@ -64,6 +66,7 @@ export default function SegmentPage() {
           <Container>
             <div className="buyer-hero">
               <div>
+                <Mascot name={MASCOTS[s.slug] ?? "lora"} className="mb-5" />
                 <Kicker>{s.kicker}</Kicker>
                 <Heading id="seg-hero" as="h1" display className="mt-5" lead={s.h1Lead} rest={s.h1Rest} />
                 <p className="lx-lead mt-5">{s.lead}</p>
@@ -101,16 +104,7 @@ export default function SegmentPage() {
       </section>
       )}
 
-      {/* Answer block for AI search */}
-      {!buyer && <Section tone="mist" aria-labelledby="seg-answer">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <Kicker>The short answer</Kicker>
-            <h2 id="seg-answer" className="lx-h2 mt-4">What is {s.kicker.replace("Loraloop for ", "an AI marketing team for ")}?</h2>
-          </div>
-          <blockquote className="rounded-[20px] bg-[var(--lx-mist)] p-6 text-[19px] leading-[1.65] md:p-8">{s.answer}</blockquote>
-        </div>
-      </Section>}
+      <DefinitionSection id="seg-answer" q={`What is ${s.kicker.replace("Loraloop for ", "an AI marketing team for ")}?`} a={s.answer} />
 
       {s.slug === "/for-ecommerce" && <ShopExamples />}
 
@@ -137,16 +131,20 @@ export default function SegmentPage() {
       <Section aria-labelledby="seg-jobs">
         <Kicker>What it runs for you</Kicker>
         <Heading id="seg-jobs" className="mt-4 max-w-[820px]" lead="Six jobs, run every week." rest="Each card shows what the job produces in a typical week." />
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className={cn(SWIPE_ROW, "mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3")}>
           {s.jobs.map((j, i) => {
             const ex = x.examples[i];
             return (
               <li key={j.title}>
                 <Tile className="flex h-full flex-col overflow-hidden">
                   <div className="flex flex-col gap-3 p-6">
-                    <p className="lx-kicker !text-[11px]">{j.tag}</p>
+                    <div className="flex items-center gap-3">
+                      <img src={`/mascots/${j.who}.webp`} alt="" width={360} height={360} loading="lazy" className="size-12 object-contain" />
+                      <p className="lx-kicker !text-[11px]">{j.tag}</p>
+                    </div>
                     <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.012em]">{j.title}</h3>
                     <p className="text-[15px] leading-[1.6] text-[var(--lx-slate)]">{j.body}</p>
+                      {s.jobs.findIndex((other) => other.to === j.to) === i && <Link to={j.to} className="inline-flex min-h-11 items-center self-start text-[15px] underline decoration-[var(--lx-line)] underline-offset-4 hover:decoration-current">{JOB_PAGES[j.to]}</Link>}
                   </div>
                   {ex && (
                     <div className="mx-3 mb-3 mt-auto rounded-[14px] bg-white px-5 py-4 shadow-[0_10px_30px_-20px_rgba(17,17,16,0.25)]">
@@ -173,6 +171,8 @@ export default function SegmentPage() {
         </ul>
         <p className="mt-4 text-[12.5px] text-[var(--lx-mute)]">Example figures for a sample brand, to show what each job produces.</p>
       </Section>
+
+      <GuideSection path={s.slug} />
 
       {/* A week with Loraloop */}
       <Section aria-labelledby="seg-week">
@@ -227,12 +227,6 @@ export default function SegmentPage() {
           <Link to="/bring-your-own-ai" className="text-[var(--lx-ink)] underline underline-offset-4">Bring your own AI</Link>
         </p>
       </Section>
-
-      <div className="py-12">
-        <StackMarquee items={s.stack} />
-      </div>
-
-      <ControlsSection id={`${location}-guardrails`} />
 
       {s.guides && s.guides.length > 0 && (
         <Section id={`${location}-guides`} aria-labelledby="seg-guides">

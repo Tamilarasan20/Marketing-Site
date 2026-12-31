@@ -6,17 +6,20 @@
  * `title` is used as "<title> | Loraloop" unless `fullTitle` is set; keep the result at or
  * under 60 characters. `h1` must match the H1 the React page renders.
  */
-import { segments, SHARED_FAQ } from './segments';
+import { jobPagesOf, segments, SHARED_FAQ } from './segments';
 import { DESKTOP_AND_HOSTING } from './features';
 import { CREATORS_META } from './creatorCampaigns';
 import { ENTERPRISE_META } from './enterprise';
 import { GROWTH_META } from './growthPages';
+import { guideSection } from './guides';
 import { INTEGRATION_META } from './integrations';
 import { agents, type Agent } from './agents';
 import { HOME_DEFINITION } from './homeContent';
 import { DEMO_CHATS, LIVE_DEMO } from './liveDemo';
-import { MARKET_FAQ, MARKET_GROUPS } from './marketData';
+import { MARKET_FAQ, MARKET_GROUPS, MARKET_LINKS } from './marketData';
 import { OWN_AI_META } from './ownAi';
+import { PARTNER_META, PARTNER_TERMS_META } from './partnerProgram';
+import { SOLUTIONS_META } from './solutions';
 import { ENTERPRISE_FEATURES, PLANS, PRICING_FAQ, PRICING_H1 } from './pricingPlans';
 import { META_AUDIT_ANSWER, META_AUDIT_CHECKS, META_AUDIT_OUTPUT, META_AUDIT_DESCRIPTION, META_AUDIT_FAQ, META_AUDIT_H1, META_AUDIT_PATH, META_AUDIT_TITLE } from './metaAudit';
 import {
@@ -41,7 +44,7 @@ export interface PageMeta {
   links?: { href: string; label: string }[];
   faq?: { q: string; a: string }[];
   /** The rest of the page as plain text, for crawlers that don't run JavaScript and for AI apps (<path>.md, llms-full.txt). English pages only. */
-  sections?: { heading: string; text?: string; items?: string[]; ordered?: boolean }[];
+  sections?: { heading: string; text?: string; items?: string[]; ordered?: boolean; table?: { columns: string[]; rows: string[][] }; source?: { text: string; label: string; href: string } }[];
   /** The page above this one in the breadcrumb, when that isn't the home page. */
   parent?: { path: string; name: string };
   /** Adds SoftwareApplication schema with the plan prices. */
@@ -64,10 +67,12 @@ const SEGMENT_META: PageMeta[] = segments.map((seg) => ({
   faq: [...seg.faq, ...SHARED_FAQ],
   sections: [
     { heading: 'What it does for you', items: seg.jobs.map((j) => `${j.title}. ${j.body} (${j.tools.join(', ')})`) },
+    guideSection(seg.slug),
     { heading: 'An example week', items: seg.week.map((w) => `${w.day}: ${w.task}`) },
     { heading: 'Works with', text: `${seg.stack.join(', ')}, and 4,000+ more.` },
   ],
   links: [
+    ...jobPagesOf(seg),
     ...(seg.guides ?? []).map((g) => ({ href: g.to, label: g.title })),
     ...segments.filter((o) => o.slug !== seg.slug).map((o) => ({ href: o.slug, label: o.menuLabel })),
     { href: OWN_AI_META.path, label: 'Bring your own AI' },
@@ -98,8 +103,7 @@ const APP_META: PageMeta[] = [
 
 /** What an agent does and when. The result numbers and quotes on the agent pages stay off crawler text. */
 const agentSections = (a: Agent): PageMeta['sections'] => [
-  { heading: `What ${a.name} does`, items: a.cadence ? a.cadence.map((c) => `${c.freq}: ${c.title}. ${c.desc}`) : a.features.map((f) => `${f.title}. ${f.desc}`) },
-  ...(a.integrations ? [{ heading: 'Works with', text: a.integrations.join(', ') }] : []),
+  { heading: `What ${a.name} does`, items: a.features.map((f) => `${f.title}. ${f.desc}`) },
 ];
 
 export const pageMeta: PageMeta[] = [
@@ -110,6 +114,9 @@ export const pageMeta: PageMeta[] = [
   ENTERPRISE_META,
   CREATORS_META,
   ...GROWTH_META,
+  SOLUTIONS_META,
+  PARTNER_META,
+  PARTNER_TERMS_META,
   {
     path: META_AUDIT_PATH,
     title: META_AUDIT_TITLE,
@@ -148,9 +155,13 @@ export const pageMeta: PageMeta[] = [
     description: 'See if AI recommends you, what competitors run and what customers want. Ask in Claude, ChatGPT, Grok, Muse or Manus, and pay per lookup.',
     h1: "See what's working in your market",
     summary: 'Connect Loraloop to the AI you already use and ask about AI answers, search, competitor ads, social trends, reviews, people and companies. Loraloop checks 150+ sources and brings the answer back into your chat.',
-    sections: MARKET_GROUPS.map((g) => ({ heading: `${g.name} (${g.size})`, text: `For example: “${g.ask}”`, items: g.items.map(([, name, what]) => `${name}: ${what}`) })),
+    product: true,
+    sections: [
+      guideSection('/market-intelligence'),
+      ...MARKET_GROUPS.map((g) => ({ heading: `${g.name} (${g.size})`, text: `For example: “${g.ask}”`, items: g.items.map(([, name, what]) => `${name}: ${what}`) })),
+    ],
     faq: MARKET_FAQ,
-    links: [{ href: '/aeo', label: 'Check your brand in AI answers' }, { href: '/creators', label: 'Creator campaigns' }, { href: '/lora', label: 'Lora, the AI marketer' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs/mcp', label: 'MCP connector documentation' }],
+    links: MARKET_LINKS,
   },
   {
     path: '/pricing',
@@ -191,50 +202,17 @@ export const pageMeta: PageMeta[] = [
     links: AGENT_LINKS.filter((l) => l.href !== '/ai-marketing-lead'),
   },
   {
-    path: '/ai-ads-manager',
-    title: 'Sam, the AI Ads Manager for Meta and Google',
-    description: 'Sam generates and tests Meta and Google ad creative, checks your accounts daily and proposes budget changes for your approval.',
-    h1: "Hi, I'm Sam, your AI Ads Manager.",
-    summary: 'Sam builds ad creative, runs tests, watches cost per result and frequency every day, and proposes scaling or pausing with the reason. No budget changes without your sign-off.',
-    sections: agentSections(agents.sam),
-    faq: agents.sam.faqs,
-    product: true,
-    links: [{ href: '/blog/meta-ads-creative-testing-framework-2026', label: 'Meta ads creative testing framework' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-ads-manager')],
-  },
-  {
-    path: '/ai-seo-geo-strategist',
-    title: 'Sophie, the AI SEO and GEO Strategist',
-    description: 'Sophie researches keywords, writes articles that rank on Google and get cited by ChatGPT and Perplexity, and monitors technical SEO weekly.',
-    h1: "Hi, I'm Sophie, your AI SEO & GEO Strategist.",
-    summary: 'Sophie plans keywords every week, writes and optimizes articles for Google and AI search, adds internal links and sends a daily SEO and GEO scorecard.',
-    sections: agentSections(agents.sophie),
-    faq: agents.sophie.faqs,
-    product: true,
-    links: [{ href: '/aeo', label: 'Check your brand in AI answers' }, { href: '/blog/geo-vs-seo-2026', label: 'GEO vs SEO in 2026' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-seo-geo-strategist')],
-  },
-  {
-    path: '/ai-email-marketer',
-    title: 'Elliot, the AI Email Marketer for Klaviyo',
-    description: 'Elliot writes Klaviyo and Mailchimp campaigns and flows in your brand voice. Email him what you need, approve the draft and he sends it.',
-    h1: "Hi, I'm Elliot, your AI Email Marketer.",
-    summary: 'Elliot writes campaigns and automated flows for Klaviyo and Mailchimp in your brand voice. Tell him what you need, review the draft, and he sends it after your approval.',
-    sections: agentSections(agents.clara),
-    faq: agents.clara.faqs,
-    product: true,
-    links: [{ href: '/blog/after-black-friday-retention-plan-shopify', label: 'After Black Friday: a 30-day retention plan' }, ...AGENT_LINKS.filter((l) => l.href !== '/ai-email-marketer')],
-  },
-  {
     path: '/tools',
     title: 'AI Marketing Tools and Free Calculators',
-    description: 'See finished examples of ad copy, hooks, product descriptions and more, then create yours in Loraloop. Plus free ROAS and ad budget calculators.',
+    description: 'See finished examples of ad copy, hooks, product descriptions and more, then create yours in Loraloop. Plus free ROAS, AEO and schema tools.',
     h1: 'AI marketing tools and free calculators',
-    summary: 'Each tool shows a finished example. Say what you need, then create it in Loraloop on any plan. The calculators for ROAS, ROI, hook rate and ad budgets are free and run in your browser.',
-    links: [{ href: '/tools/break-even-roas-calculator', label: 'Break-even ROAS calculator' }, { href: '/tools/hook-rate-calculator', label: 'Hook rate calculator' }, { href: '/tools/google-ads-budget-calculator', label: 'Google Ads budget calculator' }],
+    summary: 'Each tool shows a finished example. Say what you need, then create it in Loraloop on any plan. The calculators for ROAS, ROI, hook rate and ad budgets are free, and so are the AEO checker, schema markup generator, robots.txt tester and UTM link builder.',
+    links: [{ href: '/tools/aeo-checker', label: 'AEO checker' }, { href: '/tools/schema-markup-generator', label: 'Schema markup generator' }, { href: '/tools/robots-txt-tester', label: 'Robots.txt tester' }, { href: '/tools/utm-builder', label: 'UTM link builder' }, { href: '/tools/break-even-roas-calculator', label: 'Break-even ROAS calculator' }, { href: '/tools/hook-rate-calculator', label: 'Hook rate calculator' }, { href: '/tools/google-ads-budget-calculator', label: 'Google Ads budget calculator' }],
   },
   {
     path: '/about',
     title: 'About Loraloop',
-    description: 'Loraloop builds an AI marketing team for anyone who does marketing or sales: ads, AEO, SEO, email and social, with human approval on every move.',
+    description: 'Loraloop builds an AI marketing team for anyone who does marketing or sales: ads, AEO, SEO, email and social, with a person approving what goes live.',
     h1: 'About Loraloop',
     summary: 'Loraloop builds AI agents that plan and run marketing for anyone, from one person to a large team: creators, founders, marketers, sales teams, brands, startups, agencies and local businesses.',
     sections: [

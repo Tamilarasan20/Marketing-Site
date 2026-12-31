@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Link } from "react-router";
-import { AEO_EXAMPLE, AEO_PAGE, ORGANIC_EXAMPLE, ORGANIC_PAGE, type GrowthPage as Page } from "../data/growthPages";
-import { CtaBand, FaqSection } from "../components/site/sections";
+import { AEO_EXAMPLE, AEO_PAGE, ORGANIC_EXAMPLE, ORGANIC_PAGE, type GrowthPage as Page, type ResultBoard } from "../data/growthPages";
+import { ADS_PAGE, EMAIL_PAGE, SEO_PAGE } from "../data/jobPages";
+import { CtaBand, DefinitionSection, FaqSection, GuideSection, ReadNext, TableSection } from "../components/site/sections";
 import { Button, Heading, Section, SIGNUP_URL } from "../components/site/ui";
 import { translate } from "../../i18n/site/text";
 
@@ -22,7 +22,7 @@ function BoardTitle({ children }: { children: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 px-3 pb-4 pt-2">
       <p className="text-[18px] font-semibold tracking-[-0.02em]">{children}</p>
-      <p className="lx-mono text-[13px] text-[var(--lx-mute)]">Example data</p>
+      <p className="lx-mono whitespace-nowrap text-[13px] text-[var(--lx-mute)]">Example data</p>
     </div>
   );
 }
@@ -79,6 +79,40 @@ function SpreadBoard() {
   );
 }
 
+function Findings({ board }: { board: ResultBoard }) {
+  return (
+    <div className={`${CARD} mx-auto mt-14 max-w-[920px] p-3 text-left sm:p-5`}>
+      <BoardTitle>{board.title}</BoardTitle>
+      <dl className="grid grid-cols-3 gap-2">
+        {board.figures.map((figure) => (
+          <div key={figure.name} className="flex flex-col-reverse justify-end gap-2 rounded-[16px] bg-white p-3.5 sm:p-4">
+            <dt className="text-[13.5px] leading-[1.35] text-[var(--lx-slate)] sm:text-[14.5px]">{figure.name}</dt>
+            <dd className="text-[24px] font-semibold leading-none tracking-[-0.03em] sm:text-[28px]">{figure.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-2 grid gap-2">
+        {board.rows.map((row) => (
+          <li key={row.what} className="flex items-start gap-3.5 rounded-[16px] bg-white p-4 sm:items-center">
+            {row.logo && <Logo src={row.logo} />}
+            {row.when && <span className="w-[74px] shrink-0 pt-0.5 text-[14.5px] font-medium text-[var(--lx-slate)]">{row.when}</span>}
+            <span className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-6">
+              <span className="block min-w-0 flex-1">
+                <span className="block text-[16px] font-medium">{row.what}</span>
+                <span className="block text-[14.5px] text-[var(--lx-slate)]">{row.note}</span>
+              </span>
+              <span className="mt-2 flex shrink-0 items-center gap-2 text-[14px] font-medium sm:mt-0">
+                <span aria-hidden="true" style={{ background: row.done ? GREEN : AMBER }} className="size-2.5 rounded-full" />
+                <span>{row.status}</span>
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function GrowthPage({ page }: { page: Page }) {
   useEffect(() => {
     document.title = `${translate(page.title)} | Loraloop`;
@@ -87,7 +121,7 @@ function GrowthPage({ page }: { page: Page }) {
     <div className="lx lx-green">
       <Section aria-labelledby="growth-title">
         <div className="mx-auto max-w-[940px] text-center">
-          <img src={page.who.img} alt={page.who.alt} width={360} height={360} className="mx-auto mb-5 size-28 object-contain" />
+          <img src={page.who.img} alt={page.who.alt} width={360} height={360} className="mx-auto mb-5 size-28 object-contain max-sm:mt-10" />
           <Heading as="h1" id="growth-title" display lead={page.h1Lead} rest={page.h1Rest} />
           <p className="lx-lead mx-auto mt-6 max-w-[640px]">{page.lead}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -95,15 +129,18 @@ function GrowthPage({ page }: { page: Page }) {
             <Button to="/interactive-demo" variant="secondary">Try the demo</Button>
           </div>
         </div>
-        {page === AEO_PAGE ? <AnswerBoard /> : <SpreadBoard />}
+        {page.board ? <Findings board={page.board} /> : page === AEO_PAGE ? <AnswerBoard /> : <SpreadBoard />}
+        {page.tools && (
+          <ul aria-label="Works with" className="mt-8 flex flex-wrap justify-center gap-x-7 gap-y-3">
+            {page.tools.map((tool) => (
+              <li key={tool.name} className="flex items-center gap-2.5 text-[15px] font-medium"><Logo src={tool.logo} />{tool.name}</li>
+            ))}
+          </ul>
+        )}
       </Section>
 
-      <Section aria-labelledby="growth-what">
-        <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-16">
-          <Heading id="growth-what" lead={page.definition.q} />
-          <p className="text-[19px] leading-[1.65] text-[var(--lx-slate)] md:text-[21px]">{page.definition.a}</p>
-        </div>
-      </Section>
+      <DefinitionSection id="growth-what" {...page.definition} />
+      <GuideSection path={page.path} />
 
       <Section aria-labelledby="growth-how">
         <Heading id="growth-how" lead={page.stepsLead} rest={page.stepsRest} />
@@ -125,14 +162,10 @@ function GrowthPage({ page }: { page: Page }) {
             <li key={ask} className={`${CARD} p-6 text-[19px] font-medium leading-[1.35] tracking-[-0.02em]`}>{ask}</li>
           ))}
         </ul>
-        <ul aria-label="Read next" className="mt-10 flex flex-wrap gap-x-8 gap-y-1">
-          {page.links.map((link) => (
-            <li key={link.href}>
-              <Link to={link.href} className="inline-flex min-h-11 items-center text-[16px] text-[var(--lx-slate)] underline decoration-[var(--lx-line)] underline-offset-4 hover:text-[var(--lx-ink)]">{link.label}</Link>
-            </li>
-          ))}
-        </ul>
+        <ReadNext links={page.links} />
       </Section>
+
+      {page.compare && <TableSection id="growth-compare" {...page.compare} />}
 
       <FaqSection items={page.faq} />
       <CtaBand lead={page.closing.lead} rest={page.closing.rest} location={`${page.location}_closing`} />
@@ -142,3 +175,6 @@ function GrowthPage({ page }: { page: Page }) {
 
 export const Aeo = () => <GrowthPage page={AEO_PAGE} />;
 export const OrganicMarketing = () => <GrowthPage page={ORGANIC_PAGE} />;
+export const Ads = () => <GrowthPage page={ADS_PAGE} />;
+export const Seo = () => <GrowthPage page={SEO_PAGE} />;
+export const Email = () => <GrowthPage page={EMAIL_PAGE} />;
