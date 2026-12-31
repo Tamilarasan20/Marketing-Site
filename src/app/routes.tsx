@@ -31,6 +31,8 @@ const Terms = lazy(() => import("./pages/Terms"));
 const DataDeletion = lazy(() => import("./pages/DataDeletion"));
 const ToolEmbed = lazy(() => import("./pages/ToolEmbed"));
 const AllToolsPage = lazy(() => import("./pages/AllToolsPage"));
+const Partners = lazy(() => import("./pages/Partners"));
+const PartnerTerms = lazy(() => import("./pages/PartnerTerms"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const McpDocs = lazy(() => import("./pages/McpDocs"));
 const SegmentPage = lazy(() => import("./pages/SegmentPage"));
@@ -77,6 +79,8 @@ export const routes: RouteObject[] = [
       { path: "privacy-policy", Component: PrivacyPolicy },
       { path: "terms", Component: Terms },
       { path: "data-deletion", Component: DataDeletion },
+      { path: "partners", Component: Partners },
+      { path: "partner-terms", Component: PartnerTerms },
       { path: "for-ecommerce", Component: SegmentPage },
       { path: "for-saas", Component: SegmentPage },
       { path: "for-agencies", Component: SegmentPage },

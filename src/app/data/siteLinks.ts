@@ -84,6 +84,7 @@ export const FOOTER_COLUMNS: { heading: string; links: SiteLink[] }[] = [
     links: [
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
+      { label: 'Partner program', to: '/partners' },
       { label: 'LinkedIn', to: 'https://www.linkedin.com/company/loraloop/' },
       { label: 'Instagram', to: 'https://www.instagram.com/loraloop_ai' },
       { label: 'X', to: 'https://x.com/TKtamilarasan2' },

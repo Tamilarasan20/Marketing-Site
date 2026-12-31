@@ -1,4 +1,5 @@
 import './lib/buyerJourney';
+import './lib/partnerLink';
 import { startHomeFilm, startWorkday } from './lib/homeFilm';
 import { startLanguages, startMoments } from './lib/homeMoments';
 import { heroChat } from './lib/heroChat';
