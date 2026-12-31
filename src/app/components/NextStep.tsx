@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { offerPricing, setupLine, toolOffer, type TopicOffer } from "../data/offers";
+import { offerPricing, setupLine, toolOffer, type EarlyStep, type TopicOffer } from "../data/offers";
 import { SIGNUP_URL } from "./site/ui";
 
 /** Copies `text`. Where the browser blocks copying, `blocked` selects the text so people can copy it themselves. */
@@ -61,6 +61,27 @@ export function NextStep({ offer, place, text }: { offer: TopicOffer; place: str
         <p className="mb-2.5 text-sm leading-[1.5] text-[#525252]">Use Claude or ChatGPT? Paste this line there:</p>
         <CopyLine text={setupLine(offer)} onCopy={() => window.minilytics?.("goal", "offer_copy", { location: place, topic: offer.topic })} />
       </div>
+    </aside>
+  );
+}
+
+const EARLY_BUTTON = "inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[var(--solid,#111111)] px-5 font-['Satoshi',sans-serif] text-[15px] font-bold text-[var(--on-solid,#ffffff)] transition-opacity hover:opacity-85 max-sm:w-full";
+
+/** The small box near the top of a post. */
+export function EarlyNextStep({ step, offer }: { step: EarlyStep; offer: TopicOffer }) {
+  return (
+    <aside aria-label="Try it with Loraloop" className="my-7 flex flex-col gap-4 rounded-2xl border border-[#e5e5e5] p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+      <div className="min-w-0 font-['General_Sans',sans-serif]">
+        <p className="font-['Satoshi',sans-serif] text-lg font-bold leading-[1.35] text-[#111111]">{step.title}</p>
+        <p className="mt-1 text-[15px] leading-[1.55] text-[#525252]">{step.body}</p>
+        {!step.to && (
+          <Link to={offerPricing(offer)} data-ml-goal="offer_pricing" data-ml-goal-location="blog_early" data-ml-goal-topic={offer.topic}
+            className="mt-1.5 inline-block text-sm leading-[1.5] text-[#525252] underline underline-offset-4">{offer.price}</Link>
+        )}
+      </div>
+      {step.to
+        ? <Link to={step.to} data-ml-goal="early_step" data-ml-goal-location="blog_early" data-ml-goal-topic={offer.topic} className={EARLY_BUTTON}>{step.button}</Link>
+        : <a href={SIGNUP_URL} data-ml-goal="signup_click" data-ml-goal-location="blog_early" data-ml-goal-topic={offer.topic} className={EARLY_BUTTON}>{step.button}</a>}
     </aside>
   );
 }
