@@ -150,7 +150,7 @@ export const pageMeta: PageMeta[] = [
     summary: 'Connect Loraloop to the AI you already use and ask about AI answers, search, competitor ads, social trends, reviews, people and companies. Loraloop checks 150+ sources and brings the answer back into your chat.',
     sections: MARKET_GROUPS.map((g) => ({ heading: `${g.name} (${g.size})`, text: `For example: “${g.ask}”`, items: g.items.map(([, name, what]) => `${name}: ${what}`) })),
     faq: MARKET_FAQ,
-    links: [{ href: '/aeo', label: 'Check your brand in AI answers' }, { href: '/creators', label: 'Creator campaigns' }, { href: '/lora', label: 'Lora, the AI marketer' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs', label: 'MCP connector documentation' }],
+    links: [{ href: '/aeo', label: 'Check your brand in AI answers' }, { href: '/creators', label: 'Creator campaigns' }, { href: '/lora', label: 'Lora, the AI marketer' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs/mcp', label: 'MCP connector documentation' }],
   },
   {
     path: '/pricing',
@@ -242,13 +242,6 @@ export const pageMeta: PageMeta[] = [
       { heading: 'Where the data comes from', text: HOME_DEFINITION.data },
       { heading: 'Compared with an agency or a writing tool', text: HOME_DEFINITION.contrast },
     ],
-  },
-  {
-    path: '/docs',
-    title: 'MCP connector documentation',
-    description: 'Endpoint, OAuth 2.1 authentication, scopes, tools, limits, data handling, setup and brand assets for the Loraloop MCP connector.',
-    h1: 'Loraloop MCP connector',
-    summary: 'Implementation and authentication documentation for the Loraloop remote MCP server, plus user setup and brand assets.',
   },
   {
     path: '/contact',
