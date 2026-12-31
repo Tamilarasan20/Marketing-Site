@@ -484,7 +484,7 @@ export const guideBlogPostsD: BlogPost[] = [
       { type: 'paragraph', text: "This is general information, not legal advice." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects to Shopify and drafts the short-form scripts, captions, product page copy and Klaviyo flows covered above, then reports which posts and ads bring orders. It can spot the organic posts worth promoting and propose a budget for them. Every post, email and ad change waits for your approval." },
+      { type: 'paragraph', text: "Loraloop connects to Shopify and drafts the short-form scripts, captions, product page copy and Klaviyo flows covered above, then reports which posts and ads bring orders. It can spot the organic posts worth promoting and propose a budget for them. Every post, email and new ad waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'How do I get customers on Shopify without paying for ads?', a: 'Post short-form video every day, work with small creators, appear in free Google Shopping listings, publish buying guides and collect emails with useful content.' },

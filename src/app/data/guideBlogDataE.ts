@@ -281,7 +281,7 @@ export const guideBlogPostsE: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects to your Meta ad account and Shopify, compares Meta-reported results with store orders, proposes budget step-downs, drafts gift and delivery-date creative and builds the buyer exclusion and cross-sell audiences. Every budget change, ad and audience waits for your approval before it touches a live campaign." },
+      { type: 'paragraph', text: "Loraloop connects to your Meta ad account and Shopify, compares Meta-reported results with store orders, proposes budget step-downs, drafts gift and delivery-date creative and builds the buyer exclusion and cross-sell audiences. Every budget increase, new ad and new audience waits for your approval before it touches a live campaign." },
 
       { type: 'faq', items: [
         { q: 'Should I turn off Meta ads after Black Friday?', a: 'Usually not all at once. Step budgets down and keep profitable campaigns running until your shipping cut-off.' },
@@ -291,7 +291,7 @@ export const guideBlogPostsE: BlogPost[] = [
         { q: 'Should I use discounts in December ads?', a: 'Use them sparingly. Delivery dates, gift guides and gift cards usually matter more to December shoppers.' },
         { q: 'What should I prepare for January?', a: 'Audiences from holiday buyers and gift recipients, fresh creative, and a plan for the post-holiday slowdown.' },
       ]},
-      { type: 'cta', text: 'Loraloop proposes your December budget and creative changes, and nothing changes in a live campaign until you approve it.' },
+      { type: 'cta', text: 'Loraloop proposes your December budget and creative changes, and no budget goes up until you approve it.' },
     ],
     relatedSlugs: ['creative-fatigue-meta-ads-detect-and-fix', 'meta-ads-cpm-rising-how-to-lower-cost-per-result', 'bfcm-post-mortem-template-agencies', 'meta-ad-account-restricted-what-to-do'],
   },
@@ -804,7 +804,7 @@ export const guideBlogPostsE: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop checks ad copy and creative against Meta's Advertising Standards before launch, flags risky claims, watches delivery and rejected ads daily, and keeps your email and organic channels running so one platform never holds all your sales. Every ad and change waits for your approval." },
+      { type: 'paragraph', text: "Loraloop checks ad copy and creative against Meta's Advertising Standards before launch, flags risky claims, watches delivery and rejected ads daily, and keeps your email and organic channels running so one platform never holds all your sales. Every new ad and budget increase waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'How do I unrestrict my Facebook ad account?', a: 'Open Account Quality from Meta Business Support Home, read the reason, fix the cause and use "Request review" if it is offered. Only Meta can lift a restriction.' },

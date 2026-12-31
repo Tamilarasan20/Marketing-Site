@@ -50,7 +50,7 @@ export const loraloopCompareBatchG: BlogPost[] = [
 
       { type: 'heading', text: 'All 9 Tools Side by Side' },
       { type: 'table', headers: ['Tool', 'Ad platforms', 'Store platforms', 'Who approves changes', 'Best for'], rows: [
-        ['Loraloop', 'Google, Meta and TikTok', 'Shopify, WooCommerce, BigCommerce, Wix', 'You approve anything that adds ad spend, or let one platform run inside your limits', 'Stores that want every channel run together'],
+        ['Loraloop', 'Google, Meta and TikTok', 'Shopify, WooCommerce, BigCommerce, Wix', 'You approve anything that adds ad spend', 'Stores that want every channel run together'],
         ['Ryze AI', 'Google, Meta, TikTok, LinkedIn', 'Shopify; WooCommerce, BigCommerce and Magento in its app', 'You choose which actions need approval', 'Stores that want ads, SEO and site work automated'],
         ['AdScale', 'Google and Meta', 'Shopify, WooCommerce, Magento, BigCommerce', 'You approve before campaigns go live', 'Google and Meta only, from a product catalog'],
         ['Madgicx', 'Meta; reporting for Google and TikTok', 'Shopify (reporting)', 'You approve the changes it prepares', 'Stores that spend mostly on Meta'],

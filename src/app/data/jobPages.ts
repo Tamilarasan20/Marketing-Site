@@ -67,7 +67,7 @@ export const ADS_PAGE: GrowthPage = {
     ],
   },
   faq: [
-    { q: 'What can Sam do without asking me?', a: 'Check your accounts, pause an ad that loses money and lower a budget or a bid. Sam tells you afterwards. More spend always waits for you, and so do ads made by AI and new campaigns. You can make the rules stricter, so that a pause asks first too.' },
+    { q: 'What can Sam do without asking me?', a: 'Check your accounts, pause an ad that loses money and lower a budget. Sam tells you afterwards. More spend always waits for you, and so do ads made by AI and new campaigns.' },
     { q: 'Which ad platforms does Sam work with?', a: 'Meta (Facebook and Instagram), Google Ads and TikTok Ads. Sam works inside your own accounts.' },
     { q: 'Does Sam make the ads too?', a: 'Yes. Sam writes the text and prepares the picture or video with Leo and Mia, the design and video teammates. You see the ad as it will look, and you approve it before it can run.' },
     { q: 'How much should I spend to start?', a: 'Start with an amount you can lose without worry and run it for one to two weeks. Then look at what each order cost, and raise the best campaign in small steps. You set one daily total for all ads, and Sam plans inside it.' },

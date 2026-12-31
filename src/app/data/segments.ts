@@ -64,7 +64,7 @@ export const SHARED_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Will it publish or spend money without us?',
-    a: 'No. Posts, emails, articles, new ads and anything that adds ad spend wait for your yes. You can turn on Autopilot for posts, one platform at a time. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards. You can make those ask first too.',
+    a: 'No. Posts, emails, articles, new ads and anything that adds ad spend wait for your yes. You can turn on Autopilot for posts, one platform at a time. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards.',
   },
 ];
 
@@ -83,7 +83,7 @@ export const segments: Segment[] = [
     jobs: [
       { tag: 'AI answers and SEO', who: 'sophie', to: '/aeo', title: 'Found when shoppers search or ask AI', body: 'Sophie checks if AI apps name your store, picks buying-guide topics from real searches and writes articles made for both.', tools: ['Search Console', 'WordPress', 'Webflow'] },
       { tag: 'Paid social', who: 'sam', to: '/ai-ads-manager', title: 'Creative refreshed before it fatigues', body: 'Sam watches frequency and click-through every day, drafts new hooks and variations, and proposes moving budget to the winners.', tools: ['Meta Ads', 'TikTok Ads'] },
-      { tag: 'Search ads', who: 'sam', to: '/ai-ads-manager', title: 'Wasted Google spend found weekly', body: 'Search terms that spend without converting become negative keywords, with each change and its reason waiting for your OK.', tools: ['Google Ads'] },
+      { tag: 'Search ads', who: 'sam', to: '/ai-ads-manager', title: 'Wasted Google spend found weekly', body: 'Search terms that spend without converting become negative keywords, and each change is logged with its reason.', tools: ['Google Ads'] },
       { tag: 'Email', who: 'elliot', to: '/ai-email-marketer', title: 'Flows that earn the second order', body: 'Elliot writes welcome, post-purchase, replenishment and win-back flows in your voice and schedules campaigns around your launches.', tools: ['Klaviyo', 'Mailchimp'] },
       { tag: 'Content', who: 'buzz', to: '/organic-marketing', title: 'Product content from your real catalogue', body: 'Posts, captions and launch assets built from your products, offers and reviews, not invented details.', tools: ['Shopify', 'Instagram', 'TikTok'] },
       { tag: 'Reporting', who: 'lora', to: '/lora', title: 'Revenue, ROAS and email in one briefing', body: 'Every morning Lora reports what sold, what each channel returned and what needs your decision.', tools: ['Google Analytics', 'Shopify'] },
@@ -99,7 +99,7 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Does Loraloop work with Shopify and Klaviyo?', a: 'Yes. It reads products and orders from Shopify and writes and schedules campaigns and flows in Klaviyo or Mailchimp once you approve them.' },
       { q: 'Does Loraloop work with WooCommerce?', a: 'Yes. It reads your WooCommerce orders, products and customers, uses them to plan ads, emails, posts and search content, and compares Meta and Google with the orders in your store. It changes the store only when you ask.' },
-      { q: 'Will it change our ad budgets without asking?', a: 'It never raises them without asking. More spend always waits for your yes. By default Sam may lower a budget or pause an ad that loses money, and tells you afterwards. You can make those ask first too.' },
+      { q: 'Will it change our ad budgets without asking?', a: 'It never raises them without asking. More spend always waits for your yes. By default Sam may lower a budget or pause an ad that loses money, and tells you afterwards.' },
       { q: 'Can it run email, social, blog and ads from one place?', a: 'Yes. Loraloop connects to Shopify, Klaviyo, Meta Ads, Google Ads, your social accounts and your blog, so one person can plan, approve and track all of it without hiring a specialist for each channel.' },
       { q: 'Does it help with ad fatigue and rising acquisition costs?', a: 'Yes. It checks frequency, click-through and cost every day, drafts new hooks and variations when an ad starts to tire, and proposes moving budget to the ads that are working.' },
       { q: 'Can it turn raw footage into video ads?', a: 'Yes. Give it raw footage, product shots or an idea, and it makes image, UGC-style and video ad variations for you to review before anything launches.' },
@@ -133,7 +133,7 @@ export const segments: Segment[] = [
       { tag: 'Budget', who: 'sam', to: '/ai-ads-manager', title: 'Budget moves with the reason attached', body: 'More spend comes as a proposal with the numbers behind it. An ad that loses money can be paused right away, and you hear why.', tools: ['Meta Ads', 'Google Ads'] },
       { tag: 'Search', who: 'sam', to: '/ai-ads-manager', title: 'Wasted spend turned into negatives', body: 'Search terms that spend without converting are listed weekly with suggested negative keywords.', tools: ['Google Ads'] },
       { tag: 'Competitors', who: 'nora', to: '/market-intelligence', title: 'Competitor hooks, every week', body: 'New ads, offers and the angles competitors are scaling, pulled from the Meta Ad Library.', tools: ['Meta Ad Library'] },
-      { tag: 'Control', who: 'sam', to: '/ai-ads-manager', title: 'Spend caps, quiet hours, undo', body: 'Limits are checked again when a change runs, nothing runs in quiet hours, and every change can be reversed.', tools: ['Slack'] },
+      { tag: 'Control', who: 'sam', to: '/ai-ads-manager', title: 'Spend caps, a stop button, undo', body: 'Limits are checked again when a change runs, and one stop button halts every teammate.', tools: ['Slack'] },
     ],
     week: [
       { day: 'Mon', task: 'Weekend check: 2 ad sets above target CPA' },
@@ -144,7 +144,7 @@ export const segments: Segment[] = [
     ],
     stack: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'Meta Ad Library', 'Google Analytics', 'Shopify', 'Slack'],
     faq: [
-      { q: 'Can Loraloop change budgets on its own?', a: 'It can lower them, but it never raises them on its own. More spend always waits for your approval. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards. You can make those ask first too.' },
+      { q: 'Can Loraloop change budgets on its own?', a: 'It can lower them, but it never raises them on its own. More spend always waits for your approval. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards.' },
       { q: 'Can I approve changes from Slack?', a: 'Yes. Ad change proposals and alerts can go to Slack, where you approve or reject them.' },
       { q: 'I am a founder without a media buyer. Is this for me?', a: 'Yes, if you already have a product that sells. Connect your store and ad accounts, and Loraloop checks them daily, drafts new ads and proposes budget changes for you to approve. Plans with ads start at $99 a month.' },
       { q: 'Does it make new ad creative?', a: 'Yes. It drafts hooks, copy and image variations from your brand knowledge, your winning ads and competitor angles, and turns raw footage into video ads. You review everything before launch.' },
@@ -186,7 +186,7 @@ export const segments: Segment[] = [
     faq: [
       { q: 'Can each client have its own workspace?', a: 'Yes. Each workspace has its own brand knowledge, connected accounts, approvals and team access.' },
       { q: 'Can clients approve work themselves?', a: 'Yes. Invite the client to approve drafts in their workspace, or keep approvals inside your team.' },
-      { q: 'Does it help performance marketing agencies?', a: 'Yes. It checks each client\'s Meta and Google accounts daily, drafts new hooks, copy and ad variations from what is already working, and queues budget changes for your buyers to review.' },
+      { q: 'Does it help performance marketing agencies?', a: 'Yes. It checks each client\'s Meta and Google accounts daily, drafts new hooks, copy and ad variations from what is already working, and queues budget increases for your buyers to review.' },
       { q: 'Can it turn client footage into ad variations?', a: 'Yes. Give it raw footage, product shots or an idea, and it makes image, UGC-style and video ad variations for you to review before anything launches.' },
       { q: 'Can it watch reviews and social mentions for each client?', a: 'Yes. It tracks reviews, comments and mentions for every client brand and drafts replies for approval.' },
       { q: 'Can we manage several of our own brands?', a: 'Yes. Give each brand its own workspace with its own voice, accounts and approvals, and switch between them from one login.' },
@@ -214,7 +214,7 @@ export const segments: Segment[] = [
       { tag: 'Local SEO', who: 'sophie', to: '/ai-seo-geo-strategist', title: 'Pages for every service and area', body: 'Service and location pages plus local articles chosen from real search data for each area you serve.', tools: ['Search Console', 'WordPress', 'Webflow'] },
       { tag: 'Social', who: 'buzz', to: '/organic-marketing', title: 'Every location stays active', body: 'Offers, seasonal posts and updates scheduled for each location from one calendar.', tools: ['Instagram', 'Facebook'] },
       { tag: 'Engagement', who: 'buzz', to: '/organic-marketing', title: 'Comments and messages answered', body: 'Reply drafts for comments and DMs, with sensitive ones always held for a person to approve.', tools: ['Instagram', 'Facebook'] },
-      { tag: 'Local ads', who: 'sam', to: '/ai-ads-manager', title: 'Local search ads on budget', body: 'Google and Meta campaigns by area, checked daily, with budget changes proposed for approval.', tools: ['Google Ads', 'Meta Ads'] },
+      { tag: 'Local ads', who: 'sam', to: '/ai-ads-manager', title: 'Local search ads on budget', body: 'Google and Meta campaigns by area, checked daily, with budget increases proposed for approval.', tools: ['Google Ads', 'Meta Ads'] },
       { tag: 'Compliance', who: 'lora', to: '/lora', title: 'Your rules on every post', body: 'Claims to avoid, required disclaimers and tone live in the brand knowledge base and apply to every draft.', tools: ['Brand knowledge base'] },
       { tag: 'Reporting', who: 'lora', to: '/lora', title: 'Results by location', body: 'Traffic, leads and ad results by location in one weekly report.', tools: ['Google Analytics'] },
     ],

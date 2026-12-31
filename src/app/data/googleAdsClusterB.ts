@@ -173,7 +173,7 @@ export const googleAdsClusterB: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Where an AI Agent Fits, and Where It Does Not' },
-      { type: 'paragraph', text: "An AI agent is strongest at the repetitive work that decides most results: reading every search term, catching wasted spend, keeping bids and budgets inside your targets, refreshing weak ads, spotting disapprovals and reporting what changed. Loraloop's ads agent, Sam, does that nightly on your own Google Ads account, which you connect and keep owning. New campaigns are created paused, every change waits for your approval by default, and each one can be undone." },
+      { type: 'paragraph', text: "An AI agent is strongest at the repetitive work that decides most results: reading every search term, catching wasted spend, keeping bids and budgets inside your targets, refreshing weak ads, spotting disapprovals and reporting what changed. Loraloop's ads agent, Sam, does that nightly on your own Google Ads account, which you connect and keep owning. New campaigns are created paused, new ads and budget increases wait for your approval, and each change can be undone." },
       { type: 'paragraph', text: "An AI agent is weaker at what a good strategist brings: inventing a better offer, deciding which market to enter, or judging brand risk in a sensitive category. Many businesses get the best of both by letting the agent handle the daily work and booking a few hours of expert review each quarter. Agencies use the same idea in reverse: Loraloop works with manager accounts, so one team can run many client accounts and send each client branded reports." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
@@ -359,7 +359,7 @@ export const googleAdsClusterB: BlogPost[] = [
     ],
     content: [
       { type: 'paragraph', text: "Using AI to manage Google Ads works best when you treat it like a new team member: give it accurate data, clear goals and firm limits, start it on low-risk work, and widen its freedom only as it proves itself. This guide is the setup sequence we recommend for founders and small teams, using Loraloop's ads agent, Sam, as the worked example. The steps apply to any AI you trust with an ad account." },
-      { type: 'callout', text: "Quick answer: 1) Fix conversion tracking. 2) Set your target CPA or ROAS, spend caps and which changes need approval. 3) Connect Google Ads and run a first audit. 4) Approve the backlog of negative keywords and obvious waste. 5) Have the AI draft new or rebuilt campaigns, created paused. 6) Spend 10 to 15 minutes a day approving its proposals. 7) After a run of good results, let small, reversible changes run on their own." },
+      { type: 'callout', text: "Quick answer: 1) Fix conversion tracking. 2) Set your target CPA or ROAS, spend caps and which changes need approval. 3) Connect Google Ads and run a first audit. 4) Approve the backlog of negative keywords and obvious waste. 5) Have the AI draft new or rebuilt campaigns, created paused. 6) Spend 10 to 15 minutes a day approving its proposals. 7) Keep every budget increase and bid change behind your approval." },
       { type: 'image',
         src: 'https://images.pexels.com/photos/7772022/pexels-photo-7772022.jpeg?auto=compress&cs=tinysrgb&w=1200',
         alt: 'Smiling small business owner working on a laptop in her shop',
@@ -382,8 +382,8 @@ export const googleAdsClusterB: BlogPost[] = [
       { type: 'list', items: [
         'Goal: a target cost per conversion for leads, or a target ROAS for e-commerce.',
         'Spend caps: daily, monthly and per-campaign maximums. In Loraloop these are checked at the moment any change runs, not only when it is proposed.',
-        'Approval rules: by default every change waits for you. New ads, switching campaigns on, targeting and schedule changes always do.',
-        'Quiet hours: when changes should not run. Loraloop executes approved changes in two daily windows outside your quiet hours.',
+        'Approval rules: budget increases, bid and target changes, ad creative made by AI and switching campaigns on wait for you. Changes that add no spend can run without asking.',
+        'Timing: Loraloop runs approved changes in two daily windows.',
         'Brand phrases: words that must or must never appear in ads.',
       ]},
 
@@ -391,7 +391,7 @@ export const googleAdsClusterB: BlogPost[] = [
       { type: 'paragraph', text: "Connect Google Ads with Google sign-in; manager accounts and multiple ad accounts are supported. The first audit scores the account on wasted spend, cost per conversion, budget pacing, delivery, tracking, search terms, keyword waste, Quality Score, placements, duplicate campaigns and keywords, fragmented budgets and impression share lost to ad rank. Read the findings before approving anything; they tell you where the money is going." },
 
       { type: 'heading', text: 'Step 4: Clear the Backlog of Waste' },
-      { type: 'paragraph', text: "Most accounts carry months of unreviewed search terms. The first week is about clearing that backlog: approve the negative keyword proposal, the website placement exclusions, and pauses for campaigns that spent with zero conversions over a long period. These are low-risk, spend-reducing changes, and each can be undone if you disagree later." },
+      { type: 'paragraph', text: "Most accounts carry months of unreviewed search terms. The first week is about clearing that backlog: review the negative keyword list, the website placement exclusions, and pauses for campaigns that spent with zero conversions over a long period. These are low-risk, spend-reducing changes, and each can be undone if you disagree later." },
 
       { type: 'heading', text: 'Step 5: Build or Rebuild Campaigns With AI' },
       { type: 'paragraph', text: "Ask Lora in chat for what you need, for example \"a Search campaign for emergency plumbing in Leeds, $60 a day, target $45 per lead\". Sam drafts the campaign, ad group, keywords and a responsive search ad within Google's character limits, adds sitelinks and callouts on request, and creates everything paused for your approval. It can also draft Performance Max, Display, Demand Gen, Video, Shopping and App campaigns the same way, suggest keyword ideas, and create conversion actions if tracking is missing." },
@@ -406,14 +406,14 @@ export const googleAdsClusterB: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Step 7: Give the AI More Freedom Only When It Has Earned It' },
-      { type: 'paragraph', text: "After ten changes in a row that met or beat their goal, Loraloop suggests letting small changes under a daily dollar threshold run without asking. It never promotes itself: a person decides, and changes that publish new ads, switch spend on or change targeting keep waiting for approval at every level. A kill switch stops all changes at once if you ever need it." },
+      { type: 'paragraph', text: "With any AI, start with the changes that add no spend: negative keywords and lower budgets. In Loraloop those can run without asking. Budget increases, bid and target changes, and switching a campaign on always wait for a person, however good the results are. A kill switch stops all changes at once if you ever need it." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
         { q: 'Can AI fully manage Google Ads?', a: 'It can do most of the daily work: reviewing search terms, adding negatives, adjusting targets and budgets, refreshing ads and reporting. Keep a person approving changes that spend more money, publish new ads or change targeting.' },
         { q: 'How long does it take to set up AI for Google Ads?', a: 'Connecting an account takes minutes. Plan a week for the first audit and clearing the backlog of waste, and a few weeks before considering more autonomy.' },
         { q: 'Is it safe to give an AI access to my Google Ads account?', a: 'It is as safe as its limits. Look for spend caps checked at execution time, approval rules you control, an undo for every change, a change history and a kill switch. Loraloop has all five.' },
-        { q: 'Will an AI make changes I did not approve?', a: 'With Loraloop\'s default settings, no: every change waits for your approval. You can later choose to let small, reversible changes run on their own.' },
+        { q: 'Will an AI make changes I did not approve?', a: 'Not one that adds spend. In Loraloop, budget increases, bid and target changes and switching a campaign on wait for your approval. It can lower a budget or add a negative keyword without asking, and each change can be undone.' },
         { q: 'How much time does AI-managed Google Ads take each week?', a: 'For most small accounts, 10 to 15 minutes a day approving proposals, plus a few minutes reading the weekly report.' },
       ]},
       { type: 'cta', text: 'Set up AI-managed Google Ads in an afternoon: connect your account, set your limits and let Sam run the first audit.' },
