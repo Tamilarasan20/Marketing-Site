@@ -140,7 +140,7 @@ function renderSection(section: ContentSection, index: number, offer: TopicOffer
     case "callout":
       return (
         <div key={index} className="my-7 rounded-2xl border border-[#e5e5e5] bg-[#fafafa] px-5 py-5 sm:px-6">
-          <p className={`${BODY} text-[17px] font-medium leading-[1.7] text-[#111111]`}>{section.text}</p>
+          <p className={`${BODY} text-[17px] font-medium leading-[1.7] text-[#111111] [overflow-wrap:anywhere]`}>{section.text}</p>
         </div>
       );
     case "list":
@@ -192,7 +192,7 @@ function renderSection(section: ContentSection, index: number, offer: TopicOffer
       return (
         <Figure key={index} caption={section.captionLink ? <a href={section.captionLink} target="_blank" rel="noopener noreferrer nofollow" className={SOURCE_LINK}>{section.caption}</a> : section.caption}>
           <img src={section.src} alt={section.alt} width={section.width ?? 1200} height={section.height ?? 800} loading="lazy" decoding="async"
-            referrerPolicy="no-referrer-when-downgrade" className="block aspect-[3/2] h-auto w-full object-cover" />
+            referrerPolicy="no-referrer-when-downgrade" className={`block h-auto w-full ${section.src.startsWith("/docs/img/") ? "" : "aspect-[3/2] object-cover"}`} />
         </Figure>
       );
     case "youtube":
