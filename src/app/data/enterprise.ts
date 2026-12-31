@@ -59,9 +59,9 @@ export const RIGHTS: [string, number][] = [
 ];
 
 export const SECURITY: { title: string; text: string; to: string; link: string }[] = [
-  { title: 'Every change is on record', text: 'The log shows who asked, which tool was used, what changed and the result.', to: '/docs#data', link: 'What is logged' },
-  { title: 'Brands stay apart', text: 'Each brand has its own workspace. People and connected apps reach only the ones they were invited to.', to: '/docs#authentication', link: 'How access works' },
-  { title: 'No shared passwords', text: 'Your team connects accounts and AI apps with OAuth sign-in. Remove a connection and its access ends at once.', to: '/docs#authentication', link: 'How sign-in works' },
+  { title: 'Every change is on record', text: 'The log shows who asked, which tool was used, what changed and the result.', to: '/docs/mcp#data', link: 'What is logged' },
+  { title: 'Brands stay apart', text: 'Each brand has its own workspace. People and connected apps reach only the ones they were invited to.', to: '/docs/mcp#authentication', link: 'How access works' },
+  { title: 'No shared passwords', text: 'Your team connects accounts and AI apps with OAuth sign-in. Remove a connection and its access ends at once.', to: '/docs/mcp#authentication', link: 'How sign-in works' },
   { title: 'Your data leaves when you do', text: 'Deleted data is gone within 30 days, and from backups within 90. Data is hosted in Asia-Pacific.', to: '/data-deletion', link: 'How deletion works' },
 ];
 
@@ -106,6 +106,6 @@ export const ENTERPRISE_META: PageMeta = {
     { href: '/pricing', label: 'Pricing' },
     { href: '/for-agencies', label: 'Loraloop for agencies' },
     { href: '/integrations', label: 'All integrations' },
-    { href: '/docs', label: 'MCP connector documentation' },
+    { href: '/docs/mcp', label: 'MCP connector documentation' },
   ],
 };

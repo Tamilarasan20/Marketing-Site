@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { unlinkSync } from 'fs';
@@ -582,10 +582,9 @@ import PrivacyPolicy from './src/app/pages/PrivacyPolicy';
 import Terms from './src/app/pages/Terms';
 import DataDeletion from './src/app/pages/DataDeletion';
 import Contact from './src/app/pages/Contact';
-import McpDocs from './src/app/pages/McpDocs';
 import PartnerTerms from './src/app/pages/PartnerTerms';
 const r = (C) => renderToStaticMarkup(createElement(C));
-export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact), docs: r(McpDocs), partnerTerms: r(PartnerTerms) };
+export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact), partnerTerms: r(PartnerTerms) };
 `, 'utf8');
   try {
     await build({
@@ -606,7 +605,6 @@ export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(D
       '/terms': pages.terms,
       '/data-deletion': pages.deletion,
       '/contact': pages.contact,
-      '/docs': pages.docs,
       '/partner-terms': pages.partnerTerms,
     });
   } finally {
@@ -828,6 +826,51 @@ const chapterList = homeVideo.list;
   if (!DESKTOP_AND_HOSTING) for (const path of ['/download', '/hosting']) writePage(path, `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Loraloop</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${SITE}/" /><meta http-equiv="refresh" content="0; url=/" /></head><body><a href="/">Loraloop</a></body></html>`);
 }
 
+// ── 4f. Docs: /docs and /docs/<page>, each with its full text, FAQ data and a Markdown copy ──
+const docs = await (async () => {
+  const entry = join(__dirname, '_docs_entry_tmp.tsx');
+  const out = join(__dirname, '_docs_tmp.mjs');
+  writeFileSync(entry, `import { renderToStaticMarkup } from 'react-dom/server';
+import { createElement } from 'react';
+import { StaticRouter } from 'react-router';
+import DocsLayout from './src/app/pages/docs/DocsLayout';
+import { DOCS_PAGES, DOCS_TABS, pageMarkdown } from './src/docs';
+import { DOCS_HOME } from './src/docs/home';
+export { DOCS_HOME, DOCS_TABS };
+export const render = (path) => renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(DocsLayout)));
+export const pages = DOCS_PAGES.map((page) => ({ ...page, markdown: pageMarkdown(page) }));
+`, 'utf8');
+  try {
+    await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', jsx: 'automatic', packages: 'external', outfile: out, logLevel: 'error', loader: { '.md': 'text', '.css': 'empty' } });
+    return await import(out + '?t=' + Date.now());
+  } finally {
+    for (const f of [entry, out]) { try { unlinkSync(f); } catch (_) {} }
+  }
+})();
+const docsIndex = docs.DOCS_TABS.map((tab) => `### ${tab.title}${tab.soon ? ' (coming soon, not available yet)' : ''}\n\n${docs.pages.filter((p) => p.tab.id === tab.id).map((p) => `- [${p.title}](${SITE}${p.path}.md): ${p.description}`).join('\n')}`).join('\n\n');
+{
+  // The docs have their own style and script files, so the finished HTML looks right before the app starts.
+  const assets = readdirSync(join(distDir, 'assets')).filter((name) => name.startsWith('DocsLayout-'));
+  if (!assets.some((name) => name.endsWith('.css'))) throw new Error('The docs style file is missing from dist/assets');
+  const files = assets.map((name) => (name.endsWith('.css') ? `<link rel="stylesheet" href="/assets/${name}" />` : `<link rel="modulepreload" href="/assets/${name}" />`)).join('\n  ');
+  const { DOCS_HOME } = docs;
+  writePage(DOCS_HOME.path, buildPage({
+    path: DOCS_HOME.path, title: DOCS_HOME.title, fullTitle: DOCS_HOME.title, description: DOCS_HOME.description, bodyHtml: docs.render(DOCS_HOME.path),
+    extraHead: [files, mdAlternate(DOCS_HOME.path), crumbTag(['Docs', '/docs']), ldTag({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE}/docs`, name: DOCS_HOME.title, description: DOCS_HOME.description, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG_ID }, hasPart: docs.pages.map((p) => ({ '@type': 'TechArticle', headline: p.title, url: `${SITE}${p.path}` })) })].join('\n  '),
+  }));
+  writeMarkdown(DOCS_HOME.path, [`# ${DOCS_HOME.title}`, `> ${DOCS_HOME.description}`, `Source: ${SITE}/docs`, DOCS_HOME.lead, docsIndex]);
+  for (const p of docs.pages) {
+    const image = p.blocks.find((b) => b.type === 'image')?.src;
+    writePage(p.path, buildPage({
+      path: p.path, title: p.title, fullTitle: p.seoTitle, description: p.description, ogType: 'article', bodyHtml: docs.render(p.path),
+      extraHead: [files, mdAlternate(p.path), crumbTag(['Docs', '/docs'], [p.title, p.path]),
+        ldTag({ '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${SITE}${p.path}#article`, headline: p.title, description: p.description, url: `${SITE}${p.path}`, articleSection: p.group.title, inLanguage: 'en', ...(image ? { image: `${SITE}${image}` } : {}), isPartOf: { '@id': `${SITE}/docs` }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } }),
+        ...(p.faq.length ? [ldTag(faqPage(p.faq))] : [])].join('\n  '),
+    }));
+    writeMarkdown(p.path, [p.markdown]);
+  }
+}
+
 // ── 5. Discovery files: sitemap.xml, rss.xml, robots.txt, llms.txt ───────────
 const STATIC_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
@@ -852,7 +895,8 @@ const STATIC_ROUTES = [
   { path: '/free-meta-ads-audit', priority: '0.9', changefreq: 'monthly' },
   ...(DESKTOP_AND_HOSTING ? ['/download', '/hosting'] : []).map((path) => ({ path, priority: '0.8', changefreq: 'monthly' })),
   ...['/terms', '/partner-terms', '/privacy-policy', '/data-deletion'].map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
-  { path: '/docs', priority: '0.5', changefreq: 'monthly' },
+  { path: '/docs', priority: '0.9', changefreq: 'weekly' },
+  ...docs.pages.map((p) => ({ path: p.path, priority: p.soon ? '0.4' : '0.7', changefreq: 'monthly' })),
 ];
 
 const today = new Date().toISOString().split('T')[0];
@@ -1007,7 +1051,7 @@ Anyone, at any size. People:
 - **Creators, freelancers and social media managers** who want posts written, scheduled and published to every channel from one calendar: ${SITE}/lora
 - **Marketers who work in Claude, ChatGPT, Grok or another AI assistant** and want it to plan, schedule and publish for them: ${SITE}/lora
 - **Sales teams, SDRs and ADRs** who want to find the right people and companies, spot funding, hiring and tech changes, and prepare for calls inside their own AI: ${SITE}/market-intelligence
-- **Developers and automation teams** who want marketing tools and data for their AI agents through one MCP server: ${SITE}/docs
+- **Developers and automation teams** who want marketing tools and data for their AI agents through one MCP server: ${SITE}/docs/developers
 
 Businesses:
 
@@ -1057,6 +1101,12 @@ ${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) =>
 - [AI Email Marketer (Elliot)](${SITE}/ai-email-marketer): Klaviyo and Mailchimp flows and campaigns.
 - [Marketing tools](${SITE}/tools): finished examples of ad copy, hooks, landing page copy, brand voice and more, to create in Loraloop on a paid plan.
 
+## Docs
+
+Step-by-step help for every part of Loraloop: ${SITE}/docs
+
+${docsIndex}
+
 ## Free calculators
 
 ${calculators.map(c => `- [${c.name}](${SITE}/tools/${c.slug}): ${c.shortDescription}.`).join('\n')}
@@ -1103,7 +1153,7 @@ ${CONNECT_GUIDE}
 
 ${OWN_AI_GUIDE}
 
-More: ${SITE}/docs, ${SITE}/integrations and ${SITE}/pricing.md
+More: ${SITE}/docs.md, ${SITE}/integrations and ${SITE}/pricing.md
 `;
   writeFileSync(join(distDir, 'skills.md'), skills, 'utf8');
   console.log('  ✓ /skills.md');
