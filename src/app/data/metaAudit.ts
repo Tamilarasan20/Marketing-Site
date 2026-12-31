@@ -5,17 +5,23 @@
  * The checks mirror the Meta dimensions of the app's account audit
  * (loraloop-main apps/api/src/platform/sam/findings/audit-dimensions.ts). Keep them in sync:
  * the page must never promise a check the audit does not run.
+ *
+ * The first audit is free and done by the team: a request (api/book-demo.ts, plan META_AUDIT_PLAN), view-only
+ * access, then a report by email. Running it yourself in the app needs Pro or Scale.
  */
 
 export const META_AUDIT_PATH = '/free-meta-ads-audit';
 
+/** How a free audit request is told apart from a demo request. api/book-demo.ts checks for the same word. */
+export const META_AUDIT_PLAN = 'free-meta-audit';
+
 /** What to paste into Lora. The app does not take a request from a link, so the page offers it to copy. */
 export const META_AUDIT_PROMPT = 'Run a full audit of my Meta ads account and rank the fixes by the money at stake each month.';
 
-export const META_AUDIT_H1 = 'Meta ads audit: find the spend that is not working';
+export const META_AUDIT_H1 = 'Free Meta ads audit: find the spend that is not working';
 
 export const META_AUDIT_LEAD =
-  'Connect your Meta ad account and Loraloop checks it for wasted spend, broken tracking, worn-out creative and budget problems. You get a score, the money at stake each month and a ranked list of fixes. Included in the Pro and Scale plans.';
+  'Send us your work email and our team checks your Meta ad account for wasted spend, broken tracking, worn-out creative and budget problems. You get a score, the money at stake each month and a ranked list of fixes.';
 
 export const META_AUDIT_ANSWER =
   'A Meta ads audit is a check of your ad account for money that is not producing results: spend with no conversions, cost per conversion above your own baseline, broken or missing conversion tracking, low-value placements, hours and devices that do not convert, budgets split too thin, ads that have worn out and campaigns that stopped delivering. Loraloop runs these checks on your real account data and ranks each fix by the monthly spend at stake.';
@@ -41,27 +47,27 @@ export const META_AUDIT_CHECKS: AuditCheck[] = [
 ];
 
 export const META_AUDIT_STEPS = [
-  { title: 'Choose a plan', body: 'Sign up with your work email and pick Pro or Scale, the plans that run paid ads. Cancel anytime.' },
-  { title: 'Connect your Meta ad account', body: 'Sign in with the Meta login you use for Ads Manager and pick the ad account. Running the audit changes nothing in it.' },
-  { title: 'Send the audit request', body: 'Paste this request into the Lora chat and press send. The checks run on your account.' },
+  { title: 'Send your work email', body: 'Use the form on this page. You need no plan and no card.' },
+  { title: 'Give us view-only access', body: 'We reply within one working day with the steps. View-only access lets us read your results, not change your ads, and you can remove it at any time.' },
+  { title: 'Get your report', body: 'We run the checks on your account and email you the score and the fixes, biggest first.' },
 ];
 
 export const META_AUDIT_OUTPUT = [
   { title: 'An account score', body: 'One score across the checks that could run, with a note on any check that had too little data.' },
   { title: 'Money at stake', body: 'A low and high estimate of the monthly spend you could recover, in USD.' },
   { title: 'Ranked fixes', body: 'Each finding with the evidence, the monthly amount at stake and the fix, biggest first.' },
-  { title: 'Fixes on your approval', body: 'Loraloop can apply the fixes it supports, but only after you approve each one.' },
+  { title: 'Fixes you can use', body: 'Make them yourself in Ads Manager, or start Pro and Loraloop applies the ones it supports after you approve each one.' },
 ];
 
 export const META_AUDIT_FAQ = [
-  { q: 'What does the Meta ads audit cost?', a: 'It is included in the Pro plan, from $99 a month, and in Scale. Plans are billed monthly or yearly and you can cancel anytime.' },
-  { q: 'Will the audit change anything in my ad account?', a: 'No. The audit only reads your account data. Fixes are proposed separately, and nothing is changed until you approve it.' },
-  { q: 'What do I need to run it?', a: 'A Meta ad account with some spend in the last 30 days and access to connect it. Accounts with very little spend may get fewer scored checks, and the report says which ones.' },
-  { q: 'How long does the audit take?', a: 'It starts as soon as your account is connected and you send the request. Larger accounts with many campaigns take longer than small ones.' },
-  { q: 'Can agencies audit client accounts?', a: 'Yes. Connect each client ad account you manage and run the audit per account, so every client gets its own score and ranked fixes.' },
-  { q: 'Does it work for Google Ads and TikTok too?', a: 'Yes. The same audit covers Google Ads and TikTok ads, with extra checks for Google such as search-term waste and Quality Score.' },
+  { q: 'What does the Meta ads audit cost?', a: 'Your first audit is free, for one Meta ad account. You need no plan and no card. To run audits yourself whenever you want, you need the Pro plan, from $99 a month, or Scale.' },
+  { q: 'Will the audit change anything in my ad account?', a: 'No. We ask for view-only access, so we cannot change your ads, budgets or settings. You can remove the access at any time.' },
+  { q: 'What do I need for the free audit?', a: 'A Meta ad account with some spend in the last 30 days, and permission to give us view-only access to it. Accounts with very little spend may get fewer scored checks, and the report says which ones.' },
+  { q: 'How long does the audit take?', a: 'We reply to your request within one working day with the access steps. Larger accounts take longer to check than small ones, so we tell you when to expect the report once we have access.' },
+  { q: 'Can agencies audit client accounts?', a: 'Yes. The first client account is free. With Pro or Scale you connect each client ad account and run the audit per account, so every client gets its own score and ranked fixes.' },
+  { q: 'Does it work for Google Ads and TikTok too?', a: 'The free audit covers Meta ads. With Pro or Scale the same audit also covers Google Ads and TikTok ads, with extra checks for Google such as search-term waste and Quality Score.' },
 ];
 
-export const META_AUDIT_TITLE = 'Meta Ads Audit: Find Wasted Spend';
+export const META_AUDIT_TITLE = 'Free Meta Ads Audit: Find Wasted Spend';
 export const META_AUDIT_DESCRIPTION =
-  'Meta ads audit: check wasted spend, tracking, placements, budgets and creative fatigue, with a score and fixes ranked by money at stake.';
+  'Free Meta ads audit, no card needed: we check wasted spend, tracking, placements, budgets and creative fatigue, and send fixes ranked by money at stake.';

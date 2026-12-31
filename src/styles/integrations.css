@@ -119,6 +119,8 @@
 .en-form button,.en-sent a{flex:none;height:46px;padding:0 22px;border-radius:99px;background:var(--lx-ink);color:#fff;font-size:15px;font-weight:500}
 .en-form button:disabled{opacity:.6}
 .en-form p{position:absolute;left:22px;top:calc(100% + 8px);font-size:14px;color:#c4321c}
+/* Long button texts, such as the German one: the field above the button on a phone. */
+@media(max-width:560px){.en-form-stack{flex-direction:column;border-radius:30px}.en-form-stack input[type=email]{flex:none;width:100%}.en-form-stack button{width:100%}}
 .en-sent{display:flex;align-items:center;gap:12px;width:min(100%,560px);margin-top:30px;padding:16px 18px 16px 20px;border:1px solid var(--lx-line);border-radius:20px;background:#fff;font-size:16px;line-height:1.45;text-align:left;overflow-wrap:anywhere}
 .en-sent svg{flex:none;width:18px;height:18px;color:var(--lx-green)}
 .en-sent p{flex:1;min-width:0}
