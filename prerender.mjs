@@ -10,7 +10,8 @@ const SITE = 'https://loraloop.com';
 // The main Loraloop MCP server (not the /api/mcp/directory build), and the base for key-in-URL connections.
 const MCP_URL = 'https://mcp.loraloop.com/api/mcp';
 const MCP_KEY_BASE = 'https://mcp.loraloop.com/mcp';
-const OG_IMAGE = `${SITE}/og-image.png`;
+// Raise v when public/og-image.png changes: social apps keep the old picture for an address they have seen.
+const OG_IMAGE = `${SITE}/og-image.png?v=2`;
 const OG_IMAGE_WIDTH = '1200';
 const OG_IMAGE_HEIGHT = '630';
 const TWITTER_HANDLE = '@loraloop_ai';
