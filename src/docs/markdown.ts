@@ -4,19 +4,37 @@
  *
  * Extras on top of Markdown:
  *   ```ask Sam      a message to send to a teammate, with a copy button
- *   ```cards        one card a line: Title | text | /link
+ *   ```cards        one card a line: Title | text | /link | teammate (the teammate adds a face and a colour)
+ *   ```chat Sam     a sample chat, one part a line: "you:", "doing:", "say:", "card:", "row: label | value | bar 0-100", "button:"
  *   > text          a note
  */
 export type Block =
   | { type: "heading"; level: 2 | 3; id: string; text: string }
   | { type: "text"; text: string }
-  | { type: "list"; ordered: boolean; items: string[] }
+  | { type: "list"; ordered: boolean; start: number; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "code"; text: string }
   | { type: "ask"; who: string; text: string }
-  | { type: "cards"; cards: { title: string; text: string; href: string }[] }
+  | { type: "cards"; cards: { title: string; text: string; href: string; who?: string }[] }
+  | { type: "chat"; who: string; lines: ChatLine[] }
   | { type: "note"; text: string }
   | { type: "image"; alt: string; src: string };
+
+export interface ChatLine {
+  kind: "you" | "doing" | "say" | "card" | "row" | "button";
+  text: string;
+  value?: string;
+  /** Length of the bar under a row, 0 to 100. */
+  bar?: number;
+}
+const CHAT_KINDS = ["you", "doing", "say", "card", "row", "button"];
+
+function readChatLine(line: string): ChatLine {
+  const at = line.indexOf(":"), kind = line.slice(0, at);
+  if (!CHAT_KINDS.includes(kind)) throw new Error(`A sample chat line needs one of ${CHAT_KINDS.join(", ")}: "${line}"`);
+  const [text = "", value, bar] = line.slice(at + 1).split("|").map((x) => x.trim());
+  return { kind: kind as ChatLine["kind"], text, value, bar: bar ? Number(bar) : undefined };
+}
 
 export type Inline = { type: "text" | "bold" | "code"; text: string } | { type: "link"; text: string; href: string };
 
@@ -51,14 +69,15 @@ export function readBlocks(source: string): Block[] {
       const body = take((l) => !l.startsWith("```"));
       i++;
       if (kind === "ask") blocks.push({ type: "ask", who: rest.join(" "), text: body.join("\n") });
-      else if (kind === "cards") blocks.push({ type: "cards", cards: body.filter(Boolean).map((l) => { const [title = "", text = "", href = ""] = l.split("|").map((x) => x.trim()); return { title, text, href }; }) });
+      else if (kind === "cards") blocks.push({ type: "cards", cards: body.filter(Boolean).map((l) => { const [title = "", text = "", href = "", who] = l.split("|").map((x) => x.trim()); return { title, text, href, who }; }) });
+      else if (kind === "chat") blocks.push({ type: "chat", who: rest.join(" "), lines: body.filter(Boolean).map(readChatLine) });
       else blocks.push({ type: "code", text: body.join("\n") });
     } else if (line.startsWith("|")) {
       const [head, , ...rows] = take((l) => l.startsWith("|")).map(cells);
       blocks.push({ type: "table", head: head!, rows });
     } else if (line.startsWith(">")) blocks.push({ type: "note", text: take((l) => l.startsWith(">")).map((l) => l.replace(/^> ?/, "")).join(" ") });
-    else if (/^[-*] /.test(line)) blocks.push({ type: "list", ordered: false, items: take((l) => /^[-*] /.test(l)).map((l) => l.slice(2)) });
-    else if (/^\d+\. /.test(line)) blocks.push({ type: "list", ordered: true, items: take((l) => /^\d+\. /.test(l)).map((l) => l.replace(/^\d+\. /, "")) });
+    else if (/^[-*] /.test(line)) blocks.push({ type: "list", ordered: false, start: 1, items: take((l) => /^[-*] /.test(l)).map((l) => l.slice(2)) });
+    else if (/^\d+\. /.test(line)) blocks.push({ type: "list", ordered: true, start: Number.parseInt(line, 10), items: take((l) => /^\d+\. /.test(l)).map((l) => l.replace(/^\d+\. /, "")) });
     else {
       i++;
       blocks.push({ type: "text", text: [line, ...take((l) => Boolean(l.trim()) && !STARTS.test(l))].join(" ") });
@@ -85,6 +104,7 @@ export function blockText(block: Block): string {
     case "list": return block.items.map(plain).join(" ");
     case "table": return [block.head, ...block.rows].flat().map(plain).join(" ");
     case "cards": return block.cards.map((c) => `${c.title} ${c.text}`).join(" ");
+    case "chat": return block.lines.map((l) => `${l.text} ${l.value ?? ""}`).join(" ");
     case "image": return "";
     case "code": return block.text;
     default: return plain(block.text);
@@ -112,11 +132,17 @@ export function toMarkdown(blocks: Block[], site: string): string {
     switch (block.type) {
       case "heading": return `${"#".repeat(block.level)} ${block.text}`;
       case "text": return full(block.text);
-      case "list": return block.items.map((item, n) => `${block.ordered ? `${n + 1}.` : "-"} ${full(item)}`).join("\n");
+      case "list": return block.items.map((item, n) => `${block.ordered ? `${block.start + n}.` : "-"} ${full(item)}`).join("\n");
       case "table": return [block.head, block.head.map(() => "---"), ...block.rows].map((row) => `| ${row.map(full).join(" | ")} |`).join("\n");
       case "code": return `\`\`\`\n${block.text}\n\`\`\``;
       case "ask": return `Message to send to ${block.who}:\n\n> ${block.text.replace(/\n/g, "\n> ")}`;
       case "cards": return block.cards.map((c) => `- [${c.title}](${c.href.startsWith("/") ? site : ""}${c.href}): ${c.text}`).join("\n");
+      case "chat": return `Sample chat with made-up numbers:\n\n${block.lines.filter((l) => l.kind !== "doing").map((l) => {
+        if (l.kind === "you") return `> **You:** ${l.text}`;
+        if (l.kind === "say") return `> **${block.who}:** ${l.text}`;
+        if (l.kind === "card") return `> **${l.text}**`;
+        return l.kind === "row" ? `> - ${l.text}${l.value ? `: ${l.value}` : ""}` : `> [${l.text}]`;
+      }).join("\n>\n")}`;
       case "note": return `> ${full(block.text)}`;
       case "image": return `![${block.alt}](${site}${block.src})`;
     }

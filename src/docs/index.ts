@@ -1,4 +1,5 @@
 import { blockText, plain, questions, readBlocks, toMarkdown, type Block } from "./markdown";
+import type { MascotName } from "../app/components/site/ui";
 import { DOCS_TABS, type DocsGroup, type DocsTab } from "./nav";
 import { SOURCES } from "./sources";
 
@@ -12,6 +13,8 @@ export interface DocsPage {
   soon: boolean;
   tab: DocsTab;
   group: DocsGroup;
+  /** The teammate on the page: "who:" in the title block, or the one of the group. */
+  who: MascotName;
   blocks: Block[];
   headings: { id: string; text: string; level: 2 | 3 }[];
   faq: { q: string; a: string }[];
@@ -33,6 +36,7 @@ function readPage(slug: string, tab: DocsTab, group: DocsGroup): DocsPage {
     soon: Boolean(tab.soon),
     tab,
     group,
+    who: (meta.who as MascotName | undefined) ?? group.who,
     blocks,
     headings: blocks.flatMap((b) => (b.type === "heading" ? [{ id: b.id, text: b.text, level: b.level }] : [])),
     faq: questions(blocks),

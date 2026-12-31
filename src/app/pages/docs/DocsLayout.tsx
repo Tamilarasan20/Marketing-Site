@@ -81,12 +81,12 @@ function Pages({ tab, slug }: { tab: DocsTab; slug: string }) {
     if (top < 60 || top > box.clientHeight - 80) box.scrollTop += top - box.clientHeight / 3;
   }, [slug]);
   return (
-    <nav ref={nav} aria-label={tab.title}>
+    <nav ref={nav} aria-label={tab.title} data-faces={tab.faces || undefined}>
       {tab.id === "guide" && <NavLink className="docs-home-link" to="/docs" end>Docs home</NavLink>}
       {tab.groups.map((group) => (
         <details key={group.title} open>
-          <summary><Mascot name={group.who} /><span>{group.title}</span>{tab.soon && <Soon />}<ChevronDown aria-hidden="true" /></summary>
-          <ul>{group.pages.map((name) => <li key={name}><NavLink to={`/docs/${name}`}>{docsPage(name)!.title}</NavLink></li>)}</ul>
+          <summary>{!tab.faces && <Mascot name={group.who} />}<span>{group.title}</span>{tab.soon && <Soon />}<ChevronDown aria-hidden="true" /></summary>
+          <ul>{group.pages.map((name) => <li key={name}><NavLink to={`/docs/${name}`}>{tab.faces && <Mascot name={docsPage(name)!.who} />}{docsPage(name)!.title}</NavLink></li>)}</ul>
         </details>
       ))}
     </nav>

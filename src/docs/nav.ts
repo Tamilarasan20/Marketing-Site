@@ -12,6 +12,8 @@ export interface DocsTab {
   title: string;
   /** Written ahead of the release: the menu, the page and its Markdown copy all say "Coming soon". */
   soon?: boolean;
+  /** Shows the teammate of each page in the menu instead of one per group. */
+  faces?: boolean;
   groups: DocsGroup[];
 }
 
@@ -32,23 +34,32 @@ export const DOCS_TABS: DocsTab[] = [
       { title: "Results", who: "nora", pages: ["dashboard", "reports"] },
       { title: "Your brand", who: "leo", pages: ["brand", "library"] },
       { title: "Repeating work", who: "buzz", pages: ["repeating-jobs", "proactivity"] },
-      { title: "Apps and AI", who: "sophie", pages: ["apps", "your-own-ai"] },
-      { title: "Plan and settings", who: "nora", pages: ["plans-and-credits", "settings", "privacy"] },
+      { title: "Connect your apps", who: "sophie", pages: ["apps", "connect-google", "connect-meta", "connect-shop", "connect-email", "connect-social", "your-own-ai"] },
+      { title: "Plan and settings", who: "nora", pages: ["plans-and-credits", "settings", "notifications", "privacy"] },
       { title: "Help", who: "remy", pages: ["fix-a-problem", "words"] },
     ],
   },
   {
     id: "examples",
     title: "Examples",
+    faces: true,
     groups: [
-      { title: "Copy a job", who: "mia", pages: ["examples"] },
+      { title: "Start here", who: "lora", pages: ["examples"] },
+      { title: "Be found", who: "sophie", pages: ["example-ai-answers", "example-buying-questions", "example-page-fix"] },
+      { title: "Make and publish", who: "buzz", pages: ["example-week-of-posts", "example-article-to-posts", "example-product-pictures", "example-video-openings"] },
+      { title: "Sell more", who: "sam", pages: ["example-ad-waste", "example-cart-email", "example-creator-list"] },
+      { title: "Every week", who: "nora", pages: ["example-weekly-report", "example-launch"] },
       { title: "By kind of work", who: "lora", pages: ["for-online-stores", "for-creators", "for-agencies", "for-software", "for-local-business"] },
     ],
   },
   {
     id: "teams",
     title: "Teams",
-    groups: [{ title: "Teams and brands", who: "sam", pages: ["teams", "roles", "brands"] }],
+    groups: [
+      { title: "Start a team", who: "sam", pages: ["teams", "roles", "who-sees-what"] },
+      { title: "Day to day", who: "lora", pages: ["work-together", "team-apps", "team-rules", "slack-and-discord"] },
+      { title: "Several brands", who: "leo", pages: ["brands"] },
+    ],
   },
   {
     id: "self-host",

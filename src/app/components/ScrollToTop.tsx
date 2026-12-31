@@ -19,7 +19,8 @@ export default function ScrollToTop() {
       if (el) {
         window.clearInterval(timer);
         const banner = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--launch-banner-h")) || 0;
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - banner - 80 });
+        const gap = Math.max(80, parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - banner - gap });
       } else if (++tries > 40) {
         window.clearInterval(timer);
       }

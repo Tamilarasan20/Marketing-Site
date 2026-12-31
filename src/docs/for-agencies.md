@@ -9,7 +9,7 @@ Give each client a brand of its own. Files, accounts, chats and numbers stay apa
 
 1. Add a [brand](/docs/brands) and let Loraloop read the client's website.
 2. Connect the client's accounts.
-3. Fill in the never-do list with the client. It avoids hard calls later.
+3. Write down with the client what your team must never do, and add it to each teammate's **About** tab. It avoids hard calls later.
 4. Invite the client as a **Viewer** if they only want to look. See [Roles](/docs/roles).
 
 ## A good weekly rhythm

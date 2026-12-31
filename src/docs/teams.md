@@ -5,6 +5,15 @@ description: Invite people, share the work with your AI team and keep decisions 
 ---
 People and AI teammates work in the same place. Everyone sees the same brand, calendar and results.
 
+```cards
+Choose roles | Who can edit, connect accounts and pay. | /docs/roles | sam
+Who sees what | What is shared and what stays private. | /docs/who-sees-what | sophie
+Work together | Share jobs without mix-ups. | /docs/work-together | lora
+Apps for your team | Connect once, use it together. | /docs/team-apps | leo
+Set rules | What AI teammates may do alone. | /docs/team-rules | sam
+Slack and Discord | Updates where you already talk. | /docs/slack-and-discord | buzz
+```
+
 ## Invite someone
 
 1. Open **Settings → Members**.
@@ -24,7 +33,7 @@ Agree on two things before you start:
 - Who approves posts, and who approves money?
 - Who answers when that person is away?
 
-Write it into the never-do list and the rules under **What needs your OK**.
+Then set it up in [the rules for your team](/docs/team-rules).
 
 ## When someone leaves
 
