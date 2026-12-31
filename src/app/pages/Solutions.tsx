@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { translate } from "../../i18n/site/text";
-import { SEGMENT_ICONS } from "../components/Header";
+import { SEGMENT_ICONS } from "../data/menus";
 import { CtaBand, FaqSection, SignupActions } from "../components/site/sections";
 import { Heading, Mascot, Section } from "../components/site/ui";
 import { AEO_EXAMPLE } from "../data/growthPages";
