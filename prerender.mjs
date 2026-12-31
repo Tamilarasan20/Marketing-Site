@@ -769,7 +769,7 @@ const chapterList = homeVideo.list;
   const homePage = (version, path, lang = inEnglish) => {
     const { language, t } = lang;
     const [head, page] = home2Template.split(/(?=<body)/);
-    const home2 = lang === inEnglish ? home2Template : head + translateHtml(page.replace(/<\/html>\s*$/, ''), language, lang.find) + '</html>\n';
+    const home2 = lang === inEnglish ? home2Template : head + translateHtml(page.replace(/<\/html>\s*$/, '').replace(/<a class="hero-news".*?<\/script>/, ''), language, lang.find) + '</html>\n';
     return buildPage({
     // Home 2 has its texts in its HTML, so it needs no text file.
     in: { language },

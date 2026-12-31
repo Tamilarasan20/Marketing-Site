@@ -23,8 +23,8 @@ const MESSAGES: BannerMessage[] = [
     id: "new-year-2027",
     from: "2026-12-31T18:30:00Z", // midnight Jan 1, India
     until: "2027-02-01T08:00:00Z", // end of Jan 31, US Pacific
-    text: "New Year offer: a free marketing plan, first for 100 people. Save your place.",
-    short: "New Year: free plan for the first 100.",
+    text: "Use your ChatGPT or Claude. Get a free New Year marketing plan, first 100 people.",
+    short: "Use your ChatGPT or Claude. Free for the first 100.",
     cta: "Save my place",
     to: "/new-year",
   },

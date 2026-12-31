@@ -19,16 +19,16 @@ export const NEW_YEAR_PLAN = 'new-year-2027';
 const pick = <T,>(words: Record<Stage, T>): T => words[OFFER.stage];
 
 export const NEW_YEAR = {
-  title: 'New Year Offer 2027: Free AI Marketing Plan',
+  title: 'Free AI Marketing Plan for ChatGPT and Claude Users',
   description: pick({
-    list: 'Save your place for a free Loraloop plan. Use your own Claude, ChatGPT or other AI to plan posts and emails. The first 100 on the list go first.',
+    list: 'Turn the ChatGPT or Claude you already use into a marketing team. Save a place for a free New Year plan for posts and emails. The first 100 go first.',
     open: 'The first 100 people get a free Loraloop plan. Connect your own Claude, ChatGPT or other AI, and plan posts and emails with 0 Loraloop credits.',
     closed: 'All 100 free places are taken. See which dates to market in January and February 2027, with a prompt for each, and use your own AI on a paid plan.',
   }),
   kicker: pick({ list: 'New Year offer 2027, sign-ups are open', open: 'New Year offer 2027', closed: 'New Year offer 2027' }),
-  h1Lead: 'Your 2027 marketing team.',
-  h1Rest: 'Free for the first 100.',
-  lead: 'Bring the Claude, ChatGPT or other AI you already use. Loraloop turns it into a team that plans your posts, writes your emails and waits for your yes.',
+  h1Lead: 'Use your ChatGPT or Claude.',
+  h1Rest: 'Get the marketing team free.',
+  lead: 'Loraloop turns the AI you already use into a team that plans your posts, writes your emails and waits for your yes. Free for the first 100 people.',
   terms: pick({
     list: 'Not open yet. Free for 1 month once it opens.',
     open: 'Free for 1 month. Your AI plan’s own limits apply.',
@@ -36,8 +36,8 @@ export const NEW_YEAR = {
   }),
   button: pick({ list: 'Save my place', open: 'Claim my free plan', closed: 'See all plans' }),
   ticket: pick({
-    list: { title: 'Save your place', text: 'The first 100 on the list go first. Bring your own AI.' },
-    open: { title: 'One free plan', text: 'For the first 100 people. Bring your own AI.' },
+    list: { title: 'Save your place', text: 'Use your ChatGPT, Claude or other AI. The first 100 go first.' },
+    open: { title: 'One free plan', text: 'Use your ChatGPT, Claude or other AI. For the first 100 people.' },
     closed: { title: 'All places are taken', text: 'Paid plans start at $39 a month.' },
   }),
   places: pick({
@@ -90,36 +90,25 @@ export const DATES: SellingDate[] = [
     ],
   },
   {
-    id: 'slow-january', tab: 'Slow January', day: 'Monday, January 18', who: 'buzz',
+    id: 'slow-january', tab: 'Slow January', day: 'From Tuesday, January 19', who: 'buzz',
     title: 'Wake up a slow January.',
     body: 'Sales often dip after the holidays. It is a good time to talk to people who already bought from you.',
     ask: 'January is slow for us. Write a friendly email to customers who have not bought for 60 days, and 3 posts that show how people use what they already own.',
     plan: [
-      { when: 'Mon, Jan 18', what: 'We miss you, and here is what is new', kind: 'Email' },
-      { when: 'Wed, Jan 20', what: 'Three ways to use the one you already have', kind: 'Post' },
+      { when: 'Tue, Jan 19', what: 'We miss you, and here is what is new', kind: 'Email' },
+      { when: 'Thu, Jan 21', what: 'Three ways to use the one you already have', kind: 'Post' },
       { when: 'Fri, Jan 22', what: 'Ask: what should we make next?', kind: 'Post' },
     ],
   },
   {
-    id: 'republic-day', tab: 'Republic Day', day: 'Tuesday, January 26, India', who: 'mia',
-    title: 'Get ready for Republic Day.',
-    body: 'Many shops in India run a sale around January 26. Start telling people a week before.',
-    ask: 'We sell in India. Plan our Republic Day sale: 1 teaser post, 1 launch email, 1 last-day reminder. Keep the tone warm and respectful.',
+    id: 'game-day', tab: 'Game day', day: 'Sunday, February 14, United States', who: 'mia',
+    title: 'Be part of the game day plan.',
+    body: 'The big football game is on Valentine’s Day this year. People plan food, friends and outfits the week before.',
+    ask: 'Plan our game day week for the US: 3 posts and 1 email. Show how our products fit a party at home. Say “the big game”, because the event’s name is a trademark.',
     plan: [
-      { when: 'Wed, Jan 20', what: 'A first look at the offer', kind: 'Post' },
-      { when: 'Sat, Jan 23', what: 'The sale is open', kind: 'Email' },
-      { when: 'Tue, Jan 26', what: 'Last day, ends tonight', kind: 'Post' },
-    ],
-  },
-  {
-    id: 'lunar-new-year', tab: 'Lunar New Year', day: 'Saturday, February 6', who: 'leo',
-    title: 'Celebrate a second New Year.',
-    body: 'Lunar New Year is a time for gifts and family. Plan early, because delivery can be slow that week.',
-    ask: 'Plan a small Lunar New Year campaign for our gift products: 3 posts and 1 email. Say clearly when to order so it arrives in time.',
-    plan: [
-      { when: 'Mon, Jan 25', what: 'Gifts for the family table', kind: 'Post' },
-      { when: 'Thu, Jan 28', what: 'Order by this date to get it in time', kind: 'Email' },
-      { when: 'Sat, Feb 6', what: 'A simple thank-you to your customers', kind: 'Post' },
+      { when: 'Wed, Feb 3', what: 'Your game day list, with three of our products', kind: 'Post' },
+      { when: 'Mon, Feb 8', what: 'Order now, have it by Sunday', kind: 'Email' },
+      { when: 'Thu, Feb 11', what: 'Snacks or the score: what do you come for?', kind: 'Post' },
     ],
   },
   {
@@ -131,6 +120,17 @@ export const DATES: SellingDate[] = [
       { when: 'Mon, Feb 1', what: 'The gift guide: for them, for friends, for you', kind: 'Email' },
       { when: 'Fri, Feb 5', what: 'Not sure? Start with this one', kind: 'Post' },
       { when: 'Tue, Feb 9', what: 'Last day to order for Sunday', kind: 'Post' },
+    ],
+  },
+  {
+    id: 'presidents-day', tab: 'Presidents’ Day', day: 'Monday, February 15, United States', who: 'leo',
+    title: 'Make the long weekend count.',
+    body: 'Many US stores run a sale over Presidents’ Day weekend. Tell your email list first, then everyone else.',
+    ask: 'Plan our Presidents’ Day weekend sale: 1 early email for our list, 1 post when it opens, 1 last-day email. Tell me which products to include and why.',
+    plan: [
+      { when: 'Wed, Feb 10', what: 'Early look, for our email list only', kind: 'Email' },
+      { when: 'Fri, Feb 12', what: 'The weekend sale is open', kind: 'Post' },
+      { when: 'Mon, Feb 15', what: 'Last day, ends tonight', kind: 'Email' },
     ],
   },
 ];
@@ -182,7 +182,7 @@ export const NEW_YEAR_META: PageMeta = {
   path: OFFER.path,
   title: NEW_YEAR.title,
   description: NEW_YEAR.description,
-  image: { src: '/new-year-share.png', alt: 'Loraloop New Year offer: a free marketing plan for the first 100 people, with your own AI' },
+  image: { src: '/new-year-share.png', alt: 'Use your ChatGPT or Claude with Loraloop. A free New Year marketing plan for the first 100 people.' },
   h1: `${NEW_YEAR.h1Lead} ${NEW_YEAR.h1Rest}`,
   summary: pick({
     list: `Loraloop is an AI marketing team. For New Year 2027 it is planning a free plan for the first ${OFFER.places} people: 1 month, with the Starter features, on your own Claude, ChatGPT or other AI and with 0 Loraloop credits. It is not open yet. You can save a place with your email.`,
