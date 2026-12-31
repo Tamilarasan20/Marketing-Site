@@ -71,7 +71,7 @@ export default function Solutions() {
           <ul className="sol-crew">
             {SOLUTIONS.map((job) => (
               <li key={job.id} style={toned(job.tone)}>
-                <a href={`#${job.id}`}><Mascot name={job.who} />{job.short}</a>
+                <a href={`#${job.id}`} className="text-center"><Mascot name={job.who} />{job.short}</a>
               </li>
             ))}
           </ul>

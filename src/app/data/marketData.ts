@@ -31,6 +31,16 @@ export const MARKET_GROUPS: MarketGroup[] = [
   },
 ];
 
+export const MARKET_LINKS = [
+  { href: '/aeo', label: 'Check your brand in AI answers' },
+  { href: '/ai-ads-manager', label: 'Turn competitor ads into your own' },
+  { href: '/ai-seo-geo-strategist', label: 'Write for the searches you can win' },
+  { href: '/creators', label: 'Creator campaigns' },
+  { href: '/lora', label: 'Lora, the AI marketer' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/docs/mcp', label: 'MCP connector documentation' },
+];
+
 export const MARKET_FAQ = [
   { q: "What is market intelligence?", a: "It is what you learn about your market from outside your own business: what buyers search for, what AI apps recommend, which ads competitors run, what reviews complain about and which creators people follow. It helps you decide what to make, say and spend." },
   { q: "Which AI apps can I use it in?", a: "Claude, ChatGPT, Grok, Muse, Manus and other AI apps that accept a connector. You connect Loraloop once, sign in and ask in your own words. It also works inside Loraloop, where Lora can use the answer to draft posts, ads or articles." },

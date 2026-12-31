@@ -22,13 +22,13 @@ export interface Solution {
 
 export const SOLUTIONS: Solution[] = [
   {
-    id: 'ai-answers', short: 'AI answers', title: 'Get named in AI answers', who: 'sophie', tone: '#9a6bda',
+    id: 'ai-answers', short: 'AI Search - AEO', title: 'Get named in AI answers', who: 'sophie', tone: '#9a6bda',
     body: 'Sophie asks five AI tools what your buyers ask. You see who gets named, then approve the fixes she drafts.',
     ask: 'Does ChatGPT recommend us?', result: '',
     logos: [], tags: ['Weekly checks', 'Competitors named', 'Page fixes'], to: '/aeo', link: 'See how AI answers work',
   },
   {
-    id: 'seo', short: 'Google', title: 'Get found on Google', who: 'sophie', tone: '#9a6bda',
+    id: 'seo', short: 'SEO', title: 'Get found on Google', who: 'sophie', tone: '#9a6bda',
     body: 'Sophie finds the searches you can win, writes the article and checks your site for problems every week.',
     ask: 'Which pages are close to page one?', result: '3 pages to improve, drafts ready',
     logos: ['google.svg', 'search-console.svg', 'wordpress.svg'], tags: ['Keywords', 'Articles', 'Site checks'], to: '/ai-seo-geo-strategist', link: 'See how SEO works',
@@ -85,7 +85,7 @@ export const SOLUTIONS_PAGE = {
     { q: 'Which job should I start with?', a: 'Start where you lose the most time or money. If buyers ask ChatGPT or Google about products like yours, start with AI answers and SEO. If you already pay for ads, start with the ad check. If you post by hand every day, start with social.' },
     { q: 'Which plan do I need?', a: 'Starter, from $39 a month, covers social posts, email and market research. Pro, from $99 a month, adds paid ads, SEO and AI answers. Each plan comes with AI credits every month.' },
     { q: 'Do I have to change the tools I use?', a: 'No. Loraloop connects to 4,000+ apps, including Shopify, Klaviyo, Meta Ads, Google Ads and WordPress. You can use it in its own app or inside Claude and ChatGPT.' },
-    { q: 'Will anything go live without asking me?', a: 'Not unless you choose that. By default every post, email, article and ad change waits for your yes.' },
+    { q: 'Will anything go live without asking me?', a: 'Not unless you choose that. Posts, emails, articles, new ads and anything that adds ad spend wait for your yes. By default Sam may pause an ad that loses money or lower a budget, and tells you afterwards.' },
   ],
   closing: { lead: 'One job today.', rest: 'A whole team when you need it.' },
 };
