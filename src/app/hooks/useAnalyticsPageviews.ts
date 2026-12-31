@@ -1,4 +1,5 @@
 import { buyerPage } from '../../lib/buyerJourney';
+import '../../lib/partnerLink';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { trackPageview } from '../../lib/mixpanel';

@@ -1,3 +1,4 @@
+import { withPartner } from '../../lib/partnerLink';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
@@ -60,7 +61,7 @@ export default function WaitlistForm({ variant = 'default' }: { variant?: Waitli
       if (variant === 'inline-light' || variant === 'prompt') setError('Enter your website, like yourbrand.com');
       return;
     }
-    window.location.href = `https://app.loraloop.com/signup?website=${encodeURIComponent(website.trim())}`;
+    window.location.href = withPartner(`https://app.loraloop.com/signup?website=${encodeURIComponent(website.trim())}`);
   };
 
   if (variant === 'prompt') {

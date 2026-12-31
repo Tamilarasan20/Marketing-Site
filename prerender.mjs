@@ -584,8 +584,9 @@ import PrivacyPolicy from './src/app/pages/PrivacyPolicy';
 import Terms from './src/app/pages/Terms';
 import DataDeletion from './src/app/pages/DataDeletion';
 import Contact from './src/app/pages/Contact';
+import PartnerTerms from './src/app/pages/PartnerTerms';
 const r = (C) => renderToStaticMarkup(createElement(C));
-export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact) };
+export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(DataDeletion), contact: r(Contact), partnerTerms: r(PartnerTerms) };
 `, 'utf8');
   try {
     await build({
@@ -606,6 +607,7 @@ export const pages = { privacy: r(PrivacyPolicy), terms: r(Terms), deletion: r(D
       '/terms': pages.terms,
       '/data-deletion': pages.deletion,
       '/contact': pages.contact,
+      '/partner-terms': pages.partnerTerms,
     });
   } finally {
     for (const f of [entry, out]) { try { unlinkSync(f); } catch (_) {} }
@@ -884,6 +886,7 @@ const STATIC_ROUTES = [
   { path: '/solution', priority: '0.8', changefreq: 'monthly' },
   { path: '/blog', priority: '0.9', changefreq: 'daily' },
   { path: '/tools', priority: '0.8', changefreq: 'monthly' },
+  { path: '/partners', priority: '0.7', changefreq: 'monthly' },
   { path: '/about', priority: '0.5', changefreq: 'yearly' },
   { path: '/contact', priority: '0.5', changefreq: 'yearly' },
   ...['/for-ecommerce', '/for-saas', '/for-agencies', '/for-media-buyers', '/for-marketing-teams', '/for-local-businesses'].map((path) => ({ path, priority: '0.9', changefreq: 'monthly' })),
@@ -893,7 +896,7 @@ const STATIC_ROUTES = [
   { path: '/ai-ads-manager', priority: '0.8', changefreq: 'monthly' },
   { path: '/free-meta-ads-audit', priority: '0.9', changefreq: 'monthly' },
   ...(DESKTOP_AND_HOSTING ? ['/download', '/hosting'] : []).map((path) => ({ path, priority: '0.8', changefreq: 'monthly' })),
-  ...['/terms', '/privacy-policy', '/data-deletion'].map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
+  ...['/terms', '/partner-terms', '/privacy-policy', '/data-deletion'].map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
   { path: '/docs', priority: '0.9', changefreq: 'weekly' },
   ...docs.pages.map((p) => ({ path: p.path, priority: p.soon ? '0.4' : '0.7', changefreq: 'monthly' })),
 ];
@@ -1096,6 +1099,7 @@ ${pageMeta.filter((m) => /^\/(integrations|enterprise)/.test(m.path)).map((m) =>
 - [Organic marketing](${SITE}/organic-marketing): one idea turned into an article, posts, a newsletter and a creator brief.
 - [AI Marketing Lead (Lora)](${SITE}/ai-marketing-lead): strategy, orchestration, daily briefing.
 - [AI Ads Manager (Sam)](${SITE}/ai-ads-manager): Meta and Google ads creative generation, testing and daily optimisation.
+- [Partner program](${SITE}/partners): earn 20% of what new customers pay on their plan for 12 months, as cash or AI credits.
 - [AI Email Marketer (Elliot)](${SITE}/ai-email-marketer): Klaviyo and Mailchimp flows and campaigns.
 - [Marketing tools](${SITE}/tools): finished examples of ad copy, hooks, landing page copy, brand voice and more, to create in Loraloop on a paid plan.
 
