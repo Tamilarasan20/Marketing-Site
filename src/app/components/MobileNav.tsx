@@ -3,7 +3,8 @@ import { Link, useLocation } from "react-router";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import appLogo from "../../assets/loraloop-icon.svg";
 import { PRODUCTS, SPECIALISTS, type Product } from "../data/siteLinks";
-import { FeaturedLink, MENUS, type MenuItem, type MenuKey } from "./Header";
+import { MENUS, type MenuItem, type MenuKey } from "../data/menus";
+import { FeaturedLink } from "./Header";
 import { cn } from "./ui/utils";
 
 const ROW = "flex min-h-14 w-full items-center justify-between text-left text-[18px] font-medium tracking-[-0.01em] text-[#0b1b33]";
@@ -52,7 +53,7 @@ const Teammates = ({ items }: { items: Product[] }) => (
   </ul>
 );
 
-/** Phone header: a bar plus a full-height sheet. The sheet has the desktop menus (MENUS in Header.tsx), one open at a time. */
+/** Phone header: a bar plus a full-height sheet. The sheet has the desktop menus (data/menus.ts), one open at a time. */
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<MenuKey | null>("product");

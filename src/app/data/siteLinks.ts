@@ -118,8 +118,8 @@ export const COPYRIGHT = '© 2026 Orimoretail Pvt. Ltd.';
 export const languageLinks = (path: string) =>
   SITE_LANGUAGES.map((l) => ({ label: l.label, tag: l.tag, href: localPath(l.prefix && !isTranslatedPath(path) ? '/' : path, l) }));
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const a = ({ label, to }: SiteLink) => `<a href="${esc(to)}"${to.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+export const a = ({ label, to }: SiteLink) => `<a href="${esc(to)}"${to.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
 
 /** The light and dark switch. The script in dark-theme.ts makes it work, and site-footer.css shows the current choice. */
 const themeButton = '<button type="button" class="site-foot-theme" aria-label="Switch between light and dark"><span>Light</span><span>Dark</span></button>';
@@ -143,17 +143,3 @@ export const footerHtml = () => `<footer class="site-foot"><div class="site-foot
     <a class="site-foot-agent" href="/integrations" data-ml-goal="footer_onboard_agent"><span>${AGENT_LOGOS.map((logo) => `<img src="${logo}" alt="" width="16" height="16">`).join('')}</span><b>Onboard your agent</b></a>
   </div>
 </div></footer>`;
-
-const withImage = (p: Product) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="44" height="44"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`;
-
-/** The products as HTML for Home 2's menu. The team shows on small screens only, as in MobileNav. */
-export const productsHtml = () =>
-  `${PRODUCTS.map(withImage).join('')}<div class="team"><p>On Lora's team</p>${SPECIALISTS.map(withImage).join('')}</div>`;
-
-/** The Solutions menu as HTML for Home 2. */
-export const solutionsHtml = () =>
-  `<div class="jobs"><p>By job</p>${SOLUTION_JOBS.map(withImage).join('')}</div><p>By team</p>${segments.map((s) => `<a href="${esc(s.slug)}"><b>${esc(s.menuLabel)}</b><small>${esc(s.menuNote)}</small></a>`).join('')}`;
-
-/** The Resources menu as HTML for Home 2: the AI apps, then the plain links. */
-export const resourcesHtml = () =>
-  `<div><p>Connect your AI</p>${CONNECT.map((p) => `<a href="${esc(p.to)}"><img src="${p.img}" alt="" width="36" height="36"><span><b>${esc(p.label)}</b><small>${esc(p.note)}</small></span></a>`).join('')}</div><div><p>Resources</p>${RESOURCES.map(a).join('')}</div>`;

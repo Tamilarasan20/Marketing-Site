@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import homeConfig from './home.config.json'
 import { existsSync, readFileSync } from 'fs'
-import { footerHtml, productsHtml, resourcesHtml, solutionsHtml } from './src/app/data/siteLinks'
+import { menuHtml } from './src/app/data/homeMenus'
+import { footerHtml } from './src/app/data/siteLinks'
 import { liveDemoHtml } from './src/lib/liveDemo'
 import { ENGLISH, languageOf } from './src/i18n/site/languages'
 import { darkColors, themeScript } from './dark-theme'
@@ -16,7 +17,7 @@ const home2: Plugin = {
   name: 'home-2',
   transformIndexHtml: {
     order: 'pre',
-    handler: (html) => html.replace('<!--site-footer-->', footerHtml).replace('<!--live-demo-->', liveDemoHtml).replace('<!--site-products-->', productsHtml).replace('<!--site-solutions-->', solutionsHtml).replace('<!--site-resources-->', resourcesHtml),
+    handler: (html) => html.replace('<!--site-footer-->', footerHtml).replace('<!--live-demo-->', liveDemoHtml).replace('<!--site-products-->', () => menuHtml('product')).replace('<!--site-solutions-->', () => menuHtml('solutions')).replace('<!--site-resources-->', () => menuHtml('resources')),
   },
   // Preview must serve the prerendered route before Vite falls back to the standalone homepage.
   configurePreviewServer(server) {
