@@ -9,6 +9,10 @@
 .hero,.pinned .hero{background:radial-gradient(46rem 30rem at 12% 104%,var(--glow-a),transparent 72%),radial-gradient(46rem 30rem at 88% 104%,var(--glow-b),transparent 72%),radial-gradient(40rem 22rem at 50% 108%,var(--glow-c),transparent 74%)}
 :root{--glow-a:rgba(96,150,255,.3);--glow-b:rgba(190,120,240,.26);--glow-c:rgba(120,120,255,.2);--mint:#a8f0c6}
 [data-theme=dark]{--glow-a:rgba(46,98,200,.62);--glow-b:rgba(126,62,176,.6);--glow-c:rgba(70,60,190,.5)}
+.hero-news{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:32px;margin-bottom:18px;padding:0 14px;box-sizing:border-box;border:1px solid var(--line);border-radius:99px;color:var(--ink2);font-size:14.5px;line-height:1.3;white-space:nowrap;transition:border-color .2s,color .2s}
+@media(max-width:620px){.hero-news{gap:6px;padding:0 12px;font-size:min(3.6vw,14px)}}
+.hero-news b{color:var(--ink);font-weight:500}.hero-news::after{content:"→"}.hero-news:hover{border-color:var(--ink3);color:var(--ink)}
+.hero-news::before{content:"";position:absolute;inset:-7px 0}
 .pitch .pick-word,[data-theme=dark] .pitch .pick-word{position:relative;display:inline-block;padding:0 .05em;border-right:.035em solid #58d78b;background:linear-gradient(rgba(63,181,111,.36),rgba(63,181,111,.36)) no-repeat 0 0/100% 100%;color:inherit}
 .pick-word img{position:absolute;left:calc(100% - .06em);top:58%;width:.66em;height:.66em;max-width:none;object-fit:contain}
 .task,[data-theme=dark] .task{width:min(760px,100%);margin-top:30px;padding:18px 18px 14px 22px;box-sizing:border-box;border:1px solid rgba(255,255,255,.24);border-radius:26px;background:rgba(31,31,34,.94);box-shadow:0 30px 60px -36px rgba(0,0,0,.8);color:#f6f6f7;text-align:left;transition:border-color .35s}
@@ -136,6 +140,7 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
 .pinned .hero{z-index:1}.pinned .say{z-index:2;opacity:0}.pinned .night{z-index:3;opacity:0}.pinned .tour{z-index:4;pointer-events:none}.pinned .fs-morning,.pinned[data-theme=dark] .fs-morning{z-index:5;opacity:0;background:linear-gradient(rgba(40,24,80,.28),rgba(34,20,58,.34))}
 .pinned .hero::before,.pinned .hero::after,.pinned .tour .ld-stage::after{display:none}
 .pinned .hero .wrap{justify-content:flex-start;min-height:0;padding-block:clamp(88px,12vh,108px) 0}
+.pinned .hero .wrap:has(.hero-news){padding-top:clamp(70px,8.6vh,82px)}.pinned .hero-news{margin-bottom:clamp(12px,2.2vh,20px)}
 .pinned .pitch h1{font-size:clamp(50px,min(6vw,10.4vh),92px)}
 .pinned .pitch p{max-width:none;margin-top:16px;font-size:clamp(16px,1.36vw,20px)}
 .pinned .task{margin-top:clamp(16px,2.6vh,26px)}
@@ -183,7 +188,7 @@ html:not(.pinned) .story-stage>:is(.say,.night,.fs-morning){order:1}
   .fs-morning ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 14px;max-width:640px}
 }
 @media(max-width:620px){
-  .pinned .hero .wrap{padding-top:82px}
+  .pinned .hero .wrap{padding-top:82px}.pinned .hero .wrap:has(.hero-news){padding-top:64px}.pinned .hero-news{margin-bottom:18px}
   .pinned .pitch h1{font-size:min(10.6vw,44px)}.pinned .pitch p{margin-top:12px;font-size:16.5px;line-height:1.4}
   .pinned .task{margin-top:16px;padding:14px 12px 12px 18px;border-radius:22px}.pinned .task ul{min-height:74px;font-size:16px}.pinned .task-bar{margin-top:6px}
   .pinned .cta{gap:9px;margin:16px 0 14px}.pinned .hero .cta .btn{min-height:48px}
