@@ -24,7 +24,7 @@ Open **Settings** at the bottom of the menu. Use the search there if you know th
 
 ## Get fewer emails
 
-Choose **All**, **Important** or **None**. "Important" keeps things that wait for you, such as approvals and failed posts.
+Open **Notifications** and choose **All**, **Important only** or **None**. "Important only" keeps things that wait for you, such as approvals and failed posts.
 
 ## Get updates where you work
 

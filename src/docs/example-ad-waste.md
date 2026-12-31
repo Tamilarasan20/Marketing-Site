@@ -60,4 +60,4 @@ Money for clicks that had a fair chance and still brought no sale. Typical cases
 
 ### Will Sam stop ads without asking?
 
-By default Sam can pause an ad that loses money and lower a budget. Spending more always needs your yes. You can make this stricter under **What needs your OK**.
+Sam can pause an ad that loses money and lower a budget. Some changes, such as pausing a Google keyword or ad group, ask you first. Anything that spends more, such as a higher budget or bid, always needs your yes.

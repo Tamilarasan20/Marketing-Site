@@ -1,53 +1,59 @@
 ---
 title: Set rules for your team
 seo: Set Limits and Approval Rules for AI Marketing Agents
-description: Decide what your AI teammates may do alone, how much they may spend and when they must ask.
+description: Decide what your AI teammates may do alone, how much ads may cost and what always waits for you.
 who: sam
 ---
 Rules let you give away work without losing control. Owners and admins set them for the brand, and every AI teammate follows them.
 
-## Three levels
+## Where the rules are
 
-| Level | What happens |
+Open **Settings → How Lora works**:
+
+| Rule | What it does |
 | --- | --- |
-| **Off** | They watch and report |
-| **Ask me** | They prepare the work and wait for you |
-| **Do it** | They act inside your limits and tell you after |
+| **What needs your OK** | Choose if your team asks before it acts. [Autopilot](/docs/autopilot) for each platform and the Emergency stop are here too |
+| **Ad budget** | The most to spend a day on all ads together. Adding spend still asks first |
+| **Most posts a week on each channel** | A limit for posts they plan alone. Posts already scheduled count. Posts you ask for do not |
 
-Start with **Ask me** for everything. Change one area when you have said yes ten times without a correction.
+Two more are in other places:
 
-## Limits worth setting
+- **Email before a post goes out** is in **Settings → Notifications**. It gives you time to change or stop a scheduled post.
+- **How they should work** is in each teammate's **About** tab. You write it in your own words.
 
-| Limit | Why |
-| --- | --- |
-| **Ad budget** | The most your team may spend. Adding spend still asks first |
-| **Posts per week** | The most posts they add alone on each channel. Posts you ask for do not count |
-| **Heads-up before posting** | An email before each scheduled post |
-| **Quiet hours** | A time when they do not act |
-| **Never do** | Your own rules, such as "never talk about health" |
+Start with asking on and Autopilot off. Change one platform when you have said yes ten times without a correction.
 
 ## What always asks
 
-Whatever you choose, new ad creative made by AI waits for a person, and nobody can go past your spend limits.
+Whatever you choose, these wait for a person:
 
-## Protect one campaign
+- Anything that adds ad spend, such as a higher budget, a higher bid or switching a campaign on
+- Ad creative made by AI
 
-If one campaign must not be touched, lock it on the Ads page. Sam still reads it and leaves it alone.
+## Write a rule in your own words
+
+Press a teammate's name, open **About** and find **How they should work**. Short and exact rules work best:
+
+- "Never offer more than 20% off."
+- "Never talk about health."
+- "Do not change the campaign called Spring Sale. Ask me first."
+
+These words guide the teammate. The approvals and the ad budget are the hard limits.
 
 ## Let them learn, or not
 
-With **Learn from results** on, your team writes down what worked and uses it next time. Turn it off if you are testing something unusual that should not become a habit. The weekly review of your channels uses AI credits.
+With **Learn from results every week** on, Loraloop looks at how your channels did and updates the plan your team follows. Turn it off if you are testing something unusual that should not become a habit. The weekly review uses AI credits.
 
 ## If something goes wrong
 
-Use the [Emergency stop](/docs/autopilot#emergency-stop). It stops every AI teammate at once until a person turns it off.
+To stop one teammate, press **Pause** in their **About** tab. To stop all of them, use the [Emergency stop](/docs/autopilot#emergency-stop). It holds until a person turns it off.
 
 ## Questions
 
 ### Can a member change these rules?
 
-No. Only owners and admins can. Members can create and edit work, and viewers can look. See [Roles](/docs/roles).
+The rules for the brand are for owners and admins. Members can create and edit work, and viewers can look. See [Roles](/docs/roles).
 
 ### Where do I start with a new team?
 
-Keep everything on **Ask me** for two weeks. Set an ad budget and write three rules for the never-do list. Then let one teammate act alone on one platform, and look at the results together.
+Keep asking on and Autopilot off for two weeks. Set an ad budget and write three rules for each teammate you use. Then turn on Autopilot for posts on one platform, and look at the results together.

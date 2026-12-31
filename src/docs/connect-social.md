@@ -1,6 +1,6 @@
 ---
 title: Connect other social accounts
-seo: Connect LinkedIn, X, TikTok, YouTube, Bluesky and More
+seo: Connect LinkedIn, X, TikTok, YouTube and More
 description: What each network asks for, and where to find it.
 who: buzz
 ---
@@ -10,9 +10,13 @@ You need to be an owner or admin in Loraloop. For Instagram and Facebook, see [C
 
 ## Sign in and done
 
-Open **Apps, Agents & Skills → Apps**, find the network, press connect and sign in on its own page. This works for **LinkedIn**, **X**, **TikTok**, **YouTube**, **Threads** and **Reddit**.
+Open **Apps, Agents & Skills → Apps**, find the network, press connect and sign in on its own page. This is how **LinkedIn**, **X**, **TikTok** and **YouTube** work.
 
 Sign in with the account that owns the page or channel. If you use several accounts, first check which one is open in your browser.
+
+## Networks that need a key
+
+Bluesky, Mastodon and Telegram channels are not in every account yet. If you see yours in the list, use the steps below. If you do not, it cannot be connected there for now.
 
 ## Bluesky
 
@@ -35,7 +39,7 @@ Do not use your main password. It is not needed.
 
 ## Can I publish there?
 
-Not every connected app can publish. Press **New post** in the [Calendar](/docs/calendar) to see the accounts that can. You can publish to 14 places from Loraloop.
+Not every connected app can publish. Press **New post** in the [Calendar](/docs/calendar) to see the accounts that can.
 
 ```ask Buzz
 Which of our connected accounts can you publish to? For each one, tell me how often we posted in the last month and what worked best.
@@ -43,4 +47,4 @@ Which of our connected accounts can you publish to? For each one, tell me how of
 
 ## If it stops working
 
-Networks sometimes ask you to sign in again, often after a new password. The app then shows **Expired**. Open it and connect again. Posts that failed are in the Calendar with the reason.
+Networks sometimes ask you to sign in again, often after a new password. The app then shows that you are signed out. Open it and connect again. Posts that failed are in the Calendar with the reason.

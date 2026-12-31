@@ -33,7 +33,7 @@ Agree on two things before you start:
 - Who approves posts, and who approves money?
 - Who answers when that person is away?
 
-Write it into the never-do list and the rules under **What needs your OK**.
+Then set it up in [the rules for your team](/docs/team-rules).
 
 ## When someone leaves
 

@@ -33,7 +33,7 @@ We are two people. I do posts and email. Maya does ads. Make a plan for the wint
 When you go on holiday:
 
 1. Ask Lora for a list of everything that is open.
-2. Turn on [chat sharing](/docs/who-sees-what), or copy the important parts.
+2. [Share the chats](/docs/who-sees-what) they need, or copy the important parts.
 3. Pause the repeating jobs that nobody will read.
 4. Tell the team who approves while you are away.
 

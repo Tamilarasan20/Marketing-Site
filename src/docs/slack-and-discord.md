@@ -10,15 +10,15 @@ If your team lives in Slack or Discord, let the news come to you. Everything sti
 
 1. An owner or admin opens **Apps, Agents & Skills → Apps** and connects **Slack** or **Discord**.
 2. Use a channel made for this, such as `#marketing-updates`, so the news does not get lost.
-3. Open **Settings → Notifications**, find **Slack and Discord** and choose what to send.
+3. Open **Settings → Notifications**, find **Slack and Discord updates** and choose what to send.
 
 | Choice | You get |
 | --- | --- |
-| **Urgent** | Only problems that need someone soon |
-| **Everything** | Every problem and every result. Small notes stay in the Inbox |
-| **Off** | Nothing. The Inbox still has it all |
+| **All updates** | Your morning note, plus every problem and result as it happens |
+| **Important only** | Your morning note, plus urgent problems as they happen |
+| **None** | Nothing is posted there |
 
-The choice counts for the whole brand. Start with urgent only. A channel with too many messages is a channel nobody reads.
+The choice counts for the whole brand, and only an owner or admin can change it. Start with **Important only**. A channel with too many messages is a channel nobody reads.
 
 ## Approve with care
 

@@ -12,20 +12,24 @@ Your brand's work is shared. Your chats are yours until you share them.
 | --- | --- |
 | Posts, calendar, files and results | Everyone in the brand |
 | Brand facts and rules | Everyone in the brand. Owners and admins can change them |
-| Your chats | Only you, until you share them |
+| Your own chats | Only you, until you share one |
+| Group chats | The people they are shared with |
+| Direct messages | The two people in them |
 | Connected accounts | Everyone can see that they are connected. Nobody can see a password or a key |
 | Another brand | Only people who were invited there |
 | Payments and plan | The owner can change them |
 
-## Share your chats
+## Share a chat
 
-Open **Settings → General** and find **Chat sharing**. When **Share all my chats with my team** is on, everyone in this brand can see and open your chats. When it is off, they are private to you.
+Chats are shared one at a time. Where a chat can be shared, its menu has **Share conversation**. Choose one person, or everyone who can use that teammate.
 
-Each person decides this for their own chats. An admin cannot do it for you.
+> Read the chat first. The people you choose can read all of it, and it cannot be made private again.
+
+Each person decides this for their own chats. If you know from the start that others should read along, use a [group chat](/docs/group-chats).
 
 ## When to share
 
-Share when several people work on the same launch, or when someone takes over your work for a holiday. Keep it off if you talk to your team about prices, staff or clients that others should not read.
+Share when several people work on the same launch, or when someone takes over your work for a holiday. Keep a chat private if you talk to your team about prices, staff or clients that others should not read.
 
 > Work is shared even when the chat is private. If a chat makes a post, everyone sees the post in the Calendar.
 
@@ -37,7 +41,7 @@ Give them the **Viewer** role. They can look and cannot change anything. If a cl
 
 ### Can my boss read my chats?
 
-Not unless you turn on chat sharing. Owners and admins can manage people, accounts and rules, but your chats stay private to you until you share them. The work that comes out of a chat is visible to the team.
+Not unless you share the chat. Owners and admins can manage people, accounts and rules, but your own chats stay private, even from admins. The work that comes out of a chat is visible to the team.
 
 ### Can people in one brand see another brand?
 

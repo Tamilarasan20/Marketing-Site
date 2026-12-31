@@ -29,7 +29,7 @@ The Business Portfolio choice shows only Pages that the portfolio owns. A Page t
 
 ## Meta Ads
 
-Ads are part of **Pro** and **Scale**. Find **Meta Ads** and choose:
+Ads are part of **Pro** and **Scale**. Find **Meta Ads** and press connect. If Loraloop asks how you run your ads, choose:
 
 - **Business**, if the ad account belongs to a company in Meta Business Manager
 - **Personal**, if the ad account is on your own Facebook login
@@ -41,7 +41,7 @@ Our Meta ad account is connected. Read the last 30 days and tell me what works, 
 ## If something is missing
 
 - **A Page is not in the list.** Connect again and tick every Page on Facebook's screen.
-- **It says expired.** Sign in again. This often happens after a new password.
+- **It says you are signed out.** Sign in again. This often happens after a new password.
 - **You cannot disconnect Instagram.** It may share one sign-in with Meta Ads. Disconnect Meta Ads.
 
 ## Questions

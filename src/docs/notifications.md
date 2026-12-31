@@ -10,33 +10,34 @@ Good news can wait. An approval cannot. Set this up once, so you hear about the 
 
 | Place | What you get |
 | --- | --- |
-| **Inbox** | News and requests in one list. Always on |
+| **Inbox** | News and requests in one list |
 | **Needs you** | Chats that wait for an answer or an approval |
-| **Email** | All, only important, or none |
-| **Browser** | A message when a reply is ready or needs you |
+| **This device** | A message while Loraloop is open |
+| **Email** | All, important only, or none |
 | **Slack or Discord** | Updates for the whole team |
 
 Open **Settings → Notifications** to change them.
 
-## Emails
+## On this device
 
-- **All emails**: every update from your team and your repeating jobs.
-- **Important only**: errors, unusual numbers, things that wait for your approval, and reminders you turned on.
-- **None**: no emails from the team.
+- **Questions and approvals** always show, because work waits for your answer.
+- **Finished work** tells you when Lora or a teammate finishes what you asked for. You can turn it off.
 
-Emails about your account, payments and security always arrive. Your choice changes only your own emails.
+These messages arrive only while Loraloop is open. Nothing arrives? Your browser may block it. Allow notifications for app.loraloop.com in the browser settings, then turn the switch on again.
 
-**Sam alert emails** has its own switch. Alerts about your ads are always in the Inbox, also when the email is off.
+## Emails from your agents
 
-## Browser
+- **All**: every email from your team and their scheduled work.
+- **Important only**: problems, things that wait for your OK, and post reminders.
+- **None**: no emails from your team.
 
-Choose **Always**, **When I'm away** or **Off**. "When I'm away" is the best start: you get a message only while you look at another tab or app.
+Emails about your account, payments and security always arrive.
 
-Nothing arrives? Your browser may block it. Allow notifications for app.loraloop.com in the browser settings, then choose again.
+**Ad alert emails** has its own switch. You get an email when Sam sees a problem in your ads.
 
 ## A warning before each post
 
-With **Heads-up before posting** you get an email some minutes before a scheduled post goes out, so you can still change or stop it. You choose how many minutes.
+Turn on **Email before a post goes out**. You get an email before a scheduled post, so you can still change or cancel it. Choose from 5 to 120 minutes before.
 
 ## Slack and Discord
 
@@ -44,6 +45,6 @@ Owners and admins can send updates to a channel. See [Slack and Discord](/docs/s
 
 ## A good setup for most people
 
-1. Email on **Important only**
-2. Browser on **When I'm away**
+1. Emails on **Important only**
+2. **Finished work** on, if you keep Loraloop open while you work
 3. One look at **Needs you** each day
