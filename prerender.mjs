@@ -73,6 +73,7 @@ function renderContentToHtml(content, offer, early) {
       case 'heading':      return `<h2>${esc(s.text)}</h2>`;
       case 'subheading':   return `<h3>${esc(s.text)}</h3>`;
       case 'paragraph':    return `<p>${esc(s.text)}</p>`;
+      case 'tool':         return `<p>${esc(s.text).replace(esc(s.link), `<a href="${SITE}/tools/${s.slug}">${esc(s.link)}</a>`)}</p>`;
       case 'callout':      return `<blockquote><p>${esc(s.text)}</p></blockquote>${early && isQuickAnswer(content, s) ? `<aside><p><strong>${esc(early.title)}</strong> ${esc(early.body)} <a href="${early.to ? SITE + early.to : 'https://app.loraloop.com/signup'}">${esc(early.button)}</a></p>${early.to ? '' : `<p><a href="${SITE}/pricing">${esc(offer.price)}</a></p>`}</aside>` : ''}`;
       case 'list':         return `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
       case 'numbered-list':return `<ol>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
@@ -101,6 +102,7 @@ function contentToMarkdown(content, offer) {
       case 'heading':       return `## ${s.text}`;
       case 'subheading':    return `### ${s.text}`;
       case 'paragraph':     return s.text;
+      case 'tool':          return s.text.replace(s.link, `[${s.link}](${SITE}/tools/${s.slug})`);
       case 'callout':       return `> ${s.text}`;
       case 'list':          return s.items.map((i) => `- ${i}`).join('\n');
       case 'numbered-list': return s.items.map((i, n) => `${n + 1}. ${i}`).join('\n');

@@ -7,6 +7,8 @@ export type ContentSection =
   | { type: 'callout'; text: string }
   | { type: 'faq'; items: { q: string; a: string }[] }
   | { type: 'cta'; text: string }
+  /** A line with a link to one of our free tools; `link` is the part of `text` that is linked. Added by blogToolLinks.ts. */
+  | { type: 'tool'; text: string; link: string; slug: string }
   /** Outside pages the post relies on, as real links that readers, search engines and AI tools can check. */
   | { type: 'sources'; items: { title: string; url: string }[] }
   | { type: 'video'; src: string; poster?: string; caption: string; captionLink?: string; title?: string }
