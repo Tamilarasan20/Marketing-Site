@@ -14,8 +14,8 @@ export const HOME_STACK = ['Shopify', 'Klaviyo', 'Meta Ads', 'Google Ads', 'Goog
 /** Controls backed by the app's execution policy (autonomy ladder, approval origin, caps, undo). */
 export const HOME_GUARDRAILS: { title: string; body: string }[] = [
   {
-    title: 'Autonomy you choose, per area',
-    body: 'Observe only, suggest, approve every change (the default), or let Sam act alone inside limits you set.',
+    title: 'You approve what adds spend',
+    body: 'New ads, higher budgets and bid changes wait for your yes. Loraloop can lower a budget or pause a losing ad on its own, then tells you.',
   },
   {
     title: 'Approvals where you work',
@@ -72,11 +72,11 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Does Loraloop replace our agency?',
-    a: 'For content production, paid media management and reporting, yes. Loraloop does the work an agency retainer usually covers: posts, articles and emails every week, Meta and Google campaign management, competitor monitoring and reporting. Your team keeps the strategy and approves every change, and you can keep a specialist for brand work.',
+    a: 'For content production, paid media management and reporting, yes. Loraloop does the work an agency retainer usually covers: posts, articles and emails every week, Meta and Google campaign management, competitor monitoring and reporting. Your team keeps the strategy and approves what goes live, and you can keep a specialist for brand work.',
   },
   {
     q: 'Will it publish or spend money without us knowing?',
-    a: 'No. Every post, article, email and campaign lands in an approval queue first, and ad budget changes are proposed, not applied, until someone on your team signs off. You set the guardrails once and Loraloop works inside them.',
+    a: 'No. Every post, article, email and new ad lands in an approval queue first, and nothing that adds ad spend runs until someone on your team says yes. Loraloop can lower a budget or pause a losing ad on its own, and it tells you when it does.',
   },
   {
     q: 'Which tools does Loraloop connect to?',

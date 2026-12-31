@@ -430,7 +430,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
         { title: "Birch: Why we built Explorer", url: "https://bir.ch/blog/why-we-built-explorer" },
       ]},
 
-      { type: 'cta', text: "Catch fatigue in your morning briefing, not in your monthly ROAS review. Loraloop's agents watch your ads daily, draft the replacement, and wait for your approval before anything changes." },
+      { type: 'cta', text: "Catch fatigue in your morning briefing, not in your monthly ROAS review. Loraloop's agents watch your ads daily, draft the replacement, and wait for your approval before anything new goes live." },
     ],
   },
 
@@ -762,7 +762,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop sits in the agent-style row of the table above. It learns your brand once through its Brand DNA knowledge base, then Sam, the ads agent, generates ad creative, copy and a campaign draft for an estimated 2 credits per ad, with 700 shared credits on Pro and 2,000 on Scale. Once ads are live, Sam handles daily optimisation such as shifting budget to winners and pausing losers, and tracks competitor ads. The human approval step is built in: nothing publishes or changes budget without your sign-off. It handles the middle of the sandwich, and you keep the research and the final call." },
+      { type: 'paragraph', text: "Loraloop sits in the agent-style row of the table above. It learns your brand once through its Brand DNA knowledge base, then Sam, the ads agent, generates ad creative, copy and a campaign draft for an estimated 2 credits per ad, with 700 shared credits on Pro and 2,000 on Scale. Once ads are live, Sam handles daily optimisation such as shifting budget to winners and pausing losers, and tracks competitor ads. The human approval step is built in: nothing publishes or adds ad spend without your sign-off. It handles the middle of the sandwich, and you keep the research and the final call." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -877,7 +877,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       { type: 'paragraph', text: "A note on team size. One strategist, one designer or editor, a buyer, and a rotating bench of three to five creators can sustain 20 ads a week at the $30,000 to $100,000 monthly spend level. Below that, one person with templates and AI tooling can realistically ship 8 to 10. Above it, add a second strategist per product line before you add more designers." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop takes several rows of the tools table off a small team's plate. Its Brand DNA knowledge base holds your voice, audience and products, so Sam, the ads agent, can generate the statics and copy for a brief in minutes at an estimated 2 credits per ad, which makes the iteration half of a 20-ad week realistic for one person. Sam also tracks competitor ads, drafts the test campaign, and handles daily optimisation such as shifting budget to winners and pausing losers once the batch is live. Lora, the marketing lead, sends a morning briefing with recommendations, which doubles as the Monday performance read. You approve every launch and budget change." },
+      { type: 'paragraph', text: "Loraloop takes several rows of the tools table off a small team's plate. Its Brand DNA knowledge base holds your voice, audience and products, so Sam, the ads agent, can generate the statics and copy for a brief in minutes at an estimated 2 credits per ad, which makes the iteration half of a 20-ad week realistic for one person. Sam also tracks competitor ads, drafts the test campaign, and handles daily optimisation such as shifting budget to winners and pausing losers once the batch is live. Lora, the marketing lead, sends a morning briefing with recommendations, which doubles as the Monday performance read. You approve every launch and budget increase." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -992,7 +992,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "The demand Andromeda creates is for more distinct creative every week, which is a production problem for most small teams. Loraloop's ads agent, Sam, generates ad creatives and copy from your Brand DNA at an estimated 2 credits per ad, with other tasks drawing on the same monthly credits. Because Brand DNA holds your audience segments and positioning, you can ask for ads aimed at different personas and proof types rather than variations of one. Sam also drafts the campaign and runs daily optimisation such as shifting budget to winners and pausing losers, with every launch and budget change waiting for your approval." },
+      { type: 'paragraph', text: "The demand Andromeda creates is for more distinct creative every week, which is a production problem for most small teams. Loraloop's ads agent, Sam, generates ad creatives and copy from your Brand DNA at an estimated 2 credits per ad, with other tasks drawing on the same monthly credits. Because Brand DNA holds your audience segments and positioning, you can ask for ads aimed at different personas and proof types rather than variations of one. Sam also drafts the campaign and runs daily optimisation such as shifting budget to winners and pausing losers, with every launch and budget increase waiting for your approval." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1107,7 +1107,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop's ads agent, Sam, works with Meta Ads and is built for the loop described here: it generates the ad creative and copy for the weekly feeder batch from your Brand DNA at an estimated 2 credits per ad, drafts the test campaign, and then runs daily optimisation such as shifting budget toward winners and pausing losers. Lora's morning briefing surfaces which test ads are clearing their rate metrics and which incumbents are fading, so the Monday promotion decision is a short review rather than a spreadsheet session. Every launch, pause and budget change waits for your approval, which matters when the system you are working with already makes most of the other decisions for you." },
+      { type: 'paragraph', text: "Loraloop's ads agent, Sam, works with Meta Ads and is built for the loop described here: it generates the ad creative and copy for the weekly feeder batch from your Brand DNA at an estimated 2 credits per ad, drafts the test campaign, and then runs daily optimisation such as shifting budget toward winners and pausing losers. Lora's morning briefing surfaces which test ads are clearing their rate metrics and which incumbents are fading, so the Monday promotion decision is a short review rather than a spreadsheet session. Every launch and budget increase waits for your approval, which matters when the system you are working with already makes most of the other decisions for you." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1220,7 +1220,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop's daily reporting is designed around the idea that creative problems should be caught on rate metrics, not weeks later on ROAS. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, and Sam, the ads agent, runs daily optimisation on Meta such as shifting budget toward ads that are clearing their rate metrics and pausing those that are not, with every change waiting for your approval. When a diagnosis points to the opening, Sam can generate new hook variations and copy from your Brand DNA at an estimated 2 credits per ad so the fix is in next week's batch. The metrics setup in Ads Manager is still yours to do; this makes acting on them faster." },
+      { type: 'paragraph', text: "Loraloop's daily reporting is designed around the idea that creative problems should be caught on rate metrics, not weeks later on ROAS. Lora, the AI marketing lead, sends a morning briefing across your channels with recommendations, and Sam, the ads agent, runs daily optimisation on Meta such as shifting budget toward ads that are clearing their rate metrics and pausing those that are not, with new ads and budget increases waiting for your approval. When a diagnosis points to the opening, Sam can generate new hook variations and copy from your Brand DNA at an estimated 2 credits per ad so the fix is in next week's batch. The metrics setup in Ads Manager is still yours to do; this makes acting on them faster." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1231,7 +1231,7 @@ export const loraloopAdsBatchA: BlogPost[] = [
         { q: 'Why is my hook rate high but my ads do not convert?', a: 'Usually one of two things. If hold rate is low, the opening promised something the video does not deliver and viewers leave: replace the hook with one that matches the product. If hook and hold are both good but cost per purchase is high, the ad is doing its job and the landing page, price or offer is where the drop-off happens.' },
       ]},
 
-      { type: 'cta', text: "Act on hook and hold rate the same day they move. Loraloop's agents watch your Meta ads daily, draft the fix from your brand, and wait for your approval before anything changes." },
+      { type: 'cta', text: "Act on hook and hold rate the same day they move. Loraloop's agents watch your Meta ads daily, draft the fix from your brand, and wait for your approval before anything new goes live." },
     ],
   },
 ];

@@ -20,11 +20,11 @@ If several cards wait, you can approve them together. Cards that spend money, de
 | Asks you first | Can happen alone |
 | --- | --- |
 | Creative made by AI | Checking your accounts every day |
-| A higher budget or bid | Pausing an ad that loses money |
-| A new keyword or boosted post | Lowering a budget or a bid |
+| A higher budget or any bid change | Pausing an ad that loses money |
+| A new keyword or boosted post | Lowering a budget |
 | Turning a paused campaign on | Writing drafts |
 
-You can change this for each teammate under **What needs your OK**.
+You can let posts go out alone, one platform at a time. See [Let a teammate act alone](/docs/autopilot).
 
 ## Your own posts
 

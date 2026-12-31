@@ -42,8 +42,8 @@ export const SCENES: { id: SceneId; title: string; text: string }[] = [
 ];
 
 export const RULES: { title: string; items: string[] }[] = [
-  { title: 'It does on its own', items: ['Checks every account each day', 'Pauses an ad that loses money', 'Lowers a budget or a bid', 'Writes and schedules posts'] },
-  { title: 'It asks you first', items: ['AI-made pictures, video and ad creative', 'A higher budget or bid', 'A new keyword or a boosted post', 'Turning a paused campaign back on'] },
+  { title: 'It does on its own', items: ['Checks every account each day', 'Pauses an ad that loses money', 'Lowers a budget', 'Writes and schedules posts'] },
+  { title: 'It asks you first', items: ['AI-made pictures, video and ad creative', 'A higher budget or any bid change', 'A new keyword or a boosted post', 'Turning a paused campaign back on'] },
   { title: 'It can never', items: ['Spend past your limit', 'Do something on your never-do list', 'Approve its own request', 'Change its own limits'] },
 ];
 
@@ -80,7 +80,7 @@ export const INCLUDED = [
 
 export const ENTERPRISE_FAQ: { q: string; a: string }[] = [
   { q: 'What is an enterprise AI marketing platform?', a: 'Software that runs marketing work for many brands or teams, with roles, spend limits and a record of every change. Loraloop does this for AEO, SEO, GEO, ads, social and email.' },
-  { q: 'Can it spend money without approval?', a: 'It cannot add ad spend without approval. A higher budget or bid, a new keyword, a boosted post and a paused campaign going live again all wait for a person. It may pause ads or lower spend on its own.' },
+  { q: 'Can it spend money without approval?', a: 'It cannot add ad spend without approval. A higher budget, any bid change, a new keyword, a boosted post and a paused campaign going live again all wait for a person. It may pause ads or lower spend on its own.' },
   { q: 'What if something goes wrong?', a: 'An emergency stop holds all agents in a workspace. The log shows every change with who asked for it, so your team can see what to reverse.' },
   { q: 'Do we keep our own ad accounts?', a: 'Yes. Loraloop works inside your Meta, Google, TikTok and Klaviyo accounts. The accounts, history and billing stay yours.' },
   { q: 'Can our team use it from Claude or ChatGPT?', a: 'Yes. Each person signs in with their own Loraloop account and reaches only the brands they are allowed to open.' },

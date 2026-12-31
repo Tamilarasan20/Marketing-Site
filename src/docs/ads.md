@@ -10,7 +10,7 @@ Sam looks at your ad accounts every day. He tells you what loses money, what is 
 ## Before you start
 
 - Ads are part of **Pro** and **Scale**.
-- Connect at least one account: Meta Ads, Google Ads, TikTok Ads or LinkedIn Ads. See [Connect your apps](/docs/apps).
+- Connect at least one account: Meta Ads, Google Ads or TikTok Ads. See [Connect your apps](/docs/apps).
 - Set your [ad budget](/docs/ad-budgets).
 
 ## Find waste first
@@ -43,15 +43,13 @@ Change one thing at a time: the first line, the picture or the offer. Give each 
 | --- | --- |
 | Checks accounts every day | Spending more |
 | Pauses an ad that loses money | Starting a campaign |
-| Lowers a budget or bid | New keywords or a boost |
-
-You can make this stricter under **What needs your OK**.
+| Lowers a budget | Bid changes, new keywords or a boost |
 
 ## Questions
 
 ### Does Loraloop charge for ad spend?
 
-No. You pay Google, Meta, TikTok or LinkedIn directly. Loraloop charges for your plan and credits.
+No. You pay Google, Meta or TikTok directly. Loraloop charges for your plan and credits.
 
 ### Can Sam work with campaigns I already have?
 

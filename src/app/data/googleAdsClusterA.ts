@@ -192,8 +192,8 @@ export const googleAdsClusterA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Mines Search Terms Every Night' },
-      { type: 'paragraph', text: "Loraloop's ads agent, Sam, pulls your search terms every night for the last 30 days, leaving out the most recent 3 so conversions can settle. A waste sweep prices the search terms that spent without converting. Sam then groups them by theme and files one negative keyword proposal per account, so you approve a clean list instead of fifty separate cards. The AI only proposes; the change itself is made by a deterministic executor after you approve, and it can be undone." },
-      { type: 'paragraph', text: "You can also ask in chat: add negatives to a campaign or ad group, add or remove terms in a shared negative list, remove a campaign negative that is blocking good traffic, or list the search terms behind a campaign's spend. Removing a negative restores serving, so it always waits for your approval." },
+      { type: 'paragraph', text: "Loraloop's ads agent, Sam, pulls your search terms every night for the last 30 days, leaving out the most recent 3 so conversions can settle. A waste sweep prices the search terms that spent without converting. Sam then groups them by theme into one negative keyword list per account, so you read a clean list instead of fifty separate cards. Negatives add no spend, so they can run without asking, and each one can be undone." },
+      { type: 'paragraph', text: "You can also ask in chat: add negatives to a campaign or ad group, add or remove terms in a shared negative list, remove a campaign negative that is blocking good traffic, or list the search terms behind a campaign's spend." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -201,9 +201,9 @@ export const googleAdsClusterA: BlogPost[] = [
         { q: 'How many negative keywords should a Google Ads account have?', a: 'There is no right number. A new account often starts with 50 to 200 negatives from shared themes like jobs, free and DIY, then adds more from its own search terms each week. Quality matters more than count: every negative should block a wrong-intent search.' },
         { q: 'Do negative keywords work in Performance Max?', a: 'Yes. Performance Max now accepts campaign-level negative keywords, and account-level negatives apply to eligible inventory too. Brand exclusions are a separate control for keeping brand searches out of Performance Max.' },
         { q: 'What is the difference between a negative keyword and pausing a keyword?', a: 'Pausing a keyword stops that keyword from triggering ads, but other keywords can still match the same search. A negative keyword blocks the search itself, whichever keyword would have matched it.' },
-        { q: 'Can AI add negative keywords automatically?', a: 'Yes, and it is one of the safest jobs to give an AI because negatives reduce spend and are easy to reverse. Loraloop proposes negatives nightly and, by default, waits for your approval before adding them.' },
+        { q: 'Can AI add negative keywords automatically?', a: 'Yes, and it is one of the safest jobs to give an AI because negatives reduce spend and are easy to reverse. Loraloop looks for them every night. Negatives add no spend, so they can be added without asking, and you can undo them.' },
       ]},
-      { type: 'cta', text: 'Stop paying for searches that never convert: let Sam read your search terms every night and hand you one clean negative keyword list to approve.' },
+      { type: 'cta', text: 'Stop paying for searches that never convert: let Sam read your search terms every night and turn the waste into one clean negative keyword list.' },
     ],
   },
 
@@ -284,7 +284,7 @@ export const googleAdsClusterA: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'Where an AI Agent Fits' },
-      { type: 'paragraph', text: "AI Max widens the funnel; somebody still has to watch what comes in. That is the job Loraloop's ads agent, Sam, does alongside it. Sam does not switch AI Max on for you. It reads every search term each night, including the broader matches, prices the ones that spend without converting and proposes negative keywords for your approval. It also flags disapproved ads and campaigns that are on but not serving, and tells you when conversion tracking has gone quiet, which is exactly when broad matching becomes most expensive." },
+      { type: 'paragraph', text: "AI Max widens the funnel; somebody still has to watch what comes in. That is the job Loraloop's ads agent, Sam, does alongside it. Sam does not switch AI Max on for you. It reads every search term each night, including the broader matches, prices the ones that spend without converting and proposes negative keywords. It also flags disapproved ads and campaigns that are on but not serving, and tells you when conversion tracking has gone quiet, which is exactly when broad matching becomes most expensive." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -294,7 +294,7 @@ export const googleAdsClusterA: BlogPost[] = [
         { q: 'Can I use AI Max without generated ad copy?', a: 'Yes. Text customization and final URL expansion can be turned off separately, leaving only search term matching.' },
         { q: 'How long should I test AI Max?', a: 'Four to six weeks for most accounts, longer if conversions are few or your sales cycle is long. Judge it on conversions and cost per conversion against the previous period, not on clicks.' },
       ]},
-      { type: 'cta', text: 'Turn on AI Max with a safety net: Sam reads your search terms every night and hands you the negatives to approve.' },
+      { type: 'cta', text: 'Turn on AI Max with a safety net: Sam reads your search terms every night and finds the negatives you need.' },
     ],
   },
 
@@ -462,7 +462,7 @@ export const googleAdsClusterA: BlogPost[] = [
       { type: 'paragraph', text: "Rather than switching a whole campaign, run a campaign experiment: the test arm uses the new strategy on a share of traffic while the original keeps running, and both share the budget. After enough conversions to judge, end the experiment or apply the winning strategy to the campaign." },
 
       { type: 'heading', text: 'How Loraloop Adjusts Bids and Targets' },
-      { type: 'paragraph', text: "Loraloop's ads agent, Sam, runs a nightly optimizer for Google Ads with four small, bounded moves: tighten a target CPA, tighten a target ROAS, lower a keyword CPC bid, and lower a daily budget a campaign cannot spend. It never raises a bid or budget on its own. Changing a bidding strategy, setting a new target CPA or ROAS, and adjusting device bids within a bounded range are available on request, and Sam can set up a bidding experiment on 10 to 90 percent of a Search or Display campaign's traffic, then end it or promote the winner. By default every change waits for your approval and can be undone, and daily, monthly and per-campaign spend caps are checked at the moment a change runs." },
+      { type: 'paragraph', text: "Loraloop's ads agent, Sam, checks Google Ads every night and can suggest four small, bounded moves: tighten a target CPA, tighten a target ROAS, lower a keyword CPC bid, and lower a daily budget a campaign cannot spend. It never raises a bid or budget on its own. Changing a bidding strategy, setting a new target CPA or ROAS, and adjusting device bids within a bounded range are available on request, and Sam can set up a bidding experiment on 10 to 90 percent of a Search or Display campaign's traffic, then end it or promote the winner. Every bid change, target change and budget increase waits for your approval, changes can be undone, and daily, monthly and per-campaign spend caps are checked at the moment a change runs." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [

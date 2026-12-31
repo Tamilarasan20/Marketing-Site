@@ -19,7 +19,7 @@ Adding spend always asks, also with Autopilot on.
 
 ## When Sam wants less
 
-By default he can lower a budget or pause an ad that loses money, and tell you after. If you want to decide that too, change it under **What needs your OK**.
+By default he can lower a budget or pause an ad that loses money, and tell you after.
 
 ## A safe way to start
 

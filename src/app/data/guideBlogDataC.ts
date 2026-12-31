@@ -276,7 +276,7 @@ export const guideBlogPostsC: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop drafts creator briefs and hook ideas from your brand knowledge, turns approved creator videos into ad variations, tracks hook rate, CTR and cost per purchase by creator and angle, and watches which angles competitors are scaling. Every brief, ad and budget change waits for your approval." },
+      { type: 'paragraph', text: "Loraloop drafts creator briefs and hook ideas from your brand knowledge, turns approved creator videos into ad variations, tracks hook rate, CTR and cost per purchase by creator and angle, and watches which angles competitors are scaling. Every brief, ad and budget increase waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'What are UGC creators?', a: 'People who make customer-style videos and photos of products for brands to use on their own channels and in ads, usually paid per piece plus usage rights.' },
@@ -399,7 +399,7 @@ export const guideBlogPostsC: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop reports cost per customer by channel each week from your ad accounts and analytics, so you can see which channels your price can afford, and drafts campaigns promoting annual plans or upgrades. Budget changes and campaigns wait for your approval before anything goes live." },
+      { type: 'paragraph', text: "Loraloop reports cost per customer by channel each week from your ad accounts and analytics, so you can see which channels your price can afford, and drafts campaigns promoting annual plans or upgrades. Budget increases and campaigns wait for your approval before anything goes live." },
 
       { type: 'faq', items: [
         { q: 'What is SaaS pricing?', a: 'How a software-as-a-service company charges customers: the model (tiers, per seat, usage, hybrid) and the price points within it.' },
@@ -409,7 +409,7 @@ export const guideBlogPostsC: BlogPost[] = [
         { q: 'Should I offer a free plan?', a: 'Offer one if you want reach and word of mouth and can afford many free users. If you need revenue efficiency, a trial usually converts better.' },
         { q: 'How often should SaaS prices change?', a: 'Review pricing at least yearly, and as the product adds value. A company that never adjusts pricing is usually leaving money on the table.' },
       ]},
-      { type: 'cta', text: 'Loraloop reports cost per customer by channel every week and proposes budget changes for your approval.' },
+      { type: 'cta', text: 'Loraloop reports cost per customer by channel every week and proposes budget increases for your approval.' },
     ],
     relatedSlugs: ['free-trial-to-paid-conversion', 'how-to-get-first-customers-saas', 'saas-annual-plan-campaign-december', 'how-much-do-facebook-ads-cost'],
   },

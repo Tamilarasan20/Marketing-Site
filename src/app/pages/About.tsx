@@ -28,7 +28,7 @@ export default function About() {
               <p>Loraloop does the marketing work for anyone, from one person to a large team: creators, founders, marketers, sales teams, brands, startups, agencies and local businesses.</p>
               <p>We built it for a situation most people know. There are posts, articles and emails to ship, ads to keep healthy, competitors to watch and results to report, and only one or two people to do it all. Sometimes that is a marketing team. Often it is a founder or a creator on their own.</p>
               <p>The usual answers are a $3k to $10k a month agency retainer that churns account managers every six months, or ten disconnected tools and ten dashboards that nobody has time to read.</p>
-              <p>Loraloop replaces both with a team of AI employees that plan, produce, publish and optimise around the clock. You set the direction and approve the work. You get one daily briefing instead of ten logins. Nothing publishes and no budget moves without a human signing off.</p>
+              <p>Loraloop replaces both with a team of AI employees that plan, produce, publish and optimise around the clock. You set the direction and approve the work. You get one daily briefing instead of ten logins. Nothing publishes and no extra ad money is spent without a human signing off.</p>
               <p>Our aim is simple: give a marketing team of one the output of a team of ten, without the retainer, the turnover or the headcount.</p>
             </div>
           </div>
@@ -49,7 +49,7 @@ export default function About() {
                 <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px]">Ads, organic, SEO and email performance land in a single daily report, so leadership sees what is working without logging into anything.</p>
               </div>
               <div className="rounded-[24px] bg-[#f4f4f4] p-6">
-                <p className="font-['Satoshi',sans-serif] font-semibold leading-[1.25] text-[#111827] text-[22px] tracking-[-0.015em]">Human approval on every move</p>
+                <p className="font-['Satoshi',sans-serif] font-semibold leading-[1.25] text-[#111827] text-[22px] tracking-[-0.015em]">Human approval before it goes live</p>
                 <p className="font-['General_Sans',sans-serif] leading-[1.6] text-[#4b5563] text-[16px]">Every post, article, email and campaign goes through an approval queue. You set the guardrails once and Loraloop works inside them.</p>
               </div>
             </div>

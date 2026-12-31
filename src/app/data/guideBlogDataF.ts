@@ -281,7 +281,7 @@ export const guideBlogPostsF: BlogPost[] = [
       { type: 'paragraph', text: "This is general information, not legal advice." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects to Shopify, Klaviyo and your ad accounts, runs the January audit, drafts the second-order flows, Valentine's and spring campaigns and fresh ad creative, and reports results against your Q1 template each week. Every email, ad and budget change waits for your approval." },
+      { type: 'paragraph', text: "Loraloop connects to Shopify, Klaviyo and your ad accounts, runs the January audit, drafts the second-order flows, Valentine's and spring campaigns and fresh ad creative, and reports results against your Q1 template each week. Every email, ad and budget increase waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'What should a DTC brand do in January?', a: 'Audit Q4 results, turn holiday buyers into repeat customers, handle returns well, clean the email list and refresh ad creative.' },
@@ -533,7 +533,7 @@ export const guideBlogPostsF: BlogPost[] = [
       ]},
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop connects your ad accounts, analytics and email platform, tracks spend and results against your budget template, and proposes monthly moves between channels with the reasons. Every budget change waits for your approval." },
+      { type: 'paragraph', text: "Loraloop connects your ad accounts, analytics and email platform, tracks spend and results against your budget template, and proposes monthly moves between channels with the reasons. Every budget increase waits for your approval." },
 
       { type: 'faq', items: [
         { q: 'How much should my marketing budget be?', a: 'There is no reliable single benchmark for small businesses. Work from your revenue goal, customer value and payback period.' },
@@ -543,7 +543,7 @@ export const guideBlogPostsF: BlogPost[] = [
         { q: 'How much does advertising cost a small business per month?', a: 'It depends on the channel, market and goal. Start with an amount that brings enough results to learn from, and scale what is profitable.' },
         { q: 'Is marketing a tax-deductible expense?', a: 'In the US, ordinary and necessary advertising costs are generally deductible business expenses. Check with an accountant.' },
       ]},
-      { type: 'cta', text: 'Loraloop tracks your marketing spend against your plan and proposes changes, and nothing changes until you approve it.' },
+      { type: 'cta', text: 'Loraloop tracks your marketing spend against your plan and proposes changes, and no extra money is spent until you approve it.' },
     ],
     relatedSlugs: ['which-marketing-channels-small-business-prioritize', 'small-business-marketing-ideas', 'how-much-do-facebook-ads-cost', 'one-person-marketing-department-with-ai'],
   },

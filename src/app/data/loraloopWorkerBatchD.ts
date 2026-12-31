@@ -115,7 +115,7 @@ export const loraloopWorkerBatchD: BlogPost[] = [
       { type: 'paragraph', text: "Whatever you choose, commit for 90 days before judging. Agencies need a quarter to learn your business. Platforms need a few weeks of your feedback before the output stops needing edits." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop sits on the platform side of this comparison. It is a team of AI marketing agents: Lora handles strategy and a daily performance briefing, Sam runs Meta and Google ads, Sophie writes SEO and GEO articles, and social scheduling and image generation are built in (email runs through Klaviyo and Mailchimp). Nothing publishes or changes budget until you approve it, which is the control a platform buyer wants. Pricing starts at $39 a month for 200 credits (social and email; ads and SEO start on Pro at $99). If you are weighing it against an agency, the honest framing is: Loraloop gives you the hands and the daily optimisation, and you keep the judgment." },
+      { type: 'paragraph', text: "Loraloop sits on the platform side of this comparison. It is a team of AI marketing agents: Lora handles strategy and a daily performance briefing, Sam runs Meta and Google ads, Sophie writes SEO and GEO articles, and social scheduling and image generation are built in (email runs through Klaviyo and Mailchimp). Nothing publishes or adds ad spend until you approve it, which is the control a platform buyer wants. Pricing starts at $39 a month for 200 credits (social and email; ads and SEO start on Pro at $99). If you are weighing it against an agency, the honest framing is: Loraloop gives you the hands and the daily optimisation, and you keep the judgment." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -237,7 +237,7 @@ export const loraloopWorkerBatchD: BlogPost[] = [
         { q: 'What is the cheapest marketing channel for a small business?', a: "Your Google Business Profile and customer reviews are effectively free and compound over time. Email to existing customers is next: the tooling is cheap and the audience already trusts you. Both score highly on the four-filter framework for almost any local or repeat-purchase business and should be in place before paid channels." },
       ]},
 
-      { type: 'cta', text: "Pick your channels, then let AI agents handle the daily drafting, optimisation and reporting while every post and budget change waits for your approval." },
+      { type: 'cta', text: "Pick your channels, then let AI agents handle the daily drafting, optimisation and reporting while every post and budget increase waits for your approval." },
     ],
   },
 
@@ -571,7 +571,7 @@ export const loraloopWorkerBatchD: BlogPost[] = [
       { type: 'paragraph', text: "Done this way, the human stays in the loop where it matters and steps out where it does not, which is what the phrase was supposed to mean all along." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is built around the approval model described here. By default nothing publishes or changes budget without your sign-off: Sam's ad creatives and campaign drafts, Sophie's articles and the social calendar all land in an approval queue, and budget shifts or pauses are proposed with a reason. Lora's daily morning briefing summarises what the agents did, what they recommend and what is waiting for you, so the daily review slot has a natural starting point. As you build trust you can loosen the policy over time so routine actions run with a notification rather than a wait. The brand knowledge base (Brand DNA) is where you fix the upstream causes of rejections: voice rules, product facts and claims to avoid." },
+      { type: 'paragraph', text: "Loraloop is built around the approval model described here. By default nothing publishes or adds ad spend without your sign-off: Sam's ad creatives and campaign drafts, Sophie's articles and the social calendar all land in an approval queue, and so do budget increases. Loraloop can lower a budget or pause a losing ad on its own, and tells you. Lora's daily morning briefing summarises what the agents did, what they recommend and what is waiting for you, so the daily review slot has a natural starting point. You can let posts go out alone later, one channel at a time. The brand knowledge base (Brand DNA) is where you fix the upstream causes of rejections: voice rules, product facts and claims to avoid." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -691,7 +691,7 @@ export const loraloopWorkerBatchD: BlogPost[] = [
       { type: 'paragraph', text: "Trial with your hardest client, not your easiest. If the tool handles a regulated or highly specific brand, it will handle the rest." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is designed to run one workspace per client, which is the multi-client structure agencies need. Each workspace has its own brand knowledge base (Brand DNA), and the agents work inside it: Sam for Meta and Google ads with daily optimisation and competitor ad tracking, Sophie for SEO and GEO articles, built-in social calendar, image generation and scheduling, and Lora for a daily cross-channel briefing. Everything waits for approval before it publishes or spends, and approval rules can be loosened per client as trust builds. Starter includes 3 workspaces at $39 a month, Pro includes 5 workspaces and 2 seats from $99 a month, and Scale offers unlimited workspaces and 5 seats from $199 a month. Email runs through Klaviyo and Mailchimp on every plan. Ads and SEO articles start on Pro." },
+      { type: 'paragraph', text: "Loraloop is designed to run one workspace per client, which is the multi-client structure agencies need. Each workspace has its own brand knowledge base (Brand DNA), and the agents work inside it: Sam for Meta and Google ads with daily optimisation and competitor ad tracking, Sophie for SEO and GEO articles, built-in social calendar, image generation and scheduling, and Lora for a daily cross-channel briefing. Everything waits for approval before it publishes or spends, and posts can go on Autopilot, one channel at a time, as trust builds. Starter includes 3 workspaces at $39 a month, Pro includes 5 workspaces and 2 seats from $99 a month, and Scale offers unlimited workspaces and 5 seats from $199 a month. Email runs through Klaviyo and Mailchimp on every plan. Ads and SEO articles start on Pro." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [
@@ -1144,7 +1144,7 @@ export const loraloopWorkerBatchD: BlogPost[] = [
       { type: 'paragraph', text: "Repeat the audit quarterly. It gets faster each time because the inventory already exists." },
 
       { type: 'heading', text: 'How Loraloop Fits' },
-      { type: 'paragraph', text: "Loraloop is automation with the guardrails this article argues for built in. The AI agents (Sam for Meta and Google ads, Sophie for SEO and GEO content, the social agent for calendar and publishing, Lora for strategy and the daily briefing) draft and optimise continuously, but nothing publishes or changes budget without your approval by default, which addresses mistake 2 directly. One brand knowledge base (Brand DNA) feeds every agent, which addresses mistakes 3 and 8. Lora's daily morning briefing reports value metrics across channels with recommendations, which helps with mistakes 9 and 11. It connects to Meta Ads, Google Ads, Google Analytics and Search Console, plus Klaviyo and Mailchimp for email. It does not fix mistake 1 for you: automate what already works." },
+      { type: 'paragraph', text: "Loraloop is automation with the guardrails this article argues for built in. The AI agents (Sam for Meta and Google ads, Sophie for SEO and GEO content, the social agent for calendar and publishing, Lora for strategy and the daily briefing) draft and optimise continuously, but nothing publishes or adds ad spend without your approval by default, which addresses mistake 2 directly. One brand knowledge base (Brand DNA) feeds every agent, which addresses mistakes 3 and 8. Lora's daily morning briefing reports value metrics across channels with recommendations, which helps with mistakes 9 and 11. It connects to Meta Ads, Google Ads, Google Analytics and Search Console, plus Klaviyo and Mailchimp for email. It does not fix mistake 1 for you: automate what already works." },
 
       { type: 'heading', text: 'Frequently Asked Questions' },
       { type: 'faq', items: [

@@ -10,7 +10,7 @@ export const COMPARE_HUB = {
   tableRows: [
     ['Track your brand in AI answers every day', 'AEO tool', 'Peec AI, OtterlyAI, Profound', 'Checks up to eight questions in five AI tools, on request or weekly, then drafts the fixes'],
     ['Publish posts you already wrote', 'Social scheduler', 'Buffer, Hootsuite, Postiz', 'Plans and writes the posts too, for 55+ social apps'],
-    ['Rules and dashboards for a media buyer', 'Ads tool', 'Madgicx, Birch, Optmyzr', 'Checks Google, Meta and TikTok ads daily. Asks before it adds spend, unless you let a platform run inside your limits'],
+    ['Rules and dashboards for a media buyer', 'Ads tool', 'Madgicx, Birch, Optmyzr', 'Checks Google, Meta and TikTok ads daily. Asks before it adds spend'],
     ['Many ad pictures, quickly', 'Ad creative tool', 'AdCreative.ai', 'Makes the ad, the text and the campaign draft together'],
     ['Marketing done without a big team', 'AI marketing team', 'Sintra, Enrich Labs, Blaze', 'AI answers, SEO, social, ads, email and creators in one place'],
   ],
@@ -44,8 +44,8 @@ export const COMPARE_HUB = {
   faq: [
     { q: 'What is the best AI marketing tool for a small team?', a: 'It depends on the job. For tracking AI answers only, choose an AEO tool. For publishing posts you already write, choose a scheduler. If nobody on the team has time to plan and write, choose an AI marketing team such as Loraloop, Sintra or Enrich Labs. Try one job for two weeks before you move everything.' },
     { q: 'What is Loraloop best at?', a: 'Doing several marketing jobs together: AI answers, SEO, social posts, ads, email and creator campaigns, with shared knowledge about your brand. Everything waits for your approval by default.' },
-    { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let one channel run on its own: posts on a social network, or campaigns, budgets and bids on one ad platform. Your spend limits still apply, and new ads still wait for your OK.' },
-    { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It moves budgets within the limits you set, and asks before any change that adds spend unless you have let that platform run on its own.' },
+    { q: 'Can Loraloop run on its own?', a: 'By default nothing is published and no ad spend is added until you approve it. If you want less to approve, you can let posts go out on their own, one social network at a time. Your spend limits still apply, and new ads still wait for your OK.' },
+    { q: 'Does Loraloop manage Google Ads?', a: 'Yes. From the Pro plan, Loraloop checks your Google, Meta and TikTok ads every day, finds searches that waste money, suggests negative keywords, and drafts new ads and campaigns. It can lower a budget on its own, and it asks before any change that adds spend.' },
     { q: 'When is Loraloop not the right choice?', a: 'If you need daily tracking of hundreds of questions in AI answers, a dedicated AEO tool fits better. If you want a free plan or a free trial, Loraloop has neither. If you have a media buyer who likes to write their own rules, a rules tool gives more control.' },
     { q: 'How do you compare the tools?', a: 'We read each vendor’s own website and help pages and note the date on the page. Loraloop is our product, so we also say where another tool is the better choice. Prices change often, so check the vendor’s page before you buy.' },
     { q: 'How much does Loraloop cost?', a: 'Starter is $39 a month for social posts and email. Pro starts at $99 and adds ads, SEO and AI answer checks. Scale starts at $199 for agencies and several brands. Paying yearly is 25% cheaper.' },
