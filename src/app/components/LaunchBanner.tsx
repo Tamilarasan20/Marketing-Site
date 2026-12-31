@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { X, ArrowRight } from "lucide-react";
 
 /**
- * Dated holiday banner, Nov 28 - Nov 30 2026. Each message shows only inside its window (UTC),
+ * Dated holiday banner. Each message shows only inside its window (UTC),
  * and closing one hides only that message, so the next one still appears. After the last window
  * the banner switches itself off. To run a new campaign, replace MESSAGES.
  */
@@ -20,31 +20,13 @@ interface BannerMessage {
 
 const MESSAGES: BannerMessage[] = [
   {
-    id: "small-business-saturday-2026",
-    from: "2026-11-27T00:00:00Z",
-    until: "2026-11-29T05:00:00Z", // midnight Nov 29, US Eastern
-    text: "Small Business Saturday: free guides to win more local customers.",
-    short: "Small Business Saturday: free local guides.",
-    cta: "Read the guides",
-    to: "/for-local-businesses#local-businesses-guides",
-  },
-  {
-    id: "black-friday-last-day-2026",
-    from: "2026-11-29T05:00:00Z",
-    until: "2026-11-30T00:00:00Z", // offer ends 23:59:59 UTC (6:59 PM ET), mirrors the app's billing promo
-    text: "Black Friday ends today at 6:59 PM ET: 20% off your first month on monthly plans.",
-    short: "Black Friday ends today: 20% off month one.",
-    cta: "See plans",
-    to: "/pricing",
-  },
-  {
-    id: "cyber-monday-audit-2026",
-    from: "2026-11-30T00:00:00Z",
-    until: "2026-12-01T08:00:00Z", // end of Nov 30, US Pacific
-    text: "Cyber Monday: see what your Black Friday ad spend wasted, with a Meta ads audit.",
-    short: "Cyber Monday: Meta ads audit.",
-    cta: "Get an audit",
-    to: "/free-meta-ads-audit",
+    id: "new-year-2027",
+    from: "2026-12-31T18:30:00Z", // midnight Jan 1, India
+    until: "2027-02-01T08:00:00Z", // end of Jan 31, US Pacific
+    text: "New Year offer: a free marketing plan for the first 100 people. Bring your own AI.",
+    short: "New Year: free plan for the first 100.",
+    cta: "Get the code",
+    to: "/new-year",
   },
 ];
 

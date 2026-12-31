@@ -15,6 +15,7 @@ const MarketIntelligence = lazy(() => import("./pages/MarketIntelligence"));
 const Integrations = lazy(() => import("./pages/Integrations"));
 const Integration = lazy(() => import("./pages/Integration"));
 const OwnAi = lazy(() => import("./pages/OwnAi"));
+const NewYear = lazy(() => import("./pages/NewYear"));
 const Demo = lazy(() => import("./pages/Demo"));
 const InteractiveDemo = lazy(() => import("./pages/InteractiveDemo"));
 const Creators = lazy(() => import("./pages/Creators"));
@@ -74,6 +75,7 @@ export const routes: RouteObject[] = [
       { path: "integrations", Component: Integrations },
       { path: "integrations/:slug", Component: Integration },
       { path: "bring-your-own-ai", Component: OwnAi },
+      { path: "new-year", Component: NewYear },
       { path: "enterprise", Component: Enterprise },
       { path: "demo", Component: Demo },
       { path: "interactive-demo", Component: InteractiveDemo },

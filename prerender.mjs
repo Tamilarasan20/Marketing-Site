@@ -697,6 +697,7 @@ for (const m of pageMeta) for (const lang of isTranslatedPath(m.path) ? everyLan
     title,
     fullTitle: m.fullTitle && t(m.fullTitle),
     description,
+    ...(m.image ? { ogImage: `${SITE}${m.image.src}`, ogImageAlt: t(m.image.alt) } : {}),
     // Legal pages show their full text at once (readable without JavaScript); designed pages stay hidden until React mounts.
     hideUntilMount: !fullBody || language !== ENGLISH,
     extraHead: [...(language === ENGLISH && !fullBody ? [mdAlternate(m.path)] : []), ...schemas.map(ldTag)].join('\n  '),
@@ -889,7 +890,7 @@ const STATIC_ROUTES = [
   { path: '/market-intelligence', priority: '0.9', changefreq: 'monthly' },
   ...['/creators', '/aeo', '/organic-marketing'].map((path) => ({ path, priority: '0.9', changefreq: 'monthly' })),
   { path: '/pricing', priority: '0.9', changefreq: 'monthly' },
-  ...pageMeta.filter((m) => /^\/(integrations|bring-your-own-ai|enterprise)/.test(m.path)).map((m) => ({ path: m.path, priority: '0.9', changefreq: 'monthly' })),
+  ...pageMeta.filter((m) => /^\/(integrations|bring-your-own-ai|new-year|enterprise)/.test(m.path)).map((m) => ({ path: m.path, priority: '0.9', changefreq: 'monthly' })),
   { path: '/solution', priority: '0.8', changefreq: 'monthly' },
   { path: '/solutions', priority: '0.9', changefreq: 'monthly' },
   { path: '/blog', priority: '0.9', changefreq: 'daily' },

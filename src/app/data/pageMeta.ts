@@ -17,6 +17,7 @@ import { agents, type Agent } from './agents';
 import { HOME_DEFINITION } from './homeContent';
 import { DEMO_CHATS, LIVE_DEMO } from './liveDemo';
 import { MARKET_FAQ, MARKET_GROUPS, MARKET_LINKS } from './marketData';
+import { NEW_YEAR_META } from './newYear';
 import { OWN_AI_META } from './ownAi';
 import { PARTNER_META, PARTNER_TERMS_META } from './partnerProgram';
 import { SOLUTIONS_META } from './solutions';
@@ -47,6 +48,8 @@ export interface PageMeta {
   sections?: { heading: string; text?: string; items?: string[]; ordered?: boolean; table?: { columns: string[]; rows: string[][] }; source?: { text: string; label: string; href: string } }[];
   /** The page above this one in the breadcrumb, when that isn't the home page. */
   parent?: { path: string; name: string };
+  /** The page's own picture for shared links, 1200x630. Without it the page uses the site's. */
+  image?: { src: string; alt: string };
   /** Adds SoftwareApplication schema with the plan prices. */
   product?: boolean;
 }
@@ -111,6 +114,7 @@ export const pageMeta: PageMeta[] = [
   ...(DESKTOP_AND_HOSTING ? APP_META : []),
   ...INTEGRATION_META,
   OWN_AI_META,
+  NEW_YEAR_META,
   ENTERPRISE_META,
   CREATORS_META,
   ...GROWTH_META,
