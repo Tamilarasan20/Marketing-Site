@@ -12,7 +12,7 @@ export const config = { runtime: 'edge' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const ALERT_FROM = 'Loraloop website <noreply@loraloop.com>';
-const ALERT_TO = ['loraloopai@gmail.com', 'orimoretail@gmail.com'];
+const ALERT_TO = 'loraloopai@gmail.com';
 // The form is public. If bots flood it, requests are still saved but the emails stop here.
 const MAX_ALERTS_AN_HOUR = 20;
 
@@ -63,7 +63,7 @@ export function alertEmail(row: DemoRow, at = new Date()) {
     .join('');
   return {
     from: ALERT_FROM,
-    to: ALERT_TO,
+    to: [ALERT_TO],
     reply_to: row.email,
     subject: `${newYear ? 'New Year list' : audit ? 'New free audit request' : 'New demo request'}: ${row.email}`,
     text: `${asked}.\n\n${facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${next}`,
